@@ -1,6 +1,6 @@
 {
- "version": 5,
- "notes": "Simulador v10: classificação de lotes (MSC1N/2N/3N, AUSP)",
+ "version": 6,
+ "notes": "Curso: resumos oficiais do SAP Learning em cada aula",
  "built": "2026-12-12",
  "zip": "bundle.zip",
  "minShell": 1,
