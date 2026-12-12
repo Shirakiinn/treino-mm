@@ -1,6 +1,6 @@
 {
- "version": 2,
- "notes": "Simulador v7: lotes, estornos dos movimentos novos e pagamento (F110/F-53/F-44/FBRA)",
+ "version": 3,
+ "notes": "Simulador v8: aba Lote na MIGO, lote na MB51/MM03, sinais do histórico do pedido",
  "built": "2026-12-12",
  "zip": "bundle.zip",
  "minShell": 1,
