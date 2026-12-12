@@ -11,6 +11,8 @@ Cada aula tem quatro partes:
 - **Pratique**: o exercício passo a passo no [simulador de SAP GUI](https://claude.ai/artifact/6T8GsXdr2fogWyWGPcxqV9), com os dados da empresa Alfa (empresa 1000, centro 1100, material PAR-M8, fornecedor 200150, pedido 4500000456). O simulador tem todas as transações usadas nas aulas.
 - **Confira**: perguntas rápidas para testar se ficou.
 
+Quase todas as aulas têm também um bloco **Entenda**, antes do Leia: um resumo em português do que a lição oficial da SAP explica, com o link da fonte. Assim o essencial do material oficial já está aqui, e o link fica para quem quiser ver as telas e os vídeos.
+
 Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça com login. Vários têm versão em português (sufixo "| BR"). A documentação de referência fica no [SAP Help Portal](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE): busque por "Purchasing", "Inventory Management" ou "Logistics Invoice Verification".
 
 ## Mapa do curso
@@ -49,6 +51,8 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** explicar mandante, empresa, centro, depósito, organização de compras e grupo de compradores, e como se ligam.
 
+**Entenda (resumo da fonte oficial):** a SAP divide o ciclo de compras entre cinco áreas, cada uma com seu papel. O departamento usuário cria a requisição e confirma o recebimento. O planejamento (MRP) analisa estoque e necessidades e roda o MRP. Compras cria o pedido, manual ou automaticamente, e a folha de serviço. O almoxarifado acompanha o estoque e lança a entrada. A contabilidade lança a fatura e roda a autofaturação (ERS). Num ticket, saber qual área fez o passo diz com quem falar. Fonte: [Outlining a General Procurement Process](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/outlining-a-general-procurement-process_dfbc33f8-72f1-4d30-a4cd-bd63d48d7a70), SAP Learning.
+
 **Leia:** Apostila, cap. 2. SAP: unidade "Processes and Enterprise Structure in Procurement" do S4500.
 
 **Pratique:**
@@ -62,6 +66,15 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 3. O ciclo P2P inteiro
 
 **Objetivo:** fazer uma compra do começo ao fim e saber que documento e lançamento contábil nasce em cada etapa.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Seis etapas:** necessidade (requisição, manual ou pelo MRP) > fonte de suprimento (pedidos anteriores, contratos, info records, cotações) > pedido > entrada de mercadoria (ou folha de serviço, para serviços) > fatura > pagamento. O pagamento é do FI, não do MM.
+- **Pedido de estoque:** só se pede material para estoque se ele tiver mestre de material. O pedido copia do mestre a unidade, a descrição, o grupo de mercadorias e o texto, e do fornecedor o endereço e o pagamento. Cada pedido gera uma mensagem de saída (impressão, e-mail ou EDI), ao gravar ou depois.
+- **Entrada:** com referência ao pedido, o sistema propõe os itens em aberto. Nasce um documento de material (material, quantidade, centro, depósito) e, se o movimento é valorizado, um documento contábil. O histórico do pedido é atualizado e o comprador vê o que falta entregar.
+- **Fatura:** lançada contra o pedido e/ou a entrada. O sistema propõe fornecedor, condição de pagamento, quantidade e valor esperado. Diferenças de preço ou quantidade geram aviso e, conforme a configuração, bloqueio para pagamento. Nascem um documento de fatura e um contábil.
+
+Fontes: lições [Outlining a General Procurement Process](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/outlining-a-general-procurement-process_dfbc33f8-72f1-4d30-a4cd-bd63d48d7a70), [Creating a Purchase Order for Stock Material](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/creating-a-purchase-order-for-stock-material_d01052af-3055-4481-92cb-200e70de19f4), [Posting a Goods Receipt for Stock Material](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/posting-a-goods-receipt-for-stock-material_ed2c23f1-b874-4f21-8b87-f6063bde0dd4) e [Entering an Invoice for Stock Material](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/entering-an-invoice-for-stock-material_c5215178-39f9-4023-8c54-2a8976f9566a), SAP Learning.
 
 **Leia:** Apostila, cap. 4. SAP: unidade "Plain Procurement Process" do S4500 e a jornada [Procurement Process Overview](https://learning.sap.com/learning-journeys/introducing-procurement-processes) (5h41).
 
@@ -81,6 +94,15 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** criar e consultar material, entender visões, tipo de material, grupo de mercadorias e campos que afetam compras, MRP e avaliação.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Visões:** Dados básicos (texto, unidade básica, peso), Vendas, Compras (grupo de compradores, tolerâncias de entrega, unidade do pedido), MRP (estoque de segurança, prazo, tipo de MRP), Contabilidade (controle de preço, preço de avaliação), Depósito e Previsão.
+- **Status de atualização:** cada visão marca um status. Compras é o **E**, exigido para criar pedido. Material com estoque valorizado precisa também do **B** (Contabilidade). `MM50` mostra visões faltando.
+- **Níveis:** dados de mandante (grupo de mercadorias, descrição, unidade básica) valem em todo lugar. A maior parte dos dados de compras fica no **centro** (grupo de compradores, pedido automático permitido, lista de fontes obrigatória).
+- **Tipo de material** (obrigatório, configurado na `OMS2`) controla numeração, telas, visões possíveis, suprimento interno ou externo, se atualiza quantidade e valor, e as classes de avaliação. Só muda sem estoque e sem documentos abertos (`MMAM`). Exemplos: **ROH** matéria-prima; **NLAG** não estocável, vira consumo na entrada; **UNBW** atualiza quantidade mas não valor; **SERV** serviço.
+
+Fonte: [Criação de registros mestre de materiais para compras](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/criacao-de-registros-mestre-de-materiais-para-compras_a351f345-c866-45dd-835f-db467ba97259_pt-BR), SAP Learning, em português.
+
 **Leia:** Apostila, cap. 3.1. SAP: unidade "Master Data in Procurement" do S4500 e unidade 1 do [Purchasing in SAP S/4HANA | BR](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br) (S4520, em português, 14h35).
 
 **Pratique:**
@@ -96,6 +118,16 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** entender o fornecedor no ECC (`XK0x`) e no S/4 (`BP` com papéis), e os campos fiscais do Brasil.
 
+**Entenda (resumo da fonte oficial):**
+
+- No S/4 o fornecedor é um **parceiro de negócios (BP)**. O BP guarda os dados básicos (nome, endereço, banco, CNPJ) e, conforme as **funções** atribuídas, vira fornecedor e/ou cliente. O registro de fornecedor clássico é criado em segundo plano.
+- **Funções:** FLVN00 = Fornecedor FI (dados da empresa); FLVN01 = Fornecedor (dados de compras). Se um campo é obrigatório numa função, a obrigatoriedade prevalece.
+- **Agrupamento** define a faixa de numeração e o grupo de contas do fornecedor. Existe agrupamento para fornecedor ocasional.
+- **Três níveis de dados:** geral (mandante: endereço, banco); contábil (empresa: conta de reconciliação, retenção, forma de pagamento); compras (org. de compras: moeda, Incoterms, funções do parceiro, esquema do fornecedor).
+- A integração BP/fornecedor se configura no IMG em "Sincronização de dados mestre" (o famoso CVI). É ali que se decide se BP e fornecedor têm o mesmo número. Tabela do BP: `BUT000`.
+
+Fonte: [Criar parceiros de negócios](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/criar-parceiros-de-negocios_f0dda63a-1345-43ea-a099-8acffd527870_pt-BR), SAP Learning.
+
 **Leia:** Apostila, cap. 3.2. SAP: lição "Creating Business Partners" do S4520 | BR.
 
 **Pratique:**
@@ -108,6 +140,15 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 6. Info record, lista de fontes e condições
 
 **Objetivo:** saber de onde vem o preço do pedido e como o SAP escolhe o fornecedor.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Info record** liga material (ou grupo de mercadorias) a fornecedor. Dados gerais ficam no mandante; condições, controle e textos ficam na org. de compras ou na org. de compras + centro (o nível de centro precisa ser permitido no customizing). Guarda preço e condições, material do fornecedor, prazo previsto, tolerâncias e o último pedido.
+- O pedido grava dados no info record se o indicador **AtualizInfo** estiver marcado, mas nunca cria ou altera condições. Relatórios: `ME1L`, `ME1M`, `ME1W`; histórico de preço `ME1P`.
+- **Condições** são preços, descontos, sobretaxas e frete. Em info record e contrato são dependentes do tempo (têm validade); no pedido, não.
+- **Esquema de cálculo** define preço bruto, líquido e efetivo, a ordem dos tipos de condição e subtotais. O padrão de compras é **RM0000**. O esquema do fornecedor vem do campo "grupo de esquema do fornecedor" nos dados de compras do BP. **PB00** é o preço bruto por quantidade.
+
+Fontes: [Trabalhar com registros info para compras](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/trabalhar-com-registros-info-para-compras_b9e65ec3-562e-47d4-b781-e2924885cd96_pt-BR) e [Análise dos fundamentos da determinação do preço](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/analise-dos-fundamentos-da-determinacao-do-preco_de4cbff7-ca39-49c6-bda5-2431082f57b9_pt-BR), SAP Learning.
 
 **Leia:** Apostila, cap. 3.3 a 3.5. SAP: unidades 2 e 3 do S4520 | BR (fontes de suprimento, condições e determinação da fonte).
 
@@ -126,6 +167,8 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 7. Requisição de compra e classificação contábil
 
 **Objetivo:** criar requisições para material de estoque e de consumo, e entender a categoria de classificação contábil (K = centro de custo, F = ordem, A = imobilizado, em branco = estoque).
+
+**Entenda (resumo da fonte oficial):** material de consumo não precisa de mestre. O item de texto livre exige texto breve, grupo de mercadorias e unidade. Para consumo direto, o item precisa de **categoria de classificação contábil**, que define o objeto que recebe o custo: K centro de custo, P projeto (PEP), C ordem de cliente, F ordem, A imobilizado. Na entrada e/ou na fatura, o valor é debitado na conta de consumo do item e o objeto é atualizado; o estoque normalmente não muda. Fonte: [Creating a Purchase Order for Consumable Material](https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-and-procurement/creating-a-purchase-order-for-consumable-material_ef18e834-009e-4b76-a138-8134b7f7bd53), SAP Learning.
 
 **Leia:** Apostila, cap. 4, etapa 1. SAP: unidades "Stock Material Compared with Consumable Material" do S4500.
 
@@ -157,6 +200,15 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** saber quando usar contrato de quantidade, contrato de valor e programa de remessa, e como liberar contra eles.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Contrato** é acordo de longo prazo com prazo e volume ou valor total, sem datas de entrega. **MK** (quantidade) se cumpre ao atingir a quantidade-alvo de cada item; **WK** (valor) ao atingir o valor fixado no cabeçalho. Cada pedido com referência ao contrato é uma **solicitação** (release order), registrada na documentação de liberação com quantidade/valor já usados e saldo.
+- No contrato de consumo, a classificação pode ser **U** (desconhecida) e ser definida só no pedido. Contrato central vale para todos os centros da org. de compras; para bloquear um centro, use a lista de fontes dele.
+- **Programa de remessas** é sempre por centro. Em vez de um pedido por entrega, um único documento recebe **divisões** (data + quantidade), que o MRP pode gerar sozinho se o material tem suprimento externo (F) e o planejamento permite. Não aceita classificação U.
+- Transações: `ME31K/32K/33K`, `ME31L/32L/33L`, `ME38/ME39` (divisões), relatórios `ME3L`, `ME3M`, `ME80RN`. Excesso de quantidade ou valor gera aviso, que pode virar erro.
+
+Fontes: [Trabalho com contratos](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/trabalho-com-contratos_ac451c0a-e9ad-44f0-b7dd-13b415097f43_pt-BR) e [Trabalhando com programas de remessas](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/trabalhando-com-programas-de-remessas_d4bad6de-390d-4d72-8e24-9edb4852d1a1_pt-BR), SAP Learning.
+
 **Leia:** SAP: unidade 2 do S4520 | BR ("Fontes de suprimento e condições").
 
 **Pratique:**
@@ -170,6 +222,14 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 10. Determinação de fonte e compras automáticas
 
 **Objetivo:** atribuir fontes a requisições e converter em pedidos em massa.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Lista de fontes (`ME01`)**: fontes possíveis de um material num centro (fornecedor, item de contrato ou centro fornecedor), com validade. **Fixa** = preferida (se info record e contrato são fixos, o contrato ganha); não vale para o MRP. **Bloqueada** = não pode ser usada. **MRP 1** = o MRP considera; **MRP 2** = gera divisões de programa de remessas. A lista pode ser **obrigatória** no material ou no centro inteiro; `ME06` acha materiais sem lista.
+- **Cotização (`MEQ1`)**: reparte as necessidades entre fontes por cotas. A próxima necessidade vai para a fonte com menor índice = (quantidade cotizada + quantidade-base) / cota. Só divide na execução do MRP; uma requisição manual vai inteira para uma fonte. Extras > Simulação mostra o resultado antes.
+- **Requisições sem fonte**: `ME56` atribui fonte; `ME57` atribui e já converte em pedido, contrato ou cotação. Se uma requisição já atribuída recebe outra fonte na determinação automática, a anterior é trocada sem aviso (boa causa de ticket "o fornecedor mudou sozinho").
+
+Fontes: [Controle da determinação da fonte com listas de opções de fornecimento](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/controle-da-determinacao-da-fonte-de-suprimento-com-listas-de-opcoes-de-fornecimento_a556c636-e0a0-4b7d-90cc-e8dfe378299c_pt-BR), [Controle da determinação com cotizações](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/controle-da-determinacao-da-fonte-de-suprimento-com-cotizacoes_ec1059fc-47d0-48f7-9ebd-a448b37213bf_pt-BR) e [Processamento de requisições não atribuídas](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/processamento-de-requisicoes-de-compra-nao-atribuidas_b55f07bf-17d3-4e05-b42e-a7cfb2c8968e_pt-BR), SAP Learning. O pré-requisito do `ME59N` (indicador "pedido automático" no material e no fornecedor) não está nessas lições; vem da apostila.
 
 **Leia:** SAP: unidades 3 e 4 do S4520 | BR (determinação da fonte e otimização de compras), unidade "Automated Procurement Process" do S4500.
 
@@ -185,6 +245,16 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** entender por que um pedido fica bloqueado para aprovação, quem libera e onde se configura.
 
+**Entenda (resumo da fonte oficial):**
+
+- A liberação bloqueia o documento até a aprovação: requisição bloqueada não vira pedido; pedido bloqueado não é impresso nem transmitido.
+- **Requisição**: dois processos, que se excluem. Sem classificação: só por item, com poucos critérios. Com classificação: por item (grupo de liberação 01) ou geral (02), com qualquer campo como critério.
+- **Pedido, contrato e cotação**: só com classificação, e sempre no cabeçalho (o documento inteiro). Os critérios são campos de cabeçalho, como valor total.
+- **Código de liberação**: dois caracteres que dizem quem libera. Estorno da liberação só se ainda não houver documento seguinte.
+- Transações: `ME54N`/`ME55` (requisição, individual/coletiva), `ME29N`/`ME28` (pedido), `ME35K` (contrato), `ME35L` (programa), `ME45` (cotação). Divisões de programa de remessas não têm liberação. No S/4 existe também o **workflow flexível**, configurado à parte.
+
+Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/liberar-requisicoes-de-compra_a877f21b-6e84-48d8-862d-61bbd2f89d17_pt-BR) e [Liberação de documentos de compra](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/liberacao-de-documentos-de-compra_eb25aaa7-0741-43db-81c0-be545c8bc8e7_pt-BR), SAP Learning.
+
 **Leia:** SAP: unidade 5 do S4520 | BR ("Processos de liberação de documento"), incluindo o workflow flexível do S/4.
 
 **Pratique:**
@@ -198,6 +268,13 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 12. Processos especiais de suprimento
 
 **Objetivo:** reconhecer subcontratação, consignação, transferência entre centros (STO) e compra de serviços, que aparecem muito em tickets.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Consignação**: o material fica no seu depósito mas é do fornecedor. Precisa de info record de categoria Consignação. Item de pedido **K**, sem preço e sem fatura; a entrada não é avaliada e cai no estoque especial K. A dívida nasce só na retirada (consumo) ou na transferência para estoque próprio (**411**), pelo preço do info record no dia. A liquidação é no `MRKO`, que gera nota de crédito (autofatura); não há `MIRO`.
+- **Subcontratação**: você manda componentes e o fornecedor devolve o produto pronto. Os componentes viram estoque especial **O** (seu, avaliado, no fornecedor) pelo movimento **541**, com ou sem referência ao pedido. O `ME2ON` (cockpit de subcontratação) mostra o que enviar. Na entrada do produto, o documento traz o item de entrada e itens de consumo dos componentes. Consumo a mais ou a menos se acerta depois com a compensação posterior na `MIGO`.
+
+Fontes: [Execução do processo de materiais do fornecedor em consignação](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/execucao-do-processo-de-materiais-do-fornecedor-em-consignacao_ed3aefcf-3f7a-4fd1-a005-944b6929a44c_pt-BR) e [Execução do processo de subcontratação](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/execucao-do-processo-de-subcontratacao_eede49a4-3d0c-4907-b28f-1f6e2f1f67b4_pt-BR), SAP Learning.
 
 **Leia:** SAP: unidade 6 do S4520 | BR e unidade "Special Procurement Processes" do [Inventory Management and Physical Inventory in SAP S/4HANA | BR](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br) (S4510, 27h52).
 
@@ -216,6 +293,15 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** entender ponto de reabastecimento, planejamento por previsão, tamanho de lote, e ler a lista de necessidades/estoque.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Ponto de reabastecimento** = estoque de segurança + consumo diário previsto × tempo de reposição. Fica no mestre, por centro. Se o estoque disponível cai abaixo dele, o MRP gera suprimento. **VB**: ponto informado à mão; **VM**: calculado pela previsão.
+- **Tamanho de lote** é calculado depois das necessidades líquidas: aplica a regra de lote, depois mínimo/máximo e arredondamento (valor fixo ou perfil).
+- **Execução**: só materiais no **arquivo de planejamento** (marcados quando algo relevante muda) são planejados, salvo no modo regenerativo. Propostas fixadas não são mexidas. Para material comprado, o MRP cria requisição ou, se houver programa de remessas válido, divisão.
+- **MRP Live (`MD01N`)** roda dentro do HANA e é mais rápido; o que ele não suporta (ex.: planejamento por previsão VV) cai automaticamente no MRP clássico. Ele não gera mais a lista MRP (fotografia); use o `MD04` para a situação atual.
+
+Fontes: [Introdução ao MRP baseado no consumo](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/introducao-ao-mrp-baseado-no-consumo_f4cef532-7533-442a-8e0c-374b9351144b_pt-BR), [Cálculo das necessidades líquidas](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreender-o-calculo-das-necessidades-liquidas-para-o-mrp-do-ponto-de-reabastecimento_a67a5fbb-a5b0-4245-ba64-acbef93cbdae_pt-BR), [Cálculo do tamanho do lote](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreensao-do-calculo-do-tamanho-do-lote_f775f979-2481-411f-989b-11c6a0c94ef5_pt-BR) e [Planejamento utilizando o MRP Live](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/planejamento-utilizando-o-mrp-live_dc470728-f1f2-4d93-97c8-7af876b36a30_pt-BR), SAP Learning. Parte do cálculo de necessidades líquidas está só em vídeo na fonte.
+
 **Leia:** SAP: [Consumption-Based Planning and Forecasting in SAP Cloud ERP](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp) (S4525, há versão | BR), unidades 1 e 3.
 
 **Pratique:**
@@ -233,6 +319,16 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** fazer entradas com e sem pedido, entradas em estoque de qualidade e bloqueado, estornos e devoluções, e entender tolerâncias e o indicador de remessa final.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Com referência (101)**: entrada planejada, a partir do pedido. Pode ir para livre, qualidade ou bloqueado. **103** põe no estoque bloqueado de EM **não avaliado** (o valor só entra na liberação **105**; se não liberar, devolve com **124**). **107/109** fazem o mesmo, mas avaliado.
+- **Sem referência**: **501** (sem pedido), **521** (sem ordem), **511** (gratuito: com preço médio, só a quantidade sobe e o preço cai), **561** (carga inicial de estoque).
+- **Estorno**: sempre que possível com referência ao documento original; o tipo de estorno é o original + 1 (101 > 102, 122 > 123). Entrada com pedido é estornada pelo valor do pedido.
+- **Devolução (122)**: com referência ao documento de material, com motivo por item (o motivo pode ser obrigatório, `OMBS`). Se marcar "Via remessa", gera entrega em vez de saída direta. A `OMBZ` define se estorno ou devolução é permitido depois da fatura.
+- **Tolerâncias** de entrega a mais/a menos vêm do material, do info record ou do item do pedido. O **código de remessa final** zera a quantidade pendente, tira o item do MRP e das cobranças; pode ser automático por centro (`OMCD`). A mensagem **M7 433** pode bloquear entradas a mais.
+
+Fontes: lições [EM sem referência](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/lancamento-de-uma-entrada-de-mercadorias-sem-referencia_e0c44c04-86d9-4ac0-9d8a-ab610eaf7f4c_pt-BR), [EM com referência](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/registro-de-uma-entrada-de-mercadorias-com-referencia_f0815cb8-1b68-4ebe-9ba5-5c093e222735_pt-BR), [Estornos e devoluções](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/lancamento-de-estornos-devolucoes-e-devolucoes_a336fd34-fed2-4ead-9951-f8a354af7925_pt-BR) e [Tolerâncias e remessa final](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/aplicacao-de-tolerancias-e-do-codigo-de-remessa-final_f7b56c1a-9ce8-4e99-a45f-8a8be3b07d27_pt-BR), SAP Learning.
+
 **Leia:** Apostila, cap. 5.1 e 5.2. SAP: unidade 2 do S4510 | BR ("Goods Receipts", 7h54).
 
 **Pratique:**
@@ -249,6 +345,14 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** dar baixa para centro de custo, ordem e sucata, e reservar material antes de consumir.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Saídas não planejadas**: 201 (centro de custo), 221 (projeto), 241 (imobilizado). O tipo de movimento define o objeto obrigatório. Consumo só sai do estoque livre; sucata e amostra podem sair também de qualidade e bloqueado.
+- A saída gera documento de material e contábil, baixa o estoque e lança o valor (preço do mestre) numa conta de consumo. Consumo não planejado atualiza as estatísticas de consumo (que alimentam a previsão); sucata e amostra não.
+- **Reservas** planejam saídas e transferências de uma etapa (311, 301). Cada reserva tem um só tipo de movimento e uma só classificação, que não mudam depois. Só itens com **movimento permitido** aceitam saída. **Saída final** encerra o item (automático ao retirar tudo). Além das manuais (`MB21/MB22/MB23`), existem reservas automáticas de ordens, projetos e do MRP.
+
+Fontes: [Registro de saídas não planejadas](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/registro-de-saidas-de-mercadorias-nao-planejadas_f731175a-5017-43e7-b5aa-5bc5692c5669_pt-BR) e [Criação de reservas manuais](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/criacao-de-reservas-manuais_a2a3312e-391e-4f5f-83ee-87ccfeff01a5_pt-BR), SAP Learning. As lições de estoque negativo e de determinação de estoque têm só o título no texto público.
+
 **Leia:** SAP: unidades 4 e 5 do S4510 | BR ("Reservations" e "Goods Issues").
 
 **Pratique:**
@@ -262,6 +366,14 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 16. Transferências e transferências de tipo de estoque
 
 **Objetivo:** mover estoque entre depósitos, entre centros e entre tipos de estoque (livre, qualidade, bloqueado).
+
+**Entenda (resumo da fonte oficial):**
+
+- **Transferência de tipo de estoque**: livre, qualidade e bloqueado (ex.: **321** qualidade > livre). Se o controle de qualidade (QM) estiver ativo, o estoque de qualidade só sai pela decisão de utilização do QM. **309** troca material por material (mesma unidade básica, só livre > livre).
+- **Entre centros**: só gera lançamento contábil se os centros estiverem em áreas de avaliação diferentes; o valor é o preço do centro fornecedor. Entre empresas diferentes, nascem dois documentos contábeis. **301** = uma etapa. **303** tira do centro de origem para o "estoque em transferência" (aqui é avaliado); **305** dá a entrada no destino, sem nova avaliação.
+- **Com pedido de transferência**: saída **351** contra o pedido e entrada **101** normal. A mercadoria fica como **estoque em trânsito** no centro receptor (`MB5T`). Vantagens: MRP, frete, histórico e classificação contábil. Com remessa e faturamento pela expedição, é o caminho usual entre empresas, onde no Brasil há NF.
+
+Fontes: [Execução de transferências](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/execucao-de-transferencias_a419d5d4-7296-40e0-b2ac-adc797baf3d9_pt-BR) e [Transferências de estoque entre centros](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/execucao-de-transferencias-de-estoque-entre-centros_c2b88211-ab8a-44e2-842b-be878258f0e5_pt-BR), SAP Learning. A observação sobre NF é da apostila.
 
 **Leia:** Apostila, cap. 5.1. SAP: unidade 3 do S4510 | BR.
 
@@ -278,6 +390,17 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** fazer o ciclo completo de inventário e entender o lançamento da diferença.
 
+**Entenda (resumo da fonte oficial):**
+
+- **Unidade de estoque** contada: material + centro + depósito + tipo de estoque + lote/tipo de avaliação + estoque especial. Cada uma é contada e lançada separadamente.
+- **Documento** por centro e depósito. Antes da contagem, quase tudo pode mudar; depois, pouco.
+- **Bloqueio de lançamento** impede movimentos durante o inventário e sai ao digitar a contagem. Alternativa: **fixar o estoque contábil** (permitido por depósito na `OMBP`).
+- **Contagem**: a data define o estoque contábil e o período. Contagem zero se marca no campo "Contagem zero", não digitando 0. Recontagem cria documento novo e trava o original.
+- **Lançamento da diferença** é obrigatório em todos os itens, mesmo sem diferença. Tolerâncias por grupo de usuário na `OMJ2` (boa causa de ticket "não consigo lançar a diferença").
+- **Contabilidade**: falta = crédito no estoque e débito em despesa de inventário; sobra = o contrário, com receita. Vale o preço atual, que não muda. Em consignação, a falta vira retirada (dívida com o fornecedor).
+
+Fonte: [Realização de inventário físico](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/realizacao-de-inventario-fisico_a5964c55-766b-4da0-96e4-50083236b053_pt-BR), SAP Learning.
+
 **Leia:** SAP: unidade 8 do S4510, lição [Conducting Physical Inventory](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/conducting-physical-inventory).
 
 **Pratique:**
@@ -292,6 +415,23 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 18. Relatórios e fechamento de período
 
 **Objetivo:** saber qual relatório responde cada pergunta e entender o período do MM.
+
+**Entenda (resumo da fonte oficial): qual relatório responde o quê.**
+
+| Pergunta | Transação |
+| --- | --- |
+| Quanto tem do material em cada centro, depósito e tipo de estoque? | `MMBE` |
+| Quanto vale o estoque por depósito? (filtra negativos) | `MB52` |
+| Quanto tinha numa data passada, e o que entrou e saiu no período? | `MB5B` |
+| Que movimentos houve? | `MB51` (documentos de material), `MR51` (documentos contábeis do material) |
+| Que documentos foram estornados? | `MBSM` |
+| O estoque em valor bate com o razão? | `MB5L` |
+| Os dados de estoque estão consistentes? | `MB5K` |
+| O que está em trânsito? | `MB5T` |
+| O que está com o subcontratado? | `MBLB` |
+| Disponibilidade e necessidades | `MD04`, `MB53`, `CO09` |
+
+Fontes: [Listas de estoques e de documentos clássicas](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/utilizacao-de-listas-de-estoques-e-listas-de-documentos-classicas_b0667890-c299-4b36-b73d-b7000931f8b0_pt-BR) e [Processamento periódico](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/aplicacao-de-processamento-periodico_c11a5029-6217-41a9-8f6c-58d4b88d58b9_pt-BR), SAP Learning. O fechamento de período (`MMPV`/`MMRV`) não está nessas lições; o conteúdo vem da apostila, cap. 5.6.
 
 **Leia:** Apostila, cap. 5.6. SAP: unidade 9 do S4510 ("Analyses").
 
@@ -311,6 +451,16 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** lançar e pré-editar faturas, entender o three-way match, os motivos de bloqueio e como liberar.
 
+**Entenda (resumo da fonte oficial):**
+
+- Cada fatura gera um **documento de fatura MM** (`RBKP`/`RSEG`) e um **documento contábil FI**. Pode entrar manualmente, por EDI/XML, Ariba ou autofaturação.
+- **Efeito do controle de preço**: na entrada, o estoque recebe débito e a conta **EM/EF** (GR/IR) recebe crédito pelo preço do pedido. Na fatura, a EM/EF é zerada e o fornecedor creditado. Se a fatura difere do pedido: com preço **S**, a diferença vai sempre para **diferença de preço** (PRD); com **V**, vai para o estoque enquanto houver estoque para cobrir.
+- **Desvios**: quantidade, preço, unidade de preço e data. As tolerâncias ficam na `OMR6`, por chave: **PP** preço, **DQ** quantidade, **BD** diferença pequena, **ST** data, **AN/AP** montante, **KW/PS** preço, **BR/BW** unidade de preço, **VP** variação do PMM. Abaixo do limite inferior: aceita. Entre os limites: aviso. Acima do superior: aviso + **bloqueio de pagamento da fatura inteira**.
+- **Pré-registro (`MIR7`)** grava sem lançar e sem exigir saldo zero; "gravar como completo" exige saldo zero e pode passar por workflow. "Memorizar" não manda nada para o FI.
+- **Liberação (`MRBR`)**: o bloqueio fica na partida do fornecedor e impede o pagamento automático. Pode ser por desvio, manual, estocástico (aleatório) ou pela condição de pagamento. A liberação automática revê os motivos (ex.: a entrada que faltava chegou) e só vale para bloqueio por desvio; roda em background com `RM08RELEASE`. Quem pode liberar é controlado pelo objeto de autorização `M_RECH_SPG`.
+
+Fontes: lições [Introdução à revisão de faturas](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/introducao-a-revisao-de-faturas_a_69d3b41ee90b_0_1786658669841_pt-BR), [Entrada de faturas com desvios](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/entrada-de-faturas-com-desvios_a_2c14fcc925f8_0_1786658669841_pt-BR), [Pré-registro de documentos](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/pre-registro-de-documentos_dc2871fd-ee07-4808-9f9d-76a6cef7272a_pt-BR) e [Liberação de faturas bloqueadas](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/liberacao-de-faturas-bloqueadas_a_fa37257c029e_0_1786658669841_pt-BR), SAP Learning.
+
 **Leia:** Apostila, cap. 4, etapa 4. SAP: unidades 1 e 2 do [Invoice Verification in SAP S/4HANA | BR](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br) (S4515, 10h35).
 
 **Pratique:**
@@ -325,6 +475,16 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 20. Débitos posteriores, frete, crédito e ERS
 
 **Objetivo:** lançar débito/crédito posterior, custos de frete não planejados, notas de crédito e a autofaturação (ERS).
+
+**Entenda (resumo da fonte oficial):**
+
+- **Débito/crédito posterior** muda só o valor faturado, não a quantidade, e só existe se o item já foi faturado. Se a mercadoria já entrou, a contrapartida vai para estoque (V) ou diferença de preço (S), ou consumo se o item tem classificação; se ainda não entrou, vai para a EM/EF.
+- **Nota de crédito** reduz a quantidade faturada (ex.: devolução) e liquida na EM/EF. **Estorno da fatura** (`MR8M`) gera automaticamente uma nota de crédito do documento inteiro; não se estorna um estorno nem fatura já compensada. Use estorno para documento errado e nota de crédito para ajuste parcial.
+- **Custos complementares planejados** (frete, despesas de importação) entram no pedido como condições e passam a fazer parte do valor do material na entrada. **Não planejados** são digitados na aba Detalhe da `MIRO` e, conforme a configuração, são rateados entre os itens ou vão para uma conta separada.
+- **Autofaturação (ERS, `MRRL`)**: o fornecedor não manda fatura; o sistema gera a partir do pedido e das entradas. Exige o indicador ERS no fornecedor (dados de compras) e, no item do pedido, ERS, revisão baseada em EM e código de imposto, sem preço estimado.
+- **EM/EF com saldo** acontece quando entrada e fatura não batem. Se não vir mais nada para o item, limpa-se com `MR11` (estorno da limpeza: `MR11SHOW`). A contrapartida segue a mesma lógica de S, V ou consumo.
+
+Fontes: [Débitos/créditos posteriores](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/entrada-de-debitos-creditos-posteriores_a4a4bfec-369b-4d2c-8df5-2f1b007fa815_pt-BR), [Notas de crédito e estornos](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/processamento-de-notas-de-credito-e-estornos_a_8d9bfdb995f5_0_1786658669841_pt-BR), [Custos complementares](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/entrada-de-custos-complementares-de-aquisicao_a_412faf9e3d98_0_1786658669841_pt-BR), [Faturamento de entrada de mercadorias](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/realizacao-do-faturamento-de-entrada-de-mercadorias_c4e6e0d3-c6cd-4ba3-bdd6-d2b1a61e4ff3_pt-BR) e [Atualização de contas EM/EF](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/execucao-da-atualizacao-de-contas-em-ef_bbfd1a18-0dcf-475b-80bb-760a9693e840_pt-BR), SAP Learning.
 
 **Leia:** SAP: unidades 3 a 5 do S4515 | BR.
 
@@ -341,6 +501,14 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 21. Avaliação de material e determinação de contas
 
 **Objetivo:** seguir o valor de um movimento até a conta contábil: tipo de movimento > chave de operação > classe de avaliação > conta.
+
+**Entenda (resumo da fonte oficial):**
+
+- Todo movimento gera **documento de material**; se for relevante para avaliação, gera também **documento contábil** (empresa + número + exercício). Transferência dentro do mesmo centro não gera contábil. Documento de material não se altera: corrige-se estornando e lançando de novo.
+- **Determinação automática de contas** combina três coisas: a organização (plano de contas da empresa + área de avaliação, que vem do centro, + agrupamento de avaliação), o material (**classe de avaliação**) e a operação (tipo de movimento > **chave de operação**, com modificação de conta).
+- **Chaves principais**: **BSX** estoque; **WRX** compensação EM/EF; **PRD** diferença de preço (preço S ou falta de cobertura); **KDM** diferença de câmbio; **UMB** reavaliação. A **classe de avaliação** liga-se ao tipo de material pela **referência de categoria de conta**; a SAP recomenda uma classe por referência para evitar erro.
+
+Fontes: [Analyzing Material Valuation](https://learning.sap.com/courses/describing-master-data-for-sourcing-and-procurement/analyzing-material-valuation_f73a0789-fa13-42c1-86d1-fe6be79aa124), [Describing Automatic Account Determination](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/describing-automatic-account-determination), [Setting Up Account Determination for Specific Transactions](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/setting-up-account-determination-for-specific-transactions) e [Creating Valuation Classes](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/creating-valuation-classes-and-account-category-references), SAP Learning. GBB e suas modificações (VBR, VAX, INV, VNG) não aparecem nessas lições; vêm da apostila, cap. 6.2.
 
 **Leia:** Apostila, cap. 5.3 a 5.5 e cap. 6. SAP: lição "Analyzing Material Valuation" do curso [Describing Master Data for Sourcing and Procurement](https://learning.sap.com/courses/describing-master-data-for-sourcing-and-procurement) e unidade 7 do S4510.
 
@@ -359,6 +527,8 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 
 **Objetivo:** entender como o código de imposto do pedido gera ICMS, IPI, PIS e COFINS, e onde a NF de entrada nasce.
 
+**Entenda (resumo da fonte oficial):** todo item de fatura precisa de **código de imposto**. Com pedido, ele vem do item do pedido (que por sua vez costuma vir do info record ou do contrato); sem código no item, vale o padrão do cabeçalho definido por empresa na `OMR2`. Os códigos são criados no FI por país (`FTXP`), e um código já usado não pode ser apagado nem ter a alíquota alterada: muda-se criando um novo. No Brasil, o código de imposto aponta para os grupos e regras da localização (`J1BTAX`), que calculam ICMS, IPI, PIS e COFINS. Fonte: [Aplicação de impostos](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br/aplicacao-de-impostos_d7f084b0-dbba-4214-9d3e-3ccb4b5f5faf_pt-BR), SAP Learning. A parte de `J1BTAX` vem da apostila, porque a SAP não tem lição aberta de localização Brasil.
+
 **Leia:** Apostila, cap. 7.1 e 7.2.
 
 **Pratique:**
@@ -374,6 +544,14 @@ Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prát
 ### Aula 23. IBS e CBS no MM
 
 **Objetivo:** saber o que a reforma muda no ciclo de compras e onde isso aparece nas telas que você já domina.
+
+**Entenda (fontes oficiais):**
+
+- A SAP mantém a KBA [3642384, Brazil Tax Reform Troubleshooting Guide](https://userapps.support.sap.com/sap/support/knowledge/en/3642384), que cobre ECC 6.0, S/4HANA e DRC (NF-e) nas áreas de MM, SD e localização, com base na EC 132/2023 e na LC 214/2025, e é atualizada conforme surgem problemas. **Só a prévia é aberta**; o texto completo exige login de cliente SAP (S-user) no SAP for Me. Clientes da Rimini sem contrato SAP podem não ter esse acesso: vale perguntar ao time L4 que fonte eles usam.
+- A KBA pública [3679926](https://userapps.support.sap.com/sap/support/knowledge/en/3679926) (S/4HANA Cloud) diz que os novos tipos de imposto entram aos poucos e que em **2026 são estatísticos**: aparecem na nota, mas não precisam de chave contábil. A SAP prevê entregar o conteúdo contábil para 2027.
+- Na prática: em 2026 a CBS (0,9%) e o IBS (0,1%) são destacados mas não mudam o valor a pagar. O erro típico de ticket é classificação tributária (CST, cClassTrib) faltando ou errada, o que dá rejeição da NF-e, e não valor errado.
+
+As notas técnicas da NF-e (NT 2025.001 e 2025.002) são públicas no Portal Nacional da NF-e e são a referência oficial para os campos novos.
 
 **Leia:** Apostila, cap. 7.3 a 7.5.
 
@@ -423,6 +601,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Objetivo:** saber onde olhar para cada tipo de falha.
 
+**Fonte oficial:** a SAP não tem lição aberta no SAP Learning sobre essas transações, e o SAP Help Portal não pôde ser lido daqui. O conteúdo desta aula vem da apostila e da prática no simulador. Para aprofundar, busque no help.sap.com por "ABAP Runtime Error ST22", "System Log SM21" e "SU53 authorization check".
+
 **Pratique:**
 
 1. `SU53`: depois de um "Sem autorização", veja o objeto e o campo que faltaram. Para provocar o erro: abra a tabela PA0008 no SE16N ou lance o movimento 551 no centro 1200.
@@ -438,6 +618,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 ### Aula 27. Debug básico
 
 **Objetivo:** seguir um erro até o ponto do código que o dispara, sem ser programador ABAP.
+
+**Entenda (resumo da fonte oficial):** o debugger para a execução num **breakpoint** (do usuário, que fica salvo depois do logoff) e deixa seguir passo a passo: **F5** entra em cada instrução, **F6** passa por cima de uma chamada, **F7** sai da rotina atual, **F8** continua até o próximo breakpoint. Há breakpoints de instrução (param em qualquer comando de um tipo, como `MESSAGE`), de exceção e condicionais. **Watchpoint** para quando uma variável muda. Na visão de variáveis dá para ver e, com autorização, alterar valores, inclusive tabelas internas. Fonte: [Debugging an ABAP Program](https://learning.sap.com/courses/basic-abap-programming/debugging-an-abap-program_d070e545-efd5-4d87-8b75-20f18d7b7d3b), SAP Learning (mostrado no Eclipse/ADT; no SAP GUI a lógica e as teclas são as mesmas, e o `/h` liga o debug antes da próxima ação).
 
 **Pratique:**
 
@@ -493,6 +675,18 @@ O curso cobre os sete temas da prova C\_TS452 (SAP Certified Associate, S/4HANA 
 ## O que o simulador ainda não faz
 
 O simulador (versão 6, 87 transações) cobre todos os exercícios deste curso. Ficam de fora o pagamento (`F110`), lotes e o estorno dos movimentos novos: a `MIGO` A03 só estorna 101, 201 e 311. No `SE16N` há cerca de 35 tabelas, incluindo `MKPF`, `MSEG`, `BSEG`, `EORD`, `RESB`, `CDHDR`, `CDPOS`, `T030` e `MARV`, além das listadas na aula 25.
+
+## Quanto do conteúdo oficial está aqui
+
+Os blocos "Entenda" resumem, em português e com link, o texto das lições oficiais do SAP Learning (cursos S4500, S4520, S4525, S4510, S4515 e de customizing de MM). As lições abrem sem login. O que ficou de fora:
+
+- **Vídeos, demos e exercícios interativos** das lições: não têm texto na página. Ex.: o cálculo detalhado de necessidades líquidas do MRP está só em vídeo.
+- **Lições lidas só pelo título**: estoque negativo, determinação de estoque e fechamento de período (`MMPV`). Esses temas vêm da apostila.
+- **SAP Help Portal**: não pôde ser lido daqui. Os temas de suporte (`ST22`, `SM21`, `SU53`, transportes) vêm da apostila e da prática.
+- **Notas e KBAs completas da SAP**: exigem login de cliente SAP (S-user), que é diferente da conta gratuita do SAP Learning. Ex.: a KBA 3642384 da reforma tributária.
+- **Localização Brasil**: a SAP não tem lição aberta sobre `J1BTAX` e NF; vem da apostila.
+
+Uma conta gratuita no SAP Learning libera os quizzes e o acompanhamento de progresso, mas não muda o que está resumido aqui.
 
 ## Fontes
 
