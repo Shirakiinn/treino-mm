@@ -110,7 +110,7 @@ let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</he
 simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script>\n</body>`);
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
-for (const f of ['index.html', 'app.css', 'app.js', 'icon.png']) {
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'icon.png']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));

@@ -20,5 +20,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
+          git add dist docs
           git diff --cached --quiet || (git commit -m "Publicar conteúdo v$(node -p "require('./dist/version.json').version")" && git push)

@@ -125,15 +125,53 @@ function more(){
   '<div class="card"><b>Simulador</b><p class="muted" style="margin:6px 0">Tema da janela</p><div class="seg" id="thm">'+th.map(function(t){return '<button data-t="'+t[0]+'"'+(sets.theme===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
   '<p class="muted" style="margin:12px 0 6px">Ao abrir o simulador</p><div class="seg" id="rot"><button data-r="1"'+(sets.rot?' class="on"':'')+'>Girar para horizontal</button><button data-r="0"'+(!sets.rot?' class="on"':'')+'>Seguir o celular</button></div>'+
   '<p class="muted">No simulador: barra de baixo tem as teclas F1, F3, F4, F8, F12, Gravar, Roteiro e zoom (A− / A+). Pinça com dois dedos também dá zoom.</p></div>'+
+  syncCard()+
   '<div class="card"><b>Progresso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas.</p><button class="btn sec w" id="zera">Zerar progresso do curso</button></div>'+
   '<div class="card"><b>Sobre</b><p class="muted">Material de estudo pessoal. O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p>'+
   (A?'<button class="btn sec w" id="rst">Voltar ao conteúdo que veio no app</button>':'')+'</div>';
+ bindSync();
  var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
  $('#thm').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.theme=b.dataset.t;save(LS.set,sets);simPost({cmd:'theme',t:sets.theme});more()};
  $('#rot').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.rot=b.dataset.r==='1';save(LS.set,sets);more()};
  $('#zera').onclick=function(){toast('Apagar o progresso de todas as aulas?','Apagar',function(){done={};save(LS.done,done);more()},6000)};
  var r=$('#rst');if(r)r.onclick=function(){toast('Usar o conteúdo original do app?','Usar',function(){A.resetContent()},6000)};
 }
+
+/* ---------- sincronização ---------- */
+var S=window.Sync;
+function hhmm(t){var d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+(new Date().toDateString()===d.toDateString()?'':' de '+d.toLocaleDateString('pt-BR'))}
+function syncCard(){
+ if(!S)return '';
+ if(S.connected()){var l=S.last();
+  return '<div class="card"><b>Sincronização entre aparelhos</b><p class="muted">Ligada. Progresso das aulas e dados do simulador vão para um gist secreto no seu GitHub e voltam nos outros aparelhos.</p>'+
+   '<div class="kv"><span>Última sincronização</span><b id="slast">'+(l?hhmm(l.at):'ainda não')+'</b></div>'+
+   '<button class="btn w" id="snow" style="margin-top:8px">Sincronizar agora</button><button class="btn sec w" id="soff" style="margin-top:8px">Desligar neste aparelho</button></div>';
+ }
+ return '<div class="card"><b>Sincronizar celular e computador</b><p class="muted">Seu progresso e o que você fez no simulador ficam num gist secreto do seu GitHub. Faça isto uma vez em cada aparelho, começando pelo que tem mais progresso:</p>'+
+  '<ol class="muted" style="padding-left:20px;margin:6px 0 10px"><li>Toque em "Criar token" e entre no GitHub. Em Expiration escolha "No expiration", deixe só a caixa <b>gist</b> marcada e toque em "Generate token".</li><li>Copie o token (começa com ghp_) e cole abaixo. No outro aparelho pode usar o mesmo token.</li></ol>'+
+  '<a class="btn sec w" href="https://github.com/settings/tokens/new?scopes=gist&description=Treino%20MM%20sync" target="_blank">Criar token no GitHub</a>'+
+  '<input id="stok" placeholder="Cole o token aqui" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;margin:10px 0 8px;padding:12px;border:1px solid var(--line);border-radius:10px;font:15px ui-monospace,monospace;background:var(--card);color:var(--ink)">'+
+  '<button class="btn w" id="scon">Conectar</button></div>';
+}
+function bindSync(){
+ var c=$('#scon');if(c)c.onclick=function(){var t=$('#stok').value.trim();if(!t)return toast('Cole o token primeiro.');c.disabled=true;c.textContent='Conectando…';
+  S.connect(t).then(function(u){toast('Conectado como '+u+'. Sincronizado.');more()}).catch(function(e){c.disabled=false;c.textContent='Conectar';toast(e.message==='token'?'Token recusado pelo GitHub. Confira se copiou inteiro e se marcou "gist".':'Não consegui falar com o GitHub agora. Confira a internet e tente de novo.',null,null,6000)})};
+ var n=$('#snow');if(n)n.onclick=function(){n.textContent='Sincronizando…';S.now().then(function(r){n.textContent='Sincronizar agora';if(r)toast('Sincronizado.');})};
+ var o=$('#soff');if(o)o.onclick=function(){toast('Desligar a sincronização neste aparelho? Os dados daqui ficam.','Desligar',function(){S.disconnect();more()},6000)};
+}
+if(S)S.on(function(ev,x){
+ if(ev==='error'&&x==='token')toast('O token do GitHub não vale mais. Conecte de novo em Mais.','Abrir',function(){location.hash='#/mais'},0);
+ if(ev!=='done')return;
+ var el=$('#slast');if(el)el.textContent=hhmm(x.at);
+ if(!x.applied.length)return;
+ done=load(LS.done,{});activeLesson=load(LS.last,null);
+ var simCh=x.applied.some(function(k){return /^simgui-/.test(k)});
+ if(simCh&&frame){
+  var reloadSim=function(){simReady=false;frame.contentWindow.location.reload()};
+  if(!$('#simv').hidden)toast('Chegaram dados do simulador do outro aparelho.','Atualizar',reloadSim,0);else reloadSim();
+ }
+ if($('#simv').hidden&&!/^#\/mais/.test(location.hash))route();
+});
 
 /* ---------- rotas ---------- */
 function route(){
