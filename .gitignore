@@ -3,3 +3,4 @@ www/
 android/app/src/main/assets/www/
 android/debug.keystore
 *.keystore
+android/.gradle/
