@@ -1,0 +1,338 @@
+package br.estudo.treinomm;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+/**
+ * Casca nativa: mostra o conteúdo web (curso + simulador) num WebView.
+ * O conteúdo vem embutido no APK (assets/www) e é atualizado sozinho:
+ * ao abrir, o app lê version.json no GitHub; se houver versão nova,
+ * baixa bundle.zip, descompacta em files/ e passa a usá-la (offline).
+ */
+public class MainActivity extends Activity {
+    static final int SHELL_VERSION = 1;
+    static final String HOST = "app.treinomm.local";
+    static final String ORIGIN = "https://" + HOST + "/";
+    static final String DEFAULT_UPDATE_BASE =
+            "https://raw.githubusercontent.com/Shirakiinn/treino-mm/main/dist/";
+
+    WebView web;
+    SharedPreferences prefs;
+    volatile boolean checking = false;
+    static final Map<String, String> MIME = new HashMap<>();
+    static {
+        MIME.put("html", "text/html"); MIME.put("htm", "text/html");
+        MIME.put("js", "application/javascript"); MIME.put("css", "text/css");
+        MIME.put("json", "application/json"); MIME.put("svg", "image/svg+xml");
+        MIME.put("png", "image/png"); MIME.put("jpg", "image/jpeg"); MIME.put("jpeg", "image/jpeg");
+        MIME.put("gif", "image/gif"); MIME.put("webp", "image/webp"); MIME.put("ico", "image/x-icon");
+        MIME.put("woff", "font/woff"); MIME.put("woff2", "font/woff2"); MIME.put("txt", "text/plain");
+        MIME.put("md", "text/plain");
+    }
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        prefs = getSharedPreferences("app", MODE_PRIVATE);
+        Window w = getWindow();
+        w.setStatusBarColor(Color.parseColor("#1d2d3e"));
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#f5f6f7"));
+        setContentView(web);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setSupportZoom(true);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+        s.setTextZoom(100);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        web.addJavascriptInterface(new Bridge(), "AndroidApp");
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost())) return serve(u.getPath());
+                return null;
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (HOST.equals(u.getHost())) return false;
+                openExternal(u.toString());
+                return true;
+            }
+        });
+
+        String start = ORIGIN + "index.html";
+        if (b != null) web.restoreState(b);
+        else web.loadUrl(start);
+        checkUpdate(false);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("(window.appBack&&window.appBack())?'1':'0'", new android.webkit.ValueCallback<String>() {
+            public void onReceiveValue(String value) {
+                if (value != null && value.contains("1")) return;
+                if (web.canGoBack()) web.goBack();
+                else finish();
+            }
+        });
+    }
+
+    /* ---------- servir arquivos ---------- */
+
+    File contentDir() {
+        String cur = prefs.getString("dir", null);
+        if (cur == null) return null;
+        File d = new File(getFilesDir(), cur);
+        return new File(d, "index.html").exists() ? d : null;
+    }
+
+    WebResourceResponse serve(String path) {
+        if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
+        path = path.replaceAll("\\.\\.", "");
+        String rel = path.startsWith("/") ? path.substring(1) : path;
+        String ext = rel.contains(".") ? rel.substring(rel.lastIndexOf('.') + 1).toLowerCase() : "";
+        String mime = MIME.containsKey(ext) ? MIME.get(ext) : "application/octet-stream";
+        InputStream in = null;
+        try {
+            File d = contentDir();
+            if (d != null) {
+                File f = new File(d, rel);
+                if (f.isFile()) in = new FileInputStream(f);
+            }
+            if (in == null) in = getAssets().open("www/" + rel);
+        } catch (Exception e) {
+            in = null;
+        }
+        if (in == null) return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found",
+                new HashMap<String, String>(), new java.io.ByteArrayInputStream(new byte[0]));
+        WebResourceResponse resp = new WebResourceResponse(mime, "utf-8", in);
+        Map<String, String> h = new HashMap<>();
+        h.put("Cache-Control", "no-cache");
+        h.put("Access-Control-Allow-Origin", "*");
+        resp.setResponseHeaders(h);
+        return resp;
+    }
+
+    int bundledVersion() {
+        try {
+            return new JSONObject(readAll(getAssets().open("www/version.json"))).optInt("version", 0);
+        } catch (Exception e) { return 0; }
+    }
+
+    int currentVersion() {
+        int bv = bundledVersion();
+        int dv = contentDir() != null ? prefs.getInt("ver", 0) : 0;
+        return Math.max(bv, dv);
+    }
+
+    /* ---------- atualização automática ---------- */
+
+    String updateBase() {
+        String u = prefs.getString("updateBase", DEFAULT_UPDATE_BASE);
+        return u.endsWith("/") ? u : u + "/";
+    }
+
+    void js(final String code) {
+        runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } });
+    }
+
+    void checkUpdate(final boolean manual) {
+        if (checking) return;
+        checking = true;
+        new Thread(new Runnable() { public void run() {
+            try {
+                String base = updateBase();
+                JSONObject v = new JSONObject(new String(get(base + "version.json?t=" + System.currentTimeMillis()), "UTF-8"));
+                int remote = v.optInt("version", 0);
+                int minShell = v.optInt("minShell", 1);
+                if (minShell > SHELL_VERSION) {
+                    js("window.onShellUpdate&&onShellUpdate(" + JSONObject.quote(v.optString("apk", "")) + ")");
+                }
+                if (remote > currentVersion()) {
+                    js("window.onUpdateStatus&&onUpdateStatus('baixando'," + remote + ")");
+                    String zipName = v.optString("zip", "bundle.zip");
+                    byte[] zip = get(base + zipName + "?v=" + remote);
+                    String dirName = "www-" + remote;
+                    File tmp = new File(getFilesDir(), dirName + ".tmp");
+                    deleteRec(tmp);
+                    tmp.mkdirs();
+                    unzip(zip, tmp);
+                    if (!new File(tmp, "index.html").exists()) throw new Exception("pacote sem index.html");
+                    File dst = new File(getFilesDir(), dirName);
+                    deleteRec(dst);
+                    if (!tmp.renameTo(dst)) throw new Exception("falha ao instalar");
+                    String old = prefs.getString("dir", null);
+                    prefs.edit().putString("dir", dirName).putInt("ver", remote).apply();
+                    if (old != null && !old.equals(dirName)) deleteRec(new File(getFilesDir(), old));
+                    js("window.onAppUpdate&&onAppUpdate(" + remote + "," + JSONObject.quote(v.optString("notes", "")) + ")");
+                } else if (manual) {
+                    js("window.onUpdateStatus&&onUpdateStatus('em-dia'," + currentVersion() + ")");
+                }
+            } catch (Exception e) {
+                if (manual) js("window.onUpdateStatus&&onUpdateStatus('erro'," + JSONObject.quote(String.valueOf(e.getMessage())) + ")");
+            } finally {
+                checking = false;
+            }
+        }}).start();
+    }
+
+    static byte[] get(String url) throws Exception {
+        HttpURLConnection c = null;
+        for (int i = 0; i < 5; i++) {
+            c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(60000);
+            c.setUseCaches(false);
+            c.setInstanceFollowRedirects(true);
+            int code = c.getResponseCode();
+            if (code >= 300 && code < 400) { url = c.getHeaderField("Location"); c.disconnect(); continue; }
+            if (code != 200) throw new Exception("HTTP " + code);
+            break;
+        }
+        InputStream in = new BufferedInputStream(c.getInputStream());
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        byte[] buf = new byte[65536];
+        int n;
+        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+        in.close();
+        c.disconnect();
+        return bo.toByteArray();
+    }
+
+    static String readAll(InputStream in) throws Exception {
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+        in.close();
+        return bo.toString("UTF-8");
+    }
+
+    static void unzip(byte[] data, File dir) throws Exception {
+        String root = dir.getCanonicalPath() + File.separator;
+        ZipInputStream z = new ZipInputStream(new java.io.ByteArrayInputStream(data));
+        ZipEntry e;
+        byte[] buf = new byte[65536];
+        while ((e = z.getNextEntry()) != null) {
+            File f = new File(dir, e.getName());
+            if (!f.getCanonicalPath().startsWith(root)) continue;
+            if (e.isDirectory()) { f.mkdirs(); continue; }
+            f.getParentFile().mkdirs();
+            OutputStream o = new FileOutputStream(f);
+            int n;
+            while ((n = z.read(buf)) > 0) o.write(buf, 0, n);
+            o.close();
+        }
+        z.close();
+    }
+
+    static void deleteRec(File f) {
+        if (f == null || !f.exists()) return;
+        File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) deleteRec(k);
+        f.delete();
+    }
+
+    void openExternal(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception ignored) { }
+    }
+
+    /* ---------- ponte JS ---------- */
+
+    class Bridge {
+        @JavascriptInterface
+        public String info() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("shell", SHELL_VERSION);
+                o.put("content", currentVersion());
+                o.put("bundled", bundledVersion());
+                o.put("updateBase", updateBase());
+                return o.toString();
+            } catch (Exception e) { return "{}"; }
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() { MainActivity.this.checkUpdate(true); }
+
+        @JavascriptInterface
+        public void reload() { runOnUiThread(new Runnable() { public void run() { web.loadUrl(ORIGIN + "index.html"); } }); }
+
+        @JavascriptInterface
+        public void setUpdateBase(String url) {
+            if (url == null || url.trim().isEmpty()) prefs.edit().remove("updateBase").apply();
+            else prefs.edit().putString("updateBase", url.trim()).apply();
+        }
+
+        @JavascriptInterface
+        public void resetContent() {
+            String old = prefs.getString("dir", null);
+            prefs.edit().remove("dir").remove("ver").apply();
+            if (old != null) deleteRec(new File(getFilesDir(), old));
+            reload();
+        }
+
+        @JavascriptInterface
+        public void orientation(final String mode) {
+            runOnUiThread(new Runnable() { public void run() {
+                int o = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+                if ("landscape".equals(mode)) o = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+                else if ("portrait".equals(mode)) o = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+                setRequestedOrientation(o);
+            }});
+        }
+
+        @JavascriptInterface
+        public void open(String url) { openExternal(url); }
+    }
+}

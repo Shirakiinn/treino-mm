@@ -1,0 +1,15 @@
+/* Camada do app: só vale quando o simulador roda dentro do app (html.in-app). */
+html.in-app,html.in-app body{height:100%;overflow:hidden;background:#1d2d3e}
+html.in-app .top{display:none}
+html.in-app .wrap{display:block;padding:0;gap:0}
+html.in-app .ws{position:fixed;left:0;top:0;border-radius:0;box-shadow:none;overflow:auto;-webkit-overflow-scrolling:touch;transform-origin:0 0}
+html.in-app .win{min-width:0;height:100%}
+html.in-app .guide{position:fixed;top:0;right:0;bottom:44px;width:min(400px,92vw);overflow:auto;background:var(--pg);padding:12px;z-index:60;transform:translateX(105%);transition:transform .2s;box-shadow:-6px 0 18px rgba(0,0,0,.3)}
+html.in-app .guide.open{transform:none}
+#appkb{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;gap:4px;align-items:center;padding:4px 6px;background:#1d2d3e;z-index:70;overflow-x:auto;scrollbar-width:none}
+#appkb::-webkit-scrollbar{display:none}
+#appkb button{flex:0 0 auto;min-width:44px;height:36px;border:0;border-radius:6px;background:#2c4157;color:#fff;font:600 13px Arial,sans-serif;padding:0 10px}
+#appkb button:active{background:#0a6ed1}
+#appkb .gap{flex:1 0 6px}
+#appkb button.on{background:#0a6ed1}
+#appkb button[data-k=X]{background:#44576b}#appkb button[data-k=P]{background:#0a6ed1}#appkb button[hidden]{display:none}

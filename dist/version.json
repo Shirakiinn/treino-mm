@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "notes": "Primeira versão: 30 aulas, apostila e simulador com 87 transações",
+ "built": "2026-12-12",
+ "zip": "bundle.zip",
+ "minShell": 1,
+ "apk": "https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk"
+}

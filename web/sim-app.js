@@ -1,0 +1,59 @@
+/* Camada do app sobre o simulador: teclas F no rodapé, zoom, roteiro lateral e comandos vindos do curso. */
+(function(){
+ var inApp = window.parent !== window || /[?&]app=1/.test(location.search);
+ if(!inApp) return;
+ document.documentElement.classList.add('in-app');
+ var ws=document.querySelector('.ws'), win=document.getElementById('win'), guide=document.getElementById('guide');
+ var KB=44, LS='tmm-sim-zoom';
+ var factor=parseFloat(localStorage.getItem(LS)||'1')||1;
+ function layout(){
+  var vw=window.innerWidth, vh=window.innerHeight-KB;
+  var base=Math.min(1, vw/1000);
+  var portrait=vh>vw;
+  if(portrait) base=Math.max(base,0.62);
+  var z=Math.max(0.35,Math.min(2,base*factor));
+  var w=Math.max(1000, vw/z);
+  ws.style.zoom=z;
+  ws.style.width=(vw/z)+'px'; ws.style.height=(vh/z)+'px';
+  win.style.width=Math.max(1000,(vw/z))+'px';
+  win.style.height=Math.max(420,(vh/z))+'px';
+ }
+ window.addEventListener('resize',layout);
+ function key(k,shift){
+  var t=document.activeElement&&document.activeElement!==document.body?document.activeElement:win;
+  t.dispatchEvent(new KeyboardEvent('keydown',{key:k,shiftKey:!!shift,bubbles:true,cancelable:true}));
+ }
+ var kb=document.createElement('div'); kb.id='appkb';
+ var keys=[['X','‹ Sair'],['P','Passos'],['Enter','Enter'],['F1','F1'],['F3','F3 Voltar'],['F4','F4'],['F8','F8 Exec.'],['F12','F12'],['S','Gravar'],['G','Roteiro'],['-','A−'],['+','A+'],['R','⟳']];
+ keys.forEach(function(k){
+  if(k[0]==='S')kb.appendChild(Object.assign(document.createElement('span'),{className:'gap'}));
+  var b=document.createElement('button'); b.textContent=k[1]; b.dataset.k=k[0];
+  b.addEventListener('pointerdown',function(e){e.preventDefault()});
+  b.addEventListener('mousedown',function(e){e.preventDefault()});
+  b.addEventListener('click',function(){
+   var c=k[0];
+   if(c==='X'||c==='P'||c==='R'){parent.postMessage({app:c},'*');return}
+   if(c==='G'){guide.classList.toggle('open');b.classList.toggle('on',guide.classList.contains('open'));return}
+   if(c==='+'||c==='-'){factor=Math.max(0.5,Math.min(2.5,factor*(c==='+'?1.15:1/1.15)));localStorage.setItem(LS,factor);layout();return}
+   if(c==='S'){var s=document.getElementById('i-save');if(s)s.click();return}
+   if(c==='Enter'){var a=document.activeElement;if(a&&a.id==='cmd'){key('Enter');return}var o=document.getElementById('okb');if(o){o.click();return}}
+   key(c);
+  });
+  kb.appendChild(b);
+ });
+ document.body.appendChild(kb);
+ guide.addEventListener('click',function(e){if(e.target.closest('[data-g]')){guide.classList.remove('open');kb.querySelector('[data-k=G]').classList.remove('on')}});
+ window.addEventListener('message',function(e){
+  var d=e.data||{};
+  try{
+   if(d.cmd==='go'&&/^[A-Z0-9_]+$/.test(d.tx)){window.__ev('closePop();clean();go('+JSON.stringify(d.tx)+')');}
+   else if(d.cmd==='theme'){var b=document.querySelector('.top .th [data-th="'+d.t+'"]');if(b)b.click();}
+   else if(d.cmd==='guide'){guide.classList.add('open')}
+   else if(d.cmd==='layout'){layout()}
+   else if(d.cmd==='appbar'){var pb=kb.querySelector('[data-k=P]');pb.hidden=!d.steps;if(d.steps)pb.textContent=d.steps}
+  }catch(err){console.error(err)}
+ });
+ window.appBack=function(){if(guide.classList.contains('open')){guide.classList.remove('open');return true}var o=document.getElementById('ovl');if(o&&!o.hidden){key('F12');return true}return false};
+ layout(); setTimeout(layout,300);
+ try{parent.postMessage({sim:'ready'},'*')}catch(e){}
+})();

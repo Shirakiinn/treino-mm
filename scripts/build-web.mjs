@@ -1,0 +1,117 @@
+// Gera www/ (conteúdo do app) a partir de content/ e web/.
+// Uso: node scripts/build-web.mjs <versão> "<notas>"
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, 'www');
+const version = parseInt(process.argv[2] || '1', 10);
+const notes = process.argv[3] || '';
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
+
+const sim = fs.readFileSync(path.join(ROOT, 'content/simulador.html'), 'utf8');
+const TX = [...new Set([...sim.matchAll(/TX\.([A-Z0-9_]+)\s*=/g)].map(m => m[1]))].sort();
+const SIMKEY = { apostila: '9kB3LdebMNsaSBtzW92Q2j', curso: 'U9jqmhgoLVvzAJ3VfL6vcM', sim: '6T8GsXdr2fogWyWGPcxqV9' };
+
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Pós-processa HTML: transações viram botões, links internos, capítulos da apostila.
+function enrich(html) {
+  html = html.replace(/<code>\/?[no]?([A-Z][A-Z0-9_]{1,9})<\/code>/g, (m, tc) => {
+    const raw = m.replace(/<\/?code>/g, '');
+    let t = raw.replace(/^\/[no]/, '');
+    if (TX.includes(t)) return `<button class="tx" data-tx="${t}">${raw}</button>`;
+    return m;
+  });
+  html = html.replace(/href="https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)[^"]*"/g, (m, id) => {
+    if (id === SIMKEY.apostila) return 'href="#/apostila"';
+    if (id === SIMKEY.sim) return 'href="#/sim"';
+    if (id === SIMKEY.curso) return 'href="#/curso"';
+    return m;
+  });
+  html = html.replace(/Apostila, (cap(?:ítulo|\.)\s*)([0-9]+)((?:\.[0-9]+)?)((?:\s*(?:,|e)\s*[0-9.]+)*)/g,
+    (m, cap, n, sub, rest) => {
+      let out = `<a href="#/apostila/${n}" class="apo">Apostila, ${cap}${n}${sub}</a>`;
+      out += rest.replace(/([0-9]+)(\.[0-9]+)?/g, (x, a, b) => `<a href="#/apostila/${a}" class="apo">${a}${b || ''}</a>`);
+      return out;
+    });
+  html = html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"');
+  html = html.replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+  html = html.replace(/<p>&amp;#91;embedded content: ([^<]*?)\\?\]<\/p>|<p>&#91;embedded content: ([^<]*?)\\?\]<\/p>/g,
+    (m, a, b) => `<div class="fig">Diagrama da apostila: ${a || b}</div>`);
+  return html;
+}
+const md = s => enrich(marked.parse(s.replace(/\[embedded content: ([^\]\n]*?)\\?\]/g, '&#91;embedded content: $1\\]')));
+
+// ---------- curso ----------
+function parseCourse(src) {
+  const lines = src.split('\n');
+  const course = { title: '', intro: '', map: '', modules: [], extras: [] };
+  let cur = null, mod = null, buf = [];
+  const flush = () => {
+    const text = buf.join('\n').trim(); buf = [];
+    if (!cur) return;
+    if (cur.kind === 'intro') course.intro = md(text.replace(/^.*·\s*@Arthur\s*$/m, ''));
+    else if (cur.kind === 'map') course.map = md(text);
+    else if (cur.kind === 'module') mod.intro = md(text);
+    else if (cur.kind === 'lesson') {
+      cur.html = md(text);
+      const tx = [...text.matchAll(/`\/?[no]?([A-Z][A-Z0-9_]{1,9})`/g)].map(m => m[1]).filter(t => TX.includes(t));
+      cur.tx = [...new Set(tx)];
+      const pr = text.split(/\*\*Pratique:\*\*/)[1];
+      cur.steps = pr ? md(pr.split(/\*\*Confira:\*\*/)[0].trim()) : md(text.split(/\*\*Objetivo:\*\*.*\n/)[1] || '');
+      const obj = text.match(/\*\*Objetivo:\*\*\s*(.*)/);
+      cur.goal = obj ? obj[1].replace(/`/g, '') : '';
+      delete cur.kind; mod.lessons.push(cur);
+    } else if (cur.kind === 'extra') { cur.html = md(text); delete cur.kind; course.extras.push(cur); }
+  };
+  for (const l of lines) {
+    let m;
+    if ((m = l.match(/^# (.*)/))) { course.title = m[1]; cur = { kind: 'intro' }; continue; }
+    if ((m = l.match(/^## (.*)/))) {
+      flush();
+      if (/^Mapa/.test(m[1])) cur = { kind: 'map' };
+      else if ((m = l.match(/^## Módulo (\d+)\.\s*(.*)/))) { mod = { n: +m[1], title: m[2], intro: '', lessons: [] }; course.modules.push(mod); cur = { kind: 'module' }; }
+      else cur = { kind: 'extra', title: l.slice(3).trim(), id: slug(l.slice(3)) };
+      continue;
+    }
+    if ((m = l.match(/^### Aula (\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: +m[1], title: m[2], module: mod.n }; continue; }
+    buf.push(l);
+  }
+  flush();
+  return course;
+}
+
+// ---------- apostila ----------
+function parseBook(src) {
+  const parts = src.split(/^## /m);
+  const title = (parts[0].match(/^# (.*)/m) || [])[1] || 'Apostila';
+  const chapters = parts.slice(1).map(p => {
+    const nl = p.indexOf('\n');
+    const t = p.slice(0, nl).trim();
+    const n = (t.match(/^(\d+)\./) || [])[1];
+    return { id: n || slug(t), n: n ? +n : null, title: t.replace(/^\d+\.\s*/, ''), html: md(p.slice(nl + 1)) };
+  });
+  return { title, chapters };
+}
+
+const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/curso.md'), 'utf8'));
+const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/apostila.md'), 'utf8'));
+const data = { version, built: new Date().toISOString().slice(0, 10), tx: TX, course, book };
+fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + JSON.stringify(data) + ';');
+
+// ---------- simulador com camada do app ----------
+const injCss = fs.readFileSync(path.join(ROOT, 'web/sim-app.css'), 'utf8');
+const injJs = fs.readFileSync(path.join(ROOT, 'web/sim-app.js'), 'utf8');
+let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</head>`);
+simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script>\n</body>`);
+fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
+
+for (const f of ['index.html', 'app.css', 'app.js', 'icon.png']) {
+  if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
+}
+fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));
+console.log(`www v${version}: ${course.modules.length} módulos, ${course.modules.reduce((a, m) => a + m.lessons.length, 0)} aulas, ${book.chapters.length} capítulos, ${TX.length} transações`);
