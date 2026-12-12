@@ -1,6 +1,6 @@
 {
- "version": 1,
- "notes": "Primeira versão: 30 aulas, apostila e simulador com 87 transações",
+ "version": 2,
+ "notes": "Simulador v7: lotes, estornos dos movimentos novos e pagamento (F110/F-53/F-44/FBRA)",
  "built": "2026-12-12",
  "zip": "bundle.zip",
  "minShell": 1,
