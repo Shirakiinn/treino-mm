@@ -1,6 +1,6 @@
 {
- "version": 4,
- "notes": "Simulador v9: fila de chamados de suporte MM e fatura paga no cenário inicial",
+ "version": 5,
+ "notes": "Simulador v10: classificação de lotes (MSC1N/2N/3N, AUSP)",
  "built": "2026-12-12",
  "zip": "bundle.zip",
  "minShell": 1,
