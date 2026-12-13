@@ -78,6 +78,40 @@ function nav(v){document.querySelectorAll('#nav a').forEach(function(a){a.classL
 function nDone(){return lessons.filter(function(l){return done[l.n]}).length}
 function next(){for(var i=0;i<lessons.length;i++)if(!done[lessons[i].n])return lessons[i];return null}
 
+/* ---------- leitura (aulas e apostila): blocos destacados, sumário, progresso e tamanho do texto ---------- */
+var CALL=[[/^Objetivo/,'obj','🎯'],[/^Leia/,'leia','📖'],[/^Entenda/,'ent','💡'],[/^Pratique/,'prat','🖥️'],[/^Confira/,'conf','✅'],[/^Fonte/,'fonte','🔗'],[/^Exemplo/,'ex','🧪'],[/^Respostas/,'resp','✍️'],[/^(Dica|Atenção|Cuidado|Importante)/,'dica','⚠️']];
+function enhance(pr){
+ if(!pr)return;
+ pr.querySelectorAll(':scope > p').forEach(function(p){
+  var st=p.firstElementChild;if(!st||st.tagName!=='STRONG'||p.firstChild!==st)return;
+  var lab=st.textContent.trim(),k=CALL.filter(function(c){return c[0].test(lab)})[0];if(!k)return;
+  var box=document.createElement('div');box.className='call c-'+k[1];
+  p.parentNode.insertBefore(box,p);
+  var hd=document.createElement('div');hd.className='call-h';hd.innerHTML='<span>'+k[2]+'</span>'+esc(lab.replace(/[:.]\s*$/,''));
+  box.appendChild(hd);st.remove();if(p.textContent.trim()||p.querySelector('*'))box.appendChild(p);else p.remove();
+  if(p.firstChild&&p.firstChild.nodeType===3)p.firstChild.textContent=p.firstChild.textContent.replace(/^\s+/,'').replace(/^./,function(c){return c.toUpperCase()});
+  var nx=box.nextElementSibling;
+  while(nx&&/^(OL|UL|TABLE|BLOCKQUOTE|PRE)$|^DIV$/.test(nx.tagName)&&!(nx.classList&&nx.classList.contains('call'))&&!/^H/.test(nx.tagName)){var m=nx;nx=nx.nextElementSibling;box.appendChild(m)}
+ });
+ var hs=pr.querySelectorAll('h2,h3,h4');hs.forEach(function(h,i){h.id='s'+i});
+ return hs;
+}
+function fontSz(){return +(localStorage.getItem('tmm-fs')||16)}
+function readTools(){return '<div class="rd-tools"><button id="fsm" aria-label="Diminuir texto">A−</button><button id="fsp" aria-label="Aumentar texto">A+</button></div>'}
+function bindRead(){
+ var ap=function(d){var v=Math.max(13,Math.min(22,fontSz()+d));localStorage.setItem('tmm-fs',v);document.documentElement.style.setProperty('--fs',v+'px')};
+ var m=$('#fsm'),p=$('#fsp');if(m)m.onclick=function(){ap(-1)};if(p)p.onclick=function(){ap(1)};
+ var bar=$('#rdbar');if(!bar){bar=document.createElement('div');bar.id='rdbar';document.body.appendChild(bar)}
+ bar.hidden=false;onScroll();
+}
+function onScroll(){var b=$('#rdbar');if(!b||b.hidden)return;var h=document.documentElement.scrollHeight-innerHeight;b.style.width=(h>0?Math.min(100,scrollY*100/h):0)+'%'}
+window.addEventListener('scroll',onScroll,{passive:true});
+document.documentElement.style.setProperty('--fs',fontSz()+'px');
+function mins(html){return Math.max(1,Math.round(String(html).replace(/<[^>]+>/g,' ').split(/\s+/).length/200))}
+function toc(hs){if(!hs||hs.length<3)return '';var h='<details class="toc"><summary>📑 Neste capítulo <small>'+hs.length+' tópicos</small></summary><div>';
+ [].forEach.call(hs,function(x){h+='<a href="#" data-s="'+x.id+'" class="'+x.tagName.toLowerCase()+'">'+esc(x.textContent)+'</a>'});return h+'</div></details>'}
+document.addEventListener('click',function(e){var a=e.target.closest('.toc a[data-s]');if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.s);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});
+
 /* ---------- gamificação: barra de status, comemoração ---------- */
 var G=window.Gami, M=window.Mascote;
 function mila(m,s){return M?M.svg(m,s):''}
@@ -194,10 +228,11 @@ function lesson(n){
  activeLesson=n;save(LS.last,n);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
  var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
- var h='<h2 style="margin:4px 0 6px;font-size:22px">'+esc(l.title)+'</h2>'+(VIDEOS.indexOf(+n)>=0?'<button class="btn w vabtn" id="va">▶ Assistir a videoaula</button>':'')+'<div class="prose">'+l.html+'</div>'+
-  '<div class="pn">'+(pv?'<a class="btn sec" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn sec" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
+ var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+(VIDEOS.indexOf(+n)>=0?'<button class="btn w vabtn" id="va">▶ Assistir a videoaula</button>':'')+'<div class="prose">'+l.html+'</div>'+
+  '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';
  view.innerHTML=h;
+ enhance($('.prose'));bindRead();
  if(window.AulaExtra)AulaExtra.render(l,view);
  if($('#va'))$('#va').onclick=function(){playAula(+n)};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
@@ -209,16 +244,21 @@ function lesson(n){
 function intro(){header('Como funciona','',true);nav('curso');view.innerHTML='<div class="prose">'+C.course.intro+'<h2>Mapa do curso</h2>'+C.course.map+'</div>'}
 function extra(id){var x=C.course.extras.filter(function(e){return e.id===id})[0];if(!x)return home();header(x.title,'',true);nav('curso');view.innerHTML='<div class="prose">'+x.html+'</div>'}
 function book(){
- header('Apostila','Livro-texto do curso');nav('apostila');
- var h='<div class="list">';
- C.book.chapters.forEach(function(c){h+='<a class="li" href="#/apostila/'+c.id+'"><span class="n">'+(c.n||'·')+'</span><span class="t"><b>'+esc(c.title)+'</b></span><span class="ch">›</span></a>'});
+ header('Apostila','Livro-texto do curso',true);nav('curso');
+ var lido=load('tmm-lido',{}),cs=C.book.chapters,nl=cs.filter(function(c){return lido[c.id]}).length;
+ var h='<div class="bk-hero"><div>'+mila('foco',80)+'</div><div><small>APOSTILA DE SAP MM</small><b>O livro-texto do curso</b><span>'+nl+' de '+cs.length+' capítulos lidos</span><div class="lvbar"><i style="width:'+Math.round(nl*100/cs.length)+'%"></i></div></div></div><div class="bk-grid">';
+ cs.forEach(function(c,i){h+='<a class="bk u'+(i%6)+(lido[c.id]?' lido':'')+'" href="#/apostila/'+c.id+'"><span class="bk-n">'+(lido[c.id]?'✓':(c.n||'·'))+'</span><b>'+esc(c.title)+'</b><small>'+mins(c.html)+' min de leitura</small></a>'});
  view.innerHTML=h+'</div>';
 }
 function chapter(id){
  var cs=C.book.chapters,i=-1;cs.forEach(function(c,k){if(String(c.id)===String(id))i=k});
- if(i<0)return book();var c=cs[i],pv=cs[i-1],nx=cs[i+1];
- header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('apostila');
- view.innerHTML='<h2 style="margin:4px 0 6px;font-size:22px">'+esc(c.title)+'</h2><div class="prose">'+c.html+'</div><div class="pn">'+(pv?'<a class="btn sec" href="#/apostila/'+pv.id+'">‹ Anterior</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn sec" href="#/apostila/'+nx.id+'">Próximo ›</a>':'')+'</div>';
+ if(i<0)return book();var c=cs[i],pv=cs[i-1],nx=cs[i+1],lido=load('tmm-lido',{});
+ header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('curso');
+ view.innerHTML='<div class="rd-hero u'+(i%6)+'"><small>'+(c.n?'CAPÍTULO '+c.n:'APOSTILA')+' · '+mins(c.html)+' MIN</small><h2>'+esc(c.title)+'</h2>'+readTools()+'</div><div id="toc"></div><div class="prose rd">'+c.html+'</div>'+
+  '<button class="btn3d w'+(lido[c.id]?' ghost':'')+'" id="lido">'+(lido[c.id]?'✓ Capítulo lido':'Marcar como lido · +20 XP')+'</button>'+
+  '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/apostila/'+pv.id+'">‹ Anterior</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/apostila/'+nx.id+'">Próximo ›</a>':'')+'</div>';
+ var hs=enhance($('.prose.rd'));$('#toc').outerHTML=toc(hs);bindRead();
+ $('#lido').onclick=function(){var L=load('tmm-lido',{});if(L[c.id]){delete L[c.id];save('tmm-lido',L);return chapter(id)}L[c.id]=Date.now();save('tmm-lido',L);if(G)G.addXP(20,'capitulo');if(nx)location.hash='#/apostila/'+nx.id;else book()};
 }
 /* ---------- perfil: nível, ofensiva, conquistas, meta e lembrete ---------- */
 function perfil(){
@@ -378,6 +418,7 @@ function route(){
  window.scrollTo(0,0);
  if(h[0]!=='provas'&&window.Provas)Provas.stop();
  var o=document.querySelector('.ndp');if(o)o.remove();
+ var rb=$('#rdbar');if(rb)rb.hidden=true;
  if(h[0]==='aula')lesson(h[1]);
  else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
