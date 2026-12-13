@@ -1,11 +1,11 @@
 /* Sincronização entre aparelhos usando um gist secreto do GitHub do próprio usuário.
-   Guarda: progresso do curso (tmm-done, tmm-last) e os dados do simulador (simgui-*).
+   Guarda: progresso do curso (tmm-done, tmm-last), XP/ofensiva (tmm-gami), revisão (tmm-srs), quizzes e os dados do simulador (simgui-*).
    Offline: as mudanças ficam no aparelho e sobem quando a internet voltar. */
 (function(){
 'use strict';
 var API='https://api.github.com', FILE='treino-mm-sync.json', DESC='Treino MM: sincronização (não apagar)';
 var K={tok:'tmm-sync-token',gist:'tmm-sync-gist',base:'tmm-sync-base',dirty:'tmm-sync-dirty',last:'tmm-sync-last'};
-function synced(k){return k==='tmm-done'||k==='tmm-last'||k==='tmm-quiz'||/^simgui-/.test(k)}
+function synced(k){return k==='tmm-done'||k==='tmm-last'||k==='tmm-quiz'||k==='tmm-gami'||k==='tmm-srs'||k==='tmm-aquiz'||/^simgui-/.test(k)}
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function keys(){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(synced(k))o.push(k)}return o}
@@ -58,6 +58,7 @@ function sync(reason){
    var val=L,t=(R&&R.t)||0;
    if(lc&&rc&&R.v!==L){
     if(k==='tmm-done'){val=mergeDone(L,R.v);t=now}
+    else if(window.SyncMerge&&window.SyncMerge[k]){val=window.SyncMerge[k](L,R.v);t=now}
     else if(B===undefined){val=R.v;t=R.t}
     else if((dirty[k]||now)>=R.t){val=L;t=dirty[k]||now}
     else{val=R.v;t=R.t}

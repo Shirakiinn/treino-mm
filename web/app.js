@@ -70,30 +70,123 @@ $('#simsteps').onclick=function(){
 $('#sheetx').onclick=function(){$('#sheet').hidden=true};
 
 /* ---------- telas ---------- */
-function header(t,s,back){ttl.textContent=t;sub.textContent=s||'';bk.hidden=!back;}
+function header(t,s,back){ttl.textContent=t;sub.textContent=s||'';bk.hidden=!back;$('#stats').innerHTML='';document.body.classList.toggle('home',t==='Treino MM');}
 bk.onclick=function(){history.back()};
 function nav(v){document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)})}
 function nDone(){return lessons.filter(function(l){return done[l.n]}).length}
 function next(){for(var i=0;i<lessons.length;i++)if(!done[lessons[i].n])return lessons[i];return null}
 
+/* ---------- gamificação: barra de status, comemoração ---------- */
+var G=window.Gami, M=window.Mascote;
+function mila(m,s){return M?M.svg(m,s):''}
+window.__nextLesson=function(){return next()};
+function statbar(){
+ if(!G)return '';var s=G.stats(),due=window.Flash?Flash.dueCount():0;
+ return '<div class="sb"><a href="#/mais" class="sb-i'+(s.studiedToday?' hot':'')+'" title="Ofensiva"><span class="fire">🔥</span><b>'+s.streak+'</b></a>'+
+  '<a href="#/mais" class="sb-i" title="Proteções de ofensiva"><span>🧊</span><b>'+s.freezes+'</b></a>'+
+  '<a href="#/revisar" class="sb-i" title="Cartões para revisar"><span>🧠</span><b>'+due+'</b></a>'+
+  '<a href="#/mais" class="sb-i" title="XP total"><span>⚡</span><b>'+s.total+'</b></a></div>';
+}
+function goalRing(s){var p=Math.min(1,s.today/s.goal),r=22,c=2*Math.PI*r;
+ return '<svg class="ring" viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="28" cy="28" r="'+r+'" fill="none" stroke="'+(p>=1?'#f5b800':'#14a38b')+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor">'+(p>=1?'✓':Math.round(p*100)+'%')+'</text></svg>'}
+function falaMila(s,nx){
+ var due=window.Flash?Flash.dueCount():0,h=new Date().getHours();
+ if(!s.studiedToday&&s.streak>0)return ['foco','Sua ofensiva de '+s.streak+' '+(s.streak>1?'dias':'dia')+' está esperando! Uma aula ou alguns cartões já garantem o dia.'];
+ if(!s.studiedToday)return ['oi',(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'! Eu sou a Mila, engenheira de MM. Bora começar uma ofensiva hoje?'];
+ if(s.doneToday&&due)return ['feliz','Meta de hoje batida! Ainda tem '+due+' cartões na revisão, se quiser ir além.'];
+ if(s.doneToday)return ['festa','Meta de hoje batida! 🔥 Amanhã tem mais.'];
+ if(due)return ['pensando','Faltam '+(s.goal-s.today)+' XP para a meta. Que tal revisar '+due+' cartões?'];
+ return ['feliz','Faltam '+(s.goal-s.today)+' XP para a meta de hoje.'+(nx?' Próxima: Aula '+nx.n+'.':'')];
+}
+var OFF=[0,44,66,44,0,-44,-66,-44];
 function home(){
- header('Treino MM','v'+C.version);nav('curso');
- var nd=nDone(),pct=Math.round(nd*100/lessons.length),nx=next();
- var h='<div class="card hero"><h2>Curso de SAP MM + suporte</h2><p>'+lessons.length+' aulas em '+C.course.modules.length+' módulos, com prática no simulador.</p>'+
-  '<div class="prog"><i style="width:'+pct+'%"></i></div><p>'+nd+' de '+lessons.length+' aulas concluídas</p>'+
-  (nx?'<a class="btn" href="#/aula/'+nx.n+'">'+(nd?'Continuar':'Começar')+': Aula '+nx.n+'</a>':'<b>Curso concluído. Parabéns!</b>')+'</div>';
+ header('Treino MM','');nav('curso');
+ var nd=nDone(),nx=next(),s=G?G.stats():null;
+ var h='';$('#stats').innerHTML=statbar();
+ if(s){var f=falaMila(s,nx);
+  h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p></div></div>'+
+   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>';
+ }
  C.course.modules.forEach(function(m){
-  h+='<h3 class="mod">Módulo '+m.n+'. '+esc(m.title)+'</h3><div class="list">';
-  m.lessons.forEach(function(l){
-   h+='<a class="li'+(done[l.n]?' done':'')+'" href="#/aula/'+l.n+'"><span class="n">'+(done[l.n]?'✓':l.n)+'</span><span class="t"><b>'+esc(l.title)+(VIDEOS.indexOf(l.n)>=0?' <span class="vtag">▶ vídeo</span>':'')+'</b><small>'+esc(l.tx.slice(0,5).join(' · ')||l.goal)+'</small></span><span class="ch">›</span></a>';
+  var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
+  h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+m.n+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div><a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
+  m.lessons.forEach(function(l,i){
+   var st=done[l.n]?'done':(nx&&nx.n===l.n?'cur':'todo'),off=OFF[(i+(m.n%2?4:0))%OFF.length];
+   var vid=VIDEOS.indexOf(l.n)>=0;
+   h+='<div class="nd-w'+(st==='cur'?' c':'')+'" style="--x:'+off+'px">'+(st==='cur'?'<div class="nd-tip">COMEÇAR</div>':'')+
+    '<button class="nd '+st+'" data-n="'+l.n+'" aria-label="Aula '+l.n+': '+esc(l.title)+'"><span>'+(st==='done'?'✓':vid?'▶':String(l.n).replace(/^P/,'P'))+'</span></button>'+
+    '<div class="nd-l">'+esc(l.title)+'</div></div>';
+   if(i===1&&m.lessons.length>2)h+='<div class="path-mila" style="--side:'+(m.n%2?'-1':'1')+'">'+mila(['oi','pensando','feliz','foco'][m.n%4],70)+'</div>';
   });
-  h+='</div>';
+  h+='<div class="nd-w" style="--x:0px"><a class="nd chest'+(all?' open':'')+'" href="#/revisar/m/'+m.n+'" aria-label="Revisão do módulo '+m.n+'"><span>🧠</span></a><div class="nd-l">Revisão do módulo</div></div>';
+  h+='</div></section>';
  });
- h+='<h3 class="mod">Sobre o curso</h3><div class="list"><a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
+ h+='<h3 class="mod">Mais do curso</h3><div class="list">';
+ if(window.AulaExtra&&AulaExtra.mapa)h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Da requisição ao pagamento</small></span><span class="ch">›</span></a>';
+ h+='<a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>Livro-texto do curso</small></span><span class="ch">›</span></a>'+
+  '<a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
  C.course.extras.forEach(function(x){h+='<a class="li" href="#/extra/'+x.id+'"><span class="n">+</span><span class="t"><b>'+esc(x.title)+'</b></span><span class="ch">›</span></a>'});
  h+='</div>';
  view.innerHTML=h;
+ view.querySelectorAll('.nd[data-n]').forEach(function(b){b.onclick=function(e){e.stopPropagation();pop(b)}});
+ var cur=view.querySelector('.nd.cur');if(cur&&!home.scrolled){home.scrolled=1;setTimeout(function(){cur.scrollIntoView({block:'center'})},50)}
 }
+function pop(b){
+ var old=document.querySelector('.ndp');if(old){var same=old.dataset.n===b.dataset.n;old.remove();if(same)return}
+ var l=byN[b.dataset.n];if(!l)return;var w=b.parentNode;var vid=VIDEOS.indexOf(l.n)>=0;
+ var p=document.createElement('div');p.className='ndp';p.dataset.n=l.n;
+ p.innerHTML='<b>Aula '+l.n+'. '+esc(l.title)+'</b><small>'+esc(l.tx.slice(0,4).join(' · ')||l.goal||'')+'</small>'+
+  '<a class="btn3d w inv" href="#/aula/'+l.n+'">'+(done[l.n]?'Rever aula':'Começar +50 XP')+'</a>'+(vid?'<button class="btn3d w ghost" id="ndva">▶ Videoaula</button>':'');
+ w.appendChild(p);document.querySelectorAll('.nd-w.open').forEach(function(x){x.classList.remove('open')});w.classList.add('open');
+ var v=p.querySelector('#ndva');if(v)v.onclick=function(){playAula(l.n)};
+}
+document.addEventListener('click',function(e){if(!e.target.closest('.ndp,.nd')){var o=document.querySelector('.ndp');if(o)o.remove()}});
+function modGuide(n){var m=C.course.modules.filter(function(x){return String(x.n)===String(n)})[0];if(!m)return home();
+ header('Módulo '+m.n,m.title,true);nav('curso');
+ var h='<div class="unit u'+(m.n%6)+'"><div class="ub"><div><small>GUIA DO MÓDULO '+m.n+'</small><b>'+esc(m.title)+'</b></div></div></div><div class="prose">'+(m.intro||'')+'</div><div class="list">';
+ m.lessons.forEach(function(l){h+='<a class="li'+(done[l.n]?' done':'')+'" href="#/aula/'+l.n+'"><span class="n">'+(done[l.n]?'✓':l.n)+'</span><span class="t"><b>'+esc(l.title)+'</b><small>'+esc(l.goal||'')+'</small></span><span class="ch">›</span></a>'});
+ view.innerHTML=h+'</div><p><a class="btn3d w" href="#/revisar/m/'+m.n+'">🧠 Revisar cartões do módulo</a></p>';
+}
+/* Tela de comemoração (fim de aula, fim de revisão, ofensiva) */
+function celebrate(o){
+ var s=G?G.stats():null,d=document.createElement('div');d.className='cel';
+ var conf='';for(var i=0;i<28;i++)conf+='<i style="--l:'+Math.round(Math.random()*100)+'%;--d:'+(Math.random()*0.8).toFixed(2)+'s;--c:'+['#f5b800','#14a38b','#1f9cf0','#ff6b9a','#8e5cf7'][i%5]+'"></i>';
+ var h='<div class="cel-conf">'+conf+'</div><div class="cel-in"><div class="cel-m">'+mila(o.mood||'festa',150)+'</div><h2>'+esc(o.title)+'</h2>';
+ (o.lines||[]).forEach(function(x){h+='<p>'+esc(x)+'</p>'});
+ h+='<div class="cel-chips">'+(o.xp?'<div class="chip xp"><small>XP</small><b>+'+o.xp+'</b></div>':'')+(s?'<div class="chip fire"><small>OFENSIVA</small><b>🔥 '+s.streak+'</b></div><div class="chip goal"><small>META</small><b>'+Math.min(s.today,s.goal)+'/'+s.goal+'</b></div>':'')+'</div>';
+ (o.news||[]).forEach(function(a){h+='<div class="cel-ach"><span>'+a.ic+'</span><div><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div></div>'});
+ h+='<button class="btn3d w" id="celok">Continuar</button></div>';
+ d.innerHTML=h;document.body.appendChild(d);
+ if(A&&A.vibrate)try{A.vibrate(60)}catch(e){}
+ d.querySelector('#celok').onclick=function(){d.remove();if(pendingCel){var pc=pendingCel;pendingCel=null;streakScreen(G.stats(),[])}if(o.next){if(location.hash===o.next)route();else location.hash=o.next}else route()};
+}
+function streakScreen(s,news){
+ var d=document.createElement('div');d.className='cel streak';
+ var wk=s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div class="wd'+(x.xp?' on':x.frz?' frz':'')+'"><span>'+(x.xp?'🔥':x.frz?'🧊':'')+'</span><small>'+n+'</small></div>'}).join('');
+ d.innerHTML='<div class="cel-in"><div class="big-fire">🔥<b>'+s.streak+'</b></div><h2>'+(s.streak>1?s.streak+' dias de ofensiva!':'Ofensiva começou!')+'</h2><p>'+(s.streak>1?'Você estudou '+s.streak+' dias seguidos. Volte amanhã para não perder.':'Estude todo dia para a chama crescer. A cada 7 dias você ganha uma proteção 🧊.')+'</p><div class="week">'+wk+'</div>'+
+  (news||[]).map(function(a){return '<div class="cel-ach"><span>'+a.ic+'</span><div><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div></div>'}).join('')+'<button class="btn3d w amber" id="celok">Continuar</button></div>';
+ document.body.appendChild(d);d.querySelector('#celok').onclick=function(){d.remove();if(!/^#\/(aula|provas|revisar\/sessao)/.test(location.hash))route()};
+}
+var pendingCel=null;
+if(G)G.on(function(ev){
+ if(ev.motivo==='aula'||ev.motivo==='sessao'){if(ev.streakUp)pendingCel=ev;return} /* essas telas comemoram sozinhas */
+ if(ev.streakUp&&(ev.motivo==='cartao'||document.querySelector('.cel'))){pendingCel=ev;return}
+ if(ev.streakUp){setTimeout(function(){streakScreen(ev.stats,ev.news)},600);return}
+ if(document.querySelector('.cel'))return;
+ var x=document.createElement('div');x.className='xpfly';x.textContent='+'+ev.xp+' XP';document.body.appendChild(x);setTimeout(function(){x.remove()},1300);
+ if(ev.goalHit)setTimeout(function(){toast('🎯 Meta diária batida! '+ev.stats.today+' XP hoje.')},400);
+ (ev.news||[]).forEach(function(a,i){setTimeout(function(){toast(a.ic+' Conquista: '+a.t)},1500+i*1800)});
+});
+function lessonDone(n){
+ var l=byN[n],i=lessons.indexOf(l),nx=lessons[i+1],m=l.mod;
+ var modAll=m.lessons.every(function(x){return done[x.n]}),all=nDone()===lessons.length;
+ var ev=G?G.addXP(50,'aula',{modulo:modAll,curso:all}):null;
+ var lines=['Aula '+l.n+'. '+l.title];if(modAll)lines.push('Módulo '+m.n+' concluído! 🎉');
+ if(ev&&ev.streakUp)lines.push(ev.stats.streak>1?'Ofensiva subiu para '+ev.stats.streak+' dias!':'Você começou uma ofensiva!');
+ if(ev&&ev.goalHit)lines.push('Meta diária batida!');
+ celebrate({mood:'festa',title:all?'Curso concluído!':'Aula concluída!',xp:50,lines:lines,news:ev?ev.news:[],next:nx?'#/curso':'#/curso'});
+}
+
 function lesson(n){
  var l=byN[n];if(!l)return home();
  activeLesson=n;save(LS.last,n);
@@ -106,9 +199,8 @@ function lesson(n){
  if($('#va'))$('#va').onclick=function(){playAula(+n)};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
  $('#feito').onclick=function(){
-  if(done[n])delete done[n];else done[n]=Date.now();save(LS.done,done);
-  if(done[n]&&nx){toast('Aula '+n+' concluída','Ir para a aula '+nx.n,function(){location.hash='#/aula/'+nx.n})}
-  lesson(n);
+  if(done[n]){delete done[n];save(LS.done,done);lesson(n);return}
+  done[n]=Date.now();save(LS.done,done);lesson(n);lessonDone(n);
  };
 }
 function intro(){header('Como funciona','',true);nav('curso');view.innerHTML='<div class="prose">'+C.course.intro+'<h2>Mapa do curso</h2>'+C.course.map+'</div>'}
@@ -125,11 +217,46 @@ function chapter(id){
  header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('apostila');
  view.innerHTML='<h2 style="margin:4px 0 6px;font-size:22px">'+esc(c.title)+'</h2><div class="prose">'+c.html+'</div><div class="pn">'+(pv?'<a class="btn sec" href="#/apostila/'+pv.id+'">‹ Anterior</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn sec" href="#/apostila/'+nx.id+'">Próximo ›</a>':'')+'</div>';
 }
+/* ---------- perfil: nível, ofensiva, conquistas, meta e lembrete ---------- */
+function perfil(){
+ if(!G)return '';var s=G.stats(),lv=s.level;
+ var h='<div class="pf"><div class="pf-m">'+mila(s.doneToday?'festa':'feliz',92)+'</div><div class="pf-t"><small>NÍVEL '+lv.n+'</small><b>'+(['Estagiária(o) de MM','Analista júnior','Analista de MM','Analista pleno','Consultor(a) MM','Consultor(a) sênior','Especialista MM','Engenheiro(a) L3','Engenheiro(a) L4','Lenda do MM'][Math.min(9,lv.n-1)])+'</b><div class="lvbar"><i style="width:'+lv.pct+'%"></i></div><span>'+s.total+' / '+lv.to+' XP</span></div></div>';
+ h+='<div class="pf-g"><div><span>🔥</span><b>'+s.streak+'</b><small>ofensiva</small></div><div><span>🏅</span><b>'+s.best+'</b><small>recorde</small></div><div><span>⚡</span><b>'+s.total+'</b><small>XP total</small></div><div><span>🎓</span><b>'+nDone()+'</b><small>aulas</small></div></div>';
+ var mx=Math.max(s.goal,Math.max.apply(null,s.week.map(function(x){return x.xp})));
+ h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc('+Math.round(s.goal*100/mx)+'% + 18px)"></em></div>'+
+  '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Ela cobre sozinha um dia sem estudo; você ganha uma a cada 7 dias seguidos.</p></div>';
+ h+='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
+  '<p class="muted">Aula concluída: 50 XP · cartão revisado: 2 XP (+10 no fim da sessão) · acerto em quiz: 10 XP · acerto no treino de simulado: 5 XP · simulado entregue: 20 XP + 2 por acerto.</p></div>';
+ h+=reminderCard();
+ h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
+ return h;
+}
+function reminderCard(){
+ if(!A)return '<div class="card"><b>Lembrete diário e widget</b><p class="muted">No app Android, a Mila te lembra de estudar no horário que você escolher, e dá para pôr o widget da ofensiva na tela inicial.</p></div>';
+ if(!A.setReminder)return '<div class="card"><b>Lembrete diário e widget</b><p class="muted">Instale a versão nova do app para ter notificações e o widget da ofensiva.</p><button class="btn w" onclick="AndroidApp.open(\'https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk\')">Baixar app novo</button></div>';
+ var r={};try{r=JSON.parse(A.reminderInfo())}catch(e){}
+ var hh=r.on?String(r.h).padStart(2,'0')+':'+String(r.m).padStart(2,'0'):'20:00';
+ return '<div class="card"><b>Lembrete diário</b><p class="muted" style="margin:6px 0">A Mila avisa se você ainda não estudou no dia (e às 21h30 se a ofensiva estiver em risco).</p>'+
+  '<div class="rem"><label class="sw"><input type="checkbox" id="remon"'+(r.on?' checked':'')+'><span></span></label><span>'+(r.on?'Ligado':'Desligado')+'</span><input type="time" id="remh" value="'+hh+'"'+(r.on?'':' disabled')+'></div>'+
+  (r.on&&r.perm===false?'<p class="muted" style="color:#d32f2f">As notificações do app estão bloqueadas no Android. <a href="#" id="remperm">Permitir</a></p>':'')+
+  '<button class="btn sec w" id="remtest" style="margin-top:8px">Testar notificação agora</button>'+
+  '<p class="muted"><b>Widget:</b> segure o dedo num espaço vazio da tela inicial › Widgets › Treino MM. Ele mostra a ofensiva, a meta de hoje e os cartões para revisar.</p></div>';
+}
+function bindPerfil(){
+ var g=$('#goal');if(g)g.onclick=function(e){var b=e.target.closest('button');if(!b)return;G.setGoal(+b.dataset.g);more()};
+ var on=$('#remon'),hh=$('#remh');
+ var apply=function(){var p=(hh.value||'20:00').split(':');A.setReminder(on.checked,+p[0],+p[1]);more()};
+ if(on)on.onchange=function(){if(on.checked&&A.askNotif)A.askNotif();apply()};
+ if(hh)hh.onchange=apply;
+ var t=$('#remtest');if(t)t.onclick=function(){A.testNotif();toast('Notificação enviada. Se não apareceu, confira a permissão do app.')};
+ var pp=$('#remperm');if(pp)pp.onclick=function(e){e.preventDefault();A.askNotif()};
+}
+
 function more(){
- header('Mais','');nav('mais');
+ header('Perfil','');nav('mais');
  var info=A?JSON.parse(A.info()):null;
  var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
- view.innerHTML='<div class="card"><b>Atualizações</b><div style="margin-top:8px">'+
+ view.innerHTML=perfil()+'<h3 class="mod">Configurações</h3><div class="card"><b>Atualizações</b><div style="margin-top:8px">'+
   '<div class="kv"><span>Conteúdo</span><b>versão '+C.version+' ('+C.built.split('-').reverse().join('/')+')</b></div>'+
   (info?'<div class="kv"><span>App</span><b>versão '+info.shell+'</b></div>':'')+
   '</div><p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet.</p>'+
@@ -142,7 +269,7 @@ function more(){
   '<div class="card"><b>Progresso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas.</p><button class="btn sec w" id="zera">Zerar progresso do curso</button></div>'+
   '<div class="card"><b>Sobre</b><p class="muted">Material de estudo pessoal. O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p>'+
   (A?'<button class="btn sec w" id="rst">Voltar ao conteúdo que veio no app</button>':'')+'</div>';
- bindSync();
+ bindSync();bindPerfil();
  var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
  $('#thm').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.theme=b.dataset.t;save(LS.set,sets);simPost({cmd:'theme',t:sets.theme});more()};
  $('#smode').onclick=function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('tmm-sim-mode',b.dataset.m);simPost({cmd:'mode',mode:b.dataset.m});more()};
@@ -179,6 +306,7 @@ if(S)S.on(function(ev,x){
  var el=$('#slast');if(el)el.textContent=hhmm(x.at);
  if(!x.applied.length)return;
  done=load(LS.done,{});activeLesson=load(LS.last,null);
+ if(G&&x.applied.indexOf('tmm-gami')>=0)G.reload();
  var simCh=x.applied.some(function(k){return /^simgui-/.test(k)});
  if(x.applied.indexOf('tmm-quiz')>=0&&/^#\/provas\/prova/.test(location.hash))return;
  if(simCh&&frame){
@@ -192,17 +320,22 @@ if(S)S.on(function(ev,x){
 function route(){
  var h=location.hash.replace(/^#\/?/,'').split('/');
  var insim=h[0]==='sim';showSim(insim);if(insim)return;
+ var nd=$('#navdue');if(nd&&window.Flash){var dc=Flash.dueCount();nd.hidden=!dc;nd.textContent=dc>99?'99+':dc}
  window.scrollTo(0,0);
  if(h[0]!=='provas'&&window.Provas)Provas.stop();
+ var o=document.querySelector('.ndp');if(o)o.remove();
  if(h[0]==='aula')lesson(h[1]);
  else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
  else if(h[0]==='mais')more();
+ else if(h[0]==='revisar'&&window.Flash&&Flash.route)Flash.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,celebrate:celebrate});
+ else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
  else home();
 }
 window.addEventListener('hashchange',route);
+window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
 route();
 
 /* ---------- ganchos do app Android ---------- */

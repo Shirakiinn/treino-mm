@@ -78,7 +78,7 @@ function parseCourse(src) {
       else cur = { kind: 'extra', title: l.slice(3).trim(), id: slug(l.slice(3)) };
       continue;
     }
-    if ((m = l.match(/^### Aula (P?\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^P/.test(m[1]) ? m[1] : +m[1], title: m[2], module: mod.n }; continue; }
+    if ((m = l.match(/^### Aula (P?\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^P/.test(m[1]) ? m[1] : +m[1], title: m[2].replace(/\\(.)/g, '$1'), module: mod.n }; continue; }
     buf.push(l);
   }
   flush();
@@ -117,7 +117,13 @@ fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
 const qz = path.join(ROOT, 'content/questoes.json');
 if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + JSON.stringify(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png']) {
+const fc = path.join(ROOT, 'content/flashcards.json');
+if (fs.existsSync(fc)) {
+  const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
+  F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
+  fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + JSON.stringify(F) + ';');
+}
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));

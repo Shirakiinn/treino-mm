@@ -44,7 +44,7 @@ import java.util.zip.ZipInputStream;
  * baixa bundle.zip, descompacta em files/ e passa a usá-la (offline).
  */
 public class MainActivity extends Activity {
-    static final int SHELL_VERSION = 2;
+    static final int SHELL_VERSION = 3;
     static final String HOST = "app.treinomm.local";
     static final String ORIGIN = "https://" + HOST + "/";
     static final String DEFAULT_UPDATE_BASE =
@@ -107,11 +107,39 @@ public class MainActivity extends Activity {
             }
         });
 
-        String start = ORIGIN + "index.html";
+        String start = ORIGIN + "index.html" + routeOf(getIntent());
         if (b != null) web.restoreState(b);
         else web.loadUrl(start);
         checkUpdate(false);
         initTts();
+        // primeira vez nesta versão: lembrete diário ligado às 20h e pede permissão de notificação (Android 13+)
+        if (!prefs.getBoolean("remSet", false)) {
+            Reminders.set(this, true, 20, 0);
+            askNotif();
+        } else Reminders.schedule(this);
+    }
+
+    static String routeOf(Intent i) {
+        String r = i != null ? i.getStringExtra("route") : null;
+        return r != null && r.matches("#/[A-Za-z0-9/_-]*") ? r : "";
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        final String r = routeOf(i);
+        if (!r.isEmpty()) web.evaluateJavascript("location.hash=" + JSONObject.quote(r), null);
+    }
+
+    void askNotif() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.evaluateJavascript("window.__onResume&&window.__onResume()", null);
     }
 
     /* ---------- voz (narração das videoaulas) ---------- */
@@ -324,6 +352,15 @@ public class MainActivity extends Activity {
         f.delete();
     }
 
+    void openSettings() {
+        try {
+            Intent i = new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+            startActivity(i);
+        } catch (Exception e) {
+            openExternal("package:" + getPackageName());
+        }
+    }
+
     void openExternal(String url) {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
@@ -391,5 +428,51 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean ttsOk() { return ttsReady; }
+
+        /* ---------- gamificação: widget e lembrete ---------- */
+        @JavascriptInterface
+        public void setStats(String json) {
+            prefs.edit().putString("stats", json).apply();
+            Widget.updateAll(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setReminder(boolean on, int h, int m) {
+            Reminders.set(MainActivity.this, on, Math.max(0, Math.min(23, h)), Math.max(0, Math.min(59, m)));
+        }
+
+        @JavascriptInterface
+        public String reminderInfo() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("on", Reminders.on(MainActivity.this));
+                o.put("h", Reminders.hour(MainActivity.this));
+                o.put("m", Reminders.minute(MainActivity.this));
+                o.put("perm", Reminders.allowed(MainActivity.this));
+                return o.toString();
+            } catch (Exception e) { return "{}"; }
+        }
+
+        @JavascriptInterface
+        public void askNotif() {
+            runOnUiThread(new Runnable() { public void run() {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED && !Reminders.allowed(MainActivity.this)) {
+                    // permissão dada mas notificações desligadas nas configurações: abre a tela do app
+                    openSettings();
+                } else if (Build.VERSION.SDK_INT >= 33) MainActivity.this.askNotif();
+                else if (!Reminders.allowed(MainActivity.this)) openSettings();
+            }});
+        }
+
+        @JavascriptInterface
+        public void testNotif() { Reminders.notify(MainActivity.this, Stats.load(MainActivity.this), false); }
+
+        @JavascriptInterface
+        public void vibrate(int ms) {
+            try {
+                android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+                if (v != null) v.vibrate(Math.max(10, Math.min(300, ms)));
+            } catch (Exception ignored) { }
+        }
     }
 }
