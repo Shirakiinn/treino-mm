@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var C = window.CONTEUDO, A = window.AndroidApp || null;
+['tmm-ia-key','tmm-ia-perfil','tmm-ia-chat','tmm-ia-chat-ctx','tmm-ia-pratica','tmm-ia-lasttx'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 var $ = function(s){return document.querySelector(s)};
 var view=$('#view'), ttl=$('#ttl'), sub=$('#sub'), bk=$('#bk');
 var LS={done:'tmm-done',last:'tmm-last',set:'tmm-set'};
@@ -44,7 +45,7 @@ function playAula(n){
  ensureSim();simPost({cmd:'aula',n:n});if(location.hash!=='#/sim')location.hash='#/sim';
  if(A&&!A.speak)toast('Para ouvir a narração, instale a versão nova do app (Mais > Atualizar).','Baixar',function(){A.open('https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk')},8000);
 }
-function openTx(tx){if(window.IA)IA.lastTx(tx);ensureSim();simPost({cmd:'go',tx:tx});if(location.hash!=='#/sim')location.hash='#/sim';}
+function openTx(tx){ensureSim();simPost({cmd:'go',tx:tx});if(location.hash!=='#/sim')location.hash='#/sim';}
 document.addEventListener('click',function(e){
  var b=e.target.closest('button.tx');
  if(b){e.preventDefault();$('#sheet').hidden=true;openTx(b.dataset.tx);}
@@ -225,7 +226,7 @@ function lessonDone(n){
 
 function lesson(n){
  var l=byN[n];if(!l)return home();
- activeLesson=n;save(LS.last,n);if(window.IA)IA.contexto={aula:n};
+ activeLesson=n;save(LS.last,n);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
  var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
  var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+(VIDEOS.indexOf(+n)>=0?'<button class="btn w vabtn" id="va">▶ Assistir a videoaula</button>':'')+'<div class="prose">'+l.html+'</div>'+
@@ -234,7 +235,6 @@ function lesson(n){
  view.innerHTML=h;
  enhance($('.prose'));bindRead();
  if(window.AulaExtra)AulaExtra.render(l,view);
- if(l.ticket&&window.IA){var ia=document.createElement('a');ia.className='btn3d ghost w ia-link';ia.href='#/mila/avaliar/'+l.n;ia.innerHTML='📝 Escrevi minha resolução: pedir avaliação da Mila';var ac=view.querySelector('.actions');ac.parentNode.insertBefore(ia,ac)}
  if($('#va'))$('#va').onclick=function(){playAula(+n)};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
  $('#feito').onclick=function(){
@@ -254,7 +254,7 @@ function book(){
 function chapter(id){
  var cs=C.book.chapters,i=-1;cs.forEach(function(c,k){if(String(c.id)===String(id))i=k});
  if(i<0)return book();var c=cs[i],pv=cs[i-1],nx=cs[i+1],lido=load('tmm-lido',{});
- header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('curso');if(window.IA)IA.contexto={cap:c.id};
+ header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('curso');
  view.innerHTML='<div class="rd-hero u'+(i%6)+'"><small>'+(c.n?'CAPÍTULO '+c.n:'APOSTILA')+' · '+mins(c.html)+' MIN</small><h2>'+esc(c.title)+'</h2>'+readTools()+'</div><div id="toc"></div><div class="prose rd">'+c.html+'</div>'+
   '<button class="btn3d w'+(lido[c.id]?' ghost':'')+'" id="lido">'+(lido[c.id]?'✓ Capítulo lido':'Marcar como lido · +20 XP')+'</button>'+
   '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/apostila/'+pv.id+'">‹ Anterior</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/apostila/'+nx.id+'">Próximo ›</a>':'')+'</div>';
@@ -302,7 +302,6 @@ function more(){
 var CFG=[
  ['aparencia','🎨','Aparência','Tema claro ou escuro e animações'],
  ['estudo','🎯','Meta e lembrete','Meta diária de XP, notificação e widget'],
- ['ia','🤖','IA (Mila)','Chave da API do Claude, seu perfil e histórico'],
  ['simulador','🖥️','Simulador','Layout, tema da janela e rotação'],
  ['sync','🔄','Sincronização','Celular e computador com o mesmo progresso'],
  ['app','⬇️','Atualizações','Versão instalada e procurar atualização'],
@@ -327,7 +326,6 @@ function config(sub){
   var s=G?G.stats():{goal:50};
   h='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
    '<p class="muted">Aula concluída: 50 XP · cartão revisado: 2 XP (+10 no fim da sessão) · acerto em quiz: 10 XP · acerto no treino de simulado: 5 XP · simulado entregue: 20 XP + 2 por acerto.</p></div>'+reminderCard();
- }else if(sub==='ia'){h=window.IA?IA.cfgCard():'<p class="muted">Módulo de IA indisponível.</p>';
  }else if(sub==='simulador'){
   var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
   h='<div class="card"><b>Layout</b>'+seg('smode',[['mob','📱 Modo celular'],['classic','🖥 SAP clássico']],simMode())+
@@ -349,7 +347,6 @@ function config(sub){
  }
  view.innerHTML=h;
  bindSync();bindPerfil();
- if(sub==='ia'&&window.IA)IA.bindCfg({view:view,header:header,nav:nav,esc:esc,toast:toast});
  onSeg('ctema',function(v){localStorage.setItem('tmm-theme',v);applyTheme();route()});
  onSeg('canim',function(v){localStorage.setItem('tmm-anim',v);applyTheme();route()});
  onSeg('thm',function(v){sets.theme=v;save(LS.set,sets);simPost({cmd:'theme',t:v});route()});
@@ -423,8 +420,6 @@ function route(){
  if(h[0]!=='provas'&&window.Provas)Provas.stop();
  var o=document.querySelector('.ndp');if(o)o.remove();
  var rb=$('#rdbar');if(rb)rb.hidden=true;
- var fab=$('#milafab');if(fab)fab.hidden=h[0]==='mila'||!window.IA;
- if(!/^(aula|apostila|mila)$/.test(h[0])&&window.IA)IA.contexto={};
  if(h[0]==='aula')lesson(h[1]);
  else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
@@ -434,7 +429,6 @@ function route(){
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
- else if(h[0]==='mila'&&window.IA)IA.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='mapa'&&window.AulaExtra)AulaExtra.mapa(view,{header:header,nav:nav});
  else home();
  anim();
