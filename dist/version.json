@@ -1,6 +1,6 @@
 {
- "version": 12,
- "notes": "Simulador v14: esquema de cálculo (M/06, M/08, OMFJ, MEK1), tipos de material e classes de avaliação editáveis",
+ "version": 13,
+ "notes": "Simulados: tarefas T18-T20 (esquema de cálculo, OMFJ, tipo de material e classe de avaliação)",
  "built": "2026-12-13",
  "zip": "bundle.zip",
  "minShell": 1,

@@ -2567,6 +2567,60 @@
     "Requisição de texto livre gravada com Z01 e ZESCR"
    ],
    "aula": "2"
+  },
+  {
+   "id": "T18",
+   "t": "config",
+   "titulo": "Customizing: desconto no esquema de cálculo",
+   "tx": [
+    "MEK1",
+    "M/08",
+    "ME21N"
+   ],
+   "contexto": "O fornecedor 200150 deu 3% de desconto no PAR-M8. Crie o registro de condição RA01 na MEK1, confira na M/08 em que passo do RM0000 o RA01 entra e crie um pedido com preço vindo do registro info.",
+   "criterios": [
+    "Registro RA01 gravado para 200150 / PAR-M8",
+    "Na M/08 identificou o passo do RA01 e o subtotal do preço líquido",
+    "No pedido, aba Condições do item mostra PB00, RA01 e o preço líquido menor"
+   ],
+   "aula": "6"
+  },
+  {
+   "id": "T19",
+   "t": "config",
+   "titulo": "Customizing: esquema de cálculo por fornecedor",
+   "tx": [
+    "OMFJ",
+    "SM30",
+    "M/08",
+    "ME21N"
+   ],
+   "contexto": "Faça o fornecedor 200150 usar o esquema ZM0001 (com frete FRA1): veja na OMFJ qual grupo de esquema leva ao ZM0001, atribua esse grupo ao fornecedor na visão V_LFM1 e crie um pedido.",
+   "criterios": [
+    "Achou na OMFJ a combinação org. de compras + grupo do fornecedor que leva ao ZM0001",
+    "Grupo de esquema gravado no fornecedor (V_LFM1)",
+    "O pedido mostra o passo de frete FRA1 nas condições",
+    "Fornecedor voltou ao grupo original"
+   ],
+   "aula": "6"
+  },
+  {
+   "id": "T20",
+   "t": "config",
+   "titulo": "Customizing: tipo de material e classe de avaliação",
+   "tx": [
+    "OMS2",
+    "OMSK",
+    "MM01"
+   ],
+   "contexto": "Na OMS2 veja a referência de categoria de conta do tipo ROH; na OMSK veja quais classes de avaliação pertencem a ela. Tente criar no MM01 um ROH com uma classe de outra referência, leia o erro e crie com a classe certa.",
+   "criterios": [
+    "Anotou a referência de categoria de conta do ROH",
+    "Anotou as classes permitidas na OMSK",
+    "O MM01 recusou a classe de outra referência",
+    "Material criado com a classe permitida"
+   ],
+   "aula": "21"
   }
  ]
 }
