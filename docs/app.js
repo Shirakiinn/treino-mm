@@ -29,11 +29,19 @@ function ensureSim(){
  $('#simv').insertBefore(frame,$('#simv').firstChild);
 }
 window.addEventListener('message',function(e){
+ if(e.data&&e.data.app==='tts'){var d=e.data;if(A&&A.speak){if(d.stop)A.stopSpeak();else A.speak(d.text,d.rate||1,d.id)}return}
  if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
- if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});var q=queue;queue=[];q.forEach(simPost);var l=activeLesson&&byN[activeLesson];simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
+ if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});simPost({cmd:'caps',tts:!!(A&&A.speak)});var q=queue;queue=[];q.forEach(simPost);var l=activeLesson&&byN[activeLesson];simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
 });
 var queue=[];
 function simPost(m){if(simReady&&frame)frame.contentWindow.postMessage(m,'*');else queue.push(m)}
+/* videoaula: o simulador se opera sozinho, com narração (voz do Android via ponte) */
+window.__ttsDone=function(id,fail){if(frame)frame.contentWindow.postMessage({vatts:id,fail:!!fail},'*')};
+var VIDEOS=C.videos||[];
+function playAula(n){
+ ensureSim();simPost({cmd:'aula',n:n});if(location.hash!=='#/sim')location.hash='#/sim';
+ if(A&&!A.speak)toast('Para ouvir a narração, instale a versão nova do app (Mais > Atualizar).','Baixar',function(){A.open('https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk')},8000);
+}
 function openTx(tx){ensureSim();simPost({cmd:'go',tx:tx});if(location.hash!=='#/sim')location.hash='#/sim';}
 document.addEventListener('click',function(e){
  var b=e.target.closest('button.tx');
@@ -77,7 +85,7 @@ function home(){
  C.course.modules.forEach(function(m){
   h+='<h3 class="mod">Módulo '+m.n+'. '+esc(m.title)+'</h3><div class="list">';
   m.lessons.forEach(function(l){
-   h+='<a class="li'+(done[l.n]?' done':'')+'" href="#/aula/'+l.n+'"><span class="n">'+(done[l.n]?'✓':l.n)+'</span><span class="t"><b>'+esc(l.title)+'</b><small>'+esc(l.tx.slice(0,5).join(' · ')||l.goal)+'</small></span><span class="ch">›</span></a>';
+   h+='<a class="li'+(done[l.n]?' done':'')+'" href="#/aula/'+l.n+'"><span class="n">'+(done[l.n]?'✓':l.n)+'</span><span class="t"><b>'+esc(l.title)+(VIDEOS.indexOf(l.n)>=0?' <span class="vtag">▶ vídeo</span>':'')+'</b><small>'+esc(l.tx.slice(0,5).join(' · ')||l.goal)+'</small></span><span class="ch">›</span></a>';
   });
   h+='</div>';
  });
@@ -91,10 +99,11 @@ function lesson(n){
  activeLesson=n;save(LS.last,n);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
  var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
- var h='<h2 style="margin:4px 0 6px;font-size:22px">'+esc(l.title)+'</h2><div class="prose">'+l.html+'</div>'+
+ var h='<h2 style="margin:4px 0 6px;font-size:22px">'+esc(l.title)+'</h2>'+(VIDEOS.indexOf(+n)>=0?'<button class="btn w vabtn" id="va">▶ Assistir a videoaula</button>':'')+'<div class="prose">'+l.html+'</div>'+
   '<div class="pn">'+(pv?'<a class="btn sec" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn sec" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';
  view.innerHTML=h;
+ if($('#va'))$('#va').onclick=function(){playAula(+n)};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
  $('#feito').onclick=function(){
   if(done[n])delete done[n];else done[n]=Date.now();save(LS.done,done);

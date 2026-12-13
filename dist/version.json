@@ -1,8 +1,8 @@
 {
- "version": 13,
- "notes": "Simulados: tarefas T18-T20 (esquema de cálculo, OMFJ, tipo de material e classe de avaliação)",
+ "version": 14,
+ "notes": "Videoaula piloto (Aula 3) e app 1.1 com narração por voz",
  "built": "2026-12-13",
  "zip": "bundle.zip",
- "minShell": 1,
+ "minShell": 2,
  "apk": "https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk"
 }
