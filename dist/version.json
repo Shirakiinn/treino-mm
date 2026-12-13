@@ -1,6 +1,6 @@
 {
- "version": 8,
- "notes": "Simulador v11: números de série (IQ03/IQ09), FB08 e mais chamados",
+ "version": 9,
+ "notes": "Simulador v12: tema Signature como padrão, Personalizar layout local e Opções do SAP GUI",
  "built": "2026-12-13",
  "zip": "bundle.zip",
  "minShell": 1,
