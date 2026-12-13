@@ -2,7 +2,7 @@
 
 Dec 12, 2026 · @Arthur
 
-Este é o seu curso de SAP MM: 36 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
+Este é o seu curso de SAP MM: 37 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
 
 Cada aula tem quatro partes:
 
@@ -10,6 +10,8 @@ Cada aula tem quatro partes:
 - **Leia**: o capítulo da [Apostila de SAP MM](https://claude.ai/artifact/9kB3LdebMNsaSBtzW92Q2j) (o livro-texto) e a unidade oficial da SAP que aprofunda o tema.
 - **Pratique**: o exercício passo a passo no [simulador de SAP GUI](https://claude.ai/artifact/6T8GsXdr2fogWyWGPcxqV9), com os dados da empresa Alfa (empresa 1000, centro 1100, material PAR-M8, fornecedor 200150, pedido 4500000456). O simulador tem todas as transações usadas nas aulas.
 - **Confira**: perguntas rápidas para testar se ficou.
+
+Cada aula também começa com um **Chamado**, no estilo dos tickets de suporte, que a prática resolve, e termina com a **Resolução do chamado** e um **Quiz** de três perguntas com explicação. No app, o chamado vai junto para o simulador e se fecha sozinho quando você faz o que resolve o caso; o quiz é interativo. O **Mapa do ciclo de compras** (no app, na tela inicial) liga cada etapa às aulas, transações e tabelas.
 
 Quase todas as aulas têm também um bloco **Entenda**, antes do Leia: um resumo em português do que a lição oficial da SAP explica, com o link da fonte. Assim o essencial do material oficial já está aqui, e o link fica para quem quiser ver as telas e os vídeos.
 
@@ -26,7 +28,7 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 4. Planejamento | 13 MRP baseado em consumo | MD01N, MD03, MD04, MD05 | — |
 | 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV | Cap. 5 |
 | 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC | Cap. 5, 6 |
-| 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM | J1BTAX, FTXP, J1B3N, J1BNFE | Cap. 7 |
+| 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização | J1BTAX, FTXP, J1B3N, J1BNFE | Cap. 7 |
 | 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9 |
 
 Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
@@ -36,6 +38,8 @@ Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do
 Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aulas curtas, sem pré-requisito, que dão o vocabulário que o resto do curso e a prova assumem que você já tem.
 
 ### Aula P1. O que é um ERP e o que é o SAP
+
+**Chamado INC0050101 · Prioridade 4 · RH / onboarding:** "Bom dia. Sou da equipe nova de compras e me pediram para "lançar no SAP" o recebimento das peças. Mas o que exatamente é o SAP e por que a contabilidade vê na hora o que o almoxarifado lança?"
 
 **Objetivo:** explicar o que um ERP resolve, como o SAP se organiza em módulos e a diferença entre ECC, S/4HANA e as formas de contratar o S/4.
 
@@ -56,7 +60,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** por que uma entrada de mercadoria no MM gera um documento no FI? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
 
+**Resolução do chamado:** É um pedido de informação, comum no suporte. Responda em linguagem simples: o SAP é um ERP, um sistema único em que compras (MM), contabilidade (FI) e os outros módulos gravam no mesmo banco de dados. Por isso a entrada de mercadoria no MM gera ao mesmo tempo o documento de material e o documento contábil. No simulador, mostre o caminho no SMEN (Logística > Gestão de materiais) e feche o chamado com o link do material de treinamento.
+
+**Quiz:**
+
+1. Por que uma entrada de mercadoria no MM aparece na hora na contabilidade?
+    - [ ] Porque um job noturno copia os dados do MM para o FI
+    - [x] Porque MM e FI gravam no mesmo sistema integrado, e o movimento valorizado gera o documento contábil junto
+    - [ ] Porque o almoxarife lança também no FB50
+
+    Por quê: No ERP integrado, o mesmo lançamento gera documento de material e documento contábil, sem interface entre os módulos.
+
+2. Qual a diferença central entre ECC e S/4HANA que você vai ver em tickets?
+    - [x] O S/4HANA roda no banco HANA e simplificou tabelas (por exemplo MATDOC e ACDOCA), e fornecedor virou Business Partner
+    - [ ] O S/4HANA não tem módulo MM
+    - [ ] O ECC só funciona na nuvem
+
+    Por quê: Tabelas novas (MATDOC, ACDOCA) e o BP são as diferenças que mais aparecem em análise de tickets.
+
+3. Em que módulo fica o pagamento ao fornecedor?
+    - [ ] MM
+    - [x] FI
+    - [ ] SD
+
+    Por quê: O ciclo de compras termina no FI: a fatura do MM vira partida em aberto do fornecedor, e o pagamento (F110) é do FI.
+
 ### Aula P2. Contabilidade para quem não é contador
+
+**Chamado INC0050102 · Prioridade 3 · Contabilidade:** "Apareceu um lançamento na conta "Entradas de mercadorias / faturas a receber" (GR/IR) com crédito de 2.250,00 vindo de uma MIGO do pedido 4500000456. Que conta é essa e por que ela recebeu crédito?"
 
 **Objetivo:** ler um lançamento contábil de compra e entender débito, crédito, razão, fornecedor e conta de compensação.
 
@@ -86,7 +117,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** se a fatura chegar antes da mercadoria, como fica a conta EM/EF? Em que lado aumenta a conta do fornecedor?
 
+**Resolução do chamado:** A entrada 101 debita Estoque (chave BSX, lançamento 89) e credita a GR/IR (WRX, lançamento 96), uma conta de compensação que espera a fatura. Quando a MIRO for lançada, ela debita a GR/IR e credita o fornecedor (31), zerando a GR/IR. Reproduza: MIGO 101 do pedido 4500000456, abra o documento contábil e depois o mesmo documento na FB03. O chamado fecha sozinho quando o simulador tiver uma entrada 101 sua e você tiver aberto a FB03.
+
+**Quiz:**
+
+1. A entrada de mercadoria de um pedido de estoque lança:
+    - [ ] D Fornecedor / C Estoque
+    - [x] D Estoque / C GR/IR
+    - [ ] D GR/IR / C Banco
+
+    Por quê: Estoque aumenta (débito) e a GR/IR fica com crédito esperando a fatura.
+
+2. O que zera a conta GR/IR de um item de pedido?
+    - [x] A fatura (MIRO) com a mesma quantidade e valor da entrada
+    - [ ] O pagamento F110
+    - [ ] O fechamento do período no MMPV
+
+    Por quê: A MIRO debita a GR/IR pelo valor da entrada; o saldo zera quando entrada e fatura batem.
+
+3. Se a fatura chega antes da mercadoria, a GR/IR fica:
+    - [x] Com saldo devedor até a entrada
+    - [ ] Com saldo credor
+    - [ ] Zerada
+
+    Por quê: A MIRO debita a GR/IR antes de a MIGO creditar, então o saldo fica devedor até a entrada chegar.
+
 ### Aula P3. Estoque em valor e custos
+
+**Chamado INC0050103 · Prioridade 4 · Controladoria:** "O preço do PAR-M8 no mestre não mudou depois da última compra, que foi mais cara. Isso é erro do sistema?"
 
 **Objetivo:** entender por que o estoque tem preço, o que é preço padrão e preço médio, e a diferença entre comprar para estoque e para consumo.
 
@@ -107,7 +165,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** com preço padrão, para onde vai a diferença entre o preço do pedido e o padrão? Uma compra com categoria K aumenta o estoque?
 
+**Resolução do chamado:** Depende do controle de preço do material. Com preço padrão (S) o preço do mestre não muda: a diferença entre o preço do pedido e o padrão vai para a conta de diferença de preço (PRD). Com preço médio móvel (V) o preço é recalculado a cada entrada. Abra o PAR-M8 na MM03, visão Contabilidade 1, e confira o campo Controle de preço antes de responder. Não é erro.
+
+**Quiz:**
+
+1. Com preço padrão (S), para onde vai a diferença entre o preço do pedido e o padrão na entrada?
+    - [x] Para a conta de diferença de preço (PRD)
+    - [ ] Para o estoque
+    - [ ] Para o fornecedor
+
+    Por quê: O estoque fica sempre no preço padrão; a diferença vai para a PRD.
+
+2. Com preço médio móvel (V), uma entrada mais cara:
+    - [ ] Não muda o preço do material
+    - [x] Muda o preço médio do material
+    - [ ] Bloqueia a entrada
+
+    Por quê: No V o preço é recalculado: (valor em estoque + valor da entrada) / (quantidade total).
+
+3. Uma compra com categoria de classificação K (centro de custo) aumenta o estoque?
+    - [ ] Sim, no depósito do pedido
+    - [x] Não, o valor vai direto para despesa no centro de custo
+    - [ ] Só se o material tiver preço S
+
+    Por quê: Compra para consumo não passa pelo estoque: debita a conta de despesa do centro de custo.
+
 ### Aula P4. Compras e logística no mundo real
+
+**Chamado INC0050104 · Prioridade 4 · Compras:** "Qual a diferença entre a requisição e o pedido? O fornecedor diz que recebeu "a requisição" por e-mail."
 
 **Objetivo:** conhecer o processo de compras de uma empresa antes de ver as telas.
 
@@ -126,7 +211,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** qual a diferença entre requisição e pedido? O que a conferência de três vias compara?
 
+**Resolução do chamado:** A requisição é interna: alguém da empresa pede que se compre algo. O pedido é o documento externo, enviado ao fornecedor, com preço, prazo e condições. Fornecedor nunca recebe requisição; o que ele recebeu foi a mensagem de saída do pedido. Responda explicando o fluxo necessidade > requisição > pedido > entrada > fatura > pagamento.
+
+**Quiz:**
+
+1. Qual documento vai para o fornecedor?
+    - [ ] Requisição de compra
+    - [x] Pedido de compra
+    - [ ] Reserva
+
+    Por quê: A requisição é interna; o pedido é o compromisso com o fornecedor.
+
+2. O que a conferência de três vias (three-way match) compara?
+    - [x] Pedido, entrada de mercadoria e fatura
+    - [ ] Requisição, pedido e contrato
+    - [ ] Fatura, pagamento e extrato
+
+    Por quê: Preço vem do pedido, quantidade da entrada, e a fatura tem que bater com os dois.
+
+3. Quem normalmente cria a requisição?
+    - [ ] O fornecedor
+    - [x] A área que precisa do material, ou o MRP
+    - [ ] O contas a pagar
+
+    Por quê: A requisição nasce da necessidade: manual pela área ou automática pelo planejamento (MRP).
+
 ### Aula P5. Fiscal brasileiro em uma aula
+
+**Chamado INC0050105 · Prioridade 3 · Fiscal:** "A NF de entrada do pedido 4500000456 está com CFOP 2101. Está certo? O fornecedor é de outro estado."
 
 **Objetivo:** entender os impostos e documentos fiscais que aparecem em toda compra no Brasil.
 
@@ -148,7 +260,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** o que diz um CFOP 2101? Por que a CBS de 2026 não muda o custo da compra?
 
+**Resolução do chamado:** Está certo. CFOP que começa com 1 é entrada de dentro do estado, com 2 é de outro estado e com 3 é do exterior; o 101 é compra para industrialização. Confira na J1B3N (CFOP, NCM e impostos) e na ME23N o código de imposto do item, que é o que leva a esse CFOP. O chamado fecha quando você tiver aberto as duas.
+
+**Quiz:**
+
+1. O primeiro dígito 2 no CFOP de entrada indica:
+    - [ ] Operação dentro do estado
+    - [x] Operação com outro estado
+    - [ ] Importação
+
+    Por quê: 1 = estadual, 2 = interestadual, 3 = exterior (nas entradas).
+
+2. Em 2026, por que a CBS destacada na nota não muda o custo da compra?
+    - [x] Porque é ano-teste: 0,9% destacado, sem recolhimento efetivo para quem cumpre as obrigações
+    - [ ] Porque a CBS só vale para serviços
+    - [ ] Porque o SAP ignora a CBS
+
+    Por quê: Em 2026 a CBS é informativa (estatística). A partir de 2027 ela entra de verdade e gera crédito.
+
+3. Onde fica o código de imposto que o pedido manda para a nota?
+    - [x] No item do pedido (aba Fatura)
+    - [ ] No mestre de material, visão MRP
+    - [ ] Na requisição
+
+    Por quê: O código de imposto é do item do pedido; vem normalmente do info record.
+
 ### Aula P6. Como funciona a prova C\_TS452 e como usar este curso para ela
+
+**Chamado INC0050106 · Prioridade 4 · Você mesmo:** "Lembrete de carreira: marcar a prova C_TS452 e montar o plano de estudo com o simulado do app."
 
 **Objetivo:** saber o que a prova cobra, em que formato, e como treinar.
 
@@ -203,9 +342,36 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** qual tema tem mais peso na prova? O que muda no seu estudo quando a prova é prática?
 
+**Resolução do chamado:** Abra a aba Simulados do app, faça o diagnóstico e anote os dois temas com menor acerto. Os temas de maior peso na C_TS452 são compras e gestão de estoques; foque neles primeiro. Feche este lembrete quando tiver a data da prova ou o plano anotado.
+
+**Quiz:**
+
+1. Qual o código da certificação de S/4HANA Sourcing and Procurement usada no curso?
+    - [x] C_TS452
+    - [ ] C_TS4FI
+    - [ ] C_ACT
+
+    Por quê: C_TS452 é a prova associada de S/4HANA Sourcing and Procurement.
+
+2. Qual a melhor forma de usar o simulador para a prova?
+    - [ ] Decorar os códigos de transação
+    - [x] Fazer o processo inteiro e entender por que cada documento nasce
+    - [ ] Só ler a apostila
+
+    Por quê: As perguntas cobram processo e consequência, não só código de transação.
+
+3. Quais temas pesam mais na prova?
+    - [x] Compras e gestão de estoques
+    - [ ] Debug ABAP
+    - [ ] Folha de pagamento
+
+    Por quê: O núcleo de procurement e inventory management concentra a maior parte das questões.
+
 ## Módulo 1. Fundamentos
 
 ### Aula 1. Navegar no SAP GUI
+
+**Chamado INC0050201 · Prioridade 4 · Usuário novo (Compras):** "Ao abrir a ME23N a transação que eu estava usando fechou e perdi o que tinha digitado. Tem como abrir outra sem fechar a atual? E onde vejo de qual tabela vem o campo Fornecedor?"
 
 **Objetivo:** abrir transações pelo código e pelo menu, usar `/n` e `/o`, achar a ajuda de campo e descobrir a tabela e o programa por trás de uma tela.
 
@@ -220,7 +386,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** qual a diferença entre `/n` e `/o`? Por que um consultor pede o F1 técnico num ticket?
 
+**Resolução do chamado:** /n abre a transação na mesma janela (fecha a atual); /o abre numa janela nova. O F1 no campo e depois o botão de informação técnica mostram tabela e campo (EKKO-LIFNR). Sistema > Status mostra o programa e a tela. Mostre isso no simulador: ME23N do pedido 4500000456, F1 no fornecedor e /oMMBE.
+
+**Quiz:**
+
+1. Para abrir a MMBE numa janela nova, sem fechar a atual, digite:
+    - [ ] /nMMBE
+    - [x] /oMMBE
+    - [ ] /iMMBE
+
+    Por quê: /o = nova janela (modo). /n = mesma janela. /i fecha a janela atual.
+
+2. Onde fica o fornecedor do pedido no banco de dados?
+    - [ ] EKPO-LIFNR
+    - [x] EKKO-LIFNR
+    - [ ] EBAN-LIFNR
+
+    Por quê: O fornecedor é do cabeçalho do pedido: tabela EKKO.
+
+3. Para descobrir o programa e a tela que estão abertos, use:
+    - [x] Sistema > Status
+    - [ ] F4
+    - [ ] Ctrl+S
+
+    Por quê: Sistema > Status mostra transação, programa e número de tela, dado obrigatório em ticket técnico.
+
 ### Aula 2. Estrutura organizacional
+
+**Chamado INC0050202 · Prioridade 3 · Planejamento:** "O PAR-M8 tem estoque no centro 1100, mas o centro 1200 diz que não tem nada. Os dois não são da mesma empresa? Por que não aparece junto?"
 
 **Objetivo:** explicar mandante, empresa, centro, depósito, organização de compras e grupo de compradores, e como se ligam.
 
@@ -236,7 +429,34 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Confira:** um centro pode pertencer a duas empresas? Uma org. de compras pode atender vários centros?
 
+**Resolução do chamado:** Os dois centros pertencem à empresa 1000, mas estoque é controlado por centro e depósito. Na MMBE aparecem os níveis empresa > centro > depósito. Para usar o estoque do 1100 no 1200 é preciso transferir (aula 16). Mostre a MMBE do PAR-M8 e a aba Dados organizacionais do pedido na ME23N.
+
+**Quiz:**
+
+1. Um centro pode pertencer a duas empresas?
+    - [ ] Sim
+    - [x] Não, cada centro é de uma única empresa
+    - [ ] Só no S/4HANA
+
+    Por quê: Centro > empresa é 1:1. Uma empresa pode ter vários centros.
+
+2. Onde o estoque físico é controlado em quantidade?
+    - [ ] Na empresa
+    - [x] No centro e depósito
+    - [ ] Na organização de compras
+
+    Por quê: Quantidade fica por centro/depósito (MARD); valor por área de avaliação, normalmente o centro.
+
+3. Uma organização de compras pode atender vários centros?
+    - [x] Sim
+    - [ ] Não
+    - [ ] Só se forem de empresas diferentes
+
+    Por quê: A organização de compras é atribuída aos centros que ela atende, podendo ser vários.
+
 ### Aula 3. O ciclo P2P inteiro
+
+**Chamado INC0050203 · Prioridade 3 · Contas a pagar:** "Recebemos a NF do fornecedor 200150 de 500 parafusos M8, mas não acho pedido nem entrada no sistema. Podem verificar se o processo foi feito?"
 
 **Objetivo:** fazer uma compra do começo ao fim e saber que documento e lançamento contábil nasce em cada etapa.
 
@@ -261,9 +481,36 @@ Fontes: lições [Outlining a General Procurement Process](https://learning.sap.
 
 **Confira:** quais contas a entrada debita e credita? O que zera a conta GR/IR?
 
+**Resolução do chamado:** Falta o processo inteiro. O certo é: requisição (ME51N) > pedido com referência (ME21N) > entrada 101 (MIGO) > fatura (MIRO), e conferir no histórico do pedido (ME23N). Faça o ciclo no simulador com 500 UN de PAR-M8 no centro 1100 e fornecedor 200150. O chamado fecha quando houver um pedido seu com entrada e fatura lançadas.
+
+**Quiz:**
+
+1. Qual a ordem correta do P2P?
+    - [ ] Pedido > requisição > fatura > entrada
+    - [x] Requisição > pedido > entrada > fatura > pagamento
+    - [ ] Entrada > pedido > fatura
+
+    Por quê: Necessidade, pedido, entrada, fatura e pagamento.
+
+2. Onde se vê a entrada e a fatura ligadas ao pedido?
+    - [x] ME23N, aba Histórico do pedido
+    - [ ] MMBE
+    - [ ] ME5A
+
+    Por quê: O histórico do pedido (tabela EKBE) mostra entradas e faturas.
+
+3. Que documento nasce na MIRO?
+    - [ ] Documento de material
+    - [x] Documento de faturamento e documento contábil
+    - [ ] Requisição
+
+    Por quê: A MIRO gera o documento de fatura (RBKP/RSEG) e o contábil.
+
 ## Módulo 2. Dados mestres
 
 ### Aula 4. Mestre de material
+
+**Chamado INC0050204 · Prioridade 3 · Compras (centro 1100):** "Preciso comprar um item de escritório que não tem cadastro e o grupo de compradores do material novo está errado. Podem cadastrar e corrigir?"
 
 **Objetivo:** criar e consultar material, entender visões, tipo de material, grupo de mercadorias e campos que afetam compras, MRP e avaliação.
 
@@ -287,7 +534,34 @@ Fonte: [Criação de registros mestre de materiais para compras](https://learnin
 
 **Confira:** por que um material sem visão Contabilidade não aceita entrada valorizada? O que muda entre preço S e V?
 
+**Resolução do chamado:** Crie o material na MM01 (tipo de consumo, visões Dados básicos e Compras) e corrija o grupo de compradores na MM02. Em produção isso costuma ser da equipe de dados mestres; o suporte orienta e confere. O chamado fecha quando você tiver criado e modificado um material no simulador.
+
+**Quiz:**
+
+1. Por que um material sem a visão Contabilidade não aceita entrada valorizada?
+    - [x] Porque não tem classe de avaliação nem preço
+    - [ ] Porque falta a visão MRP
+    - [ ] Porque o centro está bloqueado
+
+    Por quê: Sem visão Contabilidade 1 não há classe de avaliação (conta) nem preço para valorizar.
+
+2. Qual transação modifica um material?
+    - [ ] MM01
+    - [x] MM02
+    - [ ] MM03
+
+    Por quê: MM01 cria, MM02 modifica, MM03 exibe.
+
+3. O que o tipo de material controla?
+    - [x] Visões possíveis, numeração e se é valorizado em quantidade e valor
+    - [ ] O fornecedor fixo
+    - [ ] A data de remessa
+
+    Por quê: O tipo (ex.: ROH, NLAG) define visões, numeração e atualização de quantidade/valor.
+
 ### Aula 5. Fornecedor (Business Partner)
+
+**Chamado INC0050205 · Prioridade 3 · Fiscal:** "Preciso confirmar o CNPJ e a condição de pagamento do fornecedor 200150, e me disseram que no S/4 não existe mais XK03. Como consulto?"
 
 **Objetivo:** entender o fornecedor no ECC (`XK0x`) e no S/4 (`BP` com papéis), e os campos fiscais do Brasil.
 
@@ -310,7 +584,34 @@ Fonte: [Criar parceiros de negócios](https://learning.sap.com/courses/purchasin
 
 **Confira:** em que papel do BP fica a org. de compras? E a empresa?
 
+**Resolução do chamado:** No ECC a XK03 mostra o fornecedor. No S/4HANA o fornecedor é um Business Partner (BP) com papéis: FLVN00 (dados de compras, org. de compras) e FLVN01 (dados da empresa: conta de reconciliação, pagamento). O CNPJ fica nos números fiscais (STCD1). No simulador, abra as duas e feche o chamado com os dados.
+
+**Quiz:**
+
+1. Em que papel do BP ficam os dados da organização de compras?
+    - [x] FLVN00
+    - [ ] FLVN01
+    - [ ] FLCU00
+
+    Por quê: FLVN00 = fornecedor (compras). FLVN01 = fornecedor (contabilidade financeira).
+
+2. Onde fica a conta de reconciliação do fornecedor?
+    - [x] Nos dados da empresa (LFB1 / papel FLVN01)
+    - [ ] Nos dados gerais (LFA1)
+    - [ ] No info record
+
+    Por quê: É por empresa: dados de contabilidade do fornecedor.
+
+3. O CNPJ do fornecedor fica no campo:
+    - [x] STCD1
+    - [ ] LIFNR
+    - [ ] KTOKK
+
+    Por quê: STCD1 é o número fiscal 1, usado para CNPJ no Brasil.
+
 ### Aula 6. Info record, lista de fontes e condições
+
+**Chamado INC0050206 · Prioridade 2 · Compras:** "O pedido que criei hoje para o PAR-M8 veio com preço antigo (0,45) e o fornecedor já cobra 0,48 desde este mês. De onde o SAP tira esse preço?"
 
 **Objetivo:** saber de onde vem o preço do pedido e como o SAP escolhe o fornecedor.
 
@@ -335,9 +636,36 @@ Fontes: [Trabalhar com registros info para compras](https://learning.sap.com/cou
 
 **Confira:** se existem info record e contrato para o mesmo material, qual o SAP propõe?
 
+**Resolução do chamado:** O preço proposto vem do info record (material x fornecedor x org. de compras), ou de um contrato se houver. Confira na ME13, ajuste na ME12 com validade nova e crie um pedido para ver o preço novo na aba Condições. O chamado fecha quando você tiver exibido e criado/alterado um info record.
+
+**Quiz:**
+
+1. Qual transação exibe um info record?
+    - [ ] ME11
+    - [ ] ME12
+    - [x] ME13
+
+    Por quê: ME11 cria, ME12 modifica, ME13 exibe.
+
+2. Para mudar o preço só a partir do mês que vem, você:
+    - [ ] Altera o preço antigo
+    - [x] Cria nova validade nas condições do info record
+    - [ ] Muda o pedido
+
+    Por quê: Condições têm validade; uma validade nova mantém o histórico.
+
+3. Um fornecedor fixo na lista de fontes faz o quê?
+    - [ ] Bloqueia o fornecedor
+    - [x] É proposto como fonte nas requisições e pedidos do material
+    - [ ] Muda o preço
+
+    Por quê: A lista de fontes (ME01, tabela EORD) define fornecedores permitidos e o fixo.
+
 ## Módulo 3. Compras
 
 ### Aula 7. Requisição de compra e classificação contábil
+
+**Chamado INC0050207 · Prioridade 3 · Administrativo:** "Pedi papel A4 pelo sistema sem código de material e a requisição foi para o estoque. Não era para ir para o meu centro de custo?"
 
 **Objetivo:** criar requisições para material de estoque e de consumo, e entender a categoria de classificação contábil (K = centro de custo, F = ordem, A = imobilizado, em branco = estoque).
 
@@ -354,7 +682,34 @@ Fontes: [Trabalhar com registros info para compras](https://learning.sap.com/cou
 
 **Confira:** por que a entrada de um item K não aumenta estoque? Para onde vai o custo?
 
+**Resolução do chamado:** Material de consumo sem código deve ter categoria de classificação contábil K e o centro de custo. Sem categoria, o item é de estoque. Corrija a requisição na ME52N (ou crie de novo na ME51N com K) e mostre na ME5A as requisições abertas. O chamado fecha quando você tiver criado e modificado requisições.
+
+**Quiz:**
+
+1. Categoria de classificação K significa:
+    - [x] Centro de custo
+    - [ ] Ordem
+    - [ ] Imobilizado
+
+    Por quê: K = centro de custo, F = ordem, A = imobilizado, em branco = estoque.
+
+2. Por que a entrada de um item K não aumenta o estoque?
+    - [x] Porque vai direto para consumo (despesa) no centro de custo
+    - [ ] Porque fica bloqueado
+    - [ ] Porque a MIGO não aceita
+
+    Por quê: O valor é lançado como despesa no objeto de custo informado.
+
+3. Qual transação lista requisições abertas?
+    - [x] ME5A
+    - [ ] ME23N
+    - [ ] MB51
+
+    Por quê: ME5A lista requisições com filtros como centro e status.
+
 ### Aula 8. Pedido de compra a fundo
+
+**Chamado INC0050208 · Prioridade 3 · Comprador:** "O fornecedor pediu para entregar o pedido mais tarde. Mudei a data, mas o gerente quer saber quem mudou e quando. Onde vejo isso?"
 
 **Objetivo:** dominar as abas do `ME21N` (cabeçalho, item, condições, fatura, entrega, histórico), tipos de documento (NB, UB, FO) e saída de mensagens.
 
@@ -369,7 +724,34 @@ Fontes: [Trabalhar com registros info para compras](https://learning.sap.com/cou
 
 **Confira:** onde fica o código de imposto do item? O que bloqueia a gravação de um pedido sem preço?
 
+**Resolução do chamado:** Mude a data de remessa na ME22N e abra Ambiente > Modificações no cabeçalho: o log mostra campo, valor antigo, novo, usuário e data (tabelas CDHDR/CDPOS). O chamado fecha quando você tiver criado e modificado um pedido no simulador.
+
+**Quiz:**
+
+1. Onde se vê quem modificou um pedido?
+    - [x] Ambiente > Modificações (CDHDR/CDPOS)
+    - [ ] MB51
+    - [ ] SU53
+
+    Por quê: Os documentos de modificação ficam em CDHDR (cabeçalho) e CDPOS (itens).
+
+2. O tipo de documento UB é:
+    - [x] Pedido de transferência entre centros
+    - [ ] Pedido normal
+    - [ ] Contrato
+
+    Por quê: NB = normal, UB = transferência (STO), FO = pedido limite.
+
+3. Onde fica a data de remessa do item?
+    - [ ] EKKO
+    - [x] EKET (divisões)
+    - [ ] EKBE
+
+    Por quê: Datas e quantidades de entrega ficam nas divisões, tabela EKET.
+
 ### Aula 9. Contratos e programas de remessa
+
+**Chamado INC0050209 · Prioridade 3 · Compras:** "Temos contrato com o 200150 para o PAR-M8, mas os pedidos não estão abatendo do contrato. Como sei quanto já foi consumido?"
 
 **Objetivo:** saber quando usar contrato de quantidade, contrato de valor e programa de remessa, e como liberar contra eles.
 
@@ -392,7 +774,34 @@ Fontes: [Trabalho com contratos](https://learning.sap.com/courses/purchasing-in-
 
 **Confira:** qual a diferença entre contrato e programa de remessa para quem recebe a mercadoria?
 
+**Resolução do chamado:** O pedido só abate do contrato se for criado com referência a ele (número do contrato no item). Na ME33K, a quantidade liberada mostra o que já foi pedido contra o contrato 4600000010. Crie um pedido com referência e confira. Para entregas programadas, o programa de remessa (ME31L + divisões na ME38) é a alternativa.
+
+**Quiz:**
+
+1. Contrato de quantidade é o tipo:
+    - [x] MK
+    - [ ] WK
+    - [ ] LP
+
+    Por quê: MK = quantidade, WK = valor, LP = programa de remessa.
+
+2. Para um pedido abater do contrato ele precisa:
+    - [x] Ter referência ao contrato no item
+    - [ ] Ter o mesmo fornecedor
+    - [ ] Ser do mesmo mês
+
+    Por quê: Sem referência o pedido é avulso e o contrato não é atualizado.
+
+3. Diferença do programa de remessa para quem recebe:
+    - [x] As entregas seguem divisões com datas e quantidades definidas
+    - [ ] Não há entrada de mercadoria
+    - [ ] A fatura é automática
+
+    Por quê: O programa de remessa programa as entregas, sem criar um pedido para cada uma.
+
 ### Aula 10. Determinação de fonte e compras automáticas
+
+**Chamado INC0050210 · Prioridade 3 · Compras:** "O job que converte requisições em pedidos deixou várias requisições de fora. Por quê?"
 
 **Objetivo:** atribuir fontes a requisições e converter em pedidos em massa.
 
@@ -414,7 +823,34 @@ Fontes: [Controle da determinação da fonte com listas de opções de fornecime
 
 **Confira:** o que precisa existir para o `ME59N` converter sem intervenção?
 
+**Resolução do chamado:** A ME59N só converte sozinha requisições com fonte única atribuída (fornecedor fixo, info record ou contrato) e com o indicador de pedido automático. Sem fonte, a requisição vai para a ME57, onde o comprador atribui a fonte manualmente. Rode a ME59N no simulador e veja quais foram convertidas.
+
+**Quiz:**
+
+1. O que a ME59N precisa para converter sem intervenção?
+    - [x] Requisição liberada com fonte de suprimento única atribuída
+    - [ ] Requisição com texto longo
+    - [ ] Pedido já criado
+
+    Por quê: Sem fonte atribuída não há fornecedor, então ela fica para a ME57.
+
+2. A ME57 serve para:
+    - [x] Atribuir fonte às requisições e gerar pedidos
+    - [ ] Liberar pedidos
+    - [ ] Lançar faturas
+
+    Por quê: É a lista de atribuição de requisições.
+
+3. Uma cota 70/30 (MEQ1) define:
+    - [x] Como dividir as necessidades entre fornecedores
+    - [ ] O desconto
+    - [ ] A tolerância da MIRO
+
+    Por quê: O arranjo de cotas reparte a demanda entre fontes.
+
 ### Aula 11. Estratégia de liberação
+
+**Chamado INC0050211 · Prioridade 2 · Almoxarifado:** "O pedido de R$ 60.000 está aprovado pelo gerente por e-mail, mas o fornecedor não recebeu e a MIGO diz que o pedido não está liberado."
 
 **Objetivo:** entender por que um pedido fica bloqueado para aprovação, quem libera e onde se configura.
 
@@ -438,7 +874,34 @@ Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purch
 
 **Confira:** um pedido bloqueado pode ter entrada de mercadoria? E saída de mensagem?
 
+**Resolução do chamado:** Pedido acima de R$ 50.000 cai na estratégia de liberação. Enquanto não for liberado no sistema, não sai mensagem para o fornecedor nem aceita entrada. O aprovador libera na ME29N (individual) ou ME28 (coletiva); e-mail não conta. O chamado fecha quando você liberar um pedido na ME29N.
+
+**Quiz:**
+
+1. Um pedido bloqueado para liberação aceita entrada de mercadoria?
+    - [ ] Sim
+    - [x] Não
+    - [ ] Só parcial
+
+    Por quê: Sem liberação o pedido não pode ser processado (nem entrada nem mensagem de saída).
+
+2. Qual transação libera um pedido individualmente?
+    - [x] ME29N
+    - [ ] ME28
+    - [ ] ME54N
+
+    Por quê: ME29N individual, ME28 coletiva. Requisições: ME54N e ME55.
+
+3. O que determina se o pedido entra na estratégia?
+    - [x] Características como valor, tipo e grupo de compradores (classificação)
+    - [ ] O usuário que criou
+    - [ ] A data de remessa
+
+    Por quê: A estratégia usa classificação com características como valor total.
+
 ### Aula 12. Processos especiais de suprimento
+
+**Chamado INC0050212 · Prioridade 3 · Contas a pagar:** "Consumimos material em consignação do fornecedor 200170 e ele mandou cobrança. Não existe fatura para lançar. Como pagamos?"
 
 **Objetivo:** reconhecer subcontratação, consignação, transferência entre centros (STO) e compra de serviços, que aparecem muito em tickets.
 
@@ -460,9 +923,36 @@ Fontes: [Execução do processo de materiais do fornecedor em consignação](htt
 
 **Confira:** de quem é o estoque em consignação até o consumo? Quando ele passa para a Alfa?
 
+**Resolução do chamado:** Na consignação o estoque é do fornecedor até o consumo (201 K / retirada). A dívida nasce no consumo e é liquidada pela MRKO, que gera o documento de faturamento para os consumos. Faça a liquidação no simulador (pedido 4500000451) e confira.
+
+**Quiz:**
+
+1. De quem é o estoque em consignação antes do consumo?
+    - [ ] Da empresa
+    - [x] Do fornecedor
+    - [ ] Do transportador
+
+    Por quê: Só passa para a empresa (e vira dívida) quando é retirado do estoque de consignação.
+
+2. Qual transação liquida a consignação?
+    - [x] MRKO
+    - [ ] MRRL
+    - [ ] MIRO
+
+    Por quê: MRKO liquida consumos de consignação e pipeline.
+
+3. Na subcontratação, o envio de componentes ao fornecedor usa o movimento:
+    - [x] 541
+    - [ ] 101
+    - [ ] 311
+
+    Por quê: 541 transfere para o estoque em poder do fornecedor; o 543 consome na entrada do acabado.
+
 ## Módulo 4. Planejamento de necessidades
 
 ### Aula 13. MRP baseado em consumo
+
+**Chamado INC0050213 · Prioridade 2 · Produção:** "O PAR-M8 está abaixo do ponto de reabastecimento e o MRP não gerou requisição. Vai faltar parafuso na linha!"
 
 **Objetivo:** entender ponto de reabastecimento, planejamento por previsão, tamanho de lote, e ler a lista de necessidades/estoque.
 
@@ -486,9 +976,36 @@ Fontes: [Introdução ao MRP baseado no consumo](https://learning.sap.com/course
 
 **Confira:** que número o MRP compara com o ponto de reabastecimento? Por que a requisição gerada vem com data e quantidade sugeridas?
 
+**Resolução do chamado:** O MRP por ponto de reabastecimento (VB) compara o estoque disponível com o ponto. Confira na MM03 (visões MRP) e na MD04. Rode o MRP (MD03 ou MD01N) e veja a requisição nova; o log fica na MD05. Causas comuns: material sem tipo de MRP, execução que não rodou (SM37) ou pedidos abertos que já cobrem o ponto.
+
+**Quiz:**
+
+1. O que o MRP compara com o ponto de reabastecimento?
+    - [x] Estoque disponível (mais entradas firmes, conforme configuração)
+    - [ ] O preço
+    - [ ] A quantidade do contrato
+
+    Por quê: Se o disponível ficar abaixo do ponto, gera uma proposta.
+
+2. Qual transação mostra a situação atual de necessidades e estoque?
+    - [x] MD04
+    - [ ] MD05
+    - [ ] MD03
+
+    Por quê: MD04 é a lista dinâmica; MD05 é o log da última execução.
+
+3. VB no tipo de MRP significa:
+    - [x] Planejamento por ponto de reabastecimento manual
+    - [ ] MRP determinístico
+    - [ ] Sem planejamento
+
+    Por quê: VB = ponto de reabastecimento manual; PD = MRP; ND = sem planejamento.
+
 ## Módulo 5. Gestão de estoque
 
 ### Aula 14. Entradas de mercadoria
+
+**Chamado INC0050214 · Prioridade 3 · Almoxarifado:** "Lancei a entrada de 300 UN do pedido 4500000456, mas chegaram só 250. Como corrijo?"
 
 **Objetivo:** fazer entradas com e sem pedido, entradas em estoque de qualidade e bloqueado, estornos e devoluções, e entender tolerâncias e o indicador de remessa final.
 
@@ -514,7 +1031,34 @@ Fontes: lições [EM sem referência](https://learning.sap.com/courses/inventory
 
 **Confira:** qual a diferença entre estornar (102) e devolver (122) para o fornecedor e para o fiscal?
 
+**Resolução do chamado:** Se a entrada foi lançada errado, estorne (MIGO A03, gera o 102) e lance a quantidade certa. Se a mercadoria chegou e vai voltar ao fornecedor, é devolução (122), que tem efeito fiscal (nota de devolução). O chamado fecha quando você tiver estornado uma entrada no simulador.
+
+**Quiz:**
+
+1. Diferença entre estorno (102) e devolução (122):
+    - [ ] Nenhuma
+    - [x] Estorno corrige um lançamento errado; devolução registra mercadoria que volta ao fornecedor
+    - [ ] Devolução só para serviços
+
+    Por quê: Devolução é um evento real com nota fiscal; estorno é correção de lançamento.
+
+2. O movimento 103 coloca a mercadoria em:
+    - [ ] Utilização livre
+    - [x] Estoque de entrada bloqueado (fora do estoque valorizado)
+    - [ ] Qualidade
+
+    Por quê: 103 = EM bloqueado; 105 libera para o estoque valorizado.
+
+3. Onde se informa o vencimento de um lote na entrada?
+    - [x] Aba Lote no detalhe do item da MIGO
+    - [ ] ME21N
+    - [ ] MM03
+
+    Por quê: Data de produção e vencimento ficam no lote (MCH1/MCHA).
+
 ### Aula 15. Saídas e reservas
+
+**Chamado INC0050215 · Prioridade 3 · Manutenção (CC 4300):** "Separei 40 UN de PAR-M8 para a parada de manutenção, mas outra área consumiu antes. Como garantir o material?"
 
 **Objetivo:** dar baixa para centro de custo, ordem e sucata, e reservar material antes de consumir.
 
@@ -536,7 +1080,34 @@ Fontes: [Registro de saídas não planejadas](https://learning.sap.com/courses/i
 
 **Confira:** que conta a saída 201 debita? E a 551?
 
+**Resolução do chamado:** Crie uma reserva (MB21) para o centro de custo; ela aparece no MRP e na MMBE como quantidade comprometida. Na hora da retirada use a MIGO A07 com referência à reserva (201). Liste na MB25. O chamado fecha quando você criar a reserva e fizer uma saída.
+
+**Quiz:**
+
+1. Qual movimento dá baixa para centro de custo?
+    - [x] 201
+    - [ ] 261
+    - [ ] 551
+
+    Por quê: 201 = consumo para centro de custo; 261 = ordem; 551 = sucata.
+
+2. A saída 201 debita qual conta?
+    - [x] Despesa de consumo (GBB) no centro de custo
+    - [ ] Estoque
+    - [ ] Fornecedor
+
+    Por quê: Crédito no estoque (BSX) e débito na despesa (GBB, modificação VBR).
+
+3. Onde se listam as reservas?
+    - [x] MB25
+    - [ ] MB52
+    - [ ] ME2N
+
+    Por quê: MB25 lista reservas; MB21 cria.
+
 ### Aula 16. Transferências e transferências de tipo de estoque
+
+**Chamado INC0050216 · Prioridade 3 · Logística:** "Mandei 100 UN do centro 1100 para o 1200 e o 1200 diz que não chegou nada. Onde está o material?"
 
 **Objetivo:** mover estoque entre depósitos, entre centros e entre tipos de estoque (livre, qualidade, bloqueado).
 
@@ -559,7 +1130,34 @@ Fontes: [Execução de transferências](https://learning.sap.com/courses/invento
 
 **Confira:** por que a transferência entre centros de empresas diferentes geralmente vira pedido UB com NF?
 
+**Resolução do chamado:** Na transferência em duas etapas, o 303 tira do centro de origem e deixa em trânsito; só o 305 no destino coloca em estoque. Veja o estoque em trânsito na MMBE do centro destino e faça o 305. O chamado fecha quando houver 303 e 305 seus.
+
+**Quiz:**
+
+1. Onde aparece o estoque em trânsito?
+    - [x] MMBE
+    - [ ] MB52
+    - [ ] ME23N
+
+    Por quê: A MMBE mostra trânsito; a MB52 não.
+
+2. 311 é:
+    - [x] Transferência entre depósitos do mesmo centro
+    - [ ] Entre empresas
+    - [ ] Sucata
+
+    Por quê: 311 = depósito para depósito, uma etapa.
+
+3. Por que transferência entre empresas costuma virar pedido UB com NF?
+    - [x] Porque há venda entre pessoas jurídicas diferentes, com efeito fiscal
+    - [ ] Porque a MIGO não deixa
+    - [ ] Porque é mais rápido
+
+    Por quê: Empresas diferentes = operação fiscal, exige nota.
+
 ### Aula 17. Inventário físico
+
+**Chamado INC0050217 · Prioridade 3 · Contabilidade:** "A contagem do inventário do PAR-M8 deu 3 UN a menos e a diferença ainda não apareceu no estoque. Quando ela entra?"
 
 **Objetivo:** fazer o ciclo completo de inventário e entender o lançamento da diferença.
 
@@ -585,7 +1183,34 @@ Fonte: [Realização de inventário físico](https://learning.sap.com/courses/in
 
 **Confira:** por que o bloqueio de lançamento no `MI01` importa? Qual chave de OBYC recebe a diferença (INV)?
 
+**Resolução do chamado:** A diferença só vai para o estoque quando é lançada na MI07 (movimento 701/702), depois da contagem na MI04 e da conferência na MI20. A conta recebe pela chave INV. O chamado fecha quando você lançar a diferença.
+
+**Quiz:**
+
+1. Qual transação lança a diferença de inventário?
+    - [x] MI07
+    - [ ] MI04
+    - [ ] MI01
+
+    Por quê: MI01 cria o documento, MI04 registra a contagem, MI07 lança a diferença.
+
+2. A falta de material (contou menos) gera o movimento:
+    - [ ] 701
+    - [x] 702
+    - [ ] 122
+
+    Por quê: 702 = diferença negativa (perda). 701 = sobra.
+
+3. Para que serve o bloqueio de lançamento no MI01?
+    - [x] Impedir movimentos durante a contagem
+    - [ ] Bloquear o fornecedor
+    - [ ] Bloquear a MIRO
+
+    Por quê: Evita que entradas e saídas durante a contagem distorçam a diferença.
+
 ### Aula 18. Relatórios e fechamento de período
+
+**Chamado INC0050218 · Prioridade 3 · Auditoria:** "Preciso do estoque do PAR-M8 como estava em 30.11. A MB52 só mostra o de hoje."
 
 **Objetivo:** saber qual relatório responde cada pergunta e entender o período do MM.
 
@@ -618,9 +1243,36 @@ Fontes: [Listas de estoques e de documentos clássicas](https://learning.sap.com
 
 **Confira:** um ticket diz "não consigo lançar MIGO com data do mês passado". Que transação você olha primeiro?
 
+**Resolução do chamado:** A MB5B reconstrói o estoque numa data passada a partir dos movimentos. A MB52 é o saldo atual por depósito; a MB51 lista os movimentos. Para fechar o mês, os períodos do MM ficam na MMRV/MMPV. Responda com a MB5B e marque o chamado como resolvido.
+
+**Quiz:**
+
+1. Qual relatório mostra estoque em data passada?
+    - [x] MB5B
+    - [ ] MB52
+    - [ ] MMBE
+
+    Por quê: MB5B calcula o saldo na data com base nos movimentos.
+
+2. "Não consigo lançar MIGO com data do mês passado." Primeiro você olha:
+    - [x] MMRV (períodos abertos)
+    - [ ] SU53
+    - [ ] ME23N
+
+    Por quê: O MM só aceita o período atual e o anterior (se permitido).
+
+3. Qual relatório lista todos os movimentos de um material?
+    - [x] MB51
+    - [ ] MB52
+    - [ ] ME2M
+
+    Por quê: MB51 = lista de documentos de material.
+
 ## Módulo 6. Faturas e contabilidade
 
 ### Aula 19. MIRO, desvios e bloqueios
+
+**Chamado INC0050219 · Prioridade 2 · Contas a pagar:** "A fatura do pedido 4500000456 está bloqueada para pagamento com "R". O fornecedor está cobrando."
 
 **Objetivo:** lançar e pré-editar faturas, entender o three-way match, os motivos de bloqueio e como liberar.
 
@@ -645,7 +1297,34 @@ Fontes: lições [Introdução à revisão de faturas](https://learning.sap.com/
 
 **Confira:** quais tolerâncias (PP, BD, DQ) existem e onde se configuram? Por que uma fatura sem entrada fica bloqueada por quantidade?
 
+**Resolução do chamado:** R é bloqueio da revisão de faturas: preço ou quantidade fora da tolerância. Confirme a diferença com o comprador. Se ela estiver correta, libere na MRBR; se não, estorne (MR8M) e lance de novo. O chamado fecha quando você liberar uma fatura na MRBR.
+
+**Quiz:**
+
+1. O que significa bloqueio R numa fatura?
+    - [x] Bloqueio da revisão de faturas por diferença fora de tolerância
+    - [ ] Fatura estornada
+    - [ ] Fornecedor bloqueado
+
+    Por quê: R = bloqueio automático por tolerância (PP, DQ, etc.).
+
+2. Qual transação libera faturas bloqueadas?
+    - [x] MRBR
+    - [ ] MR8M
+    - [ ] MIR4
+
+    Por quê: MRBR libera; MR8M estorna; MIR4 exibe.
+
+3. Onde se configuram as tolerâncias da MIRO?
+    - [x] No customizing da revisão de faturas (OMR6)
+    - [ ] No pedido
+    - [ ] No fornecedor
+
+    Por quê: Chaves como PP (preço) e DQ (quantidade) por empresa.
+
 ### Aula 20. Débitos posteriores, frete, crédito e ERS
+
+**Chamado INC0050220 · Prioridade 3 · Fornecedor 200160:** "Temos ERS ativo com vocês e não recebemos o pagamento das entregas de dezembro. Não precisamos mandar nota, certo?"
 
 **Objetivo:** lançar débito/crédito posterior, custos de frete não planejados, notas de crédito e a autofaturação (ERS).
 
@@ -671,7 +1350,34 @@ Fontes: [Débitos/créditos posteriores](https://learning.sap.com/courses/invoic
 
 **Confira:** um débito posterior mexe no estoque? Depende de quê?
 
+**Resolução do chamado:** Com ERS (autofaturação) a empresa gera a fatura a partir das entradas, via MRRL, normalmente num job. Se o job não rodou ou falhou, as entradas ficam sem fatura. Rode a MRRL para o 200160 no simulador e confira a fatura criada.
+
+**Quiz:**
+
+1. ERS gera a fatura a partir de:
+    - [x] Entradas de mercadoria e condições do pedido
+    - [ ] Nota enviada pelo fornecedor
+    - [ ] Requisições
+
+    Por quê: Sem nota do fornecedor: entrada x preço do pedido.
+
+2. Qual transação executa o ERS?
+    - [x] MRRL
+    - [ ] MRKO
+    - [ ] MIRO
+
+    Por quê: MRRL = Evaluated Receipt Settlement.
+
+3. Um débito posterior mexe no estoque?
+    - [x] Depende de ainda haver estoque do material (e do controle de preço)
+    - [ ] Nunca
+    - [ ] Sempre
+
+    Por quê: Com preço V e estoque suficiente vai para o estoque; senão para diferença de preço.
+
 ### Aula 21. Avaliação de material e determinação de contas
+
+**Chamado INC0050221 · Prioridade 3 · Controladoria:** "O preço padrão do PAR-M8 foi alterado e apareceu um lançamento numa conta de reavaliação. Que conta é essa e de onde ela vem?"
 
 **Objetivo:** seguir o valor de um movimento até a conta contábil: tipo de movimento > chave de operação > classe de avaliação > conta.
 
@@ -694,9 +1400,36 @@ Fontes: [Analyzing Material Valuation](https://learning.sap.com/courses/describi
 
 **Confira:** num erro "Conta não definida para chave de operação BSX", que cinco informações você precisa para achar a linha que falta?
 
+**Resolução do chamado:** A MR21 muda o preço e reavalia o estoque existente; a diferença vai para a conta de reavaliação, determinada pela OBYC (chave UMB). O ledger de materiais (CKM3) mostra o histórico. O chamado fecha quando você tiver feito uma MR21 e aberto a CKM3.
+
+**Quiz:**
+
+1. A cadeia para achar uma conta é:
+    - [x] Tipo de movimento > chave de operação > classe de avaliação > conta
+    - [ ] Fornecedor > pedido > conta
+    - [ ] Centro > depósito > conta
+
+    Por quê: Mais empresa (plano de contas) e área de avaliação (agrupamento).
+
+2. A chave BSX representa:
+    - [x] Conta de estoque
+    - [ ] GR/IR
+    - [ ] Diferença de preço
+
+    Por quê: BSX = estoque; WRX = GR/IR; PRD = diferença de preço.
+
+3. Qual transação mostra a determinação de contas do MM?
+    - [x] OBYC
+    - [ ] FB03
+    - [ ] ME23N
+
+    Por quê: OBYC (tabela T030).
+
 ## Módulo 7. Brasil
 
 ### Aula 22. Impostos e nota fiscal no MM
+
+**Chamado INC0050222 · Prioridade 2 · Fiscal:** "A NF de entrada saiu com ICMS calculado errado. O comprador diz que é problema do SAP."
 
 **Objetivo:** entender como o código de imposto do pedido gera ICMS, IPI, PIS e COFINS, e onde a NF de entrada nasce.
 
@@ -714,7 +1447,34 @@ Fontes: [Analyzing Material Valuation](https://learning.sap.com/courses/describi
 
 **Confira:** de onde vem o CFOP na NF de entrada? Por que um código de imposto errado vira ticket de fiscal e não de MM?
 
+**Resolução do chamado:** O cálculo vem do código de imposto do item do pedido (que normalmente veio do info record) e das regras da localização (J1BTAX). Confira o código no pedido (ME23N), o cálculo na MIRO e na NF (J1B3N) e a configuração na J1BTAX. Código errado no pedido é correção de dado mestre/pedido, com o fiscal definindo o código certo.
+
+**Quiz:**
+
+1. De onde o item do pedido tira o código de imposto?
+    - [x] Normalmente do info record ou do contrato
+    - [ ] Do fornecedor
+    - [ ] Do centro
+
+    Por quê: Sem info record, vale o padrão ou o informado manualmente.
+
+2. Onde se vê a NF criada pela entrada/fatura?
+    - [x] J1B3N
+    - [ ] FB03
+    - [ ] ME23N
+
+    Por quê: J1B3N exibe a nota fiscal (J_1BNFDOC).
+
+3. Um código de imposto já usado pode ter a alíquota alterada?
+    - [ ] Sim, na FTXP
+    - [x] Não; cria-se um novo código
+    - [ ] Só com nota SAP
+
+    Por quê: Mudar um código usado distorceria documentos antigos.
+
 ### Aula 23. IBS e CBS no MM
+
+**Chamado INC0050223 · Prioridade 3 · Fornecedor 200150:** "Na fatura de dezembro apareceu CBS de 0,9% e IBS de 0,1%, mas o total a pagar não mudou. Vocês calcularam errado?"
 
 **Objetivo:** saber o que a reforma muda no ciclo de compras e onde isso aparece nas telas que você já domina.
 
@@ -736,11 +1496,98 @@ As notas técnicas da NF-e (NT 2025.001 e 2025.002) são públicas no Portal Nac
 
 **Confira:** que dado do cadastro de material ou de fornecedor um erro de classificação tributária costuma apontar?
 
+**Resolução do chamado:** Não está errado. 2026 é o ano-teste da reforma: CBS 0,9% e IBS 0,1% são destacados nos documentos fiscais, mas quem cumpre as obrigações acessórias fica dispensado do recolhimento. Por isso são informativos e não mudam o total. Mostre os campos de CBS e IBS na NF (J1B3N).
+
+**Quiz:**
+
+1. Em 2026, a CBS destacada na nota:
+    - [x] É informativa: não muda o total a pagar para quem cumpre as obrigações
+    - [ ] Substitui o PIS
+    - [ ] É cobrada em dobro
+
+    Por quê: Ano-teste: destaque obrigatório, sem recolhimento efetivo.
+
+2. Quais tributos a CBS substitui?
+    - [x] PIS e COFINS
+    - [ ] ICMS e ISS
+    - [ ] IPI
+
+    Por quê: CBS (União) substitui PIS e COFINS; IBS substitui ICMS e ISS.
+
+3. Qual campo da NF-e diz a classificação tributária de IBS/CBS do item?
+    - [x] cClassTrib
+    - [ ] CFOP
+    - [ ] NCM
+
+    Por quê: Junto com o CST do IBS/CBS, o cClassTrib define o tratamento.
+
+### Aula 23B. Reforma tributária no MM na prática: pedido, NF-e e contabilização
+
+**Chamado INC0050224 · Prioridade 2 · Fiscal:** "A NF-e 4520 do fornecedor 200160 foi escriturada com CBS e IBS zerados, mas o XML do fornecedor destaca os dois. Precisamos achar a causa antes da apuração."
+
+**Objetivo:** seguir a CBS e o IBS do pedido até a contabilização, saber o que muda entre 2026 e 2027 e diagnosticar os chamados mais comuns da virada.
+
+**Entenda (fontes oficiais):**
+
+- **O calendário que manda no sistema.** Em 2026 é o ano-teste: CBS de 0,9% e IBS de 0,1% (só a parcela estadual; a municipal é zero) são destacados nos documentos fiscais eletrônicos. Quem cumpre as obrigações acessórias está dispensado de recolher. Em 2027 a CBS entra de verdade, o PIS e a COFINS deixam de existir, o Imposto Seletivo começa e o IPI vai a zero (exceto Zona Franca de Manaus). Em 2027 e 2028 o IBS continua simbólico (0,05% estadual e 0,05% municipal). De 2029 a 2032 o ICMS e o ISS caem aos poucos enquanto o IBS sobe, e em 2033 o sistema novo está completo. Fontes: [LC 214/2025](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) e o [comunicado da Receita Federal e do Comitê Gestor do IBS sobre o ambiente beta de 2026](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/comunicado-sobre-o-ambiente-de-producao-beta-versao-1-dezembro25).
+- **No pedido (ME21N/ME23N).** Nada muda no jeito de comprar: o código de imposto do item continua decidindo o cálculo. O que muda é que ele também tem que levar a CBS e o IBS e a classificação tributária. Em 2026 os dois são calculados à parte e não mexem no valor líquido do pedido nem no custo do material. Pedido aberto em 2026 e faturado em 2027 com código de imposto antigo é um chamado previsível na virada.
+- **Na NF-e.** A NT 2025.002 (Portal Nacional da NF-e) criou, por item, o grupo `IBSCBS`: **CST** do IBS/CBS (3 dígitos), **cClassTrib** (classificação tributária, 6 dígitos), base de cálculo e os subgrupos `gIBSUF`, `gIBSMun` e `gCBS`, com alíquota e valor de cada um; os totais vão em `IBSCBSTot`. Desde janeiro de 2026 a apuração assistida da Receita processa documentos com CST 000 (tributação integral) e 200 (alíquota reduzida); os outros CST entram ao longo do ano. No SAP, esses dados aparecem nos impostos da NF (`J1B3N`, tabela `J_1BNFSTX`) e no XML (monitor `J1BNFE`).
+- **Na contabilização (MIRO).** A SAP trata os novos impostos como **estatísticos em 2026**: saem na nota, mas não precisam de chave contábil, e o conteúdo contábil está previsto para 2027 (KBA pública [3679926](https://userapps.support.sap.com/sap/support/knowledge/en/3679926)). A partir de 2027 a CBS paga na compra vira **crédito** (conta de imposto a recuperar, como o PIS/COFINS de hoje), num modelo de não cumulatividade ampla. Por isso a determinação de contas e o código de imposto vão mudar no customizing, e é aí que nascem chamados de "conta não definida" ou "imposto indo para custo".
+- **Onde o suporte entra.** A KBA [3642384](https://userapps.support.sap.com/sap/support/knowledge/en/3642384) é o guia de troubleshooting da SAP para a reforma (só a prévia é aberta). Cliente da Rimini usa a solução da Rimini para a reforma (Apostila, cap. 7.5): confirme com o time L4 os nomes de objetos, condições e códigos que ela usa.
+
+**Os quatro chamados mais comuns da reforma no MM:**
+
+| Sintoma | Onde olhar | Causa típica |
+| --- | --- | --- |
+| NF-e rejeitada ou com aviso por classificação tributária | `J1BNFE`, `SLG1` | CST ou cClassTrib faltando no cadastro (material/NCM) ou no código de imposto |
+| CBS/IBS zerados numa nota que o fornecedor destacou | `J1B3N`, `SLG1`, `ST22`, `J1BTAX` | Falta de registro de imposto para o grupo na tabela fiscal |
+| Pedido antigo faturado com código de imposto velho | `ME23N` (aba Fatura), `MIRO` (aba Imposto) | Código de imposto sem CBS/IBS no item do pedido |
+| "Conta não definida" na MIRO (a partir de 2027) | `OBYC`, `FTXP` | Chave contábil do imposto novo sem conta |
+
+**Leia:** Apostila, cap. 7.3 a 7.5. Para o detalhe dos campos, a NT 2025.002 no Portal Nacional da NF-e.
+
+**Pratique:**
+
+1. `ME23N` do pedido 4500000456: na aba Condições do item, ache CBS e IBS e confirme que o valor líquido não muda.
+2. `MIRO` do mesmo pedido: na aba Imposto, veja CBS 0,9% e IBS 0,1% informativos e o total da fatura.
+3. `J1B3N`: abra a NF e encontre CST, cClassTrib, base e valores de CBS e IBS.
+4. Chamado da NF 4520: `J1B3N` (impostos zerados) > `SLG1` (log) > `ST22` (dump do dia) > `J1BTAX` (registro que falta).
+5. `SE16N` da tabela `J_1BNFSTX`: veja as linhas de imposto da NF direto na tabela.
+
+**Confira:** em 2027, para onde vai a CBS paga numa compra para estoque: custo do material ou imposto a recuperar? Que chamado você espera se o código de imposto do pedido não foi atualizado?
+
+**Resolução do chamado:** Siga a trilha: J1B3N mostra a nota com CBS/IBS zerados; a SLG1 tem o log da NF e a ST22 o dump do dia; a causa é a falta de registro de IBS/CBS para o grupo de imposto na J1BTAX. A correção é de customizing fiscal (com aprovação do fiscal e transporte), não do MM. O chamado fecha quando você tiver visto a J1BTAX e a SLG1.
+
+**Quiz:**
+
+1. Em 2026, a SAP trata IBS e CBS como:
+    - [x] Impostos estatísticos: aparecem na nota, sem chave contábil
+    - [ ] Impostos com conta a recuperar
+    - [ ] Custo do material
+
+    Por quê: KBA 3679926: estatísticos em 2026; conteúdo contábil previsto para 2027.
+
+2. A partir de 2027, a CBS na compra para revenda ou industrialização vira:
+    - [x] Crédito a recuperar, como o PIS/COFINS de hoje
+    - [ ] Custo do estoque
+    - [ ] Despesa
+
+    Por quê: A reforma é não cumulativa: imposto pago na compra gera crédito.
+
+3. CBS zerada numa NF com destaque do fornecedor costuma apontar:
+    - [x] Falta de configuração/registro de imposto ou classificação tributária
+    - [ ] Erro na MIGO
+    - [ ] Fornecedor bloqueado
+
+    Por quê: É dado fiscal (J1BTAX, cClassTrib, CST), não de MM.
+
 ## Módulo 8. Engenheiro de suporte SAP
 
 Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia da Rimini Street: transformar um ticket em diagnóstico. Os clientes da Rimini em geral não têm mais contrato de suporte com a SAP, então a solução costuma sair da análise do próprio sistema e de correções da Rimini, e não de uma nota nova da SAP. \[Suposição: confirme com o time L4 como as correções são entregues.\]
 
 ### Aula 24. Anatomia de um ticket
+
+**Chamado INC0050225 · Prioridade 3 · Usuário (Almoxarifado):** "A MIGO deu erro."
 
 **Objetivo:** ler um ticket e montar as perguntas certas antes de abrir o SAP: o quê, onde (mandante, empresa, centro), quando começou, mensagem exata, documento de exemplo e o que mudou.
 
@@ -753,7 +1600,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** por que "MIGO deu erro" não é um ticket analisável? O que você pediria ao usuário?
 
+**Resolução do chamado:** Esse ticket não é analisável. Peça antes de abrir o SAP: transação, mensagem exata com classe e número (duplo clique na mensagem), documento de exemplo (pedido ou material), centro e depósito, desde quando acontece e o que mudou. Reescreva o ticket no formato sintoma / transação / mensagem / documento / hipótese e marque como resolvido.
+
+**Quiz:**
+
+1. Qual é a primeira coisa que você pede num ticket "a MIGO deu erro"?
+    - [x] Mensagem exata com classe e número e um documento de exemplo
+    - [ ] Acesso a produção
+    - [ ] Reiniciar o servidor
+
+    Por quê: Sem mensagem e exemplo não há como reproduzir.
+
+2. "O que mudou?" serve para:
+    - [x] Achar a causa em transportes, cadastros ou volume novos
+    - [ ] Culpar o usuário
+    - [ ] Fechar o ticket
+
+    Por quê: Algo que funcionava e parou quase sempre tem uma mudança por trás.
+
+3. Onde se vê classe e número de uma mensagem no SAP GUI?
+    - [x] Duplo clique na mensagem (ajuda de desempenho)
+    - [ ] F4
+    - [ ] Ctrl+P
+
+    Por quê: O texto longo mostra a classe (ex.: M7) e o número (ex.: 021).
+
 ### Aula 25. Tabelas: SE16N, SE11 e o mapa do MM
+
+**Chamado INC0050226 · Prioridade 3 · Contabilidade:** "Preciso saber o documento contábil da fatura do pedido 4500000453, mas não tenho acesso à MIRO."
 
 **Objetivo:** achar qualquer documento de MM direto nas tabelas e saber como elas se ligam.
 
@@ -770,7 +1644,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** a partir do número do pedido, como você chega no documento contábil da fatura só por tabelas?
 
+**Resolução do chamado:** Só por tabelas: EKBE (histórico do pedido) dá o documento de fatura; RBKP/RSEG mostram a fatura; o documento contábil fica em BKPF/ACDOCA com a chave de referência (AWKEY = nº fatura + ano). Use SE16N e SE11. O chamado fecha quando você tiver usado as duas.
+
+**Quiz:**
+
+1. Onde fica o histórico de entradas e faturas do pedido?
+    - [x] EKBE
+    - [ ] EKET
+    - [ ] EBAN
+
+    Por quê: EKBE = histórico do documento de compras.
+
+2. No S/4HANA, os documentos de material ficam em:
+    - [x] MATDOC
+    - [ ] MSEG apenas
+    - [ ] MARD
+
+    Por quê: MATDOC substitui MKPF/MSEG (que viram visões de compatibilidade).
+
+3. Para ver campos, chaves e tabela de verificação de uma tabela, use:
+    - [x] SE11
+    - [ ] SE16N
+    - [ ] SM37
+
+    Por quê: SE11 = dicionário de dados; SE16N = conteúdo.
+
 ### Aula 26. Logs, erros e autorizações
+
+**Chamado INC0050227 · Prioridade 2 · Comprador:** "Gravei o pedido, apareceu o número, mas quando vou exibir dá que o pedido não existe."
 
 **Objetivo:** saber onde olhar para cada tipo de falha.
 
@@ -788,7 +1689,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** usuário diz "gravei o pedido mas ele não existe". Qual transação primeiro?
 
+**Resolução do chamado:** Sintoma clássico de atualização que falhou depois da gravação: o número foi dado, mas a gravação no banco (update task) abortou. Olhe a SM13 (atualizações com erro), e o dump na ST22 se houver. O chamado fecha quando você tiver aberto a SM13.
+
+**Quiz:**
+
+1. "Gravei e sumiu": qual transação primeiro?
+    - [x] SM13
+    - [ ] SU53
+    - [ ] SE91
+
+    Por quê: SM13 mostra atualizações que falharam.
+
+2. Depois de "Sem autorização", você roda:
+    - [x] SU53
+    - [ ] ST22
+    - [ ] SM21
+
+    Por quê: SU53 mostra o objeto e os campos que faltaram.
+
+3. Log de aplicação, muito usado por NF-e e interfaces:
+    - [x] SLG1
+    - [ ] SM37
+    - [ ] SE09
+
+    Por quê: SLG1 = Application Log.
+
 ### Aula 27. Debug básico
+
+**Chamado INC0050228 · Prioridade 3 · L4 (time de suporte):** "A mensagem ME 083 aparece ao gravar o pedido no cliente. Precisamos saber se é padrão ou de um programa Z."
 
 **Objetivo:** seguir um erro até o ponto do código que o dispara, sem ser programador ABAP.
 
@@ -803,7 +1731,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** como saber se um erro vem do padrão SAP ou de uma customização do cliente (programa começando com Z ou Y)?
 
+**Resolução do chamado:** Na SE91, procure a mensagem (classe e número) e use "onde utilizado" para ver os programas que a emitem. Se for um programa Z ou Y, é customização do cliente. No debug (/h), coloque ponto de parada na instrução MESSAGE para parar onde ela é disparada. O chamado fecha quando você tiver usado a SE91.
+
+**Quiz:**
+
+1. Programas do cliente geralmente começam com:
+    - [x] Z ou Y
+    - [ ] S
+    - [ ] SAP
+
+    Por quê: Namespace do cliente: Z* e Y*.
+
+2. O que /h faz?
+    - [x] Liga o debug na próxima ação
+    - [ ] Abre ajuda
+    - [ ] Fecha a sessão
+
+    Por quê: /h ativa o modo de depuração.
+
+3. BAdI do pedido de compra mais comum:
+    - [x] ME_PROCESS_PO_CUST
+    - [ ] MB_MIGO_BADI
+    - [ ] MRM_HEADER_CHECK
+
+    Por quê: ME_PROCESS_PO_CUST é o BAdI do ME21N/ME22N.
+
 ### Aula 28. Customizing, transportes e notas
+
+**Chamado INC0050229 · Prioridade 2 · Almoxarifado:** "O erro de conta da tinta TIN-AZ foi corrigido em QAS, mas em produção continua."
 
 **Objetivo:** saber onde mora a configuração, como ela anda entre ambientes e o que é uma nota SAP.
 
@@ -816,7 +1771,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** uma mudança funcionou em QAS e não em PRD. O que você compara?
 
+**Resolução do chamado:** Customizing feito em DEV/QAS só chega em produção por transporte. Ache a request na SE09 (liberada?) e veja na STMS se foi importada em PRD. O chamado fecha quando você importar a request no simulador.
+
+**Quiz:**
+
+1. Por que o mandante de produção não aceita customizing direto?
+    - [x] Configuração do mandante (SCC4) bloqueia alterações
+    - [ ] Falta autorização da SU53
+    - [ ] Porque é noite
+
+    Por quê: SCC4 define se o mandante aceita mudanças.
+
+2. A ordem certa é:
+    - [x] Criar na DEV > liberar na SE09 > importar na STMS
+    - [ ] Mudar em PRD e copiar
+    - [ ] Só SNOTE
+
+    Por quê: DEV > QAS > PRD por transporte.
+
+3. Funcionou em QAS e não em PRD. Você compara primeiro:
+    - [x] Se a request foi importada em PRD e na mesma ordem
+    - [ ] O usuário
+    - [ ] O fornecedor
+
+    Por quê: Transporte faltando ou fora de ordem é a causa mais comum.
+
 ### Aula 29. Integração MM-FI na prática
+
+**Chamado INC0050230 · Prioridade 3 · Contabilidade:** "A conta GR/IR tem saldo antigo de pedidos que o fornecedor não vai mais faturar. Como limpamos?"
 
 **Objetivo:** fechar a ponte entre o documento de MM e o contábil, que é onde muitos tickets terminam.
 
@@ -831,7 +1813,34 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Confira:** por que a conta GR/IR com saldo antigo é sintoma, e não causa?
 
+**Resolução do chamado:** Confira no histórico do pedido (ME23N) e no FBL3N quais itens têm entrada sem fatura (ou o contrário). Confirmado com compras que não haverá fatura, compense na MR11. O chamado fecha quando você rodar a MR11.
+
+**Quiz:**
+
+1. Saldo antigo na GR/IR é:
+    - [x] Sintoma de entrada sem fatura ou fatura sem entrada
+    - [ ] Causa de erro na MIGO
+    - [ ] Normal para sempre
+
+    Por quê: A causa está no processo do pedido.
+
+2. Qual transação compensa saldos da GR/IR?
+    - [x] MR11
+    - [ ] F110
+    - [ ] MR8M
+
+    Por quê: MR11 = manutenção da conta GR/IR.
+
+3. Onde se vêem as partidas do fornecedor?
+    - [x] FBL1N
+    - [ ] FBL3N
+    - [ ] MB51
+
+    Por quê: FBL1N = fornecedor; FBL3N = conta do razão.
+
 ### Aula 30. Projeto final: cinco tickets simulados
+
+**Chamado INC0050231 · Prioridade 2 · Coordenação L4:** "Plantão de fim de semana: a fila de chamados do simulador tem casos abertos. Resolva pelo menos cinco e documente diagnóstico, evidência e solução de cada um."
 
 **Objetivo:** resolver do zero, no simulador, casos que aparecem no suporte de MM. Escreva para cada um: diagnóstico, evidência (transação, tabela, print) e solução.
 
@@ -840,6 +1849,31 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 3. "Não consigo lançar entrada com data de ontem, mês anterior." (MMPV/MMRV)
 4. "O estoque no MMBE não bate com o MB52." (pistas: estoque 103, trânsito 303/351 ou estoque especial)
 5. "A NF de entrada saiu com CBS zerada." (NF 4520; pistas no SLG1, no ST22 e no J1BTAX)
+
+**Resolução do chamado:** Abra a Fila de chamados no painel lateral do simulador e resolva cinco. Para cada um, escreva: sintoma, transação, mensagem (classe e número), documento, causa e solução. O chamado fecha quando cinco chamados da fila estiverem resolvidos.
+
+**Quiz:**
+
+1. Num ticket de autorização, o suporte MM:
+    - [x] Encaminha ao time de segurança com o print da SU53
+    - [ ] Dá SAP_ALL
+    - [ ] Fecha sem resposta
+
+    Por quê: Autorização é de segurança/GRC.
+
+2. Erro "BSX ... 3050 não é possível" pede:
+    - [x] Entrada na OBYC por transporte
+    - [ ] Mudar o pedido
+    - [ ] Nova MIRO
+
+    Por quê: Falta a conta para a classe de avaliação na determinação de contas.
+
+3. Fatura compensada não estorna na MR8M porque:
+    - [x] Precisa anular a compensação antes (FBRA)
+    - [ ] A MR8M está quebrada
+    - [ ] Precisa de nota SAP
+
+    Por quê: Primeiro desfaz o pagamento, depois estorna.
 
 ## Depois do curso: certificação
 
