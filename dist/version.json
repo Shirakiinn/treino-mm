@@ -1,6 +1,6 @@
 {
- "version": 9,
- "notes": "Simulador v12: tema Signature como padrão, Personalizar layout local e Opções do SAP GUI",
+ "version": 10,
+ "notes": "Simulador v13: customizing editável (SM30/SPRO), request, SCU3 e reset",
  "built": "2026-12-13",
  "zip": "bundle.zip",
  "minShell": 1,
