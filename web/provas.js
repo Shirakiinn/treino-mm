@@ -32,6 +32,7 @@ function home(){
  Q.temas.forEach(function(t){var p=pctT(s,t.id);
   h+='<a class="li" href="#/provas/tema/'+t.id+'"><span class="n">'+(p.n?Math.round(p.ok*100/p.tot):'·')+'</span><span class="t"><b>'+esc(t.nome)+'</b><small>Peso '+esc(t.peso)+' · '+p.ok+' de '+p.tot+' certas · '+esc(t.en)+'</small></span><span class="ch">›</span></a>'});
  h+='</div><h3 class="mod">Mais</h3><div class="list">'+
+  '<a class="li" href="#/pratica"><span class="n">⏱</span><span class="t"><b>Prova prática cronometrada</b><small>Tarefas sorteadas, tempo correndo, como a prova nova</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/provas/tarefas"><span class="n">✎</span><span class="t"><b>Tarefas práticas no simulador</b><small>'+Q.tarefas.length+' tarefas no estilo da prova nova</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/provas/erros"><span class="n">!</span><span class="t"><b>Revisar erros</b><small>'+(w.length?w.length+' questões que você errou da última vez':'Nenhum erro pendente')+'</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/erros/simulados"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>Simulados, quizzes das aulas e cartões</small></span><span class="ch">›</span></a>'+

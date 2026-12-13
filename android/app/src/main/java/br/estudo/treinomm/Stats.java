@@ -14,6 +14,12 @@ import java.util.Locale;
 class Stats {
     int today, goal = 50, streak, freezes, total, level, due;
     String lastDay = "", day = "", next = "", nextN = "";
+    int best;
+    int[] week = new int[0];          // XP dos últimos 7 dias (-1 = protegido)
+    String[] misT = new String[0];    // missões do dia
+    int[] misC = new int[0], misN = new int[0];
+    boolean[] misOk = new boolean[0];
+    String cardId = "", cardF = "", cardB = "";
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -42,9 +48,30 @@ class Stats {
             s.due = o.optInt("due", 0);
             s.next = o.optString("next", "");
             s.nextN = o.optString("nextN", "");
+            s.best = o.optInt("best", 0);
+            org.json.JSONArray w = o.optJSONArray("wk");
+            if (w != null) { s.week = new int[w.length()]; for (int i = 0; i < w.length(); i++) s.week[i] = w.optInt(i, 0); }
+            JSONObject p = o.optJSONObject("plus");
+            if (p != null) {
+                org.json.JSONArray m = p.optJSONArray("mis");
+                if (m != null) {
+                    int n = m.length(); s.misT = new String[n]; s.misC = new int[n]; s.misN = new int[n]; s.misOk = new boolean[n];
+                    for (int i = 0; i < n; i++) { JSONObject x = m.optJSONObject(i); if (x == null) x = new JSONObject();
+                        s.misT[i] = x.optString("t", ""); s.misC[i] = x.optInt("c", 0); s.misN[i] = Math.max(1, x.optInt("n", 1)); s.misOk[i] = x.optBoolean("ok", false); }
+                }
+                JSONObject cd = p.optJSONObject("card");
+                if (cd != null) { s.cardId = cd.optString("id", ""); s.cardF = cd.optString("f", ""); s.cardB = cd.optString("b", ""); }
+            }
         } catch (Exception ignored) { }
         // XP de hoje só vale se os números são de hoje
-        if (!today().equals(s.day)) s.today = 0;
+        if (!today().equals(s.day)) {
+            s.today = 0;
+            // missões são do dia em que os números foram gerados
+            for (int i = 0; i < s.misC.length; i++) { s.misC[i] = 0; s.misOk[i] = false; }
+            // a semana anda: desloca os dias que passaram
+            int sh = Math.min(7, Math.max(0, daysSince(s.day)));
+            if (sh > 0 && s.week.length == 7) { int[] w2 = new int[7]; for (int i = 0; i < 7; i++) w2[i] = i + sh < 7 ? s.week[i + sh] : 0; s.week = w2; }
+        }
         // ofensiva continua se estudou hoje ou ontem (ou se as proteções cobrem os dias perdidos)
         int missed = daysSince(s.lastDay) - 1; // dias sem estudo entre o último dia ativo e hoje
         if (s.lastDay.isEmpty() || missed > s.freezes) s.streak = 0;

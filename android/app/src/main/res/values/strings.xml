@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_desc">Ofensiva, meta de hoje e cartões para revisar</string>
+    <string name="widget_desc">Ofensiva, meta de hoje, semana e missões do dia</string>
+    <string name="card_desc">Um cartão de SAP MM por dia: toque para ver a resposta</string>
 </resources>
