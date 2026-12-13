@@ -5,7 +5,7 @@
 'use strict';
 var API='https://api.github.com', FILE='treino-mm-sync.json', DESC='Treino MM: sincronização (não apagar)';
 var K={tok:'tmm-sync-token',gist:'tmm-sync-gist',base:'tmm-sync-base',dirty:'tmm-sync-dirty',last:'tmm-sync-last'};
-function synced(k){return k==='tmm-done'||k==='tmm-last'||k==='tmm-quiz'||k==='tmm-gami'||k==='tmm-srs'||k==='tmm-aquiz'||k==='tmm-atk'||k==='tmm-lido'||/^simgui-/.test(k)}
+function synced(k){return k==='tmm-done'||k==='tmm-last'||k==='tmm-quiz'||k==='tmm-gami'||k==='tmm-srs'||k==='tmm-aquiz'||k==='tmm-atk'||k==='tmm-lido'||k==='tmm-mis'||k==='tmm-pp'||/^simgui-/.test(k)}
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function keys(){var o=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(synced(k))o.push(k)}return o}
