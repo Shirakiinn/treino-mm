@@ -24,7 +24,7 @@ function applyFreezes(){
 }
 function streak(){
  var k=day(),n=0;if(!active(k))k=addDays(k,-1);
- while(active(k)){n++;k=addDays(k,-1)}return n;
+ while(active(k)){if((S.xp[k]||0)>0)n++;k=addDays(k,-1)}return n; /* dia protegido mantém a ofensiva, mas não soma */
 }
 var LV=[0,100,250,500,900,1400,2000,2800,3800,5000,6500,8500,11000,14000,18000];
 function level(t){var i=0;while(i<LV.length-1&&t>=LV[i+1])i++;var nx=LV[i+1]||LV[i]+5000;return {n:i+1,from:LV[i],to:nx,pct:Math.round((t-LV[i])*100/(nx-LV[i]))}}
