@@ -1,6 +1,6 @@
 {
- "version": 7,
- "notes": "Simulador: modo celular (campos empilhados, tabelas em cartões, F4 em folha de baixo) com botão para o SAP clássico",
+ "version": 8,
+ "notes": "Simulador v11: números de série (IQ03/IQ09), FB08 e mais chamados",
  "built": "2026-12-13",
  "zip": "bundle.zip",
  "minShell": 1,
