@@ -151,6 +151,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (web != null) { web.onResume(); web.resumeTimers(); }
         if (web != null) web.evaluateJavascript("window.__onResume&&window.__onResume()", null);
     }
 
@@ -183,6 +184,8 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         if (tts != null) tts.stop();
+        // app em segundo plano: para animações e timers do WebView (bateria)
+        if (web != null) { web.onPause(); web.pauseTimers(); }
     }
 
     @Override

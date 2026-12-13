@@ -54,14 +54,14 @@ function drawTicket(l,box){
 }
 function shuffle(n,len,salt){var a=[];for(var i=0;i<len;i++)a.push(i);var s=0,k=String(n)+salt;for(var j=0;j<k.length;j++)s=(s*31+k.charCodeAt(j))>>>0;for(var i2=len-1;i2>0;i2--){s=(s*1103515245+12345)>>>0;var r=s%(i2+1),x=a[i2];a[i2]=a[r];a[r]=x}return a}
 function drawQuiz(l,box){
- var Q=l.quiz,st={i:0,ok:0,ans:null,round:(load(LK.qz,{})[l.n]||{}).tries||0};
+ var Q=l.quiz,st={i:0,ok:0,ans:null,wrong:[],round:(load(LK.qz,{})[l.n]||{}).tries||0};
  function q(){
   if(st.i>=Q.length)return end();
   var x=Q[st.i],ord=shuffle(l.n,x.opts.length,st.i+'.'+st.round);
   box.innerHTML='<div class="aex-qh"><b>Quiz da aula</b><span>Pergunta '+(st.i+1)+' de '+Q.length+'</span></div><div class="aex-bar"><i style="width:'+(st.i*100/Q.length)+'%"></i></div>'+
    '<p class="aex-q">'+x.q+'</p><div class="aex-opts">'+ord.map(function(k){return '<button data-k="'+k+'">'+x.opts[k]+'</button>'}).join('')+'</div><div class="aex-fb" hidden></div>';
   box.querySelector('.aex-opts').onclick=function(e){
-   var b=e.target.closest('button');if(!b||st.ans!=null)return;st.ans=+b.dataset.k;var right=st.ans===x.a;if(right)st.ok++;
+   var b=e.target.closest('button');if(!b||st.ans!=null)return;st.ans=+b.dataset.k;var right=st.ans===x.a;if(right)st.ok++;else st.wrong.push(st.i);
    [].forEach.call(box.querySelectorAll('.aex-opts button'),function(o){var k=+o.dataset.k;o.disabled=true;if(k===x.a)o.className='r';else if(k===st.ans)o.className='w'});
    var fb=$('.aex-fb',box);fb.hidden=false;fb.className='aex-fb '+(right?'r':'w');
    fb.innerHTML='<b>'+(right?'Isso aí!':'Não foi dessa vez.')+'</b> '+x.exp+'<button class="btn w" id="aex-nx">'+(st.i+1<Q.length?'Próxima':'Ver resultado')+'</button>';
@@ -70,12 +70,12 @@ function drawQuiz(l,box){
  }
  function end(){
   var all=load(LK.qz,{}),prev=all[l.n]||{},best=Math.max(prev.best||0,st.ok);
-  all[l.n]={acertos:st.ok,total:Q.length,best:best,tries:(prev.tries||0)+1,at:Date.now()};save(LK.qz,all);
+  all[l.n]={acertos:st.ok,total:Q.length,best:best,tries:(prev.tries||0)+1,at:Date.now(),wrong:st.wrong};save(LK.qz,all);
   xp(10*st.ok,'quiz');
   try{window.dispatchEvent(new CustomEvent('tmm-quiz',{detail:{aula:l.n,acertos:st.ok,total:Q.length}}))}catch(e){}
   var msg=st.ok===Q.length?'Gabaritou! 🎉':st.ok>=2?'Mandou bem.':'Vale revisar a aula e tentar de novo.';
   box.innerHTML='<div class="aex-qh"><b>Quiz da aula</b><span>Concluído</span></div><div class="aex-res"><div class="aex-big">'+st.ok+'/'+Q.length+'</div><p>'+msg+'</p><p class="aex-muted">Melhor resultado: '+best+'/'+Q.length+'</p></div><button class="btn sec w" id="aex-re">Refazer o quiz</button>';
-  $('#aex-re',box).onclick=function(){st={i:0,ok:0,ans:null,round:(all[l.n]||{}).tries||0};q()};
+  $('#aex-re',box).onclick=function(){st={i:0,ok:0,ans:null,wrong:[],round:(all[l.n]||{}).tries||0};q()};
  }
  var prev=load(LK.qz,{})[l.n];
  if(prev){box.innerHTML='<div class="aex-qh"><b>Quiz da aula</b><span>Feito</span></div><p>Último resultado: <b>'+prev.acertos+'/'+prev.total+'</b> (melhor '+(prev.best||prev.acertos)+'/'+prev.total+').</p><button class="btn sec w" id="aex-st">Refazer o quiz</button>';$('#aex-st',box).onclick=q}
