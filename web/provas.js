@@ -27,12 +27,14 @@ function home(){
  var h='<div class="card hero"><h2>Simulado da C_TS452</h2><p>'+P.questoes+' questões em '+P.minutos+' minutos, distribuídas pelos pesos oficiais. Nota de corte '+P.corte+'%.</p>'+
   (ex?'<a class="btn" href="#/provas/prova">Continuar o simulado ('+fmt(ex.start+ex.dur-Date.now())+' restantes)</a>':'<a class="btn" href="#/provas/nova">Começar simulado</a>')+'</div>'+
   '<div class="card"><b>Como a prova é hoje</b><p class="muted" style="margin:6px 0 0">A SAP está levando a C_TS452 para o formato prático: você recebe tarefas para fazer num sistema (3 horas, consulta permitida). As questões abaixo treinam os conceitos; as <a href="#/provas/tarefas">tarefas práticas</a> treinam o que a prova cobra no sistema. Faça as duas coisas.</p></div>';
+ h+='<div class="list menu"><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da prova</b><small>Seu preparo por área, com os pesos oficiais</small></span><span class="ch">›</span></a></div>';
  h+='<h3 class="mod">Treino por tema</h3><div class="list">';
  Q.temas.forEach(function(t){var p=pctT(s,t.id);
   h+='<a class="li" href="#/provas/tema/'+t.id+'"><span class="n">'+(p.n?Math.round(p.ok*100/p.tot):'·')+'</span><span class="t"><b>'+esc(t.nome)+'</b><small>Peso '+esc(t.peso)+' · '+p.ok+' de '+p.tot+' certas · '+esc(t.en)+'</small></span><span class="ch">›</span></a>'});
  h+='</div><h3 class="mod">Mais</h3><div class="list">'+
   '<a class="li" href="#/provas/tarefas"><span class="n">✎</span><span class="t"><b>Tarefas práticas no simulador</b><small>'+Q.tarefas.length+' tarefas no estilo da prova nova</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/provas/erros"><span class="n">!</span><span class="t"><b>Revisar erros</b><small>'+(w.length?w.length+' questões que você errou da última vez':'Nenhum erro pendente')+'</small></span><span class="ch">›</span></a>'+
+  '<a class="li" href="#/erros/simulados"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>Simulados, quizzes das aulas e cartões</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/provas/historico"><span class="n">⏱</span><span class="t"><b>Histórico de simulados</b><small>'+(s.hist.length?s.hist.length+' feitos · último '+s.hist[0].pct+'%':'Nenhum ainda')+'</small></span><span class="ch">›</span></a></div>'+
   '<p class="muted" style="margin:14px 4px">Questões originais, escritas a partir do conteúdo oficial do SAP Learning e do curso. Não são questões da prova real.</p>';
  ctx.view.innerHTML=h;

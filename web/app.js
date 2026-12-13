@@ -296,7 +296,8 @@ function bindPerfil(){
 function more(){
  header('Perfil','');nav('mais');
  $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
- view.innerHTML=perfil()+'<div class="list menu"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ var ec=window.Extras?Extras.errosCount():0;
+ view.innerHTML=perfil()+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
@@ -360,7 +361,7 @@ function config(sub){
 function applyTheme(){
  var t=localStorage.getItem('tmm-theme')||'auto',dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
  document.documentElement.classList.toggle('dark',dark);
- document.documentElement.classList.toggle('noanim',localStorage.getItem('tmm-anim')==='off');
+ var an=localStorage.getItem('tmm-anim');document.documentElement.classList.toggle('noanim',an==='off'||(!an&&matchMedia('(prefers-reduced-motion: reduce)').matches));
  var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#121a21':'#ffffff';
  if(A&&A.setBars)try{A.setBars(dark?'#121a21':'#ffffff',!dark)}catch(e){}
 }
@@ -420,12 +421,14 @@ function route(){
  if(h[0]!=='provas'&&window.Provas)Provas.stop();
  var o=document.querySelector('.ndp');if(o)o.remove();
  var rb=$('#rdbar');if(rb)rb.hidden=true;
+ var sr=$('#srch');if(sr)sr.hidden=h[0]==='consulta';
  if(h[0]==='aula')lesson(h[1]);
  else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
  else if(h[0]==='mais')more();
  else if(h[0]==='config')config(h[1]);
  else if(h[0]==='revisar'&&window.Flash&&Flash.route)Flash.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,celebrate:celebrate});
+ else if(/^(consulta|erros|raiox)$/.test(h[0])&&window.Extras)Extras.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
@@ -434,6 +437,8 @@ function route(){
  anim();
 }
 window.addEventListener('hashchange',function(){route();});
+/* deixa o simulador pronto em segundo plano, para abrir na hora */
+setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(function(){if(!frame)ensureSim()},{timeout:4000})},2500);
 window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
 route();
 

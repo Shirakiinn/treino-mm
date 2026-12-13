@@ -12,8 +12,15 @@ const notes = process.argv[3] || '';
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 
+/* JSON.parse de uma string é mais rápido de carregar que um objeto literal grande */
+const jsData = v => 'JSON.parse(' + JSON.stringify(JSON.stringify(v)) + ')';
 const sim = fs.readFileSync(path.join(ROOT, 'content/simulador.html'), 'utf8');
-const TX = [...new Set([...sim.matchAll(/TX\.([A-Z0-9_]+)\s*=/g)].map(m => m[1]))].sort();
+const TX = [...new Set([
+  ...[...sim.matchAll(/TX\.([A-Z0-9_]+)\s*=/g)].map(m => m[1]),
+  ...[...sim.matchAll(/TX\['([A-Z0-9\/-]+)'\]\s*=/g)].map(m => m[1]),
+  /* visões de customizing criadas em laço: ['OBYC:V_T030', ...].forEach(... TX[tc]=cvTx(v)) */
+  ...[...sim.matchAll(/\[((?:'[A-Z0-9\/]+:[A-Z0-9_]+',?)+)\]\.forEach\(x=>\{const\[tc,v\]=x\.split\(':'\);TX\[tc\]=cvTx/g)].flatMap(m => [...m[1].matchAll(/'([A-Z0-9\/]+):/g)].map(x => x[1])),
+])].sort();
 const SIMKEY = { apostila: '9kB3LdebMNsaSBtzW92Q2j', curso: 'U9jqmhgoLVvzAJ3VfL6vcM', sim: '6T8GsXdr2fogWyWGPcxqV9' };
 
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -126,7 +133,7 @@ const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/apostila.md'), '
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
 const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
 const data = { version, notes, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, videos };
-fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + JSON.stringify(data) + ';');
+fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + jsData(data) + ';');
 
 // ---------- simulador com camada do app ----------
 const injCss = fs.readFileSync(path.join(ROOT, 'web/sim-app.css'), 'utf8');
@@ -138,14 +145,29 @@ simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
 const qz = path.join(ROOT, 'content/questoes.json');
-if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + JSON.stringify(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
+if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + jsData(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
 const fc = path.join(ROOT, 'content/flashcards.json');
 if (fs.existsSync(fc)) {
   const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
-  fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + JSON.stringify(F) + ';');
+  fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + jsData(F) + ';');
 }
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css']) {
+/* consulta rápida: transações, tabelas e mensagens do simulador + notas de suporte (content/consulta.json) */
+{
+  const N = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/consulta.json'), 'utf8'));
+  const names = {};
+  for (const m of sim.matchAll(/\['([A-Z][A-Z0-9_]{1,9})','([^'\]]{3,60})'\]/g)) if (TX.includes(m[1]) && !names[m[1]]) names[m[1]] = m[2];
+  const aulas = {};
+  course.modules.forEach(m => m.lessons.forEach(l => (l.tx || []).forEach(t => { (aulas[t] = aulas[t] || []).includes(l.n) || aulas[t].push(l.n); })));
+  const tx = [...new Set([...TX, ...Object.keys(N.tx)])].filter(t => t !== 'SMEN' && t !== 'SM30V').map(t => ({ k: t, n: (N.tx[t] && N.tx[t].n) || names[t] || '', d: (N.tx[t] && N.tx[t].d) || '', a: (aulas[t] || []).slice(0, 4), sim: TX.includes(t) ? 1 : 0 }));
+  const tab = [...sim.matchAll(/tdef\('([A-Z0-9_]+)','([^']+)',fx\('([^']+)'\)/g)].map(m => ({ k: m[1], n: m[2], f: m[3].split(',').map(x => x.split(':')[0]).join(', '), d: N.tab[m[1]] || '' }));
+  Object.keys(N.tab).forEach(k => { if (!tab.find(t => t.k === k)) tab.push({ k, n: '', f: '', d: N.tab[k] }); });
+  const mi = sim.indexOf('const MSGS=');
+  const MS = mi >= 0 ? JSON.parse(sim.slice(mi + 11, sim.indexOf(';', sim.indexOf(']]', mi))).replace(/'/g, '"')) : [];
+  const msg = MS.map(m => { const id = m[1] === '*' ? m[0] + ' ' : m[0] + ' ' + m[1]; const x = N.msg[id] || {}; return { k: m[1] === '*' ? 'Classe ' + m[0] : m[0] + ' ' + m[1], n: m[2].replace(/&\d/g, '…'), tx: m[3], c: x.c || '', v: x.v || '' }; });
+  fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
+}
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));

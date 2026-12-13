@@ -1,0 +1,317 @@
+{
+ "tx": {
+  "ME51N": {
+   "n": "Criar requisição de compra",
+   "d": "Ticket de \"não acho minha requisição\" ou erro ao criar: confira tipo de documento, centro, grupo de compras e se precisa de liberação."
+  },
+  "ME53N": {
+   "n": "Exibir requisição",
+   "d": "Veja status, estratégia de liberação (aba Estratégia lib.) e se já virou pedido (histórico/estado)."
+  },
+  "ME54N": {
+   "n": "Liberar requisição",
+   "d": "Usuário diz que a requisição \"não sai\": veja se ele tem o código de liberação certo (SU53 se der falta de autorização)."
+  },
+  "ME21N": {
+   "n": "Criar pedido de compra",
+   "d": "Erros comuns: fornecedor bloqueado, material sem dados de compras, preço/condição ausente, categoria de item ou de classificação contábil errada."
+  },
+  "ME22N": {
+   "n": "Modificar pedido",
+   "d": "Mudança no pedido depois da entrada ou da fatura pode ser bloqueada; confira o histórico do pedido antes."
+  },
+  "ME23N": {
+   "n": "Exibir pedido",
+   "d": "Primeira parada em quase todo ticket de compras: aba Histórico do pedido (EKBE) mostra entradas e faturas."
+  },
+  "ME29N": {
+   "n": "Liberar pedido",
+   "d": "Pedido não pode receber entrada nem ser enviado enquanto não for liberado."
+  },
+  "ME2L": {
+   "n": "Pedidos por fornecedor",
+   "d": "Lista para achar pedidos em aberto de um fornecedor."
+  },
+  "ME2M": {
+   "n": "Pedidos por material",
+   "d": "Lista para achar pedidos em aberto de um material."
+  },
+  "ME2N": {
+   "n": "Pedidos por número",
+   "d": "Use os parâmetros WE101 (entrada pendente) e RE101 (fatura pendente)."
+  },
+  "ME57": {
+   "n": "Atribuir e processar requisições",
+   "d": "Converte requisições em pedidos em massa."
+  },
+  "ME59N": {
+   "n": "Criação automática de pedidos",
+   "d": "Exige fonte única (registro info/lista de fontes) e indicador de pedido automático."
+  },
+  "ME11": {
+   "n": "Criar registro info",
+   "d": "Preço e condições por fornecedor e material (EINA/EINE)."
+  },
+  "ME01": {
+   "n": "Lista de fontes",
+   "d": "Define fornecedores permitidos ou fixos por período (EORD)."
+  },
+  "ME31K": {
+   "n": "Criar contrato",
+   "d": "Contrato de quantidade ou de valor; pedidos podem referenciar."
+  },
+  "ME31L": {
+   "n": "Criar programa de remessas",
+   "d": "Acordo de longo prazo com divisões de remessa (ME38)."
+  },
+  "MIGO": {
+   "n": "Movimento de mercadorias",
+   "d": "Entrada (101), saída (201/261), transferência (311) e estornos. Erros típicos: M7 021 (falta de estoque), M7 053 (período), M8 147 (determinação de contas)."
+  },
+  "MB51": {
+   "n": "Lista de documentos de material",
+   "d": "Acha quem lançou o quê e quando. Ótimo para reconstruir a história de um ticket."
+  },
+  "MB52": {
+   "n": "Estoques em depósito",
+   "d": "Estoque por depósito (utilização livre, qualidade, bloqueado)."
+  },
+  "MMBE": {
+   "n": "Síntese de estoques",
+   "d": "Visão rápida de todos os tipos de estoque do material, inclusive em trânsito e especial."
+  },
+  "MB5B": {
+   "n": "Estoque numa data",
+   "d": "Reconstrói o estoque numa data passada. Útil para divergências de fechamento."
+  },
+  "MIRO": {
+   "n": "Registrar fatura",
+   "d": "Erros típicos: saldo não é zero, divergência de preço/quantidade (bloqueio R), imposto. Confira a entrada antes (ME23N)."
+  },
+  "MIR4": {
+   "n": "Exibir fatura",
+   "d": "Mostra a fatura e os documentos FI gerados."
+  },
+  "MR8M": {
+   "n": "Estornar fatura",
+   "d": "Não estorna fatura já compensada (paga): primeiro desfazer a compensação (FBRA)."
+  },
+  "MRBR": {
+   "n": "Liberar faturas bloqueadas",
+   "d": "Faturas com bloqueio de pagamento por tolerância."
+  },
+  "MMRV": {
+   "n": "Exibir períodos de MM",
+   "d": "Primeira coisa a ver no erro M7 053."
+  },
+  "MMPV": {
+   "n": "Fechar período de MM",
+   "d": "Avança o período (só com cuidado e autorização, em produção é tarefa do cliente)."
+  },
+  "MM01": {
+   "n": "Criar material",
+   "d": "Visões (compras, MRP, contabilidade); tipo de material define o que é possível."
+  },
+  "MM02": {
+   "n": "Modificar material",
+   "d": ""
+  },
+  "MM03": {
+   "n": "Exibir material",
+   "d": "Confira visões existentes, classe de avaliação e grupo de mercadorias."
+  },
+  "XK03": {
+   "n": "Exibir fornecedor",
+   "d": "Bloqueios, dados de compras e de empresa."
+  },
+  "BP": {
+   "n": "Parceiro de negócios",
+   "d": "No S/4HANA fornecedor e cliente são mantidos aqui."
+  },
+  "MD04": {
+   "n": "Lista de necessidades/estoque",
+   "d": "Visão do MRP do material: o que entra, o que sai e o saldo previsto."
+  },
+  "MI01": {
+   "n": "Criar documento de inventário",
+   "d": ""
+  },
+  "MI04": {
+   "n": "Registrar contagem",
+   "d": ""
+  },
+  "MI07": {
+   "n": "Lançar diferenças de inventário",
+   "d": "Ajusta o estoque contábil à contagem."
+  },
+  "J1B3N": {
+   "n": "Exibir nota fiscal",
+   "d": "Notas fiscais brasileiras ligadas aos documentos de MM."
+  },
+  "J1BTAX": {
+   "n": "Gestão de impostos do Brasil",
+   "d": "Taxas, leis fiscais e condições. Casos de IBS/CBS zerado começam por aqui."
+  },
+  "SE16N": {
+   "n": "Navegador de dados",
+   "d": "Consulta tabelas sem programar: sua ferramenta principal de investigação."
+  },
+  "SE11": {
+   "n": "Dicionário ABAP",
+   "d": "Mostra estrutura e campos de uma tabela."
+  },
+  "SU53": {
+   "n": "Última falha de autorização",
+   "d": "Peça ao usuário rodar logo após o erro e mandar o print."
+  },
+  "ST22": {
+   "n": "Dumps ABAP",
+   "d": "Erros de programa. Veja o texto do erro e o \"onde ocorreu\"."
+  },
+  "SM21": {
+   "n": "Log do sistema",
+   "d": ""
+  },
+  "SLG1": {
+   "n": "Log de aplicação",
+   "d": "Logs de interfaces e processos (ex.: nota fiscal eletrônica)."
+  },
+  "SM37": {
+   "n": "Jobs",
+   "d": "Status de jobs em background (ex.: MRP, ME59N, liberações)."
+  },
+  "SM13": {
+   "n": "Registros de atualização",
+   "d": "Lançamentos que falharam na atualização (documento \"sumiu\")."
+  },
+  "SE91": {
+   "n": "Mensagens",
+   "d": "Mostra o texto e o \"onde utilizado\" de uma mensagem como M7 021."
+  },
+  "SE09": {
+   "n": "Transport Organizer",
+   "d": "Requests de customizing/workbench."
+  },
+  "STMS": {
+   "n": "Gestão de transportes",
+   "d": "Importa requests para os ambientes."
+  },
+  "SNOTE": {
+   "n": "Note Assistant",
+   "d": "Aplica notas SAP de correção."
+  },
+  "SPRO": {
+   "n": "Customizing (IMG)",
+   "d": "Configuração. Em suporte normalmente só leitura em produção."
+  },
+  "OBYC": {
+   "n": "Determinação de contas automática",
+   "d": "Erro M8 147: falta entrada para a chave (BSX, WRX, GBB...) e classe de avaliação."
+  },
+  "FB03": {
+   "n": "Exibir documento contábil",
+   "d": "Documento FI gerado pela MIGO/MIRO."
+  },
+  "FBL1N": {
+   "n": "Partidas de fornecedor",
+   "d": "O que está em aberto e o que foi pago."
+  },
+  "FBL3N": {
+   "n": "Partidas de conta do Razão",
+   "d": "Ex.: conta GR/IR para ver entradas sem fatura."
+  },
+  "F110": {
+   "n": "Pagamento automático",
+   "d": ""
+  },
+  "FBRA": {
+   "n": "Desfazer compensação",
+   "d": "Necessário antes de estornar fatura paga."
+  },
+  "MSC3N": {
+   "n": "Exibir lote",
+   "d": "Vencimento, classificação e status do lote."
+  },
+  "IQ03": {
+   "n": "Exibir número de série",
+   "d": ""
+  },
+  "SM30": {
+   "n": "Manutenção de tabelas",
+   "d": "Manutenção de visões de customizing."
+  },
+  "SCU3": {
+   "n": "Log de modificações de tabelas",
+   "d": "Quem mudou um customizing e quando."
+  },
+  "CKM3": {
+   "n": "Ledger de materiais",
+   "d": "Preço real e análise de valor do material."
+  },
+  "MRRL": {
+   "n": "Liquidação automática (ERS)",
+   "d": "Fatura gerada a partir da entrada, sem documento do fornecedor."
+  },
+  "MRKO": {
+   "n": "Liquidação de consignação",
+   "d": "Paga o fornecedor pelo que foi consumido do estoque consignado."
+  }
+ },
+ "tab": {
+  "MARA": "Chave MATNR. Tipo (MTART), grupo de mercadorias (MATKL), unidade básica.",
+  "MARC": "Material por centro: dados de MRP e compras. Material \"não existe no centro\" = sem MARC.",
+  "MARD": "Estoque por depósito (LABST livre, INSME qualidade, SPEME bloqueado).",
+  "MBEW": "Avaliação: classe de avaliação (BKLAS), controle de preço (S/V), preço e valor.",
+  "LFA1": "Fornecedor geral. Bloqueios em SPERR/SPERM.",
+  "EKKO": "Cabeçalho do pedido: tipo, fornecedor, empresa, status de liberação.",
+  "EKPO": "Itens do pedido: material, quantidade, preço, centro, categoria (PSTYP/KNTTP).",
+  "EKBE": "Histórico do pedido: cada entrada (VGABE 1) e fatura (VGABE 2). Ticket de \"fatura não bate\" começa aqui.",
+  "EBAN": "Requisições de compra (status, liberação, pedido gerado em EBELN).",
+  "EINE": "Registro info por organização de compras: preço e condições.",
+  "EORD": "Lista de fontes.",
+  "MATDOC": "S/4HANA: tabela única de documentos de material (substitui MKPF/MSEG).",
+  "MKPF": "Cabeçalho do documento de material (ECC).",
+  "RBKP": "Cabeçalho da fatura (MIRO). Status e bloqueios.",
+  "RSEG": "Itens da fatura com referência ao pedido.",
+  "BKPF": "Cabeçalho do documento contábil.",
+  "ACDOCA": "S/4HANA: Universal Journal, todas as linhas contábeis.",
+  "J_1BNFDOC": "Cabeçalho da nota fiscal brasileira.",
+  "J_1BNFLIN": "Itens da nota fiscal.",
+  "J_1BNFSTX": "Impostos por item da nota (ICMS, IPI, PIS, COFINS, IBS, CBS).",
+  "T030": "Determinação de contas (OBYC).",
+  "MARV": "Períodos de MM por empresa (MMRV).",
+  "CDHDR": "Cabeçalho dos documentos de modificação: quem mudou e quando.",
+  "CDPOS": "Itens das modificações: campo, valor antigo e novo.",
+  "RESB": "Reservas e necessidades dependentes.",
+  "BSIK": "Partidas em aberto de fornecedor.",
+  "BSAK": "Partidas compensadas de fornecedor.",
+  "MCHA": "Lotes por centro (vencimento).",
+  "T156": "Tipos de movimento."
+ },
+ "msg": {
+  "M7 021": {
+   "c": "Falta estoque disponível no depósito/centro para a saída ou transferência.",
+   "v": "MMBE/MB52 para o saldo; MB51 para ver o que consumiu; confira lote e estoque especial."
+  },
+  "M7 022": {
+   "c": "Quantidade da entrada maior que a do pedido (fora da tolerância).",
+   "v": "ME23N: quantidade pedida x recebida; tolerância de excesso no item do pedido."
+  },
+  "M7 053": {
+   "c": "Lançamento fora dos períodos abertos de MM.",
+   "v": "MMRV para o período atual; data de lançamento do documento; MMPV é tarefa do cliente."
+  },
+  "M8 147": {
+   "c": "Falta a determinação de contas para a combinação de chave e classe de avaliação.",
+   "v": "OBYC (T030) para a chave da mensagem; classe de avaliação do material na MBEW/MM03."
+  },
+  "M8 ": {
+   "c": "Mensagens da verificação de faturas (MIRO), como saldo diferente de zero e divergências.",
+   "v": "ME23N histórico do pedido; tolerâncias; impostos da fatura."
+  },
+  "06 ": {
+   "c": "Mensagens de compras (requisição/pedido), como documento não liberado.",
+   "v": "ME53N/ME23N estratégia de liberação; ME54N/ME29N."
+  }
+ }
+}
