@@ -75,7 +75,7 @@ $('#sheetx').onclick=function(){$('#sheet').hidden=true};
 /* ---------- telas ---------- */
 function header(t,s,back){ttl.textContent=t;sub.textContent=s||'';bk.hidden=!back;$('#stats').innerHTML='';document.body.classList.toggle('home',t==='Treino MM');}
 bk.onclick=function(){history.back()};
-function nav(v){document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)})}
+function nav(v){document.documentElement.dataset.tab=v||'';document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)})}
 function nDone(){return lessons.filter(function(l){return done[l.n]}).length}
 function next(){for(var i=0;i<lessons.length;i++)if(!done[lessons[i].n])return lessons[i];return null}
 
@@ -142,7 +142,7 @@ function home(){
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
   h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p></div></div>'+
-   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>';
+   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'+(window.Plus?Plus.missoesCard():'');
  }
  C.course.modules.forEach(function(m){
   var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
@@ -297,7 +297,7 @@ function more(){
  header('Perfil','');nav('mais');
  $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
  var ec=window.Extras?Extras.errosCount():0;
- view.innerHTML=perfil()+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ view.innerHTML=perfil()+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/tabelas"><span class="n">🗺️</span><span class="t"><b>Mapa das tabelas</b><small>Como EKKO, EKBE, MATDOC, RBKP e ACDOCA se ligam</small></span><span class="ch">›</span></a><a class="li" href="#/pratica"><span class="n">⏱️</span><span class="t"><b>Prova prática</b><small>Tarefas no simulador com cronômetro</small></span><span class="ch">›</span></a><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
@@ -322,7 +322,7 @@ function config(sub){
  var info=A?JSON.parse(A.info()):null,h='';
  if(sub==='aparencia'){
   h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Auto'],['light','☀️ Claro'],['dark','🌙 Escuro'],['amoled','⚫ AMOLED']],localStorage.getItem('tmm-theme')||'auto')+'<p class="muted" style="margin:8px 0 0">AMOLED é o escuro com preto puro: em tela OLED gasta menos bateria.</p></div>'+
-   '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Mila','#14a38b'],['rimini','Rimini','#d4202f'],['oceano','Oceano','#1f78de'],['uva','Uva','#7a4bd9'],['laranja','Laranja','#ee7410']].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+c[2]+'"></i>'+c[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0">Rimini: vermelho com a barra de cima grafite.</p></div>'+
+   '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Colorido',['#14a38b','#1f9cf0','#8e5cf7','#ff8a00']],['oceano','Oceano',['#1f78de','#16b3c9','#5ea9ff']],['uva','Uva',['#7a4bd9','#c25bd6','#ab8dff']],['laranja','Pôr do sol',['#ee7410','#f2b705','#e84a7f']],['menta','Menta',['#16a06b','#7fcf3a','#13a6a6']],['rimini','Rimini',['#1d1d1b','#ffe000','#ffffff']]].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';var g=c[2].length>3?'conic-gradient('+c[2].map(function(x,i){return x+' '+(i*25)+'% '+((i+1)*25)+'%'}).join(',')+')':'linear-gradient(135deg,'+c[2][0]+' 0 50%,'+c[2][1]+' 50% 80%,'+c[2][2]+' 80%)';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+g+'"></i>'+c[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0">Colorido: cada aba e cada unidade da trilha com a sua cor, e um tracinho amarelo da Rimini no título. Rimini: preto, branco e amarelo do logo.</p></div>'+
    '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>';
  }else if(sub==='estudo'){
   var s=G?G.stats():{goal:50};
@@ -365,9 +365,9 @@ function applyTheme(){
  document.documentElement.classList.toggle('dark',dark);document.documentElement.classList.toggle('amoled',am);
  if(cor==='mila')delete document.documentElement.dataset.cor;else document.documentElement.dataset.cor=cor;
  var an=localStorage.getItem('tmm-anim');document.documentElement.classList.toggle('noanim',an==='off'||(!an&&matchMedia('(prefers-reduced-motion: reduce)').matches));
- var top=am?'#000000':dark?'#121a21':cor==='rimini'?'#2b2d31':'#ffffff',bot=am?'#000000':dark?'#1b252e':'#ffffff';
+ var top=am?'#000000':dark?'#121a21':'#ffffff',bot=am?'#000000':dark?'#1b252e':'#ffffff';
  var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=top;
- if(A&&A.setBars)try{A.setBars(top,!dark&&cor!=='rimini')}catch(e){}
+ if(A&&A.setBars)try{A.setBars(top,!dark)}catch(e){}
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 applyTheme();
@@ -432,6 +432,7 @@ function route(){
  else if(h[0]==='mais')more();
  else if(h[0]==='config')config(h[1]);
  else if(h[0]==='revisar'&&window.Flash&&Flash.route)Flash.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,celebrate:celebrate});
+ else if(/^(tabelas|missoes|pratica)$/.test(h[0])&&window.Plus)Plus.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(consulta|erros|raiox)$/.test(h[0])&&window.Extras)Extras.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();

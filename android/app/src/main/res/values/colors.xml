@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="mila_bg">#14a38b</color>
+    <color name="w_bg">#FFFFFFFF</color>
+    <color name="w_line">#FFE3E8EC</color>
+    <color name="w_ink">#FF1D2329</color>
+    <color name="w_soft">#FF5B6670</color>
+    <color name="w_track">#FFE5E8EB</color>
+    <color name="w_chip">#FFF2F5F7</color>
+    <color name="w_card">#FFF4EFFF</color>
 </resources>

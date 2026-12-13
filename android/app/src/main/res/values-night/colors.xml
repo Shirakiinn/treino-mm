@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_bg">#FF1B252E</color>
+    <color name="w_line">#FF2B3742</color>
+    <color name="w_ink">#FFE6E9EC</color>
+    <color name="w_soft">#FF9AA5AF</color>
+    <color name="w_track">#FF2B3742</color>
+    <color name="w_chip">#FF24303A</color>
+    <color name="w_card">#FF2A2240</color>
+</resources>
