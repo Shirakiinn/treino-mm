@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.estudo.treinomm" android:versionCode="8" android:versionName="1.5">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.estudo.treinomm" android:versionCode="9" android:versionName="1.6">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -11,7 +11,7 @@
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
-    <application android:label="Treino MM" android:icon="@mipmap/ic_launcher" android:allowBackup="true"
+    <application android:label="Treino MM" android:icon="@mipmap/ic_mila" android:roundIcon="@mipmap/ic_mila" android:allowBackup="true"
         android:theme="@style/AppTheme" android:hardwareAccelerated="true" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"

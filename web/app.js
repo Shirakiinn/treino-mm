@@ -321,7 +321,8 @@ function config(sub){
  header(it[2],'',true);nav('mais');
  var info=A?JSON.parse(A.info()):null,h='';
  if(sub==='aparencia'){
-  h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Automático'],['light','☀️ Claro'],['dark','🌙 Escuro']],localStorage.getItem('tmm-theme')||'auto')+'</div>'+
+  h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Auto'],['light','☀️ Claro'],['dark','🌙 Escuro'],['amoled','⚫ AMOLED']],localStorage.getItem('tmm-theme')||'auto')+'<p class="muted" style="margin:8px 0 0">AMOLED é o escuro com preto puro: em tela OLED gasta menos bateria.</p></div>'+
+   '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Mila','#14a38b'],['rimini','Rimini','#d4202f'],['oceano','Oceano','#1f78de'],['uva','Uva','#7a4bd9'],['laranja','Laranja','#ee7410']].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+c[2]+'"></i>'+c[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0">Rimini: vermelho com a barra de cima grafite.</p></div>'+
    '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>';
  }else if(sub==='estudo'){
   var s=G?G.stats():{goal:50};
@@ -349,6 +350,7 @@ function config(sub){
  view.innerHTML=h;
  bindSync();bindPerfil();
  onSeg('ctema',function(v){localStorage.setItem('tmm-theme',v);applyTheme();route()});
+ onSeg('ccor',function(v){localStorage.setItem('tmm-cor',v);applyTheme();route()});
  onSeg('canim',function(v){localStorage.setItem('tmm-anim',v);applyTheme();route()});
  onSeg('thm',function(v){sets.theme=v;save(LS.set,sets);simPost({cmd:'theme',t:v});route()});
  onSeg('smode',function(v){localStorage.setItem('tmm-sim-mode',v);simPost({cmd:'mode',mode:v});route()});
@@ -359,11 +361,13 @@ function config(sub){
 }
 /* tema e animações */
 function applyTheme(){
- var t=localStorage.getItem('tmm-theme')||'auto',dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
- document.documentElement.classList.toggle('dark',dark);
+ var t=localStorage.getItem('tmm-theme')||'auto',dark=t==='dark'||t==='amoled'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),am=t==='amoled',cor=localStorage.getItem('tmm-cor')||'mila';
+ document.documentElement.classList.toggle('dark',dark);document.documentElement.classList.toggle('amoled',am);
+ if(cor==='mila')delete document.documentElement.dataset.cor;else document.documentElement.dataset.cor=cor;
  var an=localStorage.getItem('tmm-anim');document.documentElement.classList.toggle('noanim',an==='off'||(!an&&matchMedia('(prefers-reduced-motion: reduce)').matches));
- var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#121a21':'#ffffff';
- if(A&&A.setBars)try{A.setBars(dark?'#121a21':'#ffffff',!dark)}catch(e){}
+ var top=am?'#000000':dark?'#121a21':cor==='rimini'?'#2b2d31':'#ffffff',bot=am?'#000000':dark?'#1b252e':'#ffffff';
+ var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=top;
+ if(A&&A.setBars)try{A.setBars(top,!dark&&cor!=='rimini')}catch(e){}
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 applyTheme();
@@ -437,6 +441,13 @@ function route(){
  anim();
 }
 window.addEventListener('hashchange',function(){route();});
+/* "+N XP" subindo na tela a cada ganho (como no Duolingo) */
+window.addEventListener('tmm-xp',function(e){
+ var d=e.detail||{},n=d.xp||0;if(n<1||document.documentElement.classList.contains('noanim')||document.querySelector('.cel'))return;
+ var o=document.querySelector('.xpf');if(o)o.remove();
+ var x=document.createElement('div');x.className='xpf';x.textContent='⚡ +'+n+' XP';document.body.appendChild(x);
+ setTimeout(function(){x.remove()},1500);
+});
 /* deixa o simulador pronto em segundo plano, para abrir na hora */
 setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(function(){if(!frame)ensureSim()},{timeout:4000})},2500);
 window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
