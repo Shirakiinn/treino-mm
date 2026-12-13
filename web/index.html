@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Treino MM</title>
-<script>(function(){var t=localStorage.getItem("tmm-theme")||"auto";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");var a=localStorage.getItem("tmm-anim");if(a==="off"||(!a&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("noanim")})()</script>
+<script>(function(){var t=localStorage.getItem("tmm-theme")||"auto";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");var c=localStorage.getItem("tmm-cor");if(c&&c!=="mila")document.documentElement.dataset.cor=c;if(t==="amoled")document.documentElement.classList.add("dark","amoled");var a=localStorage.getItem("tmm-anim");if(a==="off"||(!a&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("noanim")})()</script>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="aulas-extra.css">
 </head>
 <body>
-<header id="bar"><button id="bk" class="ic" aria-label="Voltar" hidden>‹</button><h1 id="ttl">Treino MM</h1><span id="sub"></span><div id="stats"></div><a id="srch" class="ic" href="#/consulta" aria-label="Consulta rápida">🔍</a></header>
+<header id="bar"><button id="bk" class="ic" aria-label="Voltar" hidden>‹</button><h1 id="ttl">Treino MM</h1><span id="sub"></span><div id="stats"></div><a id="srch" class="ic" href="#/consulta" aria-label="Consulta rápida"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg></a></header>
 <main id="view"></main>
 <section id="simv" hidden>
   <div id="simtools" hidden><button id="simback" aria-label="Sair do simulador">‹ Sair</button><button id="simsteps" hidden>Passos</button><button id="simrot" aria-label="Girar tela">⟳</button></div>
   <aside id="sheet" hidden><div class="sh-h"><b id="sheett"></b><button id="sheetx" aria-label="Fechar">✕</button></div><div id="sheetb" class="prose"></div></aside>
 </section>
 <nav id="nav">
-  <a href="#/curso" data-v="curso"><span>🏠</span>Trilha</a>
-  <a href="#/revisar" data-v="revisar"><span>🧠</span>Revisar<em id="navdue" hidden></em></a>
-  <a href="#/sim" data-v="sim"><span>🖥️</span>Simulador</a>
-  <a href="#/provas" data-v="provas"><span>🎯</span>Simulados</a>
-  <a href="#/mais" data-v="mais"><span>👤</span>Perfil</a>
+  <a href="#/curso" data-v="curso"><span class="ni"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200a24,24,0,1,1-24-24A24,24,0,0,1,224,200Z" opacity="0.2"/><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg></span>Trilha</a>
+  <a href="#/revisar" data-v="revisar"><span class="ni"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,88V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8H184A8,8,0,0,1,192,88Z" opacity="0.2"/><path d="M184,72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V88A16,16,0,0,0,184,72Zm0,128H40V88H184V200ZM232,56V176a8,8,0,0,1-16,0V56H64a8,8,0,0,1,0-16H216A16,16,0,0,1,232,56Z"/></svg></span>Revisar<em id="navdue" hidden></em></a>
+  <a href="#/sim" data-v="sim"><span class="ni"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,64v88H32V64A16,16,0,0,1,48,48H208A16,16,0,0,1,224,64Z" opacity="0.2"/><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z"/></svg></span>Simulador</a>
+  <a href="#/provas" data-v="provas"><span class="ni"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z" opacity="0.2"/><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg></span>Simulados</a>
+  <a href="#/mais" data-v="mais"><span class="ni"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg></span>Perfil</a>
 </nav>
 <div id="toast" hidden></div>
+<script src="ico.js"></script>
 <script src="data/conteudo.js"></script>
 <script src="data/questoes.js"></script>
 <script src="data/flashcards.js"></script>
