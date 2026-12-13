@@ -55,7 +55,7 @@ function novo(){
  Q.temas.forEach(function(t){
   var pool=Q.questoes.filter(function(q){return q.t===t.id});
   /* prefere questões nunca vistas ou erradas */
-  if(!keep)pool=shuf(pool).sort(function(a,b){var ra=s.stats[a.id],rb=s.stats[b.id];return (ra?(ra[2]?2:1):0)-(rb?(rb[2]?2:1):0)});
+  pool=shuf(pool).sort(function(a,b){var ra=s.stats[a.id],rb=s.stats[b.id];return (ra?(ra[2]?2:1):0)-(rb?(rb[2]?2:1):0)});
   pool.slice(0,t.prova).forEach(function(q){ids.push(q.id)});
  });
  ids=shuf(ids);var ord={};ids.forEach(function(id){ord[id]=shuf(range(byId[id].o.length))});
@@ -137,7 +137,7 @@ function treino(tid,lista,titulo,keep){
  stop();var s=st();
  if(!tr||tr.key!==tid){
   var pool=lista.map(function(id){return byId[id]}).filter(Boolean);
-  pool=shuf(pool).sort(function(a,b){var ra=s.stats[a.id],rb=s.stats[b.id];return (ra?(ra[2]?2:1):0)-(rb?(rb[2]?2:1):0)});
+  if(!keep)pool=shuf(pool).sort(function(a,b){var ra=s.stats[a.id],rb=s.stats[b.id];return (ra?(ra[2]?2:1):0)-(rb?(rb[2]?2:1):0)});
   tr={key:tid,ids:pool.map(function(q){return q.id}),i:0,ok:0,n:0,sel:[],shown:false,ord:{}};
  }
  if(!tr.ids.length){ctx.header(titulo,'',true);ctx.view.innerHTML='<div class="card"><b>Nada para revisar.</b><p class="muted">Você acertou tudo o que já respondeu.</p></div><a class="btn sec" href="#/provas">Voltar</a>';return}
