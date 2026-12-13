@@ -29,7 +29,7 @@ function ensureSim(){
  $('#simv').insertBefore(frame,$('#simv').firstChild);
 }
 window.addEventListener('message',function(e){
- if(e.data&&e.data.app){var k=e.data.app;if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
+ if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
  if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});var q=queue;queue=[];q.forEach(simPost);var l=activeLesson&&byN[activeLesson];simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
 });
 var queue=[];
@@ -40,16 +40,19 @@ document.addEventListener('click',function(e){
  if(b){e.preventDefault();$('#sheet').hidden=true;openTx(b.dataset.tx);}
 });
 function orient(m){if(A&&A.orientation)A.orientation(m)}
+function isPhone(){return Math.min(screen.width,screen.height)<700&&('ontouchstart' in window||navigator.maxTouchPoints>0)}
+function simMode(){return localStorage.getItem('tmm-sim-mode')||(isPhone()?'mob':'classic')}
+function simOrient(){orient(simMode()==='classic'&&sets.rot?'landscape':'auto')}
 function showSim(on){
  $('#simv').hidden=!on;document.body.classList.toggle('insim',on);
- if(on){ensureSim();orient(sets.rot?'landscape':'auto');
+ if(on){ensureSim();simOrient();
   var l=activeLesson&&byN[activeLesson];
   simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null});
   setTimeout(function(){simPost({cmd:'layout'})},250);
  }else{orient('auto');$('#sheet').hidden=true}
 }
 $('#simback').onclick=function(){if(history.length>1)history.back();else location.hash='#/curso'};
-$('#simrot').onclick=function(){sets.rot=!sets.rot;save(LS.set,sets);orient(sets.rot?'landscape':'auto');toast(sets.rot?'Simulador na horizontal':'Rotação livre (segue o celular)')};
+$('#simrot').onclick=function(){sets.rot=!sets.rot;save(LS.set,sets);orient(sets.rot?'landscape':'auto');toast(sets.rot?'Tela na horizontal':'Rotação livre (segue o celular)')};
 $('#simsteps').onclick=function(){
  var l=byN[activeLesson];if(!l)return;
  $('#sheett').textContent='Aula '+l.n+'. '+l.title;
@@ -122,9 +125,10 @@ function more(){
   (info?'<div class="kv"><span>App</span><b>versão '+info.shell+'</b></div>':'')+
   '</div><p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet.</p>'+
   (A?'<button class="btn w" id="upd">Procurar atualização agora</button>':'<p class="muted">Abra pelo app Android para atualizar sozinho.</p>')+'</div>'+
-  '<div class="card"><b>Simulador</b><p class="muted" style="margin:6px 0">Tema da janela</p><div class="seg" id="thm">'+th.map(function(t){return '<button data-t="'+t[0]+'"'+(sets.theme===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
-  '<p class="muted" style="margin:12px 0 6px">Ao abrir o simulador</p><div class="seg" id="rot"><button data-r="1"'+(sets.rot?' class="on"':'')+'>Girar para horizontal</button><button data-r="0"'+(!sets.rot?' class="on"':'')+'>Seguir o celular</button></div>'+
-  '<p class="muted">No simulador: barra de baixo tem as teclas F1, F3, F4, F8, F12, Gravar, Roteiro e zoom (A− / A+). Pinça com dois dedos também dá zoom.</p></div>'+
+  '<div class="card"><b>Simulador</b><p class="muted" style="margin:6px 0">Layout</p><div class="seg" id="smode"><button data-m="mob"'+(simMode()==='mob'?' class="on"':'')+'>📱 Modo celular</button><button data-m="classic"'+(simMode()==='classic'?' class="on"':'')+'>🖥 SAP clássico</button></div>'+
+  '<p class="muted" style="margin:6px 0 12px">Mesmas transações, campos e mensagens. O modo celular empilha os campos e mostra tabelas como cartões; o clássico mostra a janela igual ao SAP GUI.</p><p class="muted" style="margin:6px 0">Tema da janela</p><div class="seg" id="thm">'+th.map(function(t){return '<button data-t="'+t[0]+'"'+(sets.theme===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
+  '<p class="muted" style="margin:12px 0 6px">No modo clássico, ao abrir o simulador</p><div class="seg" id="rot"><button data-r="1"'+(sets.rot?' class="on"':'')+'>Girar para horizontal</button><button data-r="0"'+(!sets.rot?' class="on"':'')+'>Seguir o celular</button></div>'+
+  '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>'+
   syncCard()+
   '<div class="card"><b>Progresso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas.</p><button class="btn sec w" id="zera">Zerar progresso do curso</button></div>'+
   '<div class="card"><b>Sobre</b><p class="muted">Material de estudo pessoal. O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p>'+
@@ -132,6 +136,7 @@ function more(){
  bindSync();
  var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
  $('#thm').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.theme=b.dataset.t;save(LS.set,sets);simPost({cmd:'theme',t:sets.theme});more()};
+ $('#smode').onclick=function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('tmm-sim-mode',b.dataset.m);simPost({cmd:'mode',mode:b.dataset.m});more()};
  $('#rot').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.rot=b.dataset.r==='1';save(LS.set,sets);more()};
  $('#zera').onclick=function(){toast('Apagar o progresso de todas as aulas?','Apagar',function(){done={};save(LS.done,done);more()},6000)};
  var r=$('#rst');if(r)r.onclick=function(){toast('Usar o conteúdo original do app?','Usar',function(){A.resetContent()},6000)};
