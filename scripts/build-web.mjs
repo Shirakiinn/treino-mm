@@ -44,6 +44,8 @@ function enrich(html) {
     (m, a, b) => `<div class="fig">Diagrama da apostila: ${a || b}</div>`);
   return html;
 }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const inl = s => enrich(marked.parseInline(s));
 const md = s => enrich(marked.parse(s.replace(/\[embedded content: ([^\]\n]*?)\\?\]/g, '&#91;embedded content: $1\\]')));
 
 // ---------- curso ----------
@@ -52,17 +54,37 @@ function parseCourse(src) {
   const course = { title: '', intro: '', map: '', modules: [], extras: [] };
   let cur = null, mod = null, buf = [];
   const flush = () => {
-    const text = buf.join('\n').trim(); buf = [];
+    let text = buf.join('\n').trim(); buf = [];
     if (!cur) return;
     if (cur.kind === 'intro') course.intro = md(text.replace(/^.*·\s*@Arthur\s*$/m, ''));
     else if (cur.kind === 'map') course.map = md(text);
     else if (cur.kind === 'module') mod.intro = md(text);
     else if (cur.kind === 'lesson') {
+      // chamado (início), resolução e quiz (fim) viram dados próprios
+      const tk = text.match(/^\*\*Chamado (\S+) · Prioridade (\d) · ([^\n]*?):\*\*\s*"?([^\n]*?)"?\s*$/m);
+      if (tk) { cur.ticket = { id: tk[1], prio: +tk[2], who: tk[3], txt: tk[4] }; text = text.replace(tk[0], '').trim(); }
+      const qz = text.split(/^\*\*Quiz:\*\*\s*$/m);
+      if (qz.length > 1) {
+        text = qz[0].trim();
+        cur.quiz = qz[1].split(/^\d+\. /m).map(s => s.trim()).filter(Boolean).map(b => {
+          const ls = b.split('\n');
+          const opts = [], q = { q: inl(ls[0]), opts, a: 0, exp: '' };
+          ls.slice(1).forEach(x => {
+            let m;
+            if ((m = x.match(/^\s*- \[( |x)\] (.*)/))) { if (m[1] === 'x') q.a = opts.length; opts.push(inl(m[2])); }
+            else if ((m = x.match(/^\s*Por quê:\s*(.*)/))) q.exp = inl(m[1]);
+          });
+          return q;
+        });
+      }
+      const rs = text.match(/^\*\*Resolução do chamado:\*\*\s*([\s\S]*)$/m);
+      if (rs) { cur.resolucao = md(rs[1].trim()); text = text.slice(0, rs.index).trim(); }
       cur.html = md(text);
       const tx = [...text.matchAll(/`\/?[no]?([A-Z][A-Z0-9_]{1,9})`/g)].map(m => m[1]).filter(t => TX.includes(t));
       cur.tx = [...new Set(tx)];
       const pr = text.split(/\*\*Pratique:\*\*/)[1];
       cur.steps = pr ? md(pr.split(/\*\*Confira:\*\*/)[0].trim()) : md(text.split(/\*\*Objetivo:\*\*.*\n/)[1] || '');
+      if (cur.ticket) cur.steps = `<div class="tkc"><b>🎫 ${cur.ticket.id}</b> · ${esc(cur.ticket.who)}<p>"${esc(cur.ticket.txt)}"</p></div>` + cur.steps;
       const obj = text.match(/\*\*Objetivo:\*\*\s*(.*)/);
       cur.goal = obj ? obj[1].replace(/`/g, '') : '';
       delete cur.kind; mod.lessons.push(cur);
@@ -78,7 +100,7 @@ function parseCourse(src) {
       else cur = { kind: 'extra', title: l.slice(3).trim(), id: slug(l.slice(3)) };
       continue;
     }
-    if ((m = l.match(/^### Aula (P?\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^P/.test(m[1]) ? m[1] : +m[1], title: m[2].replace(/\\(.)/g, '$1'), module: mod.n }; continue; }
+    if ((m = l.match(/^### Aula (P?\d+[A-Z]?)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^\d+$/.test(m[1]) ? +m[1] : m[1], title: m[2].replace(/\\(.)/g, '$1'), module: mod.n }; continue; }
     buf.push(l);
   }
   flush();
@@ -108,7 +130,7 @@ fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + JSON.s
 
 // ---------- simulador com camada do app ----------
 const injCss = fs.readFileSync(path.join(ROOT, 'web/sim-app.css'), 'utf8');
-const injJs = ['sim-app.js', 'videoaula.js', 'videoaula-aulas.js']
+const injJs = ['sim-app.js', 'videoaula.js', 'videoaula-aulas.js', 'aulas-check.js']
   .filter(f => fs.existsSync(path.join(ROOT, 'web', f)))
   .map(f => fs.readFileSync(path.join(ROOT, 'web', f), 'utf8')).join('\n');
 let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</head>`);
@@ -123,7 +145,7 @@ if (fs.existsSync(fc)) {
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
   fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + JSON.stringify(F) + ';');
 }
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2']) {
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));
