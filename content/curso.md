@@ -2,7 +2,7 @@
 
 Dec 12, 2026 · @Arthur
 
-Este é o seu curso de SAP MM: 30 aulas em 8 módulos: as 23 primeiras ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
+Este é o seu curso de SAP MM: 36 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
 
 Cada aula tem quatro partes:
 
@@ -19,6 +19,7 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 
 | Módulo | Aulas | Transações principais | Apostila |
 | --- | --- | --- | --- |
+| 0. Antes do MM | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Compras no mundo real · P5 Fiscal brasileiro · P6 A prova C\_TS452 | SMEN, FB03, MM03, J1B3N | Cap. 1, 4, 5, 7 |
 | 1. Fundamentos | 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
 | 3. Compras | 7 Requisição · 8 Pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, ME31K, ME31L, ME57, ME59N, ME29N | Cap. 4 |
@@ -28,7 +29,179 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM | J1BTAX, FTXP, J1B3N, J1BNFE | Cap. 7 |
 | 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9 |
 
-Ritmo sugerido: duas aulas por semana, cerca de 15 semanas. Faça sempre a prática no simulador antes de passar para a próxima aula.
+Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
+
+## Módulo 0. Antes do MM: a base
+
+Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aulas curtas, sem pré-requisito, que dão o vocabulário que o resto do curso e a prova assumem que você já tem.
+
+### Aula P1. O que é um ERP e o que é o SAP
+
+**Objetivo:** explicar o que um ERP resolve, como o SAP se organiza em módulos e a diferença entre ECC, S/4HANA e as formas de contratar o S/4.
+
+**Entenda:**
+
+- **ERP** é um sistema único onde todas as áreas da empresa gravam seus dados: compras, estoque, vendas, produção, contabilidade. A vantagem é a **integração**: quando o almoxarifado lança uma entrada, o estoque sobe e a contabilidade recebe o lançamento na mesma hora, sem digitação dupla.
+- O SAP é dividido em **módulos**: MM (materiais e compras), SD (vendas), PP (produção), FI (contabilidade financeira), CO (custos), WM/EWM (armazém), QM (qualidade). Os módulos não são sistemas separados: o pedido do MM vira lançamento do FI, a ordem do PP consome estoque do MM.
+- **SAP ECC 6.0** é a geração anterior (banco de dados de vários fornecedores, tabelas de totais, fornecedor em `XK01`). **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `MATDOC` no lugar de `MKPF`/`MSEG`, `ACDOCA` no FI), obriga o parceiro de negócios (`BP`) e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até 2027, por isso tantos clientes estão migrando ou, como os da Rimini, mantendo o ECC com suporte de terceiros.
+- O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo; é o que a prova C\_TS452 usa) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada). **RISE with SAP** é o pacote comercial que leva o cliente para a nuvem.
+- Duas interfaces: **SAP GUI** (transações como `ME21N`, a que o simulador imita) e **SAP Fiori** (apps no navegador). A prova e a documentação nova falam muito em apps Fiori; quase todo app tem uma transação equivalente.
+
+**Leia:** Apostila, cap. 1. SAP: curso gratuito [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (4h17, iniciante), unidades 1 e 2.
+
+**Pratique:**
+
+1. No simulador, abra o `SMEN` e percorra o menu Logística > Gestão de materiais. Note como Compras, Gestão de estoques e Revisão de faturas ficam lado a lado.
+2. Faça a aula 3 do Módulo 1 só lendo: identifique em cada etapa qual módulo trabalha (MM, MM, MM, MM/FI, FI).
+
+**Confira:** por que uma entrada de mercadoria no MM gera um documento no FI? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
+
+### Aula P2. Contabilidade para quem não é contador
+
+**Objetivo:** ler um lançamento contábil de compra e entender débito, crédito, razão, fornecedor e conta de compensação.
+
+**Entenda:**
+
+- **Partidas dobradas:** todo lançamento tem pelo menos um débito e um crédito de mesmo valor. Não é "bom" nem "ruim": débito é o lado esquerdo, crédito o direito.
+- **Ativo** (o que a empresa tem: estoque, banco) aumenta no débito. **Passivo** (o que deve: fornecedores) aumenta no crédito. **Despesa** aumenta no débito; **receita** no crédito.
+- **Razão** (G/L, *general ledger*) é o conjunto das contas contábeis; o **plano de contas** é a lista delas. Cada empresa (`BUKRS`) usa um plano de contas.
+- **Contas a pagar**: cada fornecedor tem uma conta própria (subrazão) ligada a uma **conta de reconciliação** no razão, cadastrada no fornecedor. Por isso o saldo de todos os fornecedores aparece somado numa conta só do balanço.
+- Exemplo da Alfa, compra de 1.000 UN de PAR-M8 a R$ 0,50 (sem impostos, para simplificar):
+
+| Momento | Débito | Crédito |
+| --- | --- | --- |
+| Entrada de mercadoria (`MIGO` 101) | Estoque R$ 500 | Compensação EM/EF (GR/IR) R$ 500 |
+| Fatura (`MIRO`) | Compensação EM/EF R$ 500 | Fornecedor 200150 R$ 500 |
+| Pagamento (`F110`, do FI) | Fornecedor 200150 R$ 500 | Banco R$ 500 |
+
+- A conta **EM/EF** é uma conta de passagem: fica com saldo entre a entrada e a fatura. Saldo velho nela é sintoma de entrada sem fatura ou fatura sem entrada.
+- **Exercício** é o ano contábil; **período** é o mês. O FI e o MM controlam separadamente que períodos estão abertos.
+
+**Leia:** Apostila, cap. 4 (etapas 3 a 5) e cap. 6.
+
+**Pratique:**
+
+1. No simulador, faça uma entrada 101 do pedido 4500000456 e abra o documento contábil a partir do documento de material. Identifique o débito e o crédito.
+2. Abra o mesmo documento no `FB03` e veja os campos empresa, exercício e chave de lançamento. Nos lançamentos automáticos do MM, a conta de estoque usa 89 (débito) ou 99 (crédito) e a EM/EF usa 96 (crédito) ou 86 (débito); a fatura credita o fornecedor com 31; lançamentos manuais no razão usam 40 e 50.
+
+**Confira:** se a fatura chegar antes da mercadoria, como fica a conta EM/EF? Em que lado aumenta a conta do fornecedor?
+
+### Aula P3. Estoque em valor e custos
+
+**Objetivo:** entender por que o estoque tem preço, o que é preço padrão e preço médio, e a diferença entre comprar para estoque e para consumo.
+
+**Entenda:**
+
+- No balanço, estoque é dinheiro parado: quantidade × preço. O SAP guarda esse preço no mestre de material, visão Contabilidade.
+- **Preço médio móvel (V):** recalculado a cada entrada. Ex.: 1.000 UN a R$ 0,50 (R$ 500) + entrada de 1.000 UN a R$ 0,60 (R$ 600) = 2.000 UN por R$ 1.100, preço médio R$ 0,55.
+- **Preço padrão (S):** fixo no período. Se a compra sair por outro valor, a diferença não mexe no estoque: vai para uma conta de **diferença de preço**. Indústrias usam padrão para ter custo de produção estável.
+- **Comprar para estoque:** o valor vai para o estoque e só vira custo quando o material sai (consumo). **Comprar para consumo** (com classificação contábil, como centro de custo): o valor vira despesa na hora da entrada ou da fatura.
+- **Centro de custo** é um departamento que acumula despesas (ex.: manutenção). **Ordem** junta custos de um trabalho específico. Ambos são do CO, mas aparecem no pedido de compra.
+
+**Leia:** Apostila, cap. 5.3 a 5.5.
+
+**Pratique:**
+
+1. `MM03` do PAR-M8, visão Contabilidade 1: anote o controle de preço e o preço.
+2. Faça uma entrada de 100 UN com preço diferente do mestre (altere o preço no pedido antes) e confira no `MM03` se o preço mudou. Explique por quê.
+
+**Confira:** com preço padrão, para onde vai a diferença entre o preço do pedido e o padrão? Uma compra com categoria K aumenta o estoque?
+
+### Aula P4. Compras e logística no mundo real
+
+**Objetivo:** conhecer o processo de compras de uma empresa antes de ver as telas.
+
+**Entenda:**
+
+- O ciclo **Procure-to-Pay (P2P)** é: necessidade > cotação e escolha do fornecedor > pedido > recebimento > conferência da fatura > pagamento.
+- **Requisição** é o pedido interno ("preciso disto"). **Pedido de compra** é o documento externo, com valor jurídico, enviado ao fornecedor. **Cotação** (RFQ) é pedir preço a vários fornecedores.
+- **Contrato** fixa preço e volume por um período; cada compra depois é só uma "liberação" contra ele. **Programa de remessas** é o contrato de entregas programadas (comum na indústria).
+- **Conferência de três vias** (*three-way match*): a fatura só é paga se bater com o pedido (preço) e com o recebimento (quantidade).
+- Termos de logística: **lead time** (prazo do pedido à entrega), **estoque de segurança** (colchão contra atraso), **ponto de reabastecimento** (nível que dispara nova compra), **Incoterms** (quem paga frete e seguro, ex.: CIF e FOB), **lote** (grupo de unidades fabricadas juntas).
+- **Estoque especial:** material no seu armazém que é do fornecedor (consignação) ou material seu no fornecedor (subcontratação).
+
+**Leia:** Apostila, cap. 4. SAP: unidade 2 do [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (Procure-to-Pay).
+
+**Pratique:** desenhe no papel o P2P da Alfa para o PAR-M8, com quem faz cada passo (departamento, compras, almoxarifado, contas a pagar, tesouraria). Depois compare com a aula 2.
+
+**Confira:** qual a diferença entre requisição e pedido? O que a conferência de três vias compara?
+
+### Aula P5. Fiscal brasileiro em uma aula
+
+**Objetivo:** entender os impostos e documentos fiscais que aparecem em toda compra no Brasil.
+
+**Entenda:**
+
+- **NF-e** (modelo 55) é o documento fiscal eletrônico de toda venda ou transferência de mercadoria. Quem vende emite; quem compra recebe e registra a NF de entrada.
+- **CFOP** (4 dígitos) diz a natureza da operação: começando com 1 = entrada dentro do estado, 2 = de outro estado, 3 = do exterior; 5, 6 e 7 = as saídas equivalentes. **NCM** (8 dígitos) classifica o produto e define alíquotas. **CST** diz a situação tributária de cada imposto.
+- Impostos de hoje: **ICMS** (estadual, sobre circulação), **IPI** (federal, sobre produto industrializado), **PIS** e **COFINS** (federais, sobre faturamento), **ISS** (municipal, sobre serviços).
+- **Crédito:** em muitas compras a empresa recupera o imposto pago (ex.: ICMS de matéria-prima). O SAP separa o imposto recuperável numa conta de imposto a recuperar e o não recuperável no custo do material.
+- **Reforma tributária** (EC 132/2023, LC 214/2025): **CBS** (federal) e **IBS** (estados e municípios) substituem PIS, COFINS, IPI, ICMS e ISS aos poucos. Em 2026 é ano de teste: CBS 0,9% e IBS 0,1%, destacados na nota mas compensáveis. Em 2027 a CBS entra de vez e PIS/COFINS acabam. De 2029 a 2032 o ICMS e o ISS caem gradualmente, e em 2033 o sistema novo vale sozinho.
+- No SAP, tudo isso nasce do **código de imposto** do item do pedido e das regras da localização Brasil (`J1BTAX`), e vira a NF (`J1B3N`).
+
+**Leia:** Apostila, cap. 7.
+
+**Pratique:**
+
+1. No simulador, abra a NF de entrada do pedido 4500000456 no `J1B3N` e ache CFOP, NCM e os impostos.
+2. No `ME23N`, ache o código de imposto do item.
+
+**Confira:** o que diz um CFOP 2101? Por que a CBS de 2026 não muda o custo da compra?
+
+### Aula P6. Como funciona a prova C\_TS452 e como usar este curso para ela
+
+**Objetivo:** saber o que a prova cobra, em que formato, e como treinar.
+
+**Entenda:**
+
+- A certificação é **SAP Certified Associate - SAP S/4HANA Cloud Private Edition, Sourcing and Procurement (C\_TS452)**. Segundo a [página oficial](https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement) (consultada em dezembro de 2026), é uma **avaliação baseada em sistema** de 3 horas, em inglês, com nota de corte de **76%**.
+- A SAP está trocando as provas de múltipla escolha por **provas práticas**: você recebe tarefas para executar e configurar num sistema real, sem fiscal, e pode consultar documentação e IA ([regras de exame](https://learning.sap.com/helpcenter/certification-support/exam-essentials)). Ou seja: saber **fazer** no sistema pesa mais que decorar.
+- Pesos oficiais por tema:
+
+| Tema da prova | Peso | Onde está no curso |
+| --- | --- | --- |
+| Source to Pay Process | 21-30% | Aulas 3, 7, 8, 14, 19, 20 |
+| Special Procurement Process | 11-20% | Aulas 12, 16 |
+| Master Data | 11-20% | Aulas 4, 5, 6 |
+| Source Determination | 11-20% | Aulas 6, 10 |
+| Configuration | 11-20% | Aulas 11, 21, 28 e as tarefas de customizing do simulador |
+| Contract Management | até 10% | Aula 9 |
+| Inventory Management | até 10% | Aulas 14 a 18 |
+| Materials Requirement Planning | até 10% | Aula 13 |
+
+- **Como treinar:** (1) faça as aulas em ordem; (2) use a aba **Simulados** do app: o simulado no formato e pesos da prova, o treino por tema e as tarefas práticas no simulador; (3) antes da prova, faça a jornada oficial [Implementing SAP S/4HANA Cloud Private Edition, Sourcing and Procurement](https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition-sourcing-and-procurement), que tem sistema de prática da SAP.
+- A prova é em inglês. Este glossário liga os termos do curso aos da prova:
+
+| Português (SAP BR) | Inglês (prova) |
+| --- | --- |
+| Requisição de compra | Purchase requisition |
+| Pedido de compra | Purchase order |
+| Pedido de cotação / cotação | Request for quotation (RFQ) / quotation |
+| Contrato / contrato básico | Contract / outline agreement |
+| Programa de remessas | Scheduling agreement |
+| Registro info para compras | Purchasing info record |
+| Lista de opções de fornecimento | Source list |
+| Cotização | Quota arrangement |
+| Determinação da fonte de suprimento | Source determination |
+| Estratégia de liberação | Release strategy |
+| Organização de compras / grupo de compradores | Purchasing organization / purchasing group |
+| Empresa / centro / depósito | Company code / plant / storage location |
+| Entrada de mercadorias | Goods receipt |
+| Saída de mercadorias | Goods issue |
+| Transferência | Transfer posting / stock transfer |
+| Tipo de movimento | Movement type |
+| Revisão de faturas logística | Logistics invoice verification |
+| Conta de compensação EM/EF | GR/IR clearing account |
+| Preço médio móvel / preço padrão | Moving average price / standard price |
+| Classe de avaliação | Valuation class |
+| Categoria de classificação contábil | Account assignment category |
+| Categoria de item | Item category |
+| Consignação / subcontratação | Consignment / subcontracting |
+| Ponto de reabastecimento | Reorder point |
+| Faturamento de entrada de mercadorias | Evaluated receipt settlement (ERS) |
+| Parceiro de negócios | Business partner |
+
+**Confira:** qual tema tem mais peso na prova? O que muda no seu estudo quando a prova é prática?
 
 ## Módulo 1. Fundamentos
 
@@ -225,7 +398,7 @@ Fontes: [Trabalho com contratos](https://learning.sap.com/courses/purchasing-in-
 
 **Entenda (resumo da fonte oficial):**
 
-- **Lista de fontes (`ME01`)**: fontes possíveis de um material num centro (fornecedor, item de contrato ou centro fornecedor), com validade. **Fixa** = preferida (se info record e contrato são fixos, o contrato ganha); não vale para o MRP. **Bloqueada** = não pode ser usada. **MRP 1** = o MRP considera; **MRP 2** = gera divisões de programa de remessas. A lista pode ser **obrigatória** no material ou no centro inteiro; `ME06` acha materiais sem lista.
+- **Lista de fontes (`ME01`)**: fontes possíveis de um material num centro (fornecedor, item de contrato ou centro fornecedor), com validade. **Fixa** = preferida (só pode haver uma fonte fixa por período); não vale para o MRP. **Bloqueada** = não pode ser usada. **MRP 1** = o MRP considera; **MRP 2** = gera divisões de programa de remessas. A lista pode ser **obrigatória** no material ou no centro inteiro; `ME06` acha materiais sem lista.
 - **Cotização (`MEQ1`)**: reparte as necessidades entre fontes por cotas. A próxima necessidade vai para a fonte com menor índice = (quantidade cotizada + quantidade-base) / cota. Só divide na execução do MRP; uma requisição manual vai inteira para uma fonte. Extras > Simulação mostra o resultado antes.
 - **Requisições sem fonte**: `ME56` atribui fonte; `ME57` atribui e já converte em pedido, contrato ou cotação. Se uma requisição já atribuída recebe outra fonte na determinação automática, a anterior é trocada sem aviso (boa causa de ticket "o fornecedor mudou sozinho").
 
@@ -337,7 +510,7 @@ Fontes: lições [EM sem referência](https://learning.sap.com/courses/inventory
 2. `MIGO` A03: estorne essa entrada (102).
 3. `MIGO` 103 (estoque de entrada bloqueado) e depois 105 (libera para o estoque).
 4. `MIGO` 122: devolução ao fornecedor de 50 UN com motivo.
-5. `MIGO` 501: entrada sem pedido.
+5. `MIGO` 501: entrada sem pedido. Material com lote: faça uma entrada do OLE-15W e informe lote e vencimento na aba Lote; depois veja o lote no MSC3N.
 
 **Confira:** qual a diferença entre estornar (102) e devolver (122) para o fornecedor e para o fiscal?
 
@@ -465,7 +638,7 @@ Fontes: lições [Introdução à revisão de faturas](https://learning.sap.com/
 
 **Pratique:**
 
-1. `MIRO`: fatura do pedido 4500000456 com preço 5% acima. Veja a mensagem e o bloqueio de preço (R) gravado.
+1. `MIRO`: fatura do pedido 4500000456 com preço 8% acima (passa do limite de 5%). Veja a mensagem e o bloqueio de preço (R) gravado.
 2. `MIR7`: pré-edite uma fatura e depois complete.
 3. `MRBR`: libere a fatura bloqueada.
 4. `MR8M`: estorne uma fatura e confira o documento contábil inverso.
@@ -636,7 +809,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Pratique:**
 
-1. `SPRO`: Gestão de materiais > Compras > Pedido > Definir tipos de documento. Veja NB.
+1. `SPRO`: Gestão de materiais > Compras > Pedido > Definir tipos de documento. Veja NB. O simulador deixa editar parte do customizing (OMR6, OMJJ, OBYC, OX10, OME4, OMSF, FTXP e visões no SM30), grava cada mudança numa request, mostra o log no SCU3 e tem reset: faça as tarefas T13 a T17 da aba Simulados.
 2. `SE09`/`SE10`: uma ordem de transporte, suas tarefas e objetos. `STMS`: fila de importação DEV > QAS > PRD.
 3. `SCC4`: por que o mandante de produção não aceita customizing.
 4. `SNOTE`: o que é uma nota SAP, como se verifica se está implementada e por que a Rimini muitas vezes entrega a correção por conta própria.
@@ -654,7 +827,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 1. `FB03`: abra o documento contábil da entrada e da fatura e compare com o `MB51`/`MIR4`.
 2. `FBL1N`: partidas do fornecedor 200150; ache a fatura e o status de pagamento.
 3. `FBL3N`: conta GR/IR com partidas em aberto; relacione cada uma a um pedido.
-4. `MR11`: compense diferenças antigas da GR/IR.
+4. `MR11`: compense diferenças antigas da GR/IR. Depois rode o pagamento no F110 para o fornecedor 200150 e veja no FBL1N a fatura passar de aberta para compensada.
 
 **Confira:** por que a conta GR/IR com saldo antigo é sintoma, e não causa?
 
@@ -670,11 +843,11 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 ## Depois do curso: certificação
 
-O curso cobre os sete temas da prova C\_TS452 (SAP Certified Associate, S/4HANA Sourcing and Procurement): processos e estrutura, dados mestres, compras e determinação de fonte, MRP baseado em consumo, estoque e inventário, verificação de faturas e customizing. Se quiser a certificação, o passo seguinte é refazer os cursos oficiais S4520, S4510 e S4515 inteiros e a [sessão de preparação da SAP](https://learning.sap.com/live-sessions/get-certified-sap-certified-associate-sap-s-4hana-cloud-private-edition-sourcing-and-procurement). A prova é paga à parte.
+O curso cobre os oito temas da prova C\_TS452 (veja a tabela de pesos na aula P6). A prova agora é prática: tarefas num sistema, 3 horas, consulta permitida, corte de 76%. Para chegar pronto: (1) termine as aulas; (2) na aba Simulados do app, faça o simulado cronometrado até passar de 76% com folga e refaça o treino dos temas fracos; (3) faça as 12 tarefas práticas no simulador sem abrir a aula; (4) faça a jornada oficial [Implementing SAP S/4HANA Cloud Private Edition, Sourcing and Procurement](https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition-sourcing-and-procurement) com o sistema de prática da SAP e assista à [sessão de preparação da SAP](https://learning.sap.com/live-sessions/get-certified-sap-certified-associate-sap-s-4hana-cloud-private-edition-sourcing-and-procurement). As questões do app são originais, escritas a partir do conteúdo oficial; não são questões da prova real.
 
 ## O que o simulador ainda não faz
 
-O simulador (versão 6, 87 transações) cobre todos os exercícios deste curso. Ficam de fora o pagamento (`F110`), lotes e o estorno dos movimentos novos: a `MIGO` A03 só estorna 101, 201 e 311. No `SE16N` há cerca de 35 tabelas, incluindo `MKPF`, `MSEG`, `BSEG`, `EORD`, `RESB`, `CDHDR`, `CDPOS`, `T030` e `MARV`, além das listadas na aula 25.
+O simulador (97 transações em dezembro de 2026) cobre todos os exercícios deste curso, inclusive pagamento (`F110`), lotes, números de série e o estorno dos movimentos novos na `MIGO` A03. No `SE16N` há cerca de 35 tabelas, incluindo `MKPF`, `MSEG`, `BSEG`, `EORD`, `RESB`, `CDHDR`, `CDPOS`, `T030` e `MARV`, além das listadas na aula 25. O customizing já é editável em parte (veja a aula 28); o resto do `SPRO` ainda é só leitura.
 
 ## Quanto do conteúdo oficial está aqui
 
@@ -697,7 +870,7 @@ Ementas oficiais usadas como base (SAP Learning e SAP Training):
 - [S4525 Consumption-Based Planning and Forecasting](https://cdn.training.sap.com/cdn/course-pdf/S4525_EN_Col26_CO_A4.pdf/G/EN/S4525/026)
 - [S4510 Inventory Management and Physical Inventory](https://cdn.training.sap.com/cdn/course-pdf/S4510_EN_Col26_CO_A4.pdf/G/EN/S4510/026) ([versão BR](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br))
 - [S4515 Invoice Verification](https://cdn.training.sap.com/cdn/course-pdf/S4515_EN_Col23_CO_A4.pdf/G/EN/S4515/023) ([versão BR](https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana-br))
-- [TS450](https://training.sap.com/course/TS450) e [TS452](https://training.sap.com/course/ts452), academia de consultor que leva à C\_TS452; [temas da prova](https://www.erpprep.com/sap-s-4hana/sap-c-ts452-certification-exam-syllabus)
+- [TS450](https://training.sap.com/course/TS450) e [TS452](https://training.sap.com/course/ts452), academia de consultor que leva à C\_TS452; [página oficial da certificação](https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement) (formato, pesos e temas)
 
 Cursos de mercado consultados para conferir a cobertura:
 

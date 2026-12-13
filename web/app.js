@@ -180,6 +180,7 @@ if(S)S.on(function(ev,x){
  if(!x.applied.length)return;
  done=load(LS.done,{});activeLesson=load(LS.last,null);
  var simCh=x.applied.some(function(k){return /^simgui-/.test(k)});
+ if(x.applied.indexOf('tmm-quiz')>=0&&/^#\/provas\/prova/.test(location.hash))return;
  if(simCh&&frame){
   var reloadSim=function(){simReady=false;frame.contentWindow.location.reload()};
   if(!$('#simv').hidden)toast('Chegaram dados do simulador do outro aparelho.','Atualizar',reloadSim,0);else reloadSim();
@@ -192,7 +193,9 @@ function route(){
  var h=location.hash.replace(/^#\/?/,'').split('/');
  var insim=h[0]==='sim';showSim(insim);if(insim)return;
  window.scrollTo(0,0);
- if(h[0]==='aula')lesson(+h[1]);
+ if(h[0]!=='provas'&&window.Provas)Provas.stop();
+ if(h[0]==='aula')lesson(h[1]);
+ else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
  else if(h[0]==='mais')more();
  else if(h[0]==='intro')intro();
