@@ -68,3 +68,6 @@ button.tx::before{content:"▶ ";font-size:10px}
 .sh-h b{flex:1;font-size:15px}.sh-h button{border:0;background:none;color:var(--ink);font-size:20px}
 body.insim #nav,body.insim #bar{display:none}
 #simtools[hidden]{display:none}
+
+.vabtn{margin:6px 0 12px;font-size:16px}
+.vtag{display:inline-block;font-size:11px;font-weight:600;background:#fff3d6;color:#8a5a00;border-radius:8px;padding:1px 6px;margin-left:4px;vertical-align:middle}

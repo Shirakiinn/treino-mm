@@ -8,6 +8,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -30,6 +32,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -41,13 +44,15 @@ import java.util.zip.ZipInputStream;
  * baixa bundle.zip, descompacta em files/ e passa a usá-la (offline).
  */
 public class MainActivity extends Activity {
-    static final int SHELL_VERSION = 1;
+    static final int SHELL_VERSION = 2;
     static final String HOST = "app.treinomm.local";
     static final String ORIGIN = "https://" + HOST + "/";
     static final String DEFAULT_UPDATE_BASE =
             "https://raw.githubusercontent.com/Shirakiinn/treino-mm/main/dist/";
 
     WebView web;
+    TextToSpeech tts;
+    volatile boolean ttsReady = false;
     SharedPreferences prefs;
     volatile boolean checking = false;
     static final Map<String, String> MIME = new HashMap<>();
@@ -106,6 +111,44 @@ public class MainActivity extends Activity {
         if (b != null) web.restoreState(b);
         else web.loadUrl(start);
         checkUpdate(false);
+        initTts();
+    }
+
+    /* ---------- voz (narração das videoaulas) ---------- */
+
+    void initTts() {
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+            public void onInit(int status) {
+                if (status != TextToSpeech.SUCCESS) return;
+                tts.setLanguage(new Locale("pt", "BR"));
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    public void onStart(String id) { }
+                    public void onDone(String id) { ttsDone(id, false); }
+                    public void onError(String id) { ttsDone(id, true); }
+                    public void onStop(String id, boolean interrupted) { ttsDone(id, true); }
+                });
+                ttsReady = true;
+            }
+        });
+    }
+
+    void ttsDone(final String id, final boolean fail) {
+        if (id == null || !id.matches("[A-Za-z0-9_-]+")) return;
+        runOnUiThread(new Runnable() { public void run() {
+            web.evaluateJavascript("window.__ttsDone&&window.__ttsDone('" + id + "'," + fail + ")", null);
+        }});
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (tts != null) tts.stop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
     }
 
     @Override
@@ -334,5 +377,19 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void open(String url) { openExternal(url); }
+
+        @JavascriptInterface
+        public boolean speak(String text, double rate, String id) {
+            if (!ttsReady || tts == null) { ttsDone(id, true); return false; }
+            tts.setSpeechRate((float) Math.max(0.5, Math.min(2.5, rate)));
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id);
+            return true;
+        }
+
+        @JavascriptInterface
+        public void stopSpeak() { if (tts != null) tts.stop(); }
+
+        @JavascriptInterface
+        public boolean ttsOk() { return ttsReady; }
     }
 }

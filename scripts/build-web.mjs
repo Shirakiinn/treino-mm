@@ -100,12 +100,17 @@ function parseBook(src) {
 
 const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/curso.md'), 'utf8'));
 const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/apostila.md'), 'utf8'));
-const data = { version, built: new Date().toISOString().slice(0, 10), tx: TX, course, book };
+// aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
+const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
+const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
+const data = { version, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, videos };
 fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + JSON.stringify(data) + ';');
 
 // ---------- simulador com camada do app ----------
 const injCss = fs.readFileSync(path.join(ROOT, 'web/sim-app.css'), 'utf8');
-const injJs = fs.readFileSync(path.join(ROOT, 'web/sim-app.js'), 'utf8');
+const injJs = ['sim-app.js', 'videoaula.js', 'videoaula-aulas.js']
+  .filter(f => fs.existsSync(path.join(ROOT, 'web', f)))
+  .map(f => fs.readFileSync(path.join(ROOT, 'web', f), 'utf8')).join('\n');
 let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</head>`);
 simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script>\n</body>`);
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
