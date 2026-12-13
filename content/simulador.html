@@ -567,7 +567,7 @@ const TREE=[
     ['Material mestre',[['MM01','Criar material'],['MM02','Modificar material'],['MM03','Exibir material'],['MM60','Lista de materiais'],['Outras funções',[['MMPV','Encerrar período'],['MMRV','Períodos permitidos']]]]],
     ['Avaliação',[['MR21','Modificação de preço'],['CKM3','Análise de preço do material']]]]],
    ['Parceiro de negócios',[['BP','Manter parceiro de negócios'],['XK03','Exibir fornecedor (antiga)']]]]],
-  ['Ferramentas',[['Customizing',[['SPRO','Executar projeto (IMG)'],['SM30','Atualizar visões de tabela'],['SCU3','Logs de modificação de tabelas'],['Atalhos de customizing',[['OX10','Centros'],['OX09','Depósitos'],['OME4','Grupos de compradores'],['OMSF','Grupos de mercadorias'],['OMR6','Tolerâncias da fatura'],['OBYC','Determinação de contas'],['OMJJ','Tipos de movimento'],['FTXP','Códigos de IVA'],['SNRO','Intervalos de numeração']]]]]]],
+  ['Ferramentas',[['Customizing',[['SPRO','Executar projeto (IMG)'],['SM30','Atualizar visões de tabela'],['SCU3','Logs de modificação de tabelas'],['Atalhos de customizing',[['OX10','Centros'],['OX09','Depósitos'],['OME4','Grupos de compradores'],['OMSF','Grupos de mercadorias'],['OMR6','Tolerâncias da fatura'],['OBYC','Determinação de contas'],['OMJJ','Tipos de movimento'],['FTXP','Códigos de IVA'],['OMS2','Tipos de material'],['OMSK','Classes de avaliação'],['M/06','Tipos de condição'],['M/08','Esquema de cálculo'],['OMFJ','Determinação do esquema'],['MEK1','Registros de condição'],['SNRO','Intervalos de numeração']]]]]]],
   ['Contabilidade',[['Contabilidade financeira',[['FB03','Exibir documento'],['FBL1N','Partidas de fornecedores'],['Contas a pagar',[['F110','Programa de pagamento automático'],['F-53','Lançar saída de pagamentos'],['F-44','Compensar fornecedor'],['FBRA','Anular compensação']]],['FB08','Estornar documento'],['FBL3N','Partidas de contas do Razão']]],['Localização Brasil',[['J1B3N','Exibir nota fiscal'],['J1BNFE','Monitor NF-e'],['J1BTAX','Manutenção de impostos']]]]],
   ['Ferramentas de suporte',[['Dados',[['SE16N','Navegador de dados'],['SE11','Dicionário ABAP']]],['Erros e logs',[['ST22','Dumps ABAP'],['SM21','Log do sistema'],['SLG1','Log de aplicação'],['SM13','Registros de atualização'],['SU53','Última falha de autorização'],['SE91','Mensagens']]],['Jobs',[['SM37','Síntese de jobs']]],['Transporte e notas',[['SE09','Transport Organizer'],['STMS','Gestão de transportes'],['SCC4','Clientes'],['SNOTE','Note Assistant']]]]]],1]
 ];
@@ -662,6 +662,7 @@ function poView(){
  else if(T.itab==='qp')itp=row('Qtd.pedido',inp(ip+'.qty',{w:10,num:1,h:'EKPO-MENGE'})+' '+esc(it.um))+row('Peso bruto',out(m&&q?nf(q*m.peso,3):'',10,'MARA-BRGEW',1)+' KG');
  else if(T.itab==='rem')itp=row('Data de remessa',inp(ip+'.dt',{w:10,h:'EKET-EINDT'}))+row('Tolerância excesso',out('10,0',5,'',1)+' %')+row('Entrada mercadorias','<input type="checkbox" checked disabled data-h="EKPO-WEPOS">')+row('Depósito',inp(ip+'.sl',{w:5,f4:'sl',h:'EKPO-LGORT'})+`<span class="dsc">${esc(MD.sl[it.sl]||'')}</span>`);
  else if(T.itab==='fat')itp=`<div class="cols"><div>${row('Entrada de fatura','<input type="checkbox" checked disabled data-h="EKPO-REPOS">')}${row('Rev.fat.baseada EM',chk(ip+'.gr',{h:'EKPO-WEBRE'}))}</div><div>${row('Código do IVA',inp(ip+'.iva',{w:3,f4:'iva',h:'EKPO-MWSKZ'})+`<span class="dsc">${esc((MD.iva[it.iva]||{}).t||'')}</span>`)}</div></div>`;
+ else if(T.itab==='cnd'&&it.cond&&it.cond.length)itp=`<div class="gw" style="max-height:none"><table class="g alv"><thead><tr><th>TpCd.</th><th>Denominação</th><th class="nr">Montante</th><th>Unidade</th><th class="nr">Valor condição</th></tr></thead><tbody>${it.cond.map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td class="nr">${nf(c[2])}</td><td>${c[3]}</td><td class="nr">${nf(c[4])}</td></tr>`).join('')}<tr class="tot"><td></td><td>Valor líquido</td><td></td><td></td><td class="nr">${nf(it.cond.reduce((a,c)=>a+c[4],0))}</td></tr></tbody></table></div><div class="hint" style="margin-top:6px">Esquema de cálculo ${esc(it.kalsm||'')} (determinado pelo grupo de esquema do fornecedor, OMFJ). Condições da MEK1; preço bruto do registro info.</div>`;
  else if(T.itab==='cnd')itp=`<div class="gw" style="max-height:none"><table class="g alv"><thead><tr><th>TpCd.</th><th>Denominação</th><th class="nr">Montante</th><th>Moeda</th><th>por</th><th>UM</th><th class="nr">Valor condição</th></tr></thead><tbody><tr><td>PB00</td><td>Preço bruto</td><td class="nr">${nf(pr)}</td><td>BRL</td><td>${esc(pe)}</td><td>${esc(it.um)}</td><td class="nr">${nf(base)}</td></tr><tr class="tot"><td></td><td>Valor líquido</td><td></td><td></td><td></td><td></td><td class="nr">${nf(base)}</td></tr></tbody></table></div><div class="hint" style="margin-top:6px">Preço sugerido do registro info do fornecedor e material, quando existe.</div>`;
  else if(T.itab==='imp')itp=taxPane(base,it.iva||'I1');
  else if(T.itab==='hst')itp=histPane(it);
@@ -723,7 +724,7 @@ function poCheck(strict){
   if(it.konnr){it.konnr=String(it.konnr).trim();const c=(S.ctr||{})[it.konnr];if(!c){T.sel=i;return err(`Contrato ${it.konnr} não existe`,fid(`items.${i}.konnr`))}if(c.lifnr!==H.lifnr){T.sel=i;return err(`O contrato ${it.konnr} é do fornecedor ${c.lifnr}`,'f-h-lifnr')}const ci=c.items.find(z=>z.mat===it.mat);if(!ci){T.sel=i;return err(`O material ${it.mat} não está no contrato ${it.konnr}`,fid(`items.${i}.mat`))}if(dkey(c.to)<dkey(H.bedat||today())){T.sel=i;return err(`O contrato ${it.konnr} venceu em ${c.to}`,fid(`items.${i}.konnr`))}it.price=nf(ci.price)}
   if(H.lifnr&&H.bsart!=='UB'&&MD.srcreq[it.pl]&&!((S.srcl||{})[it.mat+'|'+it.pl]||[]).some(x=>x.lifnr===H.lifnr&&!x.blk)){T.sel=i;return err(`Fonte de suprimento ${H.lifnr} não está na lista de fontes de ${it.mat} / ${it.pl}`,'f-h-lifnr','No centro '+it.pl+' a lista de fontes é obrigatória (customizing). Inclua o fornecedor na ME01 antes de pedir.')}
   if(H.lifnr&&srcBlk(it.mat,it.pl,H.lifnr)){T.sel=i;return err(`Fornecedor ${H.lifnr} bloqueado na lista de fontes para ${it.mat} / ${it.pl}`,'f-h-lifnr','A lista de fontes (ME01, tabela EORD) marca este fornecedor como bloqueado para o material no centro. Escolha outro fornecedor ou peça ajuste da lista de fontes.')}
-  if(pn(it.price)==null||it.price===''){const ip=MD.info[it.mat+'|'+H.lifnr];if(ip!=null)it.price=nf(ip);else{T.sel=i;return err('Introduzir preço líquido (não há registro info para este fornecedor e material)',fid(`items.${i}.price`))}}
+  if(pn(it.price)==null||it.price===''){const ip=MD.info[it.mat+'|'+H.lifnr];if(ip!=null){const pc=pricing(H.lifnr,it.mat,ip,pn(it.qty)||0);it.price=nf(pc.net);it.cond=pc.L;it.kalsm=pc.kalsm;if(pc.L.length>1)done('pricing')}else{T.sel=i;return err('Introduzir preço líquido (não há registro info para este fornecedor e material)',fid(`items.${i}.price`))}}
   else it.price=nf(pn(it.price));
   if(!it.iva)it.iva=m.use==='Uso e consumo'?'I0':(MD.ven[H.lifnr].uf==='SP'?'I1':'I2');
   if(!MD.iva[it.iva]){T.sel=i;return err(`Código do IVA ${it.iva} não existe`,fid(`items.${i}.iva`))}
@@ -1171,10 +1172,10 @@ TX.MD04={t:()=>T.scr?'Síntese estoque/necessidades atual':'Síntese estoque/nec
 
 /* ===== MM01 ===== */
 const UMS=['PC','KG','L','PAR','UN','M','CX'];
-TX.MM01={t:()=>T.scr?`Criar ${esc(T.mat)} (${T.tp==='ROH'?'Matéria-prima':'Mat. de consumo'})`:'Criar material (tela inicial)',prog:()=>['SAPLMGMM',T.scr?'4004':'0060'],menu:['Material','Processar','Ir para','Detalhes','Ambiente','Sistema','Ajuda'],guard:1,
+TX.MM01={t:()=>T.scr?`Criar ${esc(T.mat)} (${esc((MD.mtart[T.tp]||{}).t||T.tp)})`:'Criar material (tela inicial)',prog:()=>['SAPLMGMM',T.scr?'4004':'0060'],menu:['Material','Processar','Ir para','Detalhes','Ambiente','Sistema','Ajuda'],guard:1,
  init:()=>({scr:0,mat:'',ind:'M',tp:'ROH',pl:'1100',tab:'b1',f:{t:'',um:'PC',gm:'',ekgrp:'001',ncm:'',cl:'3000',ctl:'V',prc:''}}),
  tb:()=>T.scr?btn('selv','oth','Visões adicionais')+btn('orgl','dov','Níveis organizacionais'):btn('go1','oth','Selecionar visões'),
- view(){if(!T.scr)return gbox('',row('Material',inp('mat',{w:18,req:1,h:'RMMG1-MATNR'}))+row('Setor industrial',sel('ind',[['M','M Engenharia mecânica'],['C','C Indústria química']],{w:24,h:'RMMG1-MBRSH'}))+row('Tipo de material',sel('tp',[['ROH','ROH Matéria-prima'],['HIBE','HIBE Mat. de consumo']],{w:24,h:'MARA-MTART'}))+row('Modificação nº',inp('aenr',{w:12})))+gbox('Copiar de...',row('Material',inp('ref',{w:18,f4:'mat',h:'RMMG1_REF-MATNR'})))+'<div class="hint">O número é externo neste simulador: digite um código novo (ex.: ARR-10) e tecle Enter.</div>';
+ view(){if(!T.scr)return gbox('',row('Material',inp('mat',{w:18,req:1,h:'RMMG1-MATNR'}))+row('Setor industrial',sel('ind',[['M','M Engenharia mecânica'],['C','C Indústria química']],{w:24,h:'RMMG1-MBRSH'}))+row('Tipo de material',sel('tp',Object.entries(MD.mtart).map(([k,v])=>[k,k+' '+v.t]),{w:24,h:'MARA-MTART'}))+row('Modificação nº',inp('aenr',{w:12})))+gbox('Copiar de...',row('Material',inp('ref',{w:18,f4:'mat',h:'RMMG1_REF-MATNR'})))+'<div class="hint">O número é externo neste simulador: digite um código novo (ex.: ARR-10) e tecle Enter.</div>';
   let tp='';const f='f.';
   if(T.tab==='b1')tp=gbox('Dados gerais',row('Texto breve',inp(f+'t',{w:40,req:1,h:'MAKT-MAKTX'}))+row('Unidade medida básica',inp(f+'um',{w:4,req:1,f4:'um',h:'MARA-MEINS'}))+row('Grupo de mercadorias',inp(f+'gm',{w:9,req:1,h:'MARA-MATKL'})));
   else if(T.tab==='co')tp=gbox('Dados gerais',row('Grupo de compradores',inp(f+'ekgrp',{w:4,req:1,f4:'ekgrp',h:'MARC-EKGRP'})+`<span class="dsc">${esc(MD.ekgrp[T.f.ekgrp]||'')}</span>`))+gbox('Dados de comércio exterior',row('Cód.controle (NCM)',inp(f+'ncm',{w:11,req:1,h:'MARC-STEUC'})+'<span class="dsc">formato 0000.00.00</span>'));
@@ -1188,9 +1189,11 @@ TX.MM01={t:()=>T.scr?`Criar ${esc(T.mat)} (${T.tp==='ROH'?'Matéria-prima':'Mat.
   if(!String(F.gm).trim()){T.tab='b1';return err('Preencher todos os campos obrigatórios: Grupo de mercadorias','f-f-gm')}
   if(!MD.ekgrp[F.ekgrp]){T.tab='co';return err(`Grupo de compradores ${F.ekgrp} não existe`,'f-f-ekgrp')}
   if(!/^\d{4}\.\d{2}\.\d{2}$/.test(String(F.ncm).trim())){T.tab='co';return err('Código NCM inválido; use o formato 0000.00.00','f-f-ncm')}
+  if(!MD.gm[String(F.gm).trim().toUpperCase()]){T.tab='b1';return err(`Grupo de mercadorias ${String(F.gm).trim().toUpperCase()} não existe`,'f-f-gm','Os grupos de mercadorias vêm do customizing (OMSF, tabela T023).')}
   if(!/^\d{4}$/.test(String(F.cl).trim())){T.tab='ct';return err('Classe de avaliação inválida','f-f-cl')}
+  {const bk=MD.bklas[String(F.cl).trim()],mt=MD.mtart[T.tp]||{};if(!bk){T.tab='ct';return err(`Classe de avaliação ${F.cl} não existe`,'f-f-cl','As classes de avaliação são definidas na OMSK (tabela T025).')}if(bk.kkref!==mt.kkref){T.tab='ct';return err(`Classe de avaliação ${F.cl} não permitida para o tipo de material ${T.tp}`,'f-f-cl',`A classe ${F.cl} tem referência de categoria de conta ${bk.kkref}; o tipo ${T.tp} usa ${mt.kkref||'(nenhuma)'}. O vínculo é feito na OMSK (classe ↔ referência) e na OMS2 (tipo de material ↔ referência).`)}}
   const p=pn(F.prc);if(!p||p<=0){T.tab='ct';return err('Introduzir preço','f-f-prc')}
-  const c=T.tp==='ROH';const m={t:F.t.trim(),um:F.um,gm:F.gm.trim().toUpperCase(),tp:T.tp,tpt:c?'Matéria-prima':'Mat. de consumo',cl:F.cl,ctl:F.ctl,ncm:F.ncm.trim(),org:'0',use:c?'Industrialização':'Uso e consumo',peso:0,ekgrp:F.ekgrp,mrp:'ND',lot:'EX',ss:0,prc:p};
+  const c=T.tp==='ROH';const m={t:F.t.trim(),um:F.um,gm:F.gm.trim().toUpperCase(),tp:T.tp,tpt:(MD.mtart[T.tp]||{}).t||T.tp,cl:F.cl,ctl:F.ctl,ncm:F.ncm.trim(),org:'0',use:c?'Industrialização':'Uso e consumo',peso:0,ekgrp:F.ekgrp,mrp:'ND',lot:'EX',ss:0,prc:p};
   MD.mat[T.mat]=m;S.mx[T.mat]=m;S.val[`${T.mat}|${T.pl}`]={q:0,v:0};done('mm01');persist();const no=T.mat;T=TX.MM01.init();clean();render();msg('S',`Material ${no} criado`)},
  act:{newmat(){if(T.scr&&dirty)return popup('Outro material',`<div class="lt"><p>Os dados não gravados serão perdidos. Continuar?</p></div>`,[{l:'Sim',ic:'ok',f(){closePop();clean();T=TX.MM01.init();render()}},{l:'Não',ic:'canc',f:closePop}]);T=TX.MM01.init();render()},
   orgl(){msg('I','Nível organizacional escolhido: centro '+T.pl+'. Para outro centro, use Outro material')},selv(){msg('I','O simulador cria as visões Dados básicos 1, Compras e Contabilidade 1')},
@@ -1299,7 +1302,9 @@ const CFG=[
    ['Atribuir organização de compras a empresa','OX01',()=>ROT(['Org. compras','Empresa'],[['1000','1000']])],
    ['Atribuir organização de compras a centro','OX17',()=>ROT(['Org. compras','Centro'],Object.keys(MD.pl).map(p=>['1000',p]))]]]]],
  ['Logística geral',[['Material mestre',[
-  ['Definir atributos dos tipos de material','OMS2',()=>ROT(['Tipo','Denominação','Numeração','Atualiz. quantidade','Atualiz. valor','Tipo de preço proposto'],[['ROH','Matéria-prima','Externa','X','X','V'],['HIBE','Material de consumo','Externa','X','X','V'],['HALB','Semiacabado','Interna','X','X','S'],['FERT','Produto acabado','Interna','X','X','S'],['NLAG','Material não estocável','Externa','','','']])],
+  ['Definir atributos dos tipos de material (editável)','OMS2',()=>null,'V_T134'],
+  ['Classes de avaliação','OMSK',()=>null,'V_T025'],
+  ['Definir atributos dos tipos de material (antigo)','',()=>ROT(['Tipo','Denominação','Numeração','Atualiz. quantidade','Atualiz. valor','Tipo de preço proposto'],[['ROH','Matéria-prima','Externa','X','X','V'],['HIBE','Material de consumo','Externa','X','X','V'],['HALB','Semiacabado','Interna','X','X','S'],['FERT','Produto acabado','Interna','X','X','S'],['NLAG','Material não estocável','Externa','','','']])],
   ['Grupos de mercadorias','OMSF',()=>null,'V_T023']]]]],
  ['Administração de materiais',[
   ['Compras',[
@@ -1310,6 +1315,10 @@ const CFG=[
    ['Lista de fontes: definir obrigatoriedade no nível do centro','',()=>null,'V_T001W_EORD'],
    ['Procedimento de liberação: estratégias da requisição','',()=>ROT(['Grupo','Estratégia','Condição','Código de liberação','Responsável'],[['01','S1',`Valor total > ${nf(MD.rel.pr)} BRL`,'G1','Gerente de compras']])],
    ['Procedimento de liberação: estratégias do pedido','',()=>ROT(['Grupo','Estratégia','Condição','Código de liberação','Responsável'],[['02','P1',`Valor líquido > ${nf(MD.rel.po)} BRL`,'C1','Coordenador de suprimentos']])],
+   ['Determinação de preço: tipos de condição','M/06',()=>null,'V_T685A'],
+   ['Determinação de preço: esquema de cálculo','M/08',()=>null,'V_T683S'],
+   ['Determinação de preço: determinação do esquema','OMFJ',()=>null,'V_T683V'],
+   ['Determinação de preço: grupo de esquema do fornecedor','',()=>null,'V_LFM1'],
    ['Mensagens: tipos de mensagem do pedido','',()=>ROT(['Tipo','Denominação','Meio','Momento'],[['NEU','Impressão do pedido','1 Impressão','4 Ao gravar']])]]],
   ['Administração de estoques e inventário físico',[
    ['Tipos de movimento','OMJJ',()=>null,'V_156'],
@@ -2201,10 +2210,24 @@ TX.FB08={t:()=>'Estornar documento: dados de cabeçalho',prog:['SAPMF05A','0105'
   const dt=okDate(T.budat)?T.budat:today();if(T.stgrd==='02'&&!okDate(T.budat))return err('Com o motivo 02 informe a data de lançamento','f-budat');
   const nb=String(S.nr.pay++);S.fiX.push({belnr:nb,blart:x.blart,budat:dt,xblnr:'Estorno '+T.no,awtyp:'BKPF',awkey:nb,usnam:U,stbOf:T.no,lines:x.lines.map(l=>({...l,amt:-l.amt,txt:'Estorno: '+l.txt}))});x.stblg=nb;persist();done('fb08');T=this.init({});clean();render();msg('S',`Documento ${nb} foi lançado na empresa 1000 (estorno de ${x.belnr})`)}};
 
+/* ===================== LOTE G: tipos de material, classes de avaliação, esquema de cálculo ===================== */
+MD.mtart={ROH:{t:'Matéria-prima',kkref:'0001',qty:true,val:true},HIBE:{t:'Material de consumo',kkref:'0003',qty:true,val:true},HALB:{t:'Semiacabado',kkref:'0007',qty:true,val:true},FERT:{t:'Produto acabado',kkref:'0009',qty:true,val:true},NLAG:{t:'Material não estocável',kkref:'0008',qty:false,val:false}};
+MD.bklas={'3000':{t:'Matérias-primas 1',kkref:'0001'},'3030':{t:'Lubrificantes e ferramentas',kkref:'0003'},'3040':{t:'EPI',kkref:'0003'},'3050':{t:'Tintas e químicos',kkref:'0003'},'7900':{t:'Semiacabados',kkref:'0007'},'7920':{t:'Produtos acabados',kkref:'0009'}};
+MD.kschl={PB00:{t:'Preço bruto',kr:'C',pm:'+'},RA01:{t:'Desconto % s/ bruto',kr:'A',pm:'-'},RB00:{t:'Desconto absoluto (por unidade)',kr:'B',pm:'-'},FRB1:{t:'Frete absoluto (por unidade)',kr:'B',pm:'+'},FRA1:{t:'Frete % s/ bruto',kr:'A',pm:'+'}};
+MD.kalsm={'RM0000|10':'PB00','RM0000|20':'RA01','RM0000|30':'RB00','RM0000|40':'FRB1','ZM0001|10':'PB00','ZM0001|20':'RA01','ZM0001|30':'FRA1'};
+MD.kdet={'01':{t:'Padrão',kalsm:'RM0000'},'02':{t:'Fornecedor com frete %',kalsm:'ZM0001'}};
+MD.venk={};Object.keys(MD.ven).forEach(v=>MD.venk[v]='01');
+MD.conds={};
+function pricing(lifnr,mat,gross,qty){const grp=MD.venk[lifnr]||'01',det=MD.kdet[grp]||{kalsm:'RM0000'},kalsm=det.kalsm;
+ const steps=Object.entries(MD.kalsm).filter(([k])=>k.startsWith(kalsm+'|')).sort((a,b)=>+a[0].split('|')[1]-+b[0].split('|')[1]).map(x=>x[1]);
+ const rec=k=>{const a=MD.conds[`${k}|${lifnr}|${mat}`],b=MD.conds[`${k}|${lifnr}|`];return a!=null?a:b!=null?b:null};
+ let net=gross;const L=[];steps.forEach(k=>{const d=MD.kschl[k];if(!d)return;if(k==='PB00'){L.push([k,d.t,gross,'BRL',r2(gross*qty)]);return}const v=rec(k);if(v==null)return;let a=d.kr==='A'?gross*v/100:v;if(d.pm==='-')a=-a;net+=a;L.push([k,d.t,v,d.kr==='A'?'%':'BRL',r2(a*qty)])});
+ return {net:Math.round(net*100)/100,L,kalsm,grp}}
+
 /* ===================== LOTE F: customizing editável (SM30 / SPRO) ===================== */
 MD.ovtol=MD.ovtol??10;MD.srcreq=MD.srcreq||{};MD.mvoff=MD.mvoff||{};
 MD.gm=MD.gm||{'01-PARAF':'Parafusos e fixadores','02-CHAPA':'Chapas metálicas','03-LUBRI':'Lubrificantes','04-EPI':'Equipamentos de proteção','05-TINTA':'Tintas e químicos','06-FERRAM':'Ferramentas'};
-const BASECFG=JSON.parse(JSON.stringify({pl:MD.pl,sl:MD.sl,ekgrp:MD.ekgrp,bsart:MD.bsart,iva:MD.iva,bwart:MD.bwart,gm:MD.gm,rel:MD.rel,tol:MD.tol,ovtol:MD.ovtol}));
+const BASECFG=JSON.parse(JSON.stringify({pl:MD.pl,sl:MD.sl,ekgrp:MD.ekgrp,bsart:MD.bsart,iva:MD.iva,bwart:MD.bwart,gm:MD.gm,mtart:MD.mtart,bklas:MD.bklas,kschl:MD.kschl,kalsm:MD.kalsm,kdet:MD.kdet,venk:MD.venk,conds:MD.conds,rel:MD.rel,tol:MD.tol,ovtol:MD.ovtol}));
 const used={
  pl:k=>Object.keys(S.stock).some(z=>z.split('|')[1]===k&&Object.values(S.stock[z]).some(q=>q))||Object.values(S.po).some(d=>d.items.some(x=>x.pl===k)),
  sl:k=>Object.keys(S.stock).some(z=>z.split('|')[2]===k&&Object.values(S.stock[z]).some(q=>q)),
@@ -2256,7 +2279,45 @@ CV.SNRO={t:'Intervalos de numeração (status atual)',tab:'NRIV',tc:'SNRO',fixed
  rows:()=>NRO.map(([k,t,o,f,to])=>({obj:o,t,from:f,to,cur:String(S.nr[k]),_k:k})),
  check(R){for(let i=0;i<R.length;i++){const r=R[i],n=NRO.find(z=>z[0]===r._k),v=parseInt(String(r.cur).replace(/\D/g,''),10);if(!(v>=+n[3]&&v<=+n[4]))return [`O número ${r.cur} está fora do intervalo ${n[3]} - ${n[4]}`,i,'cur'];const mx=Math.max(0,...n[5]().map(Number).filter(x=>x>=+n[3]&&x<=+n[4]));if(v<=mx)return [`O número ${v} já foi atribuído (existe documento ${mx}); escolha um número maior`,i,'cur']}return ''},
  apply(R){R.forEach(r=>{S.nr[r._k]=parseInt(String(r.cur).replace(/\D/g,''),10)})},live:1};
-function applyCfg(){const B=JSON.parse(JSON.stringify(BASECFG));['pl','sl','ekgrp','bsart','iva','bwart','gm'].forEach(k=>{for(const z in MD[k])delete MD[k][z];Object.assign(MD[k],B[k])});Object.assign(MD.rel,B.rel);delete MD.rel.cpr;delete MD.rel.cpo;Object.assign(MD.tol,B.tol);MD.ovtol=B.ovtol;MD.srcreq={};MD.mvoff={};
+/* ---- visões do lote G ---- */
+Object.assign(CV,{
+ V_T134:{t:'Atributos dos tipos de material',tab:'T134',tc:'OMS2',cols:[C('mtart','Tipo de material',5,{key:1}),C('t','Denominação',24),C('kkref','Ref. categoria de conta',5),C('qty','Atualiz. quantidade',4,{chk:1}),C('val','Atualiz. valor',4,{chk:1})],
+  rows:()=>Object.entries(MD.mtart).map(([k,v])=>({mtart:k,t:v.t,kkref:v.kkref,qty:!!v.qty,val:!!v.val})),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.mtart=String(r.mtart||'').trim().toUpperCase();r.kkref=String(r.kkref||'').trim();if(!/^[A-Z0-9]{4}$/.test(r.mtart))return ['O tipo de material tem 4 caracteres',i,'mtart'];if(R.findIndex(z=>z.mtart===r.mtart)!==i)return [`O tipo ${r.mtart} já existe`,i,'mtart'];if(!String(r.t||'').trim())return ['Preencha a denominação',i,'t'];if(r.val&&!/^\d{4}$/.test(r.kkref))return ['Tipo com atualização de valor precisa de referência de categoria de conta (4 dígitos)',i,'kkref'];if(r.val&&!r.qty)return ['Atualização de valor sem atualização de quantidade não é permitida no simulador',i,'qty']}
+   for(const o of old)if(!R.some(r=>r.mtart===o.mtart)&&Object.values(MD.mat).some(m=>m.tp===o.mtart))return [`Existem materiais do tipo ${o.mtart}; não pode ser eliminado`,-1];return ''},
+  apply(R){for(const z in MD.mtart)delete MD.mtart[z];R.forEach(r=>MD.mtart[r.mtart]={t:String(r.t).trim(),kkref:r.kkref,qty:!!r.qty,val:!!r.val})}},
+ V_T025:{t:'Classes de avaliação',tab:'T025',tc:'OMSK',cols:[C('bklas','Classe de avaliação',5,{key:1}),C('t','Denominação',26),C('kkref','Ref. categoria de conta',5)],
+  rows:()=>Object.entries(MD.bklas).map(([k,v])=>({bklas:k,t:v.t,kkref:v.kkref})),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.bklas=String(r.bklas||'').trim();r.kkref=String(r.kkref||'').trim();if(!/^\d{4}$/.test(r.bklas))return ['A classe de avaliação tem 4 dígitos',i,'bklas'];if(R.findIndex(z=>z.bklas===r.bklas)!==i)return [`A classe ${r.bklas} já existe`,i,'bklas'];if(!/^\d{4}$/.test(r.kkref))return ['Referência de categoria de conta tem 4 dígitos',i,'kkref']}
+   for(const o of old)if(!R.some(r=>r.bklas===o.bklas)&&Object.values(MD.mat).some(m=>m.cl===o.bklas))return [`A classe ${o.bklas} é usada em materiais; não pode ser eliminada`,-1];return ''},
+  apply(R){for(const z in MD.bklas)delete MD.bklas[z];R.forEach(r=>MD.bklas[r.bklas]={t:String(r.t).trim(),kkref:r.kkref})}},
+ V_T685A:{t:'Tipos de condição (compras)',tab:'T685A',tc:'M/06',cols:[C('kschl','Tipo de condição',5,{key:1}),C('t','Denominação',28),C('kr','Regra de cálculo (A % / B fixo / C qtd)',4),C('pm','+/-',2)],
+  rows:()=>Object.entries(MD.kschl).map(([k,v])=>({kschl:k,t:v.t,kr:v.kr,pm:v.pm})),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.kschl=String(r.kschl||'').trim().toUpperCase();r.kr=String(r.kr||'').trim().toUpperCase();r.pm=String(r.pm||'').trim();if(!/^[A-Z0-9]{4}$/.test(r.kschl))return ['O tipo de condição tem 4 caracteres',i,'kschl'];if(R.findIndex(z=>z.kschl===r.kschl)!==i)return [`O tipo ${r.kschl} já existe`,i,'kschl'];if(!['A','B','C'].includes(r.kr))return ['Regra de cálculo: A (percentual), B (valor fixo) ou C (por quantidade)',i,'kr'];if(!['+','-'].includes(r.pm))return ['Informe + (acréscimo) ou - (dedução)',i,'pm']}
+   if(!R.some(r=>r.kschl==='PB00'))return ['PB00 (preço bruto) é obrigatório nos esquemas de compras',-1];for(const o of old)if(!R.some(r=>r.kschl===o.kschl)&&Object.values(MD.kalsm).includes(o.kschl))return [`O tipo ${o.kschl} está em um esquema de cálculo; tire-o do esquema antes`,-1];return ''},
+  apply(R){for(const z in MD.kschl)delete MD.kschl[z];R.forEach(r=>MD.kschl[r.kschl]={t:String(r.t).trim(),kr:r.kr,pm:r.pm})}},
+ V_T683S:{t:'Esquema de cálculo: passos',tab:'T683S',tc:'M/08',cols:[C('kalsm','Esquema',7,{key:1}),C('stunr','Passo',4,{key:1}),C('kschl','Tipo de condição',5)],
+  rows:()=>Object.entries(MD.kalsm).map(([k,v])=>{const[a,b]=k.split('|');return {kalsm:a,stunr:b,kschl:v}}),
+  check(R){for(let i=0;i<R.length;i++){const r=R[i];r.kalsm=String(r.kalsm||'').trim().toUpperCase();r.stunr=String(r.stunr||'').trim();r.kschl=String(r.kschl||'').trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(r.kalsm))return ['O esquema tem 6 caracteres',i,'kalsm'];if(!/^\d{1,3}$/.test(r.stunr))return ['Passo numérico',i,'stunr'];if(!MD.kschl[r.kschl])return [`Tipo de condição ${r.kschl||'(vazio)'} não existe (M/06)`,i,'kschl'];if(R.findIndex(z=>z.kalsm===r.kalsm&&z.stunr===r.stunr)!==i)return ['Passo duplicado no esquema',i,'stunr']}
+   const ks=[...new Set(R.map(r=>r.kalsm))];for(const k of ks)if(!R.some(r=>r.kalsm===k&&r.kschl==='PB00'))return [`O esquema ${k} não tem PB00`,-1];for(const d of Object.values(MD.kdet))if(!ks.includes(d.kalsm))return [`O esquema ${d.kalsm} é usado na determinação (OMFJ); não pode ficar vazio`,-1];return ''},
+  apply(R){for(const z in MD.kalsm)delete MD.kalsm[z];R.forEach(r=>MD.kalsm[r.kalsm+'|'+r.stunr]=r.kschl)}},
+ V_T683V:{t:'Determinação do esquema de cálculo (grupo de esquema do fornecedor)',tab:'T683V',tc:'OMFJ',cols:[C('kalsk','Grupo de esquema',3,{key:1}),C('t','Denominação',24),C('kalsm','Esquema de cálculo',7)],
+  rows:()=>Object.entries(MD.kdet).map(([k,v])=>({kalsk:k,t:v.t,kalsm:v.kalsm})),
+  check(R,old){const ks=new Set(Object.keys(MD.kalsm).map(k=>k.split('|')[0]));for(let i=0;i<R.length;i++){const r=R[i];r.kalsk=String(r.kalsk||'').trim();r.kalsm=String(r.kalsm||'').trim().toUpperCase();if(!/^[A-Z0-9]{2}$/.test(r.kalsk))return ['O grupo de esquema tem 2 caracteres',i,'kalsk'];if(R.findIndex(z=>z.kalsk===r.kalsk)!==i)return ['Grupo duplicado',i,'kalsk'];if(!ks.has(r.kalsm))return [`Esquema ${r.kalsm||'(vazio)'} não existe (M/08)`,i,'kalsm']}
+   for(const o of old)if(!R.some(r=>r.kalsk===o.kalsk)&&Object.values(MD.venk).includes(o.kalsk))return [`Há fornecedores com o grupo ${o.kalsk}`,-1];return ''},
+  apply(R){for(const z in MD.kdet)delete MD.kdet[z];R.forEach(r=>MD.kdet[r.kalsk]={t:String(r.t||'').trim(),kalsm:r.kalsm})}},
+ V_LFM1:{t:'Fornecedor: grupo de esquema (dados de compras)',tab:'LFM1-KALSK',tc:'',fixed:1,cols:[C('lifnr','Fornecedor',8,{key:1}),C('n','Nome',28,{ro:1}),C('kalsk','Grupo de esquema',3)],
+  rows:()=>Object.keys(MD.ven).map(v=>({lifnr:v,n:MD.ven[v].n,kalsk:MD.venk[v]||'01'})),
+  check(R){for(let i=0;i<R.length;i++){R[i].kalsk=String(R[i].kalsk||'').trim();if(!MD.kdet[R[i].kalsk])return [`Grupo de esquema ${R[i].kalsk||'(vazio)'} não existe (OMFJ)`,i,'kalsk']}return ''},
+  apply(R){R.forEach(r=>MD.venk[r.lifnr]=r.kalsk)}},
+ V_KONP:{t:'Registros de condição (compras) por fornecedor/material',tab:'A017 / KONP',tc:'MEK1',cols:[C('kschl','Tipo de condição',5,{key:1}),C('lifnr','Fornecedor',8,{key:1,f4:'ven'}),C('mat','Material (vazio = todos)',12,{key:1,f4:'mat'}),C('val','Montante / %',10,{num:1})],
+  rows:()=>Object.entries(MD.conds).map(([k,v])=>{const[a,b,c]=k.split('|');return {kschl:a,lifnr:b,mat:c,val:nf(v,2)}}),
+  check(R){for(let i=0;i<R.length;i++){const r=R[i];r.kschl=String(r.kschl||'').trim().toUpperCase();r.lifnr=String(r.lifnr||'').trim();r.mat=String(r.mat||'').trim().toUpperCase();if(!MD.kschl[r.kschl])return [`Tipo de condição ${r.kschl||'(vazio)'} não existe`,i,'kschl'];if(r.kschl==='PB00')return ['O preço bruto (PB00) vem do registro info (ME11/ME12)',i,'kschl'];if(!MD.ven[r.lifnr])return [`Fornecedor ${r.lifnr||'(vazio)'} não existe`,i,'lifnr'];if(r.mat&&!MD.mat[r.mat])return [`Material ${r.mat} não existe`,i,'mat'];if(!(pn(r.val)>0))return ['Informe o montante',i,'val'];if(R.findIndex(z=>z.kschl===r.kschl&&z.lifnr===r.lifnr&&z.mat===r.mat)!==i)return ['Registro duplicado',i,'kschl']}return ''},
+  apply(R){for(const z in MD.conds)delete MD.conds[z];R.forEach(r=>MD.conds[`${r.kschl}|${r.lifnr}|${r.mat}`]=pn(r.val))}}
+});
+['OMS2:V_T134','OMSK:V_T025','M/06:V_T685A','M/08:V_T683S','OMFJ:V_T683V','MEK1:V_KONP'].forEach(x=>{const[tc,v]=x.split(':');TX[tc]=cvTx(v)});
+
+function applyCfg(){const B=JSON.parse(JSON.stringify(BASECFG));['pl','sl','ekgrp','bsart','iva','bwart','gm','mtart','bklas','kschl','kalsm','kdet','venk','conds'].forEach(k=>{for(const z in MD[k])delete MD[k][z];Object.assign(MD[k],B[k])});Object.assign(MD.rel,B.rel);delete MD.rel.cpr;delete MD.rel.cpo;Object.assign(MD.tol,B.tol);MD.ovtol=B.ovtol;MD.srcreq={};MD.mvoff={};
  const Cf=S.cfg||{};for(const v in Cf){const d=CV[v];if(d&&!d.live)try{d.apply(JSON.parse(JSON.stringify(Cf[v])))}catch(e){}}}
 applyCfg();
 const strip=R=>R.map(r=>{const o={...r};delete o._new;delete o.mk;return o});
@@ -2652,6 +2713,9 @@ const STEPS=[
 ];
 const XSTEPS=[
  ['Customizing (treino C_TS452)',[
+  ['cfg_V_KONP','MEK1','Crie um desconto RA01 de 5 % para o fornecedor 200150 e o material PAR-M8 e faça um pedido: veja a aba Condições do item.',{}],
+  ['cfg_V_T683V','OMFJ','Mude o fornecedor 200150 para o grupo de esquema 02 (visão V_LFM1) e confira que o pedido usa o esquema ZM0001.',{}],
+  ['cfg_V_T025','OMSK','Crie a classe de avaliação 3060 com referência 0003 e cadastre um material HIBE com ela (MM01). Depois tente com um ROH.',{}],
   ['cfg_V_T001L','OX09','Crie o depósito 0004 "Peças de reposição" e transfira PAR-M8 para ele na MIGO (311).',{}],
   ['cfg_V_T169G','OMR6','Baixe a tolerância PP para 5 BRL / 1 % e lance uma MIRO com diferença de preço pequena: veja a fatura bloqueada.',{}],
   ['cfg_V_156','OMJJ','Desative o 551 na MIGO e tente sucatear: leia a mensagem. Depois reative.',{}],
@@ -2716,6 +2780,12 @@ const XSTEPS=[
   ['md04','MD04','Veja a situação de PAR-M8: estoque, pedidos, requisições e a necessidade da ordem fictícia.']]]
 ];
 const GH={
+ OMS2:{what:'Tipos de material: denominação, referência de categoria de conta (liga às classes de avaliação) e atualização de quantidade/valor.',tb:'T134, T134W'},
+ OMSK:{what:'Classes de avaliação e sua referência de categoria de conta. A MM01 só aceita classe com a mesma referência do tipo de material.',tb:'T025, T025K'},
+ 'M/06':{what:'Tipos de condição de compras: regra de cálculo (% / fixo / quantidade) e se soma ou deduz.',tb:'T685A'},
+ 'M/08':{what:'Esquema de cálculo: a sequência de condições que forma o preço líquido do pedido.',tb:'T683S'},
+ OMFJ:{what:'Determinação do esquema: grupo de esquema do fornecedor (dados de compras) → esquema de cálculo.',tb:'T683V'},
+ MEK1:{what:'Registros de condição: descontos e fretes por fornecedor (e material). O pedido aplica conforme o esquema.',tb:'A017, KONP'},
  SM30:{what:'Atualização de visões de tabela. Informe a visão (F4) e clique em Exibir ou Atualizar. É como o suporte mexe em tabelas de customizing sem passar pelo SPRO.',tb:'Visões V_T001W, V_T169G, V_T030, V_156...'},
  SM30V:{what:'Visão de customizing. Lápis alterna exibir/modificar. Entradas novas, Copiar como e Eliminar trabalham nas linhas marcadas. Gravar pede a request de customizing.',tb:'conforme a visão'},
  SCU3:{what:'Log de modificações de tabelas de customizing: quem mudou, quando e em qual visão.',tb:'DBTABLOG'},
