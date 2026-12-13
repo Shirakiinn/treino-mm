@@ -89,7 +89,7 @@ function home(){
   });
   h+='</div>';
  });
- h+='<h3 class="mod">Sobre o curso</h3><div class="list"><a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
+ h+='<h3 class="mod">Sobre o curso</h3><div class="list"><a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a><a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
  C.course.extras.forEach(function(x){h+='<a class="li" href="#/extra/'+x.id+'"><span class="n">+</span><span class="t"><b>'+esc(x.title)+'</b></span><span class="ch">›</span></a>'});
  h+='</div>';
  view.innerHTML=h;
@@ -103,6 +103,7 @@ function lesson(n){
   '<div class="pn">'+(pv?'<a class="btn sec" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn sec" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';
  view.innerHTML=h;
+ if(window.AulaExtra)AulaExtra.render(l,view);
  if($('#va'))$('#va').onclick=function(){playAula(+n)};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
  $('#feito').onclick=function(){
@@ -200,6 +201,7 @@ function route(){
  else if(h[0]==='mais')more();
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
+ else if(h[0]==='mapa'&&window.AulaExtra)AulaExtra.mapa(view,{header:header,nav:nav});
  else home();
 }
 window.addEventListener('hashchange',route);
