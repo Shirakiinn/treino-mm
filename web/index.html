@@ -3,29 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d2d3e">
+<meta name="theme-color" content="#ffffff">
 <title>Treino MM</title>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="aulas-extra.css">
 </head>
 <body>
-<header id="bar"><button id="bk" class="ic" aria-label="Voltar" hidden>‹</button><h1 id="ttl">Treino MM</h1><span id="sub"></span></header>
+<header id="bar"><button id="bk" class="ic" aria-label="Voltar" hidden>‹</button><h1 id="ttl">Treino MM</h1><span id="sub"></span><div id="stats"></div></header>
 <main id="view"></main>
 <section id="simv" hidden>
   <div id="simtools" hidden><button id="simback" aria-label="Sair do simulador">‹ Sair</button><button id="simsteps" hidden>Passos</button><button id="simrot" aria-label="Girar tela">⟳</button></div>
   <aside id="sheet" hidden><div class="sh-h"><b id="sheett"></b><button id="sheetx" aria-label="Fechar">✕</button></div><div id="sheetb" class="prose"></div></aside>
 </section>
 <nav id="nav">
-  <a href="#/curso" data-v="curso"><span>📘</span>Curso</a>
+  <a href="#/curso" data-v="curso"><span>🏠</span>Trilha</a>
+  <a href="#/revisar" data-v="revisar"><span>🧠</span>Revisar<em id="navdue" hidden></em></a>
   <a href="#/sim" data-v="sim"><span>🖥️</span>Simulador</a>
   <a href="#/provas" data-v="provas"><span>🎯</span>Simulados</a>
-  <a href="#/apostila" data-v="apostila"><span>📖</span>Apostila</a>
-  <a href="#/mais" data-v="mais"><span>⚙️</span>Mais</a>
+  <a href="#/mais" data-v="mais"><span>👤</span>Perfil</a>
 </nav>
 <div id="toast" hidden></div>
 <script src="data/conteudo.js"></script>
 <script src="data/questoes.js"></script>
+<script src="data/flashcards.js"></script>
+<script src="mascote.js"></script>
 <script src="sync.js"></script>
+<script src="gami.js"></script>
+<script src="flash.js"></script>
 <script src="provas.js"></script>
 <script src="app.js"></script>
 <script src="aulas-extra.js"></script>

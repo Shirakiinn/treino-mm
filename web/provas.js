@@ -93,7 +93,7 @@ function fim(tempo){
   var b=byT[q.t]=byT[q.t]||[0,0];b[1]++;if(c)b[0]++;record(s,q,c);det.push({id:id,a:a||[],ok:c})});
  var pct=Math.round(ok*100/ex.ids.length);
  s.hist.unshift({at:Date.now(),ok:ok,n:ex.ids.length,pct:pct,min:Math.round((Math.min(Date.now(),ex.start+ex.dur)-ex.start)/60000),byT:byT,det:det,tempo:!!tempo});
- s.hist=s.hist.slice(0,30);delete s.exam;put(s);
+ s.hist=s.hist.slice(0,30);delete s.exam;put(s);if(window.Gami)Gami.addXP(20+ok*2,'simulado',{pct:pct});
  location.replace('#/provas/res/0');
 }
 function resultado(k){
@@ -147,7 +147,7 @@ function treino(tid,lista,titulo){
  var re=function(){treino(tid,lista,titulo)};
  if(!tr.shown)ctx.view.querySelector('.qz-ops').onclick=function(e){var b=e.target.closest('.qz-op');if(!b)return;var o=+b.dataset.o;
   if(multi(q)){var k=tr.sel.indexOf(o);if(k>=0)tr.sel.splice(k,1);else tr.sel.push(o)}else tr.sel=[o];re()};
- var c=document.getElementById('conf');if(c)c.onclick=function(){var ok=same(tr.sel,q.c);tr.shown=true;tr.n++;if(ok)tr.ok++;var s2=st();record(s2,q,ok);put(s2);re()};
+ var c=document.getElementById('conf');if(c)c.onclick=function(){var ok=same(tr.sel,q.c);tr.shown=true;tr.n++;if(ok)tr.ok++;var s2=st();record(s2,q,ok);put(s2);if(ok&&window.Gami)Gami.addXP(5,'treino');re()};
  var n=document.getElementById('nx');if(n)n.onclick=function(){tr.i++;tr.sel=[];tr.shown=false;re();window.scrollTo(0,0)};
 }
 
