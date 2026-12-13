@@ -313,5 +313,154 @@
    "c": "Mensagens de compras (requisição/pedido), como documento não liberado.",
    "v": "ME53N/ME23N estratégia de liberação; ME54N/ME29N."
   }
- }
+ },
+ "extra": [
+  {
+   "k": "Deficit of SL Unrestricted-use",
+   "num": "M7 021",
+   "c": "Falta estoque livre no depósito para a saída ou transferência.",
+   "tx": "MIGO, MB1A, MI07",
+   "v": "MMBE/MB52 para o saldo; MB51 para ver quem consumiu; confira lote, depósito e estoque especial (consignação, bloqueado)."
+  },
+  {
+   "k": "PO quantity exceeded by",
+   "num": "M7 022",
+   "c": "Entrada maior que a quantidade do pedido, fora da tolerância de excesso.",
+   "tx": "MIGO",
+   "v": "ME23N: pedido x recebido; tolerância de excesso no item (aba Remessa); entrada ilimitada."
+  },
+  {
+   "k": "Posting only possible in periods",
+   "num": "M7 053",
+   "c": "Data de lançamento fora dos períodos abertos de MM.",
+   "tx": "MIGO, MI07, MR21",
+   "v": "MMRV mostra o período atual; confira a data de lançamento; abrir período (MMPV) é decisão do cliente."
+  },
+  {
+   "k": "Account determination for entry ... not possible",
+   "num": "M8 147",
+   "c": "Falta conta na OBYC para a chave (BSX, WRX, GBB...) e a classe de avaliação.",
+   "tx": "MIGO, MIRO, MR21",
+   "v": "Leia a chave na mensagem; MBEW-BKLAS do material; OBYC/T030 da chave; ver Mapa das tabelas > Conta contábil errada."
+  },
+  {
+   "k": "Check if invoice already entered under accounting document",
+   "num": "M8 108",
+   "c": "Aviso de fatura duplicada: mesma referência, fornecedor, valor e data.",
+   "tx": "MIRO",
+   "v": "RBKP por XBLNR + LIFNR; se for duplicada mesmo, não lançar; se não, seguir com Enter."
+  },
+  {
+   "k": "Balance not zero",
+   "num": "MIRO",
+   "c": "Na MIRO, o valor digitado no cabeçalho não bate com a soma dos itens + impostos.",
+   "tx": "MIRO",
+   "v": "Montante do cabeçalho x itens; imposto calculado ou não; frete/condições não planejadas."
+  },
+  {
+   "k": "Account ... requires an assignment to a CO object",
+   "num": "KI 235",
+   "c": "A conta de despesa pede centro de custo/ordem e o lançamento veio sem.",
+   "tx": "MIGO 201, MIRO, ME21N",
+   "v": "Classificação contábil (K, F); centro de custo no item; OKB9 define CO padrão (cliente)."
+  },
+  {
+   "k": "Material ... not maintained in plant",
+   "num": "",
+   "c": "O material não tem a visão do centro (sem MARC).",
+   "tx": "ME21N, MIGO, MD04",
+   "v": "SE16N MARC com MATNR + WERKS; estender o material com MM01 para o centro."
+  },
+  {
+   "k": "Material ... not fully maintained for this transaction/event",
+   "num": "",
+   "c": "Falta uma visão que a transação precisa (ex.: Contabilidade para entrada valorizada).",
+   "tx": "MIGO, ME21N",
+   "v": "MM03 para ver as visões existentes; MBEW para Contabilidade; estender com MM01."
+  },
+  {
+   "k": "Vendor ... not created for purchasing organization",
+   "num": "",
+   "c": "Fornecedor sem dados da organização de compras (LFM1).",
+   "tx": "ME21N, ME11",
+   "v": "BP/XK03 com a organização de compras; SE16N LFM1; estender o fornecedor."
+  },
+  {
+   "k": "No valid source of supply found",
+   "num": "",
+   "c": "Determinação de fonte não achou registro info, contrato ou lista de fontes válida.",
+   "tx": "ME51N, ME57, ME59N",
+   "v": "ME01 (EORD) e validade; ME13 registro info; contrato ME33K; lista de fontes obrigatória no centro?"
+  },
+  {
+   "k": "Document ... not yet released",
+   "num": "",
+   "c": "Requisição ou pedido sujeito à estratégia de liberação ainda não liberado.",
+   "tx": "ME21N, ME57, MIGO",
+   "v": "ME53N/ME23N aba Estratégia de liberação; ME54N/ME29N com o código; ME55/ME28 em massa."
+  },
+  {
+   "k": "Purchase order ... has no items / no goods receipt possible",
+   "num": "",
+   "c": "O item não espera entrada: indicador de entrada desmarcado, já entregue ou bloqueado.",
+   "tx": "MIGO",
+   "v": "ME23N aba Remessa: indicador EM e 'entrega final'; item bloqueado ou eliminado; EKBE do item."
+  },
+  {
+   "k": "Blocked for payment / Invoice blocked",
+   "num": "",
+   "c": "A fatura passou da tolerância (preço/quantidade) e ficou com bloqueio R.",
+   "tx": "MIRO, MRBR",
+   "v": "RBKP-ZLSPR; tolerâncias OMR6; liberar na MRBR quando o desvio for justificado."
+  },
+  {
+   "k": "Tax code ... does not exist / Enter tax code",
+   "num": "",
+   "c": "Código de imposto ausente ou não existe para o país.",
+   "tx": "MIRO, ME21N",
+   "v": "FTXP para o código; aba Impostos do item; no Brasil, J1BTAX e a lei fiscal."
+  },
+  {
+   "k": "Batch ... has expired / shelf life",
+   "num": "",
+   "c": "Lote vencido ou sem prazo suficiente para a saída.",
+   "tx": "MIGO",
+   "v": "MSC3N vencimento (MCH1-VFDAT); escolher outro lote (FEFO); classificação APROV_CQ."
+  },
+  {
+   "k": "Serial number ... required / does not exist",
+   "num": "",
+   "c": "Material com perfil de série exige número de série no movimento.",
+   "tx": "MIGO, IQ03",
+   "v": "MM03 perfil de série; IQ03/IQ09; EQUI/EQBS; série no documento (SER03)."
+  },
+  {
+   "k": "You are not authorized to ...",
+   "num": "",
+   "c": "Falta autorização para a transação, centro ou tipo de movimento.",
+   "tx": "Qualquer",
+   "v": "Rode a SU53 logo depois do erro e mande o print; quem ajusta é o time de segurança."
+  },
+  {
+   "k": "Posting period ... is not open",
+   "num": "",
+   "c": "Período contábil do FI fechado (diferente do período de MM).",
+   "tx": "MIGO, MIRO",
+   "v": "OB52 (cliente, FI); confira a data de lançamento; MMRV é o de MM."
+  },
+  {
+   "k": "Material ... is being processed by user",
+   "num": "",
+   "c": "Bloqueio de objeto: outra pessoa (ou você em outra janela) está editando.",
+   "tx": "MM02, MIGO",
+   "v": "SM12 mostra quem trava; peça para o usuário sair; não apague bloqueio sem combinar."
+  },
+  {
+   "k": "Update was terminated",
+   "num": "",
+   "c": "O lançamento falhou na gravação (update) depois do Enter.",
+   "tx": "Qualquer",
+   "v": "SM13 para o erro de update; ST22 para dump; refazer só depois de entender a causa."
+  }
+ ]
 }

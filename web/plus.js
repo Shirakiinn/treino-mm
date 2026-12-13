@@ -99,6 +99,8 @@ var PATHS=[
  {id:'cta',t:'Conta contábil errada na entrada',ts:['MATDOC','MBEW','T030','ACDOCA'],d:'O movimento (MATDOC) usa a classe de avaliação do material (MBEW-BKLAS); a OBYC (T030) diz qual conta recebe cada chave (BSX, WRX...). Confira a linha em ACDOCA.'},
  {id:'mod',t:'Quem mudou o pedido?',ts:['EKKO','CDHDR','CDPOS'],d:'CDHDR guarda quem e quando (classe EINKBELEG, OBJECTID = número do pedido); CDPOS guarda o campo, o valor antigo e o novo.'},
  {id:'pag',t:'Fornecedor diz que não recebeu',ts:['RBKP','BSIK','BSAK','BKPF'],d:'Fatura lançada (RBKP) vira partida em aberto (BSIK). Paga, ela vai para BSAK com o documento de compensação (AUGBL). O documento contábil está em BKPF.'},
+ {id:'def',t:'Déficit de estoque (M7 021)',ts:['MARD','MCHB','MATDOC','T156'],d:'O saldo livre está no MARD (LABST); com lote, no MCHB. Veja na MATDOC quem consumiu e com qual movimento (T156). Muitas vezes o estoque existe, mas em bloqueado, qualidade ou outro depósito.'},
+ {id:'grir',t:'Conta GR/IR não fecha',ts:['EKBE','RBKP','ACDOCA','BSIK'],d:'Compare entradas e faturas do item no EKBE: quantidade recebida e faturada têm que bater. A diferença fica na conta WRX do ACDOCA até a fatura, um ajuste (MR11) ou um estorno.'},
  {id:'mrp',t:'Material sem fonte / não existe no centro',ts:['MARA','MARC','EORD','EINE','LFA1'],d:'Material sem MARC não existe no centro. A lista de fontes (EORD) e o registro info (EINE) dizem de quem comprar e por quanto.'}
 ];
 var EXTRA={MAKT:'Texto breve do material por idioma (SPRAS).',RKPF:'Cabeçalho da reserva.',T001W:'Centros (WERKS) e a área de avaliação (BWKEY).',T001L:'Depósitos de cada centro.',IKPF:'Cabeçalho do documento de inventário.',ISEG:'Itens do inventário.',MCH1:'Lote no nível material: vencimento, fornecedor.',MCHB:'Estoque por lote e depósito.'};
@@ -220,14 +222,135 @@ function resultado(i){
  ctx.view.innerHTML=h;
 }
 
+/* ================= Data da prova (contagem e plano) ================= */
+function lessonsAll(){var C=window.CONTEUDO;var a=[];if(C)C.course.modules.forEach(function(m){m.lessons.forEach(function(l){a.push(l)})});return a}
+function doneMap(){return load('tmm-done',{})}
+function exame(){return load('tmm-exame',null)}
+function daysTo(k){var a=new Date(k+'T12:00:00'),b=new Date(day()+'T12:00:00');return Math.round((a-b)/86400000)}
+function plano(){
+ var e=exame();if(!e||!e.data)return null;var d=daysTo(e.data),L=lessonsAll(),dn=doneMap(),rest=L.filter(function(l){return !dn[l.n]}).length;
+ var estudo=Math.max(1,d-7),porDia=rest?Math.ceil(rest/Math.max(1,estudo*(e.dias||6)/7)):0;
+ return {d:d,rest:rest,tot:L.length,porDia:porDia,fase:d<0?'passou':d<=7?'reta':rest?'aulas':'revisao',data:e.data};
+}
+function provaCard(){
+ var p=plano();
+ if(!p)return '<a class="card exm exm0" href="#/exame"><span class="exm-i">📅</span><span><b>Quando é a sua prova?</b><small>Marque a data da C_TS452 e o app monta o plano do dia.</small></span></a>';
+ if(p.fase==='passou')return '<a class="card exm" href="#/exame"><span class="exm-i">🎓</span><span><b>A data da prova passou</b><small>Como foi? Toque para marcar uma nova data.</small></span></a>';
+ var t=p.fase==='reta'?'Reta final: 1 simulado completo por dia e revise o Caderno de erros.':p.fase==='aulas'?'Hoje: '+p.porDia+' aula'+(p.porDia>1?'s':'')+', os cartões do dia e 10 questões. Simulado completo aos sábados.':'Aulas concluídas! Agora: simulados, prova prática e cartões.';
+ return '<a class="card exm" href="#/exame"><span class="exm-n"><b>'+p.d+'</b><small>'+(p.d===1?'dia':'dias')+'</small></span><span><b>até a C_TS452</b><small>'+esc(t)+'</small><span class="exm-b"><i style="width:'+Math.round(100*(p.tot-p.rest)/Math.max(1,p.tot))+'%"></i></span><small>'+(p.tot-p.rest)+' de '+p.tot+' aulas</small></span></a>';
+}
+function examePage(){
+ ctx.header('Data da prova','C_TS452',true);ctx.nav('provas');var e=exame()||{},p=plano();
+ var h='<div class="card"><b>Quando você vai fazer a prova?</b><p class="muted">Com a data, a trilha mostra a contagem regressiva e quantas aulas fazer por dia para terminar o curso uma semana antes, deixando a última semana para simulados.</p>'+
+  '<input type="date" id="exd" class="inp-d" value="'+esc(e.data||'')+'" min="'+day()+'"><p style="margin:12px 0 4px"><b>Dias de estudo por semana</b></p>'+
+  '<div class="seg" id="exdias">'+[3,4,5,6,7].map(function(n){return '<button data-v="'+n+'"'+((e.dias||6)===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'+
+  '<button class="btn3d w" id="exsv" style="margin-top:14px">Salvar</button>'+(e.data?'<button class="btn sec w" id="exrm" style="margin-top:8px">Tirar a data</button>':'')+'</div>';
+ if(p&&p.d>=0)h+='<div class="card"><b>Seu plano</b><ul class="qz-l"><li>'+p.rest+' aulas faltando, umas '+p.porDia+' por dia de estudo</li><li>Cartões de revisão todo dia (mantém a ofensiva)</li><li>Simulado completo 1x por semana; na última semana, 1 por dia</li><li>Prova prática cronometrada pelo menos 2x antes da prova</li></ul><a href="#/raiox">Ver o Raio-X do preparo ›</a></div>';
+ ctx.view.innerHTML=h;var dias=e.dias||6;
+ ctx.view.querySelectorAll('#exdias button').forEach(function(b){b.onclick=function(){dias=+b.dataset.v;ctx.view.querySelectorAll('#exdias button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+ document.getElementById('exsv').onclick=function(){var v=document.getElementById('exd').value;if(!v){ctx.toast('Escolha a data primeiro.');return}save('tmm-exame',{data:v,dias:dias});location.hash='#/curso'};
+ var rm=document.getElementById('exrm');if(rm)rm.onclick=function(){localStorage.removeItem('tmm-exame');examePage()};
+}
+
+/* ================= Mapa de calor ================= */
+function heat(){
+ var G=load('tmm-gami',{}),xp=G.xp||{},frz=G.frz||[],W=20,cells='',today=new Date(),start=new Date(today);
+ start.setDate(start.getDate()-(W*7-1)-((today.getDay()+0)%7===6?0:0));
+ // alinha para começar num domingo
+ start.setDate(start.getDate()-start.getDay());
+ var n=0,days=0,max=0,cur=new Date(start),months='',lastM=-1,col=0,lc=-9;
+ var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ while(cur<=today){var k=day(cur),v=xp[k]||0,f=frz.indexOf(k)>=0,lv=v<=0?0:v<20?1:v<50?2:v<100?3:4;
+  if(cur.getDay()===0){if(cur.getMonth()!==lastM){if(col-lc>=3||lc<0){months+='<span style="grid-column:'+(col+1)+'">'+MES[cur.getMonth()]+'</span>';lc=col}lastM=cur.getMonth()}col++}
+  cells+='<i class="h'+lv+(f&&!v?' hf':'')+(k===day()?' ht':'')+'" title="'+k+': '+v+' XP"></i>';if(v>0)days++;if(v>max)max=v;n+=v;cur.setDate(cur.getDate()+1)}
+ return '<div class="card heat"><div class="heat-h"><b>Seu ano de estudo</b><small>'+days+' dias estudados · recorde '+max+' XP num dia</small></div>'+
+  '<div class="heat-m" style="grid-template-columns:repeat('+col+',1fr)">'+months+'</div><div class="heat-g" style="grid-template-columns:repeat('+col+',1fr)">'+cells+'</div>'+
+  '<div class="heat-l"><small>menos</small><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><small>mais</small><i class="h0 hf"></i><small>protegido</small></div></div>';
+}
+
+/* ================= Questão do dia ================= */
+function qdia(){var Q=window.QUESTOES;if(!Q)return null;var a=Q.questoes.filter(function(q){return q.c.length===1});return a[hash('q'+day())%a.length]}
+function qdiaState(){var s=load('tmm-qdia',{});return s.day===day()?s:{day:day()}}
+function qdiaCard(){var q=qdia();if(!q)return '';var s=qdiaState();
+ return '<a class="card qd" href="#/qdia"><span class="qd-i">❓</span><span><b>Questão do dia</b><small>'+(s.ans!=null?(s.ok?'✓ Você acertou hoje':'✗ Errou hoje. Veja a explicação'):'Uma questão no estilo da prova')+'</small></span><span class="ch">›</span></a>'}
+function qdiaPage(){
+ var q=qdia(),s=qdiaState();ctx.header('Questão do dia','',true);ctx.nav('provas');if(!q){ctx.view.innerHTML='';return}
+ var h='<div class="card"><small class="muted">'+esc(temaN(q.t))+'</small><p style="font-weight:700;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){var c='';if(s.ans!=null){if(q.c.indexOf(i)>=0)c=' ok';else if(i===s.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(s.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+  (s.ans!=null?'<div class="qz-fb '+(s.ok?'ok':'no')+'"><b>'+(s.ok?'Certo!':'Não foi dessa vez.')+'</b> '+esc(q.e||'')+'</div>':'')+'</div>'+
+  (s.ans!=null?'<a class="btn3d w" href="#/provas/rapido">Mais 10 questões rápidas</a><p class="muted" style="text-align:center">Amanhã tem outra.</p>':'');
+ ctx.view.innerHTML=h;
+ ctx.view.querySelectorAll('.qd-o button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=q.c.indexOf(i)>=0;save('tmm-qdia',{day:day(),ans:i,ok:ok});
+  var st=load('tmm-quiz',{});st.stats=st.stats||{};var r=st.stats[q.id]||[0,0,0];r[0]+=ok?1:0;r[1]++;r[2]=ok?1:0;st.stats[q.id]=r;save('tmm-quiz',st);
+  if(ok&&window.Gami)Gami.addXP(5,'treino');qdiaPage()}});
+}
+
+/* ================= Modo lendário (por módulo) ================= */
+function crowns(){return load('tmm-lend',{})}
+function lendPool(mn){var C=window.CONTEUDO,m=C&&C.course.modules.filter(function(x){return String(x.n)===String(mn)})[0];if(!m)return null;var out=[];
+ m.lessons.forEach(function(l){(l.quiz||[]).forEach(function(q){out.push({q:q.q,o:q.opts,a:q.a,e:q.exp})})});
+ if(window.Flash&&Flash.cards){var cs=Object.keys(Flash.cards).map(function(k){return Flash.cards[k]}).filter(function(c){return String(c.modulo)===String(mn)&&c.tipo!=='ingles'});
+  cs.forEach(function(c){var ds=cs.filter(function(x){return x!==c}).sort(function(){return Math.random()-.5}).slice(0,3);if(ds.length<2)return;var o=[c.verso].concat(ds.map(function(x){return x.verso})).sort(function(){return Math.random()-.5});
+   out.push({q:'O que é '+c.frente+'?',o:o,a:o.indexOf(c.verso),e:c.frente+': '+c.verso})})}
+ out.sort(function(){return Math.random()-.5});return {m:m,qs:out.slice(0,15)}}
+var LD=null;
+function lendario(mn){
+ if(!LD||LD.mn!==mn){var P=lendPool(mn);if(!P){location.replace('#/curso');return}LD={mn:mn,m:P.m,qs:P.qs,i:0,vidas:3,ans:null}}
+ ctx.header('Modo lendário','Módulo '+mn,true);ctx.nav('curso');var L=LD,cw=crowns();
+ if(L.i===0&&L.ans==null&&!L.go){ctx.view.innerHTML='<div class="card lend-hero"><div class="lend-c">👑</div><h2>'+esc(L.m.title)+'</h2><p>'+L.qs.length+' perguntas do módulo inteiro, com <b>3 vidas</b>. Errou 3, perdeu. Passou, o módulo ganha a coroa dourada na trilha e +40 XP.</p>'+(cw[mn]?'<p><b>Você já tem esta coroa.</b> Dá para jogar de novo.</p>':'')+'<button class="btn3d w" id="lgo">Começar</button></div>';
+  document.getElementById('lgo').onclick=function(){L.go=1;lendario(mn)};return}
+ if(L.vidas<=0||L.i>=L.qs.length){var win=L.vidas>0;
+  if(win&&!L.paid){L.paid=1;var c=crowns();var first=!c[mn];c[mn]=Date.now();save('tmm-lend',c);if(window.Gami)Gami.addXP(first?40:10,'lendario')}
+  ctx.view.innerHTML='<div class="card lend-hero '+(win?'win':'lose')+'"><div class="lend-c">'+(win?'👑':'💔')+'</div><h2>'+(win?'Lendário!':'Acabaram as vidas')+'</h2><p>'+(win?'Módulo '+mn+' com coroa dourada. Errou '+(3-L.vidas)+' vez(es).':'Você chegou na pergunta '+(L.i+1)+' de '+L.qs.length+'. Revise o módulo e tente de novo.')+'</p><button class="btn3d w" id="lag">Jogar de novo</button><a class="btn sec w" href="#/curso" style="margin-top:8px">Voltar à trilha</a></div>';
+  document.getElementById('lag').onclick=function(){LD=null;lendario(mn);LD.go=1;lendario(mn)};return}
+ var q=L.qs[L.i],h='<div class="lend-top"><span>'+(L.i+1)+'/'+L.qs.length+'</span><span class="lend-v">'+'❤️'.repeat(L.vidas)+'<span class="lend-x">'+'🤍'.repeat(3-L.vidas)+'</span></span></div><div class="mis-b" style="margin-bottom:12px"><i style="width:'+Math.round(100*L.i/L.qs.length)+'%"></i></div>'+
+  '<div class="card"><p style="font-weight:800;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){var c='';if(L.ans!=null){if(i===q.a)c=' ok';else if(i===L.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(L.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+  (L.ans!=null?'<div class="qz-fb '+(L.ans===q.a?'ok':'no')+'">'+esc(q.e||'')+'</div><button class="btn3d w" id="lnx" style="margin-top:12px">Continuar</button>':'')+'</div>';
+ ctx.view.innerHTML=h;
+ ctx.view.querySelectorAll('.qd-o button').forEach(function(b){b.onclick=function(){L.ans=+b.dataset.i;if(L.ans!==q.a)L.vidas--;lendario(mn)}});
+ var nx=document.getElementById('lnx');if(nx)nx.onclick=function(){L.i++;L.ans=null;lendario(mn)};
+}
+
+/* ================= Qual é este campo? ================= */
+var CQ=null;
+function camposLoad(cb){if(window.CAMPOS)return cb();var s=document.createElement('script');s.src='campos/campos.js';s.onload=cb;document.head.appendChild(s)}
+function campos(){
+ camposLoad(function(){
+  var D=window.CAMPOS;ctx.header('Qual é este campo?','Telas do simulador',true);ctx.nav('revisar');
+  if(!CQ||CQ.i>=CQ.qs.length&&CQ.reset){var all=[];Object.keys(D).forEach(function(k){D[k].f.forEach(function(f){all.push({tx:k,f:f})})});
+   all.sort(function(){return Math.random()-.5});CQ={qs:all.slice(0,8),i:0,ok:0,ans:null}}
+  if(CQ.i>=CQ.qs.length){ctx.view.innerHTML='<div class="card lend-hero win"><div class="lend-c">🧩</div><h2>'+CQ.ok+' de '+CQ.qs.length+'</h2><p>Reconhecer os campos de cara é o que deixa você rápido no suporte: o usuário manda o print e você já sabe o que olhar.</p><button class="btn3d w" id="cqa">Outra rodada</button></div>';
+   document.getElementById('cqa').onclick=function(){CQ=null;campos()};return}
+  var it=CQ.qs[CQ.i],S=D[it.tx],f=it.f,labels=[];Object.keys(D).forEach(function(k){D[k].f.forEach(function(x){if(labels.indexOf(x[0])<0)labels.push(x[0])})});
+  if(!it.o){var same=S.f.map(function(x){return x[0]}).filter(function(x){return x!==f[0]}).sort(function(){return Math.random()-.5}).slice(0,2);
+   var oth=labels.filter(function(x){return x!==f[0]&&same.indexOf(x)<0}).sort(function(){return Math.random()-.5}).slice(0,3-same.length);
+   it.o=[f[0]].concat(same,oth).sort(function(){return Math.random()-.5})}
+  var h='<div class="lend-top"><span>'+(CQ.i+1)+'/'+CQ.qs.length+'</span><span>'+esc(it.tx)+' · '+esc(S.t)+'</span></div>'+
+   '<div class="cq-shot" id="cqs"><img src="campos/'+it.tx+'.jpg" alt=""><div class="cq-hide'+(CQ.ans!=null?' open':'')+'">'+(CQ.ans!=null?esc(f[0]):'?')+'</div></div>'+
+   '<div class="card"><p style="font-weight:800;margin-top:0">Que campo é esse escondido?</p><div class="qd-o">'+it.o.map(function(o,i){var c='';if(CQ.ans!=null){if(o===f[0])c=' ok';else if(i===CQ.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(CQ.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+   (CQ.ans!=null?'<div class="qz-fb '+(it.o[CQ.ans]===f[0]?'ok':'no')+'"><b>'+esc(f[0])+'</b>'+(f[5]?' · campo técnico '+esc(f[5]):'')+'</div><button class="btn3d w" id="cqn" style="margin-top:12px">Continuar</button>':'')+'</div>';
+  ctx.view.innerHTML=h;
+  var box=document.getElementById('cqs'),img=box.querySelector('img'),hd=box.querySelector('.cq-hide');
+  function place(){var bw=box.clientWidth,cw=Math.min(S.w,340),sc=bw/cw,cx=f[1]+f[3]/2,x0=Math.max(0,Math.min(S.w-cw,cx-cw/2)),ch=Math.round(bw*0.62/sc),y0=Math.max(0,f[2]+f[4]/2-ch/2);
+   box.style.height=Math.round(ch*sc)+'px';img.style.width=Math.round(S.w*sc)+'px';img.style.transform='translate('+(-x0*sc)+'px,'+(-y0*sc)+'px)';
+   hd.style.left=((f[1]-x0-3)*sc)+'px';hd.style.top=((f[2]-y0-2)*sc)+'px';hd.style.width=((f[3]+6)*sc)+'px';hd.style.height=((f[4]+4)*sc)+'px'}
+  if(img.complete)place();else img.onload=place;
+  ctx.view.querySelectorAll('.qd-o button').forEach(function(b){b.onclick=function(){CQ.ans=+b.dataset.i;if(it.o[CQ.ans]===f[0]){CQ.ok++;if(window.Gami)Gami.addXP(3,'campo')}campos()}});
+  var n=document.getElementById('cqn');if(n)n.onclick=function(){CQ.i++;CQ.ans=null;campos()};
+ });
+}
+
 function route(h,c){ctx=c;
+ if(h[0]==='exame')return examePage();
+ if(h[0]==='qdia')return qdiaPage();
+ if(h[0]==='lendario')return lendario(h[1]);
+ if(h[0]==='campos')return campos();
  if(h[0]==='tabelas')return mapa(h);
  if(h[0]==='missoes'){ctx.header('Missões do dia','',true);ctx.nav('curso');ctx.view.innerHTML=card();return}
  if(h[1]==='nova')return nova(h[2]);if(h[1]==='prova')return prova();if(h[1]==='res')return resultado(h[2]);
  praticaHome();
 }
 window.addEventListener('hashchange',function(){if(!/^#\/?tabelas/.test(location.hash)){var t=document.getElementById('tmsheet');if(t)t.remove()}});
-window.Plus={route:route,missoesCard:card,missoes:list,widget:widget,setCtx:function(c){ctx=c},tick:tick};
+window.Plus={route:route,missoesCard:card,provaCard:provaCard,qdiaCard:qdiaCard,heat:heat,crowns:crowns,missoes:list,widget:widget,setCtx:function(c){ctx=c},tick:tick};
 setTimeout(tick,1500);
-if(/^#\/?(tabelas|missoes|pratica)/.test(location.hash))setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);
+if(/^#\/?(tabelas|missoes|pratica|exame|qdia|lendario|campos)/.test(location.hash))setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);
 })();

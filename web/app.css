@@ -556,3 +556,50 @@ html.noanim .misdone{animation:none}
 .tm.open{padding-bottom:46vh}
 #pptimer{position:fixed;right:10px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:60;display:none;box-shadow:0 3px 10px rgba(0,0,0,.3);padding:6px 12px}
 body.insim #pptimer{display:block}
+/* ===== Data da prova ===== */
+.exm{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-family:var(--fun);border-width:2px;border-radius:16px;margin-bottom:14px}
+.exm>span:last-child{flex:1;display:flex;flex-direction:column;gap:3px}.exm b{font-weight:900}.exm small{color:var(--soft);font-weight:700;font-size:13px;line-height:1.3}
+.exm-n{flex:0 0 64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--t-mais),var(--t-provas));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 color-mix(in srgb,var(--t-mais) 60%,#000)}
+.exm-n b{font-size:26px;line-height:1}.exm-n small{color:#fff;font-size:11px}
+.exm-i{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--t-mais) 14%,transparent)}.exm-i img.fe{width:28px;height:28px}
+.exm-b{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}.exm-b i{display:block;height:100%;background:var(--t-mais)}
+.exm0{border-style:dashed}
+.inp-d{width:100%;font:700 17px var(--fun);padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:6px}
+.exm-l{display:block;font-family:var(--fun);font-weight:800;text-decoration:none;color:var(--ink);border-radius:14px;padding:12px 14px}
+/* ===== Mapa de calor ===== */
+.heat{border-width:2px;border-radius:16px}.heat-h{display:flex;flex-direction:column;margin-bottom:8px;font-family:var(--fun)}.heat-h b{font-weight:900}.heat-h small{color:var(--soft);font-weight:700}
+.heat-m{display:grid;font-size:10px;color:var(--soft);font-weight:700;margin-bottom:2px;height:13px}.heat-m span{white-space:nowrap}
+.heat-g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.heat-g i,.heat-l i{display:block;aspect-ratio:1;border-radius:3px;background:var(--line)}
+.heat i.h1{background:color-mix(in srgb,var(--t-curso) 35%,var(--line))}.heat i.h2{background:color-mix(in srgb,var(--t-curso) 60%,var(--line))}.heat i.h3{background:var(--t-curso)}.heat i.h4{background:color-mix(in srgb,var(--t-curso) 70%,#000)}
+.heat i.hf{background:var(--t-revisar);opacity:.6}.heat-g i.ht{outline:2px solid var(--t-provas);outline-offset:1px}
+.heat-l{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;color:var(--soft)}.heat-l i{width:12px}.heat-l small:nth-of-type(2){margin-right:10px}
+/* ===== Questão do dia, quick modes ===== */
+.qd{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-family:var(--fun);border-width:2px;border-radius:16px;margin-bottom:18px}
+.qd>span:nth-child(2){flex:1;display:flex;flex-direction:column}.qd b{font-weight:900}.qd small{color:var(--soft);font-weight:700}
+.qd-i{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--t-revisar) 15%,transparent)}.qd-i img.fe{width:26px;height:26px}
+.qd-o{display:flex;flex-direction:column;gap:8px}
+.qd-o button{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:14px;padding:11px 13px;font:700 15px system-ui,sans-serif}
+.qd-o button.ok{border-color:var(--t-curso);background:color-mix(in srgb,var(--t-curso) 14%,var(--card))}.qd-o button.no{border-color:#e5484d;background:color-mix(in srgb,#e5484d 12%,var(--card))}
+.qd-o button:disabled{opacity:1}
+.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qk a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-family:var(--fun)}
+.qk a span{font-size:24px}.qk a img.fe{width:28px;height:28px}.qk b{font-weight:900;font-size:14px}.qk small{font-size:11px;color:var(--soft);font-weight:700;line-height:1.2}
+/* ===== Modo lendário ===== */
+.lend-hero{text-align:center;font-family:var(--fun);border-width:2px;border-radius:18px}.lend-hero h2{font-weight:900;margin:6px 0}
+.lend-c{font-size:56px;line-height:1}.lend-c img.fe{width:72px;height:72px}
+.lend-hero.win{border-color:#ffc800;background:color-mix(in srgb,#ffc800 10%,var(--card))}
+.lend-top{display:flex;justify-content:space-between;align-items:center;font:900 14px var(--fun);color:var(--soft);margin-bottom:6px}
+.lend-v img.fe{width:20px;height:20px}.lend-x{opacity:.5}
+.ub-cr{margin-right:6px;filter:grayscale(1);opacity:.7}.ub-cr.won{filter:none;opacity:1;background:rgba(255,200,0,.35);border-color:#ffc800}
+.ub-cr+.ub-g{margin-left:0}
+/* ===== Qual é este campo ===== */
+.cq-shot{position:relative;overflow:hidden;border-radius:14px;border:2px solid var(--line);background:#fff;margin-bottom:12px}
+.cq-shot img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.cq-hide{position:absolute;background:#ffc800;color:#4a3800;border-radius:6px;display:flex;align-items:center;justify-content:center;font:900 15px var(--fun);box-shadow:0 0 0 3px rgba(255,150,0,.5);animation:pulse 1.4s infinite;white-space:nowrap;overflow:hidden}
+.cq-hide.open{background:var(--t-curso);color:#fff;box-shadow:none;animation:none;font-size:12px}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,150,0,.2)}}html.noanim .cq-hide{animation:none}
+.fl-en.cp{background:color-mix(in srgb,var(--t-sim) 12%,var(--card));border-color:color-mix(in srgb,var(--t-sim) 40%,var(--line))}
+.qz-cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-family:var(--fun);font-weight:800}.qz-cf span{flex:1 0 100%;font-size:14px;color:var(--soft)}
+.qz-cf button{flex:1;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:800 14px var(--fun)}
+.qz-cfn{font-size:13.5px;color:var(--soft);font-weight:700;margin:8px 0 0}

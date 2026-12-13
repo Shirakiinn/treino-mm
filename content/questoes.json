@@ -2621,6 +2621,266 @@
     "Material criado com a classe permitida"
    ],
    "aula": "21"
+  },
+  {
+   "id": "T21",
+   "t": "s2p",
+   "titulo": "Devolução ao fornecedor",
+   "tx": [
+    "MIGO",
+    "ME23N"
+   ],
+   "contexto": "Receba 50 UN do pedido 4500000456 e devolva 5 UN ao fornecedor porque vieram com defeito.",
+   "criterios": [
+    "Entrada 101 lançada com 50 UN",
+    "Devolução com movimento 122 referenciando o pedido",
+    "No histórico do pedido (ME23N) a 122 aparece com sinal negativo",
+    "Quantidade ainda a receber subiu 5 UN"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T22",
+   "t": "s2p",
+   "titulo": "Nota de crédito do fornecedor",
+   "tx": [
+    "MIRO",
+    "ME23N",
+    "FBL1N"
+   ],
+   "contexto": "O fornecedor cobrou a mais numa fatura já lançada do pedido 4500000456 e mandou uma nota de crédito de 2 UN.",
+   "criterios": [
+    "MIRO com operação \"Nota de crédito\" referenciando o pedido",
+    "Quantidade 2 e valor conferindo com o preço do pedido",
+    "No histórico do pedido a nota de crédito aparece como fatura com sinal contrário",
+    "Na FBL1N do fornecedor a partida de crédito está em aberto"
+   ],
+   "aula": 20
+  },
+  {
+   "id": "T23",
+   "t": "s2p",
+   "titulo": "Entrada no bloqueado e liberação",
+   "tx": [
+    "MIGO",
+    "MMBE"
+   ],
+   "contexto": "Receba o pedido 4500000456 com o movimento 103 (estoque bloqueado de entrada) e só depois de conferir libere com o 105.",
+   "criterios": [
+    "Movimento 103 lançado: não entra no estoque livre",
+    "MMBE mostra a quantidade em \"EM bloqueado\"",
+    "Movimento 105 referenciando o documento 103",
+    "Depois do 105 a quantidade aparece no estoque livre"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T24",
+   "t": "s2p",
+   "titulo": "Pagar o fornecedor",
+   "tx": [
+    "F110",
+    "FBL1N"
+   ],
+   "contexto": "Pague as faturas em aberto do fornecedor 200150 com o programa de pagamento.",
+   "criterios": [
+    "F110 com parâmetros: empresa 1000, fornecedor 200150, data de hoje",
+    "Proposta conferida antes de executar",
+    "Execução do pagamento concluída",
+    "Na FBL1N as faturas aparecem como compensadas (com documento de compensação)"
+   ],
+   "aula": 29
+  },
+  {
+   "id": "T25",
+   "t": "s2p",
+   "titulo": "Ticket: fatura não bate com o pedido",
+   "tx": [
+    "ME23N",
+    "SE16N"
+   ],
+   "contexto": "Um usuário diz que a fatura do pedido 4500000456 foi lançada com quantidade diferente da entrada. Investigue só olhando as tabelas.",
+   "criterios": [
+    "SE16N na EKBE filtrando pelo pedido",
+    "Separou VGABE 1 (entradas) de VGABE 2 (faturas) e comparou as quantidades",
+    "Abriu a fatura na RBKP/RSEG pelo número do EKBE-BELNR",
+    "Escreveu a conclusão do ticket: qual documento está diferente"
+   ],
+   "aula": 25
+  },
+  {
+   "id": "T26",
+   "t": "esp",
+   "titulo": "Lançamento de ERS (autofaturamento)",
+   "tx": [
+    "MIGO",
+    "MRRL",
+    "ME23N"
+   ],
+   "contexto": "O fornecedor 200160 trabalha com ERS: a fatura sai sozinha a partir da entrada.",
+   "criterios": [
+    "Entrada de mercadorias de um pedido do 200160",
+    "MRRL executada para o fornecedor 200160",
+    "Documento de fatura gerado sem MIRO",
+    "Histórico do pedido mostra a fatura gerada pela MRRL"
+   ],
+   "aula": 20
+  },
+  {
+   "id": "T27",
+   "t": "md",
+   "titulo": "Alterar material e achar quem mudou",
+   "tx": [
+    "MM02",
+    "MM03"
+   ],
+   "contexto": "Mude o grupo de compradores do PAR-M8 no centro 1100 e depois mostre o registro da mudança.",
+   "criterios": [
+    "MM02 na visão Compras do centro 1100",
+    "Grupo de compradores alterado e gravado",
+    "MM03 > Ambiente > Modificações mostra campo, valor antigo e novo",
+    "Sabe dizer em quais tabelas isso fica (CDHDR/CDPOS)"
+   ],
+   "aula": 4
+  },
+  {
+   "id": "T28",
+   "t": "md",
+   "titulo": "Material com lote e vencimento",
+   "tx": [
+    "MIGO",
+    "MSC3N",
+    "MMBE"
+   ],
+   "contexto": "Receba o óleo OLE-15W criando um lote novo com data de vencimento.",
+   "criterios": [
+    "MIGO com lote novo e data de vencimento na aba Lote",
+    "MSC3N mostra o lote com vencimento e classificação",
+    "MMBE mostra o estoque por lote",
+    "Sabe por que o lote 099 não deve ser usado (vencido)"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T29",
+   "t": "md",
+   "titulo": "Material com número de série",
+   "tx": [
+    "MIGO",
+    "IQ03"
+   ],
+   "contexto": "Receba 1 UN da furadeira FUR-18V informando o número de série.",
+   "criterios": [
+    "MIGO pediu o número de série na entrada",
+    "Série informada e documento lançado",
+    "IQ03 mostra o equipamento com o status de estoque",
+    "Sabe em qual tabela fica a série no documento (SER03)"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T30",
+   "t": "fonte",
+   "titulo": "Contrato como fonte da requisição",
+   "tx": [
+    "ME01",
+    "ME51N",
+    "ME57"
+   ],
+   "contexto": "A empresa quer que as requisições do material do contrato 4600000010 já proponham o contrato.",
+   "criterios": [
+    "ME01 com entrada apontando para o contrato 4600000010",
+    "Entrada marcada como relevante para determinação de fonte",
+    "Requisição criada sem fornecedor",
+    "Na ME57 a requisição aparece com o contrato como fonte"
+   ],
+   "aula": 10
+  },
+  {
+   "id": "T31",
+   "t": "fonte",
+   "titulo": "Registro info e preço proposto",
+   "tx": [
+    "ME11",
+    "ME21N"
+   ],
+   "contexto": "Crie um registro info do PAR-M8 com outro fornecedor e veja qual preço o pedido propõe.",
+   "criterios": [
+    "ME11 com fornecedor, material, organização de compras 1000 e centro",
+    "Preço líquido e moeda gravados",
+    "Pedido do mesmo fornecedor traz o preço do registro info sem digitar",
+    "Sabe onde isso fica (EINA/EINE)"
+   ],
+   "aula": 6
+  },
+  {
+   "id": "T32",
+   "t": "contrato",
+   "titulo": "Programa de remessas",
+   "tx": [
+    "ME38",
+    "ME33L",
+    "ME2L"
+   ],
+   "contexto": "Use o programa de remessas 5500000010 para marcar as datas de entrega do mês.",
+   "criterios": [
+    "ME38 com divisões (datas e quantidades) gravadas",
+    "ME33L mostra o programa com as divisões",
+    "Sabe a diferença entre contrato (ME31K) e programa de remessas (ME31L)"
+   ],
+   "aula": 9
+  },
+  {
+   "id": "T33",
+   "t": "estoque",
+   "titulo": "Consumo para centro de custo e estorno",
+   "tx": [
+    "MIGO",
+    "MB51"
+   ],
+   "contexto": "Dê baixa de 5 UN de PAR-M8 para um centro de custo e depois estorne porque foi lançado errado.",
+   "criterios": [
+    "MIGO A07 com movimento 201 e centro de custo",
+    "MIGO A03 estornando o documento (movimento 202)",
+    "MB51 mostra o 201 e o 202 ligados",
+    "Estoque voltou ao saldo anterior"
+   ],
+   "aula": 15
+  },
+  {
+   "id": "T34",
+   "t": "estoque",
+   "titulo": "Bloquear e liberar estoque",
+   "tx": [
+    "MIGO",
+    "MMBE"
+   ],
+   "contexto": "O controle de qualidade pediu para bloquear 10 UN de PAR-M8 e liberar no dia seguinte.",
+   "criterios": [
+    "Movimento 344 (livre para bloqueado) lançado",
+    "MMBE mostra 10 UN em bloqueado",
+    "Movimento 343 (bloqueado para livre) lançado",
+    "Sabe a diferença entre bloqueado (SPEME) e controle de qualidade (INSME)"
+   ],
+   "aula": 16
+  },
+  {
+   "id": "T35",
+   "t": "mrp",
+   "titulo": "MRP e conversão em pedido",
+   "tx": [
+    "MD02",
+    "MD04",
+    "ME59N"
+   ],
+   "contexto": "Rode o MRP para o PAR-M8 e transforme a requisição gerada em pedido automaticamente.",
+   "criterios": [
+    "MD02 executado para o material e centro 1100",
+    "MD04 mostra a requisição de compra gerada",
+    "ME59N converteu a requisição em pedido",
+    "MD04 depois mostra o pedido no lugar da requisição"
+   ],
+   "aula": 13
   }
  ]
 }
