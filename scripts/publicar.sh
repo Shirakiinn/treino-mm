@@ -3,7 +3,11 @@
 # Uso: scripts/publicar.sh "o que mudou"   (a versão sobe 1 a cada publicação)
 set -e
 cd "$(dirname "$0")/.."
-NOTES="${1:-Conteúdo atualizado}"
+# Nome da atualização: primeira linha de content/novidades.txt (ex.: "Mila update", "UI revamp").
+# Se ninguém trocou o nome desde a última publicação, vira "Ajustes e correções". Sem nome de PR/commit.
+NOTES=$(head -1 content/novidades.txt 2>/dev/null | tr -d '\r')
+PREVN=$(node -e "try{console.log(require('./dist/version.json').notes)}catch(e){console.log('')}")
+if [ -z "$NOTES" ] || [ "$NOTES" = "$PREVN" ]; then NOTES="Ajustes e correções"; fi
 PREV=$(node -e "try{console.log(require('./dist/version.json').version)}catch(e){console.log(0)}")
 V=${VERSION:-$((PREV+1))}
 node scripts/build-web.mjs "$V" "$NOTES"
