@@ -125,7 +125,7 @@ const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/apostila.md'), '
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
 const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
-const data = { version, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, videos };
+const data = { version, notes, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, videos };
 fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + JSON.stringify(data) + ';');
 
 // ---------- simulador com camada do app ----------
