@@ -191,6 +191,103 @@ html.in-app .guide.open{transform:none}
 #appkb .gap{flex:1 0 6px}
 #appkb button.on{background:#0a6ed1}
 #appkb button[data-k=X]{background:#44576b}#appkb button[data-k=P]{background:#0a6ed1}#appkb button[hidden]{display:none}
+
+/* ===== Modo celular (html.mob): mesmos campos e transações, layout de toque ===== */
+html.mob .win{font:15px/1.35 system-ui,Roboto,Arial,sans-serif;--rh:40px;user-select:none}
+html.mob .wt{display:none}
+html.mob .mb{height:auto;overflow-x:auto;scrollbar-width:none}
+html.mob .mb::-webkit-scrollbar{display:none}
+html.mob .mb>div>button,html.mob .mb>button,html.mob .mb>*{min-height:36px;font-size:14px}
+html.mob .st{height:auto;flex-wrap:wrap;padding:6px 8px;gap:4px}
+html.mob .cmdw{flex:1 1 160px;margin:0 4px 0 0}
+html.mob #cmd{width:100%!important;height:38px;font:16px system-ui,Arial;border-radius:6px;padding:0 8px}
+html.mob .ib{width:38px;height:38px}
+html.mob .ib svg{transform:scale(1.25)}
+html.mob .st .sep{display:none}
+html.mob .tt{height:auto;min-height:40px;font-size:17px;white-space:normal;padding:6px 12px;line-height:1.25}
+html.mob .at{overflow-x:auto;flex-wrap:nowrap;padding:4px 6px;gap:4px;scrollbar-width:none}
+html.mob .at::-webkit-scrollbar{display:none}
+html.mob .at .bt{min-height:36px;padding:0 10px;flex:0 0 auto;font-size:14px}
+html.mob .at .bt svg{transform:scale(1.2)}
+html.mob .atr{position:static}
+html.mob .atr .dd{position:fixed;top:auto;bottom:96px;right:8px;left:8px;min-width:0;border-radius:10px}
+html.mob .atr .dd button{min-height:44px;font-size:15px;width:100%;text-align:left}
+html.mob .ct{padding:10px 10px 16px;-webkit-overflow-scrolling:touch}
+html.mob .ct *{max-width:100%}
+html.mob .cols{flex-direction:column;gap:0}
+html.mob .r{flex-direction:column;align-items:stretch;gap:2px;margin:0 0 10px;min-height:0}
+html.mob .r>label{width:auto!important;font-size:13px;white-space:normal;overflow:visible}
+html.mob .r>.iw,html.mob .r>select,html.mob .r>input:not([type=checkbox]):not([type=radio]),html.mob .r>textarea{width:100%!important}
+html.mob .r .iw,html.mob .r select{width:100%!important}
+html.mob .r>span:not(.iw){display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html.mob .win input:not([type=checkbox]):not([type=radio]),html.mob .win select{height:40px;font:16px system-ui,Arial;border-radius:6px;padding:0 8px;max-width:100%}
+html.mob .iw{display:flex;width:100%}
+html.mob .iw input{width:100%!important;flex:1}
+html.mob .iw input[data-f4]{padding-right:44px}
+html.mob .iw .f4b{display:grid;place-items:center;width:40px;height:38px;top:1px;right:1px;border-radius:0 6px 6px 0}
+html.mob .win input[type=checkbox],html.mob .win input[type=radio]{width:22px;height:22px}
+html.mob .gb{padding:16px 10px 6px;margin:0 0 14px;border-radius:8px}
+html.mob .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}
+html.mob .tabs::-webkit-scrollbar{display:none}
+html.mob .tabs button{flex:0 0 auto;min-height:40px;padding:0 14px;font-size:14px}
+html.mob .sh{min-height:40px;font-weight:600;font-size:15px;border-bottom:1px solid var(--boxb);margin:6px 0}
+html.mob .sh .tg{width:28px;height:28px}
+/* grades viram cartões */
+html.mob .gw{max-height:none!important;overflow:visible;border:0;background:none}
+html.mob table.g,html.mob table.g tbody{display:block;white-space:normal;width:100%}
+html.mob table.g thead{display:none}
+html.mob table.g tr{display:block;background:#fff;border:1px solid var(--gb);border-radius:10px;margin:0 0 10px;padding:6px 10px 8px;position:relative}
+html.mob table.g tr.sel{outline:2px solid var(--acc,#0a6ed1)}
+html.mob table.g td{display:flex;align-items:center;gap:10px;border:0;height:auto;min-height:32px;padding:2px 0;background:none!important}
+html.mob table.g td::before{content:attr(data-l);flex:0 0 38%;font-size:12.5px;color:var(--lab,#556);white-space:normal}
+html.mob table.g td:empty{display:none}
+html.mob table.g td.rs{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;border-radius:14px;border:1px solid var(--gb);padding:0}
+html.mob table.g td.rs::before{display:none}
+html.mob table.g td .iw,html.mob table.g td select{flex:1;width:auto!important}
+html.mob table.g td input:not([type=checkbox]){height:36px!important}
+html.mob table.g td .cv{flex:1;font-weight:600}
+html.mob table.g td.nr{justify-content:flex-start}
+html.mob table.g tfoot,html.mob table.g tfoot tr{display:block}
+/* árvore do menu */
+html.mob .tree{width:100%!important;border:0;font-size:15px}
+html.mob .tree div[data-act]{min-height:40px;display:flex;align-items:center}
+html.mob .tree ul{padding-left:12px}
+html.mob .tree+*{display:none}
+/* pop-ups viram folha de baixo */
+html.mob .ovl{place-items:end stretch;background:rgba(0,0,0,.35)}
+html.mob .pp{min-width:0!important;max-width:none!important;width:100%!important;max-height:88%!important;border-radius:14px 14px 0 0}
+html.mob .pp .ph{height:auto;min-height:44px;font-size:16px;padding:8px 14px;border-radius:14px 14px 0 0}
+html.mob .pp .pb{overflow:auto;padding:10px 12px}
+html.mob .pp .pf{padding:8px 10px;gap:8px}
+html.mob .pp .pf .bt{min-height:42px;min-width:56px;justify-content:center;font-size:15px}
+html.mob .pp table.g tr{cursor:pointer}
+/* barra de status */
+html.mob .sb{height:auto;min-height:34px;font-size:14px}
+html.mob .sb .si{display:none}
+html.mob #msg{white-space:normal;padding:6px 10px}
+html.mob .lt{max-width:none}
+html.mob .mb>div,html.mob .mb>button{flex:0 0 auto;white-space:nowrap}
+html.mob .mb>div>*:first-child{white-space:nowrap;padding:0 10px}
+html.mob #i-prt,html.mob #i-fnd,html.mob #i-new,html.mob #i-lay,html.mob #i-hlp{display:none}
+html.mob .st{flex-wrap:nowrap}
+html.mob .ct div[style*="display:flex"]{flex-wrap:wrap}
+html.mob .ct [style*="min-width"]{min-width:0!important}
+html.mob table.g tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 40px 10px 10px}
+html.mob table.g td{flex-direction:column;align-items:stretch;gap:2px;min-height:0;min-width:0}
+html.mob table.g td::before{flex:none;font-size:12px}
+html.mob table.g td input:not([type=checkbox]),html.mob table.g td select{border:1px solid #9aa5b1!important;background-color:#fff;border-radius:6px;width:100%!important}
+html.mob table.g td input[readonly]{background:#f2f4f6;border-color:#dfe3e8!important}
+html.mob table.g td.c{flex-direction:row;align-items:center}
+html.mob table.g td .iw{width:100%!important}
+html.mob table.g.alv tr{grid-template-columns:1fr 1fr}
+html.mob table.g.alv td{font-size:15px}
+html.mob table.g.alv td:not(.rs){font-weight:600}
+html.mob table.g.alv td::before{font-weight:400}
+html.mob table.g td.nr,html.mob table.g td.nr *{text-align:left!important;align-items:flex-start!important}
+html.mob .win input.num{text-align:left}
+html.mob .ct div[style*="display:flex"]>div{flex:1 1 100%!important;width:auto!important;min-width:0!important}
+html.mob .r>.bt{align-self:flex-start;min-height:40px;min-width:48px;justify-content:center}
+html.mob #msg{cursor:pointer}
 </style>
 </head>
 <body>
@@ -2594,8 +2691,13 @@ window.__ev=c=>eval(c);
  var ws=document.querySelector('.ws'), win=document.getElementById('win'), guide=document.getElementById('guide');
  var KB=44, LS='tmm-sim-zoom';
  var factor=parseFloat(localStorage.getItem(LS)||'1')||1;
+ var MK='tmm-sim-mode';
+ function phone(){return Math.min(screen.width,screen.height)<700&&('ontouchstart' in window||navigator.maxTouchPoints>0)}
+ var mode=localStorage.getItem(MK)||(phone()?'mob':'classic');
+ document.documentElement.classList.toggle('mob',mode==='mob');
  function layout(){
   var vw=window.innerWidth, vh=window.innerHeight-KB;
+  if(mode==='mob'){var zm=Math.max(0.7,Math.min(1.6,factor));ws.style.zoom=zm;ws.style.width=(vw/zm)+'px';ws.style.height=(vh/zm)+'px';win.style.width=(vw/zm)+'px';win.style.height=(vh/zm)+'px';return}
   var base=Math.min(1, vw/1000);
   var portrait=vh>vw;
   if(portrait) base=Math.max(base,0.62);
@@ -2612,7 +2714,7 @@ window.__ev=c=>eval(c);
   t.dispatchEvent(new KeyboardEvent('keydown',{key:k,shiftKey:!!shift,bubbles:true,cancelable:true}));
  }
  var kb=document.createElement('div'); kb.id='appkb';
- var keys=[['X','‹ Sair'],['P','Passos'],['Enter','Enter'],['F1','F1'],['F3','F3 Voltar'],['F4','F4'],['F8','F8 Exec.'],['F12','F12'],['S','Gravar'],['G','Roteiro'],['-','A−'],['+','A+'],['R','⟳']];
+ var keys=[['X','‹ Sair'],['P','Passos'],['Enter','Enter'],['F1','F1'],['F3','F3 Voltar'],['F4','F4'],['F8','F8 Exec.'],['F12','F12'],['S','Gravar'],['G','Roteiro'],['M','modo'],['-','A−'],['+','A+'],['R','⟳']];
  keys.forEach(function(k){
   if(k[0]==='S')kb.appendChild(Object.assign(document.createElement('span'),{className:'gap'}));
   var b=document.createElement('button'); b.textContent=k[1]; b.dataset.k=k[0];
@@ -2621,6 +2723,7 @@ window.__ev=c=>eval(c);
   b.addEventListener('click',function(){
    var c=k[0];
    if(c==='X'||c==='P'||c==='R'){parent.postMessage({app:c},'*');return}
+   if(c==='M'){setMode(mode==='mob'?'classic':'mob');return}
    if(c==='G'){guide.classList.toggle('open');b.classList.toggle('on',guide.classList.contains('open'));return}
    if(c==='+'||c==='-'){factor=Math.max(0.5,Math.min(2.5,factor*(c==='+'?1.15:1/1.15)));localStorage.setItem(LS,factor);layout();return}
    if(c==='S'){var s=document.getElementById('i-save');if(s)s.click();return}
@@ -2630,6 +2733,20 @@ window.__ev=c=>eval(c);
   kb.appendChild(b);
  });
  document.body.appendChild(kb);
+ function setMode(m){mode=m;localStorage.setItem(MK,m);document.documentElement.classList.toggle('mob',m==='mob');kb.querySelector('[data-k=M]').textContent=m==='mob'?'🖥 Clássico':'📱 Celular';label();layout();try{parent.postMessage({app:'mode',mode:m},'*')}catch(e){}}
+ kb.querySelector('[data-k=M]').textContent=mode==='mob'?'🖥 Clássico':'📱 Celular';
+ /* rótulos das colunas nos cartões das grades */
+ function label(){
+  if(mode!=='mob')return;
+  document.querySelectorAll('table.g').forEach(function(t){
+   var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.replace(/[▲▼]/g,'').trim()});
+   t.querySelectorAll('tbody tr, tfoot tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i]&&!td.dataset.l)td.dataset.l=hs[i]})});
+  });
+ }
+ new MutationObserver(function(){label()}).observe(win,{childList:true,subtree:true});
+ label();
+ /* no celular um toque na mensagem abre o texto explicativo (no GUI é duplo clique) */
+ document.getElementById('msg').addEventListener('click',function(){if(mode==='mob'&&this.ondblclick)this.ondblclick()});
  guide.addEventListener('click',function(e){if(e.target.closest('[data-g]')){guide.classList.remove('open');kb.querySelector('[data-k=G]').classList.remove('on')}});
  window.addEventListener('message',function(e){
   var d=e.data||{};
@@ -2638,6 +2755,7 @@ window.__ev=c=>eval(c);
    else if(d.cmd==='theme'){var b=document.querySelector('.top .th [data-th="'+d.t+'"]');if(b)b.click();}
    else if(d.cmd==='guide'){guide.classList.add('open')}
    else if(d.cmd==='layout'){layout()}
+   else if(d.cmd==='mode'){setMode(d.mode)}
    else if(d.cmd==='appbar'){var pb=kb.querySelector('[data-k=P]');pb.hidden=!d.steps;if(d.steps)pb.textContent=d.steps}
   }catch(err){console.error(err)}
  });
