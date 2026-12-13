@@ -78,7 +78,7 @@ function parseCourse(src) {
       else cur = { kind: 'extra', title: l.slice(3).trim(), id: slug(l.slice(3)) };
       continue;
     }
-    if ((m = l.match(/^### Aula (\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: +m[1], title: m[2], module: mod.n }; continue; }
+    if ((m = l.match(/^### Aula (P?\d+)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^P/.test(m[1]) ? m[1] : +m[1], title: m[2], module: mod.n }; continue; }
     buf.push(l);
   }
   flush();
@@ -110,7 +110,9 @@ let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</he
 simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script>\n</body>`);
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'icon.png']) {
+const qz = path.join(ROOT, 'content/questoes.json');
+if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + JSON.stringify(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));
