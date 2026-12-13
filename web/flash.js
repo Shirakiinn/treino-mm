@@ -1,6 +1,6 @@
 /* Revisão espaçada (flashcards): transações, tabelas, mensagens de erro e conceitos.
    Dados: window.FLASH (content/flashcards.json). Progresso: localStorage 'tmm-srs' (sincronizado, junta por cartão).
-   Caixas: 0..6 com intervalos de 0, 1, 3, 7, 16, 35 e 90 dias. "Errei" volta para a caixa 0 e o cartão repete na sessão. */
+   Agendamento FSRS (estabilidade e dificuldade por cartão; volta com 90% de chance de lembrar). "Errei" repete na sessão. */
 (function(){
 'use strict';
 var F=window.FLASH, KEY='tmm-srs';
@@ -25,21 +25,53 @@ function enCounts(){var s=st(),o={tot:0,novos:0,due:due(s,true).length,dom:0};CA
 function counts(){var s=st(),o={novos:0,aprendendo:0,dominados:0};CARDS.forEach(function(c){if(isEn(c))return;var r=s.c[c.id];if(!r)o.novos++;else if(r.b>=4)o.dominados++;else o.aprendendo++});o.due=due(s).length;o.newToday=Math.min(newLeft(s),fresh(s).length);return o}
 
 var ses=null, ctx=null;
+/* cartões "irmãos" (mesma transação ou tabela) não aparecem no mesmo dia: o segundo fica para amanhã */
+function bury(l){var seen={};return l.filter(function(c){var k=c.tx||'';if(!k)return true;if(seen[k])return false;seen[k]=1;return true})}
 function start(mod){
  var s=st(),q;
  if(mod==='en'){q=due(s,true).slice(0,SESSION);q=q.concat(fresh(s,'en').slice(0,Math.max(0,Math.min(10,SESSION-q.length))))}
  else if(mod==='fracos'){q=weak(s).sort(function(){return Math.random()-.5}).slice(0,SESSION)}
  else if(mod!=null){q=CARDS.filter(function(c){return c.modulo===mod});q=q.sort(function(){return Math.random()-.5}).slice(0,SESSION)}
- else{q=due(s).slice(0,SESSION);var n=Math.min(newLeft(s),SESSION-q.length);q=q.concat(fresh(s).slice(0,Math.max(0,n)))}
+ else{q=bury(due(s)).slice(0,SESSION);var n=Math.min(newLeft(s),SESSION-q.length);q=q.concat(fresh(s).slice(0,Math.max(0,n)))}
  ses={q:q.map(function(c){return c.id}),i:0,ok:0,tot:q.length,show:false,mod:mod,xp:0,seen:{}};
 }
+/* ---------- FSRS (Free Spaced Repetition Scheduler, pesos padrão do FSRS-5) ----------
+   Cada cartão guarda estabilidade (s, em dias) e dificuldade (d, 1..10). A revisão volta quando a chance
+   de lembrar cai para 90%. Cartões das caixas antigas são convertidos na primeira revisão. */
+var W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+var DECAY=-0.5,FACTOR=19/81,RET=0.9,MAXI=365;
+function clampD(d){return Math.min(10,Math.max(1,d))}
+function d0(G){return clampD(W[4]-Math.exp(W[5]*(G-1))+1)}
+function retr(t,S){return Math.pow(1+FACTOR*t/S,DECAY)}
+function ivl(S){return Math.min(MAXI,Math.max(1,Math.round(S/FACTOR*(Math.pow(RET,1/DECAY)-1))))}
+function boxOf(S){return S<1?0:S<3?1:S<7?2:S<16?3:S<35?4:S<90?5:6}
+function daysBetween(a,b){var x=a.split('-'),y=b.split('-');return Math.round((new Date(+y[0],+y[1]-1,+y[2])-new Date(+x[0],+x[1]-1,+x[2]))/86400000)}
+function lastDay(r){if(r.ld)return r.ld;if(r.at){var d=new Date(r.at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return day()}
+function fsrs(r,G,t){
+ if(r.s==null){ // cartão novo ou vindo das caixas antigas
+  if(!r.n){r.s=W[G-1];r.d=d0(G);return}
+  r.s=Math.max(0.5,IV[r.b]||0.5);r.d=clampD(5+Math.min(4,(r.w||0))*0.8-r.b*0.3)}
+ var el=Math.max(0,daysBetween(lastDay(r),t)),S=r.s,D=r.d;
+ if(el<1){r.s=Math.max(0.1,S*Math.exp(W[17]*(G-3+W[18])))}
+ else{var R=retr(el,S);
+  if(G===1)r.s=Math.min(S,W[11]*Math.pow(D,-W[12])*(Math.pow(S+1,W[13])-1)*Math.exp(W[14]*(1-R)));
+  else r.s=S*(1+Math.exp(W[8])*(11-D)*Math.pow(S,-W[9])*(Math.exp(W[10]*(1-R))-1)*(G===2?W[15]:1))}
+ var dd=-W[6]*(G-3);D=D+dd*(10-D)/9;r.d=clampD(W[7]*d0(4)+(1-W[7])*D);
+ r.s=Math.round(r.s*1000)/1000;r.d=Math.round(r.d*1000)/1000;
+}
+/* espalha a revisão: dentro de ±10% do intervalo, escolhe o dia com menos cartões marcados */
+function balance(s,t,I){if(I<3)return addDays(t,I);var lo=Math.max(2,Math.round(I*0.9)),hi=Math.round(I*1.1),cnt={};
+ Object.keys(s.c).forEach(function(k){var d=s.c[k].due;if(d)cnt[d]=(cnt[d]||0)+1});
+ var best=I,bc=1e9;for(var x=lo;x<=hi;x++){var k=addDays(t,x),c=(cnt[k]||0)+Math.abs(x-I)*0.01;if(c<bc){bc=c;best=x}}return addDays(t,best)}
 function answer(g){
  var s=st(),id=ses.q[ses.i],r=s.c[id],t=day();
  var isNew=!r;if(!r)r={b:0,n:0,w:0};
  if(isNew&&ses.mod==null)s.nw[t]=(s.nw[t]||0)+1;
- if(g===0){r.b=0;r.w++;r.due=t;ses.q.push(id)}
- else if(g===1){r.b=Math.max(1,r.b);r.due=addDays(t,Math.max(1,Math.round(IV[r.b]/2)))}
- else{r.b=Math.min(6,r.b+1);r.due=addDays(t,IV[r.b])}
+ var G=g===0?1:g===1?2:3,el0=r.n?Math.max(0,daysBetween(lastDay(r),t)):-1;fsrs(r,G,t);r.ld=t;
+ /* histórico de revisões para ajustar os pesos do FSRS ao seu jeito de esquecer (otimizador, mais tarde) */
+ try{var LG=JSON.parse(localStorage.getItem('tmm-srslog')||'[]');LG.push([id,t,G,el0]);if(LG.length>4000)LG=LG.slice(-4000);localStorage.setItem('tmm-srslog',JSON.stringify(LG))}catch(e){}
+ if(g===0){r.w++;r.due=t;ses.q.push(id);r.b=0}
+ else{r.due=balance(s,t,ivl(r.s));r.b=boxOf(r.s)}
  r.n++;r.at=Date.now();s.c[id]=r;
  Object.keys(s.nw).forEach(function(k){if(k<addDays(t,-7))delete s.nw[k]});
  put(s);
@@ -53,12 +85,12 @@ function home(){
  ctx.header('Revisar','Revisão espaçada');ctx.nav('revisar');
  var o=counts(),M=window.Mascote;
  var h='<div class="fl-hero"><div class="fl-mila">'+(M?M.svg(o.due?'foco':'feliz',96):'')+'</div><div><h2>'+(o.due?o.due+' cartões para hoje':o.newToday?'Tudo revisado. Bora aprender cartões novos?':'Tudo em dia por hoje!')+'</h2>'+
-  '<p>'+(o.due?'Eles voltam no dia certo para você não esquecer. Cada cartão vale 2 XP.':'Os cartões voltam em 1, 3, 7, 16, 35 e 90 dias conforme você acerta.')+'</p></div></div>';
+  '<p>'+(o.due?'Eles voltam no dia certo para você não esquecer. Cada cartão vale 2 XP.':'Cada cartão volta quando a chance de você lembrar cai para 90% (algoritmo FSRS): os fáceis somem por semanas, os difíceis voltam logo.')+'</p></div></div>';
  var can=o.due+o.newToday>0;
  h+='<button class="btn3d w" id="flgo"'+(can?'':' disabled')+'>'+(can?'Começar revisão ('+Math.min(SESSION,o.due+o.newToday)+')':'Volte amanhã')+'</button>';
  h+='<div class="fl-stats"><div><b>'+o.novos+'</b><span>novos</span></div><div><b>'+o.aprendendo+'</b><span>aprendendo</span></div><div><b>'+o.dominados+'</b><span>dominados</span></div></div>';
  var en=enCounts(),wk=weak(st()).length;
- h+='<div class="fl-ex"><a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
+ h+='<div class="fl-ex"><a class="fl-en cp" href="#/campos"><span>🧩</span><b>Qual é este campo?</b><small>Telas do SAP com um campo escondido</small></a><a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
  h+='<h3 class="mod">Treinar um módulo</h3><div class="fl-mods">';
  var mods={};CARDS.forEach(function(c){if(!isEn(c))mods[c.modulo]=(mods[c.modulo]||0)+1});
  var C=window.CONTEUDO,names={};if(C)C.course.modules.forEach(function(m){names[m.n]=m.title});

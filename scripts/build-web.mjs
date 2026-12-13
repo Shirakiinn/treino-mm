@@ -165,6 +165,7 @@ if (fs.existsSync(fc)) {
   const mi = sim.indexOf('const MSGS=');
   const MS = mi >= 0 ? JSON.parse(sim.slice(mi + 11, sim.indexOf(';', sim.indexOf(']]', mi))).replace(/'/g, '"')) : [];
   const msg = MS.map(m => { const id = m[1] === '*' ? m[0] + ' ' : m[0] + ' ' + m[1]; const x = N.msg[id] || {}; return { k: m[1] === '*' ? 'Classe ' + m[0] : m[0] + ' ' + m[1], n: m[2].replace(/&\d/g, '…'), tx: m[3], c: x.c || '', v: x.v || '' }; });
+  (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.n += ' · em inglês: "' + e.k + '"'; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
   fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
 }
 for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js', 'ico.js', 'plus.js']) {
@@ -172,5 +173,7 @@ for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'ico
 }
 fs.mkdirSync(path.join(OUT, 'fe'), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, 'web/fe'))) fs.copyFileSync(path.join(ROOT, 'web/fe', f), path.join(OUT, 'fe', f));
+fs.mkdirSync(path.join(OUT, 'campos'), { recursive: true });
+for (const f of fs.readdirSync(path.join(ROOT, 'web/campos'))) fs.copyFileSync(path.join(ROOT, 'web/campos', f), path.join(OUT, 'campos', f));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));
 console.log(`www v${version}: ${course.modules.length} módulos, ${course.modules.reduce((a, m) => a + m.lessons.length, 0)} aulas, ${book.chapters.length} capítulos, ${TX.length} transações`);

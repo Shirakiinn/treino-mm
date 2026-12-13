@@ -142,11 +142,11 @@ function home(){
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
   h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p></div></div>'+
-   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'+(window.Plus?Plus.missoesCard():'');
+   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'+(window.Plus?Plus.provaCard()+Plus.missoesCard()+Plus.qdiaCard():'');
  }
  C.course.modules.forEach(function(m){
   var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
-  h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+m.n+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div><a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
+  h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+m.n+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div>'+(all?'<a class="ub-g ub-cr'+(window.Plus&&Plus.crowns()[m.n]?' won':'')+'" href="#/lendario/'+m.n+'" aria-label="Modo lendário">👑</a>':'')+'<a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
   m.lessons.forEach(function(l,i){
    var st=done[l.n]?'done':(nx&&nx.n===l.n?'cur':'todo'),off=OFF[(i+(m.n%2?4:0))%OFF.length];
    var vid=VIDEOS.indexOf(l.n)>=0;
@@ -297,7 +297,7 @@ function more(){
  header('Perfil','');nav('mais');
  $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
  var ec=window.Extras?Extras.errosCount():0;
- view.innerHTML=perfil()+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/tabelas"><span class="n">🗺️</span><span class="t"><b>Mapa das tabelas</b><small>Como EKKO, EKBE, MATDOC, RBKP e ACDOCA se ligam</small></span><span class="ch">›</span></a><a class="li" href="#/pratica"><span class="n">⏱️</span><span class="t"><b>Prova prática</b><small>Tarefas no simulador com cronômetro</small></span><span class="ch">›</span></a><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ view.innerHTML=perfil()+(window.Plus?Plus.heat():'')+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/campos"><span class="n">🧩</span><span class="t"><b>Qual é este campo?</b><small>Reconheça os campos nas telas do SAP</small></span><span class="ch">›</span></a><a class="li" href="#/tabelas"><span class="n">🗺️</span><span class="t"><b>Mapa das tabelas</b><small>Como EKKO, EKBE, MATDOC, RBKP e ACDOCA se ligam</small></span><span class="ch">›</span></a><a class="li" href="#/pratica"><span class="n">⏱️</span><span class="t"><b>Prova prática</b><small>Tarefas no simulador com cronômetro</small></span><span class="ch">›</span></a><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
@@ -432,7 +432,7 @@ function route(){
  else if(h[0]==='mais')more();
  else if(h[0]==='config')config(h[1]);
  else if(h[0]==='revisar'&&window.Flash&&Flash.route)Flash.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,celebrate:celebrate});
- else if(/^(tabelas|missoes|pratica)$/.test(h[0])&&window.Plus)Plus.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
+ else if(/^(tabelas|missoes|pratica|exame|qdia|lendario|campos)$/.test(h[0])&&window.Plus)Plus.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(consulta|erros|raiox)$/.test(h[0])&&window.Extras)Extras.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
