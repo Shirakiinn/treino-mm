@@ -145,8 +145,10 @@ if (fs.existsSync(fc)) {
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
   fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + JSON.stringify(F) + ';');
 }
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css']) {
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'ia.js']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
+fs.mkdirSync(path.join(OUT, 'vendor'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'web/vendor/anthropic.js'), path.join(OUT, 'vendor/anthropic.js'));
 fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ version, notes, built: data.built }));
 console.log(`www v${version}: ${course.modules.length} módulos, ${course.modules.reduce((a, m) => a + m.lessons.length, 0)} aulas, ${book.chapters.length} capítulos, ${TX.length} transações`);
