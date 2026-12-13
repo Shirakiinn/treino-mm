@@ -1,0 +1,56 @@
+/* chamado, resolução, quiz e mapa (aulas-extra.js) */
+.aex-tk{border:1px solid #f0b37a;background:color-mix(in srgb,#e9730c 9%,var(--card));border-left:5px solid #e9730c;border-radius:12px;padding:12px 14px;margin:8px 0 14px}
+.aex-tk.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.aex-tkh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aex-tkh b{font:700 15px ui-monospace,Menlo,Consolas,monospace}
+.aex-ic{font-size:20px}
+.aex-pill{font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--chip);color:var(--acc)}
+.aex-pill.p1,.aex-pill.p2{background:#fde3e3;color:#b00}
+.aex-st{margin-left:auto;font-size:12.5px;font-weight:700;color:#c25e00}
+.aex-tk.ok .aex-st{color:var(--ok)}
+.aex-who{font-size:12.5px;color:var(--soft);margin-top:2px}
+.aex-txt{margin:8px 0;font-style:italic}
+.aex-hint{font-size:13.5px;color:var(--soft);margin:6px 0 10px}
+.aex-end{margin:16px 0 8px}
+.aex-rs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 12px}
+.aex-rs summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.aex-rs summary::-webkit-details-marker{display:none}
+.aex-rs[open]{padding-bottom:12px}
+.aex-qh{display:flex;align-items:baseline;gap:8px}.aex-qh span{margin-left:auto;font-size:12.5px;color:var(--soft)}
+.aex-bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin:8px 0 10px}
+.aex-bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.aex-q{font-weight:600;font-size:16.5px;margin:6px 0 10px}
+.aex-opts{display:flex;flex-direction:column;gap:8px}
+.aex-opts button{text-align:left;font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:11px 12px;min-height:48px}
+.aex-opts button:active{transform:translateY(2px);border-bottom-width:2px}
+.aex-opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.aex-opts button.w{border-color:#d33;background:color-mix(in srgb,#d33 12%,var(--card))}
+.aex-opts button:disabled{opacity:1;color:var(--ink)}
+.aex-fb{margin-top:10px;border-radius:12px;padding:12px;font-size:14.5px}
+.aex-fb.r{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.aex-fb.r b{color:var(--ok)}
+.aex-fb.w{background:color-mix(in srgb,#d33 11%,var(--card))}.aex-fb.w b{color:#d33}
+.aex-fb .btn{margin-top:10px}
+.aex-res{text-align:center;padding:6px 0}
+.aex-big{font-size:40px;font-weight:800;color:var(--ok)}
+.aex-muted{color:var(--soft);font-size:13.5px}
+.tkc{border-left:4px solid #e9730c;background:color-mix(in srgb,#e9730c 9%,transparent);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px}.tkc p{margin:4px 0 0;font-style:italic}
+/* mapa */
+.aex-flow{display:flex;flex-direction:column;align-items:stretch}
+.aex-arrow{text-align:center;color:var(--soft);font-size:18px;line-height:1;margin:2px 0}
+.aex-node{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+.aex-node.side{margin:12px 0;border-style:dashed}
+.aex-node.open{border-color:var(--acc);box-shadow:0 2px 10px rgba(10,110,209,.15)}
+.aex-nh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:inherit;padding:12px 14px;font:inherit;cursor:pointer}
+.aex-nh .aex-ic{font-size:26px}
+.aex-nt{flex:1;min-width:0}.aex-nt b{display:block;font-size:15.5px}.aex-nt small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}
+.aex-np{font-size:12px;font-weight:700;color:var(--acc);background:var(--chip);border-radius:20px;padding:2px 8px}
+.aex-nb{padding:0 14px 12px;border-top:1px solid var(--line)}
+.aex-nb h4{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:12px 0 6px}
+.aex-chips{display:flex;flex-direction:column;gap:6px}
+.aex-chip{display:block;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px}
+.aex-chip small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.aex-chip.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.aex-tx{display:flex;flex-wrap:wrap;gap:6px}
+.aex-tb{font:600 13.5px ui-monospace,Menlo,Consolas,monospace;color:#7a4b00;background:#fff3e0;border:1px solid #f0c27a;border-radius:6px;padding:3px 7px;cursor:pointer}
+.aex-tb.off{opacity:.55;cursor:default}
+@media (prefers-color-scheme:dark){.aex-tb{background:#3a2a10;color:#ffcf8a;border-color:#6b4c1a}.aex-pill.p1,.aex-pill.p2{background:#4a1c1c;color:#ff9c9c}}
