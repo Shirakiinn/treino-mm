@@ -53,4 +53,4 @@
 .aex-tx{display:flex;flex-wrap:wrap;gap:6px}
 .aex-tb{font:600 13.5px ui-monospace,Menlo,Consolas,monospace;color:#7a4b00;background:#fff3e0;border:1px solid #f0c27a;border-radius:6px;padding:3px 7px;cursor:pointer}
 .aex-tb.off{opacity:.55;cursor:default}
-@media (prefers-color-scheme:dark){.aex-tb{background:#3a2a10;color:#ffcf8a;border-color:#6b4c1a}.aex-pill.p1,.aex-pill.p2{background:#4a1c1c;color:#ff9c9c}}
+html.dark .aex-tb{background:#3a2a10;color:#ffcf8a;border-color:#6b4c1a}html.dark .aex-pill.p1,html.dark .aex-pill.p2{background:#4a1c1c;color:#ff9c9c}
