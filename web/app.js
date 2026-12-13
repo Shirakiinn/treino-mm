@@ -226,11 +226,8 @@ function perfil(){
  var h='<div class="pf"><div class="pf-m">'+mila(s.doneToday?'festa':'feliz',92)+'</div><div class="pf-t"><small>NÍVEL '+lv.n+'</small><b>'+(['Estagiária(o) de MM','Analista júnior','Analista de MM','Analista pleno','Consultor(a) MM','Consultor(a) sênior','Especialista MM','Engenheiro(a) L3','Engenheiro(a) L4','Lenda do MM'][Math.min(9,lv.n-1)])+'</b><div class="lvbar"><i style="width:'+lv.pct+'%"></i></div><span>'+s.total+' / '+lv.to+' XP</span></div></div>';
  h+='<div class="pf-g"><div><span>🔥</span><b>'+s.streak+'</b><small>ofensiva</small></div><div><span>🏅</span><b>'+s.best+'</b><small>recorde</small></div><div><span>⚡</span><b>'+s.total+'</b><small>XP total</small></div><div><span>🎓</span><b>'+nDone()+'</b><small>aulas</small></div></div>';
  var mx=Math.max(s.goal,Math.max.apply(null,s.week.map(function(x){return x.xp})));
- h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc('+Math.round(s.goal*100/mx)+'% + 18px)"></em></div>'+
+ h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc(18px + (100% - 18px) * '+(s.goal/mx).toFixed(3)+')"></em></div>'+
   '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Ela cobre sozinha um dia sem estudo; você ganha uma a cada 7 dias seguidos.</p></div>';
- h+='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
-  '<p class="muted">Aula concluída: 50 XP · cartão revisado: 2 XP (+10 no fim da sessão) · acerto em quiz: 10 XP · acerto no treino de simulado: 5 XP · simulado entregue: 20 XP + 2 por acerto.</p></div>';
- h+=reminderCard();
  h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
  return h;
 }
@@ -246,9 +243,9 @@ function reminderCard(){
   '<p class="muted"><b>Widget:</b> segure o dedo num espaço vazio da tela inicial › Widgets › Treino MM. Ele mostra a ofensiva, a meta de hoje e os cartões para revisar.</p></div>';
 }
 function bindPerfil(){
- var g=$('#goal');if(g)g.onclick=function(e){var b=e.target.closest('button');if(!b)return;G.setGoal(+b.dataset.g);more()};
+ var g=$('#goal');if(g)g.onclick=function(e){var b=e.target.closest('button');if(!b)return;G.setGoal(+b.dataset.g);route()};
  var on=$('#remon'),hh=$('#remh');
- var apply=function(){var p=(hh.value||'20:00').split(':');A.setReminder(on.checked,+p[0],+p[1]);more()};
+ var apply=function(){var p=(hh.value||'20:00').split(':');A.setReminder(on.checked,+p[0],+p[1]);route()};
  if(on)on.onchange=function(){if(on.checked&&A.askNotif)A.askNotif();apply()};
  if(hh)hh.onchange=apply;
  var t=$('#remtest');if(t)t.onclick=function(){A.testNotif();toast('Notificação enviada. Se não apareceu, confira a permissão do app.')};
@@ -257,28 +254,82 @@ function bindPerfil(){
 
 function more(){
  header('Perfil','');nav('mais');
- var info=A?JSON.parse(A.info()):null;
- var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
- view.innerHTML=perfil()+'<h3 class="mod">Configurações</h3><div class="card"><b>Atualizações</b><div style="margin-top:8px">'+
-  '<div class="kv"><span>Conteúdo</span><b>versão '+verLabel(C.version)+(C.notes?' · '+esc(C.notes):'')+' ('+C.built.split('-').reverse().join('/')+')</b></div>'+
-  (info?'<div class="kv"><span>App</span><b>versão '+info.shell+'</b></div>':'')+
-  '</div><p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet.</p>'+
-  (A?'<button class="btn w" id="upd">Procurar atualização agora</button>':'<p class="muted">Abra pelo app Android para atualizar sozinho.</p>')+'</div>'+
-  '<div class="card"><b>Simulador</b><p class="muted" style="margin:6px 0">Layout</p><div class="seg" id="smode"><button data-m="mob"'+(simMode()==='mob'?' class="on"':'')+'>📱 Modo celular</button><button data-m="classic"'+(simMode()==='classic'?' class="on"':'')+'>🖥 SAP clássico</button></div>'+
-  '<p class="muted" style="margin:6px 0 12px">Mesmas transações, campos e mensagens. O modo celular empilha os campos e mostra tabelas como cartões; o clássico mostra a janela igual ao SAP GUI.</p><p class="muted" style="margin:6px 0">Tema da janela</p><div class="seg" id="thm">'+th.map(function(t){return '<button data-t="'+t[0]+'"'+(sets.theme===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
-  '<p class="muted" style="margin:12px 0 6px">No modo clássico, ao abrir o simulador</p><div class="seg" id="rot"><button data-r="1"'+(sets.rot?' class="on"':'')+'>Girar para horizontal</button><button data-r="0"'+(!sets.rot?' class="on"':'')+'>Seguir o celular</button></div>'+
-  '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>'+
-  syncCard()+
-  '<div class="card"><b>Progresso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas.</p><button class="btn sec w" id="zera">Zerar progresso do curso</button></div>'+
-  '<div class="card"><b>Sobre</b><p class="muted">Material de estudo pessoal. O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p>'+
-  (A?'<button class="btn sec w" id="rst">Voltar ao conteúdo que veio no app</button>':'')+'</div>';
+ $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
+ view.innerHTML=perfil()+'<div class="list menu"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+}
+/* ---------- configurações (organizadas por seção) ---------- */
+var CFG=[
+ ['aparencia','🎨','Aparência','Tema claro ou escuro e animações'],
+ ['estudo','🎯','Meta e lembrete','Meta diária de XP, notificação e widget'],
+ ['simulador','🖥️','Simulador','Layout, tema da janela e rotação'],
+ ['sync','🔄','Sincronização','Celular e computador com o mesmo progresso'],
+ ['app','⬇️','Atualizações','Versão instalada e procurar atualização'],
+ ['dados','🗂️','Progresso','Zerar ou restaurar dados'],
+ ['sobre','ℹ️','Sobre','Créditos e referências oficiais']
+];
+function seg(id,opts,cur){return '<div class="seg" id="'+id+'">'+opts.map(function(o){return '<button data-v="'+o[0]+'"'+(String(cur)===String(o[0])?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'}
+function onSeg(id,fn){var e=$('#'+id);if(e)e.onclick=function(ev){var b=ev.target.closest('button');if(b)fn(b.dataset.v)}}
+function config(sub){
+ var it=CFG.filter(function(c){return c[0]===sub})[0];
+ if(!it){
+  header('Configurações','',true);nav('mais');
+  var h='<div class="list menu">';CFG.forEach(function(c){h+='<a class="li" href="#/config/'+c[0]+'"><span class="n">'+c[1]+'</span><span class="t"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="ch">›</span></a>'});
+  view.innerHTML=h+'</div>';return;
+ }
+ header(it[2],'',true);nav('mais');
+ var info=A?JSON.parse(A.info()):null,h='';
+ if(sub==='aparencia'){
+  h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Automático'],['light','☀️ Claro'],['dark','🌙 Escuro']],localStorage.getItem('tmm-theme')||'auto')+'</div>'+
+   '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>';
+ }else if(sub==='estudo'){
+  var s=G?G.stats():{goal:50};
+  h='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
+   '<p class="muted">Aula concluída: 50 XP · cartão revisado: 2 XP (+10 no fim da sessão) · acerto em quiz: 10 XP · acerto no treino de simulado: 5 XP · simulado entregue: 20 XP + 2 por acerto.</p></div>'+reminderCard();
+ }else if(sub==='simulador'){
+  var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
+  h='<div class="card"><b>Layout</b>'+seg('smode',[['mob','📱 Modo celular'],['classic','🖥 SAP clássico']],simMode())+
+   '<p class="muted">Mesmas transações, campos e mensagens. O modo celular empilha os campos e mostra tabelas como cartões; o clássico mostra a janela igual ao SAP GUI.</p></div>'+
+   '<div class="card"><b>Tema da janela</b>'+seg('thm',th,sets.theme)+'</div>'+
+   '<div class="card"><b>No modo clássico, ao abrir</b>'+seg('rot',[['1','Girar para horizontal'],['0','Seguir o celular']],sets.rot?'1':'0')+
+   '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>';
+ }else if(sub==='sync'){h=syncCard()||'<p class="muted">Sincronização indisponível.</p>'}
+ else if(sub==='app'){
+  h='<div class="card"><div class="kv"><span>Conteúdo</span><b>versão '+verLabel(C.version)+(C.notes?' · '+esc(C.notes):'')+'</b></div><div class="kv"><span>Publicado em</span><b>'+C.built.split('-').reverse().join('/')+'</b></div>'+
+   (info?'<div class="kv"><span>App instalado</span><b>'+esc(info.name||('casca '+info.shell))+'</b></div>':'')+
+   '<p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet. Quando baixar, toque em Recarregar.</p>'+
+   (A?'<button class="btn3d w" id="upd">Procurar atualização agora</button>':'<p class="muted">Abra pelo app Android para atualizar sozinho.</p>')+'</div>'+
+   (A?'<div class="card"><b>Algo parece desatualizado?</b><p class="muted">Volta para o conteúdo que veio dentro do app instalado e procura de novo.</p><button class="btn3d ghost w" id="rst">Recarregar conteúdo do app</button></div>':'');
+ }else if(sub==='dados'){
+  h='<div class="card"><b>Progresso do curso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas. XP, ofensiva e revisão não são apagados.</p><button class="btn3d red w" id="zera">Zerar aulas concluídas</button></div>';
+ }else if(sub==='sobre'){
+  h='<div class="card about"><div>'+mila('oi',110)+'</div><p><b>Treino MM</b> · material de estudo pessoal. A Mila é a mascote, inspirada numa engenheira de MM de verdade (com autorização dela).</p><p class="muted">O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p></div>';
+ }
+ view.innerHTML=h;
  bindSync();bindPerfil();
+ onSeg('ctema',function(v){localStorage.setItem('tmm-theme',v);applyTheme();route()});
+ onSeg('canim',function(v){localStorage.setItem('tmm-anim',v);applyTheme();route()});
+ onSeg('thm',function(v){sets.theme=v;save(LS.set,sets);simPost({cmd:'theme',t:v});route()});
+ onSeg('smode',function(v){localStorage.setItem('tmm-sim-mode',v);simPost({cmd:'mode',mode:v});route()});
+ onSeg('rot',function(v){sets.rot=v==='1';save(LS.set,sets);route()});
  var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
- $('#thm').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.theme=b.dataset.t;save(LS.set,sets);simPost({cmd:'theme',t:sets.theme});more()};
- $('#smode').onclick=function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('tmm-sim-mode',b.dataset.m);simPost({cmd:'mode',mode:b.dataset.m});more()};
- $('#rot').onclick=function(e){var b=e.target.closest('button');if(!b)return;sets.rot=b.dataset.r==='1';save(LS.set,sets);more()};
- $('#zera').onclick=function(){toast('Apagar o progresso de todas as aulas?','Apagar',function(){done={};save(LS.done,done);more()},6000)};
- var r=$('#rst');if(r)r.onclick=function(){toast('Usar o conteúdo original do app?','Usar',function(){A.resetContent()},6000)};
+ var z=$('#zera');if(z)z.onclick=function(){toast('Apagar as aulas concluídas?','Apagar',function(){done={};save(LS.done,done);route()},6000)};
+ var r=$('#rst');if(r)r.onclick=function(){toast('Recarregar o conteúdo do app e procurar de novo?','Recarregar',function(){A.resetContent()},6000)};
+}
+/* tema e animações */
+function applyTheme(){
+ var t=localStorage.getItem('tmm-theme')||'auto',dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.classList.toggle('dark',dark);
+ document.documentElement.classList.toggle('noanim',localStorage.getItem('tmm-anim')==='off');
+ var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dark?'#121a21':'#ffffff';
+ if(A&&A.setBars)try{A.setBars(dark?'#121a21':'#ffffff',!dark)}catch(e){}
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+applyTheme();
+/* entrada animada: cada bloco da tela aparece em sequência */
+function anim(){
+ if(document.documentElement.classList.contains('noanim'))return;
+ view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');
+ var k=0;view.querySelectorAll(':scope > *, .path > .nd-w, .list.menu > .li, .ach > div, .pf-g > div, .fl-mods > a').forEach(function(e){if(k<40)e.style.setProperty('--i',k++)});
 }
 
 /* ---------- sincronização ---------- */
@@ -299,9 +350,9 @@ function syncCard(){
 }
 function bindSync(){
  var c=$('#scon');if(c)c.onclick=function(){var t=$('#stok').value.trim();if(!t)return toast('Cole o token primeiro.');c.disabled=true;c.textContent='Conectando…';
-  S.connect(t).then(function(u){toast('Conectado como '+u+'. Sincronizado.');more()}).catch(function(e){c.disabled=false;c.textContent='Conectar';toast(e.message==='token'?'Token recusado pelo GitHub. Confira se copiou inteiro e se marcou "gist".':'Não consegui falar com o GitHub agora. Confira a internet e tente de novo.',null,null,6000)})};
+  S.connect(t).then(function(u){toast('Conectado como '+u+'. Sincronizado.');route()}).catch(function(e){c.disabled=false;c.textContent='Conectar';toast(e.message==='token'?'Token recusado pelo GitHub. Confira se copiou inteiro e se marcou "gist".':'Não consegui falar com o GitHub agora. Confira a internet e tente de novo.',null,null,6000)})};
  var n=$('#snow');if(n)n.onclick=function(){n.textContent='Sincronizando…';S.now().then(function(r){n.textContent='Sincronizar agora';if(r)toast('Sincronizado.');})};
- var o=$('#soff');if(o)o.onclick=function(){toast('Desligar a sincronização neste aparelho? Os dados daqui ficam.','Desligar',function(){S.disconnect();more()},6000)};
+ var o=$('#soff');if(o)o.onclick=function(){toast('Desligar a sincronização neste aparelho? Os dados daqui ficam.','Desligar',function(){S.disconnect();route()},6000)};
 }
 if(S)S.on(function(ev,x){
  if(ev==='error'&&x==='token')toast('O token do GitHub não vale mais. Conecte de novo em Mais.','Abrir',function(){location.hash='#/mais'},0);
@@ -316,7 +367,7 @@ if(S)S.on(function(ev,x){
   var reloadSim=function(){simReady=false;frame.contentWindow.location.reload()};
   if(!$('#simv').hidden)toast('Chegaram dados do simulador do outro aparelho.','Atualizar',reloadSim,0);else reloadSim();
  }
- if($('#simv').hidden&&!/^#\/mais/.test(location.hash))route();
+ if($('#simv').hidden&&!/^#\/(mais|config)/.test(location.hash))route();
 });
 
 /* ---------- rotas ---------- */
@@ -331,14 +382,16 @@ function route(){
  else if(h[0]==='provas'&&window.Provas)Provas.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='apostila')h[1]?chapter(h[1]):book();
  else if(h[0]==='mais')more();
+ else if(h[0]==='config')config(h[1]);
  else if(h[0]==='revisar'&&window.Flash&&Flash.route)Flash.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,celebrate:celebrate});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
  else if(h[0]==='mapa'&&window.AulaExtra)AulaExtra.mapa(view,{header:header,nav:nav});
  else home();
+ anim();
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',function(){route();});
 window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
 route();
 

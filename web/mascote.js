@@ -61,7 +61,7 @@ function svg(mood,size){
  '<path d="M64 54q22-16 58-8M126 50q16 6 22 22" stroke="'+HRL+'" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>'+
  // presilha de engrenagem
  '<g transform="translate(140 64)"><circle r="10" fill="#f5b800"/><g fill="#f5b800"><rect x="-3" y="-14" width="6" height="6" rx="1"/><rect x="-3" y="8" width="6" height="6" rx="1"/><rect x="-14" y="-3" width="6" height="6" rx="1"/><rect x="8" y="-3" width="6" height="6" rx="1"/></g><circle r="4" fill="#c98f00"/></g>'+
- eyes(mood)+
+ '<g class="eyes">'+eyes(mood)+'</g>'+
  '<ellipse cx="70" cy="117" rx="8" ry="5" fill="#ff8f8f" opacity=".45"/><ellipse cx="130" cy="117" rx="8" ry="5" fill="#ff8f8f" opacity=".45"/>'+
  '<g fill="#c98466" opacity=".55"><circle cx="64" cy="112" r="1.3"/><circle cx="70" cy="109" r="1.3"/><circle cx="75" cy="113" r="1.3"/><circle cx="125" cy="113" r="1.3"/><circle cx="130" cy="109" r="1.3"/><circle cx="136" cy="112" r="1.3"/></g>'+
  mouth(mood)+extra+'</svg>';

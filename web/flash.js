@@ -77,7 +77,13 @@ function card(){
  document.getElementById('flx').onclick=function(){ctx.toast('Sair da revisão? O que já respondeu fica salvo.','Sair',function(){ses=null;location.hash='#/revisar'},6000)};
  var s=document.getElementById('fls');if(s)s.onclick=function(){ses.show=true;card()};
  document.getElementById('flc').onclick=function(e){if(!ses.show&&!e.target.closest('a,button')){ses.show=true;card()}};
- ctx.view.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){if(!ses)return;answer(+b.dataset.g);card()}});
+ ctx.view.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){if(!ses||ses.busy)return;var g=+b.dataset.g;ses.busy=1;
+  var noanim=document.documentElement.classList.contains('noanim');
+  var cd=document.getElementById('flc');cd.classList.add(g===0?'shake':'good');
+  var fb=document.createElement('div');fb.className='fb-bar '+(g===2?'ok':g===1?'mid':'no');
+  fb.textContent=g===2?['Mandou bem! ✨','Isso aí! 🔥','Certinho! 💪','Perfeito! 🎯'][Math.floor(Math.random()*4)]:g===1?'Foi por pouco, ele volta antes 👀':'Sem problema, ele volta já já 🔁';
+  document.body.appendChild(fb);
+  setTimeout(function(){fb.remove();ses.busy=0;answer(g);card()},noanim?150:700)}});
 }
 function fim(){
  var bonus=ses.tot>=5?10:0;if(bonus&&window.Gami){Gami.addXP(bonus,'sessao')}

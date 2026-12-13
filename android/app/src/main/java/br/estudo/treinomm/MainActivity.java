@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         prefs = getSharedPreferences("app", MODE_PRIVATE);
         Window w = getWindow();
-        w.setStatusBarColor(Color.parseColor("#1d2d3e"));
+        bars("#ffffff", true);
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#f5f6f7"));
         setContentView(web);
@@ -117,6 +117,18 @@ public class MainActivity extends Activity {
             Reminders.set(this, true, 20, 0);
             askNotif();
         } else Reminders.schedule(this);
+    }
+
+    void bars(String color, boolean light) {
+        Window w = getWindow();
+        int c = Color.parseColor(color);
+        w.setStatusBarColor(c);
+        w.setNavigationBarColor(c);
+        int f = 0;
+        if (light && Build.VERSION.SDK_INT >= 23) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (light && Build.VERSION.SDK_INT >= 27) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        w.getDecorView().setSystemUiVisibility(f);
+        if (web != null) web.setBackgroundColor(c);
     }
 
     static String routeOf(Intent i) {
@@ -201,6 +213,8 @@ public class MainActivity extends Activity {
     File contentDir() {
         String cur = prefs.getString("dir", null);
         if (cur == null) return null;
+        // conteúdo baixado mais velho que o que veio no APK não vale (APK novo instalado por cima)
+        if (prefs.getInt("ver", 0) < bundledVersion()) return null;
         File d = new File(getFilesDir(), cur);
         return new File(d, "index.html").exists() ? d : null;
     }
@@ -232,9 +246,12 @@ public class MainActivity extends Activity {
         return resp;
     }
 
+    int bundledCache = -1;
+
     int bundledVersion() {
+        if (bundledCache >= 0) return bundledCache;
         try {
-            return new JSONObject(readAll(getAssets().open("www/version.json"))).optInt("version", 0);
+            return bundledCache = new JSONObject(readAll(getAssets().open("www/version.json"))).optInt("version", 0);
         } catch (Exception e) { return 0; }
     }
 
@@ -375,6 +392,7 @@ public class MainActivity extends Activity {
             try {
                 JSONObject o = new JSONObject();
                 o.put("shell", SHELL_VERSION);
+                try { o.put("name", getPackageManager().getPackageInfo(getPackageName(), 0).versionName); } catch (Exception ignored) { }
                 o.put("content", currentVersion());
                 o.put("bundled", bundledVersion());
                 o.put("updateBase", updateBase());
@@ -462,6 +480,12 @@ public class MainActivity extends Activity {
                 } else if (Build.VERSION.SDK_INT >= 33) MainActivity.this.askNotif();
                 else if (!Reminders.allowed(MainActivity.this)) openSettings();
             }});
+        }
+
+        @JavascriptInterface
+        public void setBars(final String color, final boolean light) {
+            if (color == null || !color.matches("#[0-9a-fA-F]{6}")) return;
+            runOnUiThread(new Runnable() { public void run() { bars(color, light); } });
         }
 
         @JavascriptInterface
