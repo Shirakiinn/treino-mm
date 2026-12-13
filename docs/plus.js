@@ -275,7 +275,7 @@ function qdiaCard(){var q=qdia();if(!q)return '';var s=qdiaState();
  return '<a class="card qd" href="#/qdia"><span class="qd-i">❓</span><span><b>Questão do dia</b><small>'+(s.ans!=null?(s.ok?'✓ Você acertou hoje':'✗ Errou hoje. Veja a explicação'):'Uma questão no estilo da prova')+'</small></span><span class="ch">›</span></a>'}
 function qdiaPage(){
  var q=qdia(),s=qdiaState();ctx.header('Questão do dia','',true);ctx.nav('provas');if(!q){ctx.view.innerHTML='';return}
- var h='<div class="card"><small class="muted">'+esc(temaN(q.t))+'</small><p style="font-weight:700;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){var c='';if(s.ans!=null){if(q.c.indexOf(i)>=0)c=' ok';else if(i===s.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(s.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+ var h='<div class="card"><small class="muted">'+esc(temaN(q.t))+'</small><p style="font-weight:700;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){return i}).sort(function(a,b){return hash(q.id+a+day())-hash(q.id+b+day())}).map(function(i){var o=q.o[i],c='';if(s.ans!=null){if(q.c.indexOf(i)>=0)c=' ok';else if(i===s.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(s.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
   (s.ans!=null?'<div class="qz-fb '+(s.ok?'ok':'no')+'"><b>'+(s.ok?'Certo!':'Não foi dessa vez.')+'</b> '+esc(q.e||'')+'</div>':'')+'</div>'+
   (s.ans!=null?'<a class="btn3d w" href="#/provas/rapido">Mais 10 questões rápidas</a><p class="muted" style="text-align:center">Amanhã tem outra.</p>':'');
  ctx.view.innerHTML=h;
@@ -287,7 +287,7 @@ function qdiaPage(){
 /* ================= Modo lendário (por módulo) ================= */
 function crowns(){return load('tmm-lend',{})}
 function lendPool(mn){var C=window.CONTEUDO,m=C&&C.course.modules.filter(function(x){return String(x.n)===String(mn)})[0];if(!m)return null;var out=[];
- m.lessons.forEach(function(l){(l.quiz||[]).forEach(function(q){out.push({q:q.q,o:q.opts,a:q.a,e:q.exp})})});
+ m.lessons.forEach(function(l){(l.quiz||[]).forEach(function(q){var o=q.opts.slice().sort(function(){return Math.random()-.5});out.push({q:q.q,o:o,a:o.indexOf(q.opts[q.a]),e:q.exp})})});
  if(window.Flash&&Flash.cards){var cs=Object.keys(Flash.cards).map(function(k){return Flash.cards[k]}).filter(function(c){return String(c.modulo)===String(mn)&&c.tipo!=='ingles'});
   cs.forEach(function(c){var ds=cs.filter(function(x){return x!==c}).sort(function(){return Math.random()-.5}).slice(0,3);if(ds.length<2)return;var o=[c.verso].concat(ds.map(function(x){return x.verso})).sort(function(){return Math.random()-.5});
    out.push({q:'O que é '+c.frente+'?',o:o,a:o.indexOf(c.verso),e:c.frente+': '+c.verso})})}
@@ -353,4 +353,11 @@ window.addEventListener('hashchange',function(){if(!/^#\/?tabelas/.test(location
 window.Plus={route:route,missoesCard:card,provaCard:provaCard,qdiaCard:qdiaCard,heat:heat,crowns:crowns,missoes:list,widget:widget,setCtx:function(c){ctx=c},tick:tick};
 setTimeout(tick,1500);
 if(/^#\/?(tabelas|missoes|pratica|exame|qdia|lendario|campos)/.test(location.hash))setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);
+})();
+/* junção na sincronização (celular + computador) */
+(function(){var M=window.SyncMerge=window.SyncMerge||{};
+ function pj(a,d){try{return JSON.parse(a)||d}catch(e){return d}}
+ M['tmm-srslog']=function(a,b){var x=pj(a,[]),y=pj(b,[]),seen={},o=[];x.concat(y).forEach(function(r){var k=r.join('|');if(!seen[k]){seen[k]=1;o.push(r)}});o.sort(function(p,q){return p[1]<q[1]?-1:p[1]>q[1]?1:0});return JSON.stringify(o.slice(-4000))};
+ M['tmm-lend']=function(a,b){var x=pj(a,{}),y=pj(b,{});for(var k in y)if(!x[k]||y[k]<x[k])x[k]=y[k];return JSON.stringify(x)};
+ M['tmm-pp']=function(a,b){var x=pj(a,{}),y=pj(b,{}),h=(x.hist||[]).concat(y.hist||[]),seen={};x.hist=h.filter(function(r){if(seen[r.d])return false;seen[r.d]=1;return true}).sort(function(p,q){return q.d-p.d}).slice(0,20);if(!x.cur&&y.cur)x.cur=y.cur;return JSON.stringify(x)};
 })();
