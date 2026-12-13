@@ -11,6 +11,8 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var done=load(LS.done,{}), sets=load(LS.set,{rot:true,theme:'q'});
 var activeLesson=load(LS.last,null);
+/* versão mostrada: conteúdo 16 = 1, 17 = 1.01, 18 = 1.02... */
+function verLabel(v){v=+v;if(!(v>=16))return String(v);var x=(1+(v-16)/100).toFixed(2);return x.replace(/\.00$/,'')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* ---------- toast ---------- */
@@ -258,7 +260,7 @@ function more(){
  var info=A?JSON.parse(A.info()):null;
  var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
  view.innerHTML=perfil()+'<h3 class="mod">Configurações</h3><div class="card"><b>Atualizações</b><div style="margin-top:8px">'+
-  '<div class="kv"><span>Conteúdo</span><b>versão '+C.version+' ('+C.built.split('-').reverse().join('/')+')</b></div>'+
+  '<div class="kv"><span>Conteúdo</span><b>versão '+verLabel(C.version)+(C.notes?' · '+esc(C.notes):'')+' ('+C.built.split('-').reverse().join('/')+')</b></div>'+
   (info?'<div class="kv"><span>App</span><b>versão '+info.shell+'</b></div>':'')+
   '</div><p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet.</p>'+
   (A?'<button class="btn w" id="upd">Procurar atualização agora</button>':'<p class="muted">Abra pelo app Android para atualizar sozinho.</p>')+'</div>'+
@@ -347,11 +349,11 @@ window.appBack=function(){
  if(!$('#simv').hidden&&frame&&frame.contentWindow.appBack&&frame.contentWindow.appBack())return true;
  return false;
 };
-window.onAppUpdate=function(v,notes){toast('Conteúdo novo baixado (versão '+v+')'+(notes?': '+esc(notes):'')+'.','Recarregar',function(){A&&A.reload()},0)};
+window.onAppUpdate=function(v,notes){toast('Versão '+verLabel(v)+(notes?' · '+esc(notes):'')+' baixada.','Recarregar',function(){A&&A.reload()},0)};
 window.onShellUpdate=function(url){toast('Há uma versão nova do app para instalar.','Baixar',function(){A&&A.open(url)},0)};
 window.onUpdateStatus=function(s,x){
- if(s==='em-dia')toast('Você já tem a versão mais nova ('+x+').');
- else if(s==='baixando')toast('Baixando a versão '+x+'…');
+ if(s==='em-dia')toast('Você já tem a versão mais nova ('+verLabel(x)+').');
+ else if(s==='baixando')toast('Baixando a versão '+verLabel(x)+'…');
  else if(s==='erro')toast('Sem conexão com o servidor de atualização agora. O app continua funcionando offline.');
 };
 })();
