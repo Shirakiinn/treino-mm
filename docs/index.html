@@ -8,6 +8,7 @@
 <script>(function(){var t=localStorage.getItem("tmm-theme")||"auto";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");var c=localStorage.getItem("tmm-cor");if(c&&c!=="mila")document.documentElement.dataset.cor=c;if(t==="amoled")document.documentElement.classList.add("dark","amoled");var a=localStorage.getItem("tmm-anim");if(a==="off"||(!a&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("noanim")})()</script>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="aulas-extra.css">
+<link rel="stylesheet" href="ux2.css">
 </head>
 <body>
 <header id="bar"><button id="bk" class="ic" aria-label="Voltar" hidden>‹</button><h1 id="ttl">Treino MM</h1><span id="sub"></span><div id="stats"></div><a id="srch" class="ic" href="#/consulta" aria-label="Consulta rápida"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg></a></header>
@@ -38,5 +39,6 @@
 <script src="data/consulta.js"></script>
 <script src="extras.js"></script>
 <script src="plus.js"></script>
+<script src="ux2.js"></script>
 </body>
 </html>

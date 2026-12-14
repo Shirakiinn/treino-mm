@@ -136,13 +136,24 @@ function falaMila(s,nx){
  return ['feliz','Faltam '+(s.goal-s.today)+' XP para a meta de hoje.'+(nx?' Próxima: Aula '+nx.n+'.':'')];
 }
 var OFF=[0,44,66,44,0,-44,-66,-44];
+/* cartão "Continuar de onde parou": a ação principal da tela inicial fica no topo */
+function contCard(nx,nd){
+ var tot=lessons.length,pc=Math.round(nd*100/tot);
+ if(!nx)return '<div class="cont u2"><div class="cont-t"><small>CURSO CONCLUÍDO</small><b>Você terminou as '+tot+' aulas!</b><span>Agora é revisar e treinar simulados.</span></div><a class="btn3d inv" href="#/provas">🎯 Ir para os simulados</a><span class="cont-ic">🏆</span></div>';
+ var m=nx.mod,vid=VIDEOS.indexOf(nx.n)>=0;
+ return '<div class="cont u'+(m.n%6)+'"><div class="cont-t"><small>'+(nd?'CONTINUAR':'COMEÇAR')+' · MÓDULO '+m.n+'</small><b>Aula '+nx.n+'. '+esc(nx.title)+'</b>'+(nx.tx&&nx.tx.length?'<span class="cont-tx">'+nx.tx.slice(0,4).map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>':'')+
+  '<div class="cont-p"><div class="prog"><i style="width:'+pc+'%"></i></div><em>'+nd+'/'+tot+'</em></div></div>'+
+  '<div class="cont-a"><a class="btn3d inv" href="#/aula/'+nx.n+'">'+(nd?'Continuar':'Começar')+' · +50 XP</a>'+(vid?'<button class="btn3d ghost" data-va="'+nx.n+'" aria-label="Videoaula">▶</button>':'')+'</div><span class="cont-ic">'+(vid?'🎓':'📖')+'</span></div>';
+}
 function home(){
  header('Treino MM','');nav('curso');
  var nd=nDone(),nx=next(),s=G?G.stats():null;
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
-  h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p></div></div>'+
-   '<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'+(window.Plus?Plus.provaCard()+Plus.missoesCard()+Plus.qdiaCard():'');
+  h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p></div></div>'+contCard(nx,nd);
+  var cards=['<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'];
+  if(window.Plus)[Plus.missoesCard(),Plus.qdiaCard(),Plus.provaCard()].forEach(function(c){if(c)cards.push(c)});
+  h+='<section class="today"><h3 class="mod">Hoje</h3><div class="hs" id="hs">'+cards.map(function(c){return '<div class="hs-i">'+c+'</div>'}).join('')+'</div><div class="hs-dots" id="hsd">'+cards.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></section><h3 class="mod">Trilha</h3>';
  }
  C.course.modules.forEach(function(m){
   var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
@@ -166,6 +177,8 @@ function home(){
  h+='</div>';
  view.innerHTML=h;
  view.querySelectorAll('.nd[data-n]').forEach(function(b){b.onclick=function(e){e.stopPropagation();pop(b)}});
+ var va=view.querySelector('[data-va]');if(va)va.onclick=function(){playAula(va.dataset.va)};
+ var hs=$('#hs'),hd=$('#hsd');if(hs&&hd)hs.addEventListener('scroll',function(){var w=hs.firstChild?hs.firstChild.offsetWidth+10:1,i=Math.round(hs.scrollLeft/w);[].forEach.call(hd.children,function(d,k){d.classList.toggle('on',k===i)})},{passive:true});
  var cur=view.querySelector('.nd.cur');if(cur&&!home.scrolled){home.scrolled=1;setTimeout(function(){cur.scrollIntoView({block:'center'})},50)}
 }
 function pop(b){
@@ -297,11 +310,20 @@ function more(){
  header('Perfil','');nav('mais');
  $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
  var ec=window.Extras?Extras.errosCount():0;
- view.innerHTML=perfil()+(window.Plus?Plus.heat():'')+'<h3 class="mod">Ferramentas de estudo</h3><div class="list menu"><a class="li" href="#/campos"><span class="n">🧩</span><span class="t"><b>Qual é este campo?</b><small>Reconheça os campos nas telas do SAP</small></span><span class="ch">›</span></a><a class="li" href="#/tabelas"><span class="n">🗺️</span><span class="t"><b>Mapa das tabelas</b><small>Como EKKO, EKBE, MATDOC, RBKP e ACDOCA se ligam</small></span><span class="ch">›</span></a><a class="li" href="#/pratica"><span class="n">⏱️</span><span class="t"><b>Prova prática</b><small>Tarefas no simulador com cronômetro</small></span><span class="ch">›</span></a><a class="li" href="#/consulta"><span class="n">🔍</span><span class="t"><b>Consulta rápida</b><small>Transações, tabelas e mensagens de erro</small></span><span class="ch">›</span></a><a class="li" href="#/erros"><span class="n">📕</span><span class="t"><b>Caderno de erros</b><small>'+(ec?ec+' itens para revisar':'Tudo o que você errou fica aqui')+'</small></span><span class="ch">›</span></a><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da C_TS452</b><small>Seu preparo por área da prova</small></span><span class="ch">›</span></a><a class="li" href="#/revisar/en"><span class="n">🇺🇸</span><span class="t"><b>Inglês de ticket</b><small>Termos e frases dos chamados</small></span><span class="ch">›</span></a></div><div class="list menu" style="margin-top:12px"><a class="li" href="#/config"><span class="n">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ view.innerHTML=perfil()+(window.Plus?Plus.heat():'')+'<h3 class="mod">Ferramentas de estudo</h3><div class="tiles">'+[
+  ['#/campos','🧩','Qual é este campo?','Campos nas telas do SAP','t1'],
+  ['#/tabelas','🗺️','Mapa das tabelas','EKKO, EKBE, MATDOC…','t2'],
+  ['#/pratica','⏱️','Prova prática','Tarefas com cronômetro','t3'],
+  ['#/consulta','🔍','Consulta rápida','Transações e erros','t4'],
+  ['#/erros','📕','Caderno de erros',ec?ec+' para revisar':'O que você errou','t5'],
+  ['#/raiox','📊','Raio-X da prova','Preparo por área','t6'],
+  ['#/revisar/en','💬','Inglês de ticket','Termos dos chamados','t1'],
+  ['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
+ ].map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
- ['aparencia','🎨','Aparência','Tema claro ou escuro e animações'],
+ ['aparencia','🎨','Aparência','Tema, cores, animações e vibração'],
  ['estudo','🎯','Meta e lembrete','Meta diária de XP, notificação e widget'],
  ['simulador','🖥️','Simulador','Layout, tema da janela e rotação'],
  ['sync','🔄','Sincronização','Celular e computador com o mesmo progresso'],
@@ -315,7 +337,7 @@ function config(sub){
  var it=CFG.filter(function(c){return c[0]===sub})[0];
  if(!it){
   header('Configurações','',true);nav('mais');
-  var h='<div class="list menu">';CFG.forEach(function(c){h+='<a class="li" href="#/config/'+c[0]+'"><span class="n">'+c[1]+'</span><span class="t"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="ch">›</span></a>'});
+  var h='<div class="list menu">';CFG.forEach(function(c){h+='<a class="li" href="#/config/'+c[0]+'"><span class="n c-'+c[0]+'">'+c[1]+'</span><span class="t"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="ch">›</span></a>'});
   view.innerHTML=h+'</div>';return;
  }
  header(it[2],'',true);nav('mais');
@@ -323,7 +345,8 @@ function config(sub){
  if(sub==='aparencia'){
   h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Auto'],['light','☀️ Claro'],['dark','🌙 Escuro'],['amoled','⚫ AMOLED']],localStorage.getItem('tmm-theme')||'auto')+'<p class="muted" style="margin:8px 0 0">AMOLED é o escuro com preto puro: em tela OLED gasta menos bateria.</p></div>'+
    '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Colorido',['#14a38b','#1f9cf0','#8e5cf7','#ff8a00']],['oceano','Oceano',['#1f78de','#16b3c9','#5ea9ff']],['uva','Uva',['#7a4bd9','#c25bd6','#ab8dff']],['laranja','Pôr do sol',['#ee7410','#f2b705','#e84a7f']],['menta','Menta',['#16a06b','#7fcf3a','#13a6a6']],['rimini','Rimini',['#1d1d1b','#ffe000','#ffffff']]].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';var g=c[2].length>3?'conic-gradient('+c[2].map(function(x,i){return x+' '+(i*25)+'% '+((i+1)*25)+'%'}).join(',')+')':'linear-gradient(135deg,'+c[2][0]+' 0 50%,'+c[2][1]+' 50% 80%,'+c[2][2]+' 80%)';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+g+'"></i>'+c[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0">Colorido: cada aba e cada unidade da trilha com a sua cor, e um tracinho amarelo da Rimini no título. Rimini: preto, branco e amarelo do logo.</p></div>'+
-   '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>';
+   '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>'+
+   '<div class="card"><b>Vibração ao tocar</b><p class="muted" style="margin:6px 0">Um toque leve no celular ao trocar de aba, responder e concluir.</p>'+seg('chap',[['on','📳 Ligada'],['off','Desligada']],localStorage.getItem('tmm-hap')||'on')+'</div>';
  }else if(sub==='estudo'){
   var s=G?G.stats():{goal:50};
   h='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
@@ -351,6 +374,7 @@ function config(sub){
  bindSync();bindPerfil();
  onSeg('ctema',function(v){localStorage.setItem('tmm-theme',v);applyTheme();route()});
  onSeg('ccor',function(v){localStorage.setItem('tmm-cor',v);applyTheme();route()});
+ onSeg('chap',function(v){localStorage.setItem('tmm-hap',v);route()});
  onSeg('canim',function(v){localStorage.setItem('tmm-anim',v);applyTheme();route()});
  onSeg('thm',function(v){sets.theme=v;save(LS.set,sets);simPost({cmd:'theme',t:v});route()});
  onSeg('smode',function(v){localStorage.setItem('tmm-sim-mode',v);simPost({cmd:'mode',mode:v});route()});
@@ -374,6 +398,7 @@ applyTheme();
 /* entrada animada: cada bloco da tela aparece em sequência */
 function anim(){
  if(document.documentElement.classList.contains('noanim'))return;
+ var vt=document.documentElement.dataset.vt;if(vt==='fwd'||vt==='back'){view.classList.remove('enter');return}
  view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');
  var k=0;view.querySelectorAll(':scope > *, .path > .nd-w, .list.menu > .li, .ach > div, .pf-g > div, .fl-mods > a').forEach(function(e){if(k<40)e.style.setProperty('--i',k++)});
 }
@@ -440,8 +465,22 @@ function route(){
  else if(h[0]==='mapa'&&window.AulaExtra)AulaExtra.mapa(view,{header:header,nav:nav});
  else home();
  anim();
+ if(window.UX)UX.after(h[0]);
 }
-window.addEventListener('hashchange',function(){route();});
+/* transição entre telas: aba = troca suave, entrar = desliza da direita, voltar = da esquerda */
+var hist=[location.hash||'#/curso'],TABS=/^#\/?(curso|revisar|provas|mais)?$/;
+function vtDir(hs){
+ if(hist.length>1&&hist[hist.length-2]===hs){hist.pop();return 'back'}
+ var tab=TABS.test(hs);if(tab)hist=[hs];else hist.push(hs);if(hist.length>40)hist.shift();
+ return tab?'tab':'fwd';
+}
+window.addEventListener('hashchange',function(){
+ var hs=location.hash||'#/curso',dir=vtDir(hs),de=document.documentElement;
+ var sim=/^#\/sim/.test(hs)||!$('#simv').hidden;
+ if(!document.startViewTransition||sim||de.classList.contains('noanim')||document.querySelector('.cel')){route();return}
+ de.dataset.vt=dir;
+ try{var t=document.startViewTransition(function(){route()});t.finished.then(function(){delete de.dataset.vt},function(){delete de.dataset.vt})}catch(e){delete de.dataset.vt;route()}
+});
 /* "+N XP" subindo na tela a cada ganho (como no Duolingo) */
 window.addEventListener('tmm-xp',function(e){
  var d=e.detail||{},n=d.xp||0;if(n<1||document.documentElement.classList.contains('noanim')||document.querySelector('.cel'))return;
