@@ -164,8 +164,8 @@ if (fs.existsSync(fc)) {
   Object.keys(N.tab).forEach(k => { if (!tab.find(t => t.k === k)) tab.push({ k, n: '', f: '', d: N.tab[k] }); });
   const mi = sim.indexOf('const MSGS=');
   const MS = mi >= 0 ? JSON.parse(sim.slice(mi + 11, sim.indexOf(';', sim.indexOf(']]', mi))).replace(/'/g, '"')) : [];
-  const msg = MS.map(m => { const id = m[1] === '*' ? m[0] + ' ' : m[0] + ' ' + m[1]; const x = N.msg[id] || {}; return { k: m[1] === '*' ? 'Classe ' + m[0] : m[0] + ' ' + m[1], n: m[2].replace(/&\d/g, '…'), tx: m[3], c: x.c || '', v: x.v || '' }; });
-  (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.n += ' · em inglês: "' + e.k + '"'; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
+  const msg = MS.map(m => { const id = m[1] === '*' ? m[0] + ' ' : m[0] + ' ' + m[1]; const x = N.msg[id] || {}; return { k: m[1] === '*' ? 'Classe ' + m[0] : m[0] + ' ' + m[1], n: m[2].replace(/&\d/g, '…').replace(/(…\s*){2,}/g, '… ').trim(), tx: m[3], c: x.c || '', v: x.v || '' }; });
+  (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.en = e.k; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
   fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
 }
 for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'mila.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js', 'ico.js', 'plus.js', 'ux2.js', 'ux2.css']) {
