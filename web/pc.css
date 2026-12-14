@@ -1,0 +1,59 @@
+/* ===== Versão para computador (html.pc, ligada por pc.js em telas a partir de 980px) ===== */
+html.pc{--side:248px}
+html.pc body{padding-left:var(--side)}
+/* barra lateral */
+html.pc #nav{left:0;right:auto;top:0;bottom:0;width:var(--side);flex-direction:column;align-items:stretch;gap:4px;padding:18px 14px;border-radius:0;border:0;border-right:2px solid var(--line);
+ background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;transform:none!important;opacity:1!important}
+html.pc.amoled #nav{background:#000;border-color:#222}
+html.pc #navind{display:none}
+html.pc #nav a{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:14px;padding:9px 12px;border-radius:14px;border:2px solid transparent;font-size:14.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--soft);transition:background .15s,border-color .15s}
+html.pc #nav a .ni{width:34px;height:34px;border-radius:10px;background:transparent!important}
+html.pc #nav a .ni svg{width:27px;height:27px}
+html.pc #nav a:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+html.pc #nav a.on{background:color-mix(in srgb,var(--tc,var(--acc)) 12%,transparent);border-color:color-mix(in srgb,var(--tc,var(--acc)) 45%,transparent);color:var(--tc,var(--acc))}
+html.pc #nav a.on .ni{color:var(--tc,var(--acc))}
+html.pc[data-cor=rimini] #nav a.on{background:var(--ry);border-color:var(--ry);color:#1d1d1b}
+html.pc.dark[data-cor=rimini] #nav a.on{background:#ffe000;color:#1d1d1b}
+html.pc[data-cor=rimini] #nav a.on .ni{background:transparent!important;color:inherit}
+html.pc #nav em{position:static;margin-left:auto}
+html.pc .pc-logo{display:flex!important;align-items:center;gap:10px;padding:2px 10px 20px!important;border:0!important;background:none!important;text-transform:none!important;font:900 23px/1 var(--fun)!important;color:var(--acc)!important;letter-spacing:0!important}
+html.pc .pc-logo img{width:38px;height:38px;border-radius:11px}
+.pc-logo,.pc-ft{display:none}
+html.pc .pc-ft{display:block;margin-top:auto;padding:10px 12px;font:700 12px/1.6 var(--fun);color:var(--soft)}
+html.pc kbd{display:inline-block;min-width:18px;padding:0 5px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;font:800 11px/16px var(--fun);text-align:center;color:var(--ink);background:var(--card)}
+/* topo */
+html.pc #bar{padding:8px 28px;min-height:60px}
+html.pc #stats .sb2{flex:0 1 auto;margin-left:auto;grid-template-columns:repeat(4,auto);gap:10px}
+html.pc .sb2 .sb-i{min-width:118px;gap:10px;padding:0 14px;cursor:pointer}
+html.pc .sb2 .sb-ic{flex-basis:24px}html.pc .sb2 .sb-ic img.fe{width:24px;height:24px}
+html.pc .sb2 .sb-v b{font-size:16px}html.pc .sb2 .sb-v small{font-size:11px}
+html.pc .sb2 .sb-i:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+html.pc body.home #bar h1{display:block}
+/* conteúdo */
+html.pc #view{max-width:880px;padding:22px 28px 60px}
+html.pc body.home #view{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-items:start}
+html.pc body.home #view>*{grid-column:1}
+html.pc body.home #view>.pc-rail{grid-column:2;grid-row:1/span 400;position:sticky;top:86px;display:flex;flex-direction:column;gap:14px}
+html.pc .pc-rail .hi{margin:0}
+html.pc .pc-rail .today{margin:0}
+html.pc .pc-rail .hs{flex-direction:column;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+html.pc .pc-rail .hs-i{flex:0 0 auto!important;width:auto!important;max-width:none!important}
+html.pc .pc-rail .hs-dots{display:none}
+/* ponteiro e hover onde no celular só há toque */
+html.pc .li,html.pc .tile,html.pc .nd,html.pc .fl-mod,html.pc .qz-op,html.pc .cq-i,html.pc .bk{cursor:pointer}
+html.pc .li:hover,html.pc .tile:hover,html.pc .cq-i:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+html.pc .btn3d:hover,html.pc .btn:hover{filter:brightness(1.05)}
+html.pc .nd:hover{filter:brightness(1.06)}
+/* leitura das aulas: linha confortável */
+html.pc .prose{font-size:17px;line-height:1.7}
+/* simulador ocupa a tela toda, sem a barra lateral */
+html.pc body.insim{padding-left:0}
+/* barras e avisos fixos: sem abas embaixo, começam depois da barra lateral */
+html.pc .actions,html.pc .fl-act{left:var(--side);bottom:0;padding:12px max(28px,calc((100vw - var(--side) - 824px)/2)) 16px}
+html.pc .fb-bar{left:var(--side);padding:18px max(28px,calc((100vw - var(--side) - 824px)/2)) 22px}
+html.pc #shopbar{left:calc(var(--side) + 16px);right:16px;bottom:16px}
+html.pc #mpeek{left:calc(var(--side) + 16px);bottom:20px}
+html.pc #jump{bottom:24px;right:24px}
+html.pc #pptimer{bottom:16px}
+html.pc .tm-det{left:calc(var(--side) + 16px);bottom:16px}
+html.pc #view{padding-bottom:120px}
