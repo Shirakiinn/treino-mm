@@ -67,7 +67,15 @@ function cardDay(){
  if(!all.length)return null;var c=all[hash('c'+day())%all.length];
  return {id:c.id,f:String(c.frente).slice(0,90),b:String(c.verso).slice(0,180)};
 }
-function widget(){var L=list();return {mis:L.map(function(m){return {t:m.t,c:m.c,n:m.n,ok:m.ok}}),card:cardDay()}}
+var TIPO={tx:'Transação',tabela:'Tabela',erro:'Erro comum',conceito:'Conceito',ingles:'Inglês'};
+// fila de cartões do widget: o do dia primeiro, depois outros 7 (iguais o dia todo)
+function cardsW(){
+ if(!window.Flash||!Flash.cards)return [];var all=Object.keys(Flash.cards).map(function(k){return Flash.cards[k]}).filter(function(c){return c.tipo!=='ingles'});
+ if(!all.length)return [];var o=[],h=hash('c'+day());
+ for(var i=0;i<8&&i<all.length;i++){var c=all[(h+i*37)%all.length];if(o.some(function(x){return x.id===c.id}))continue;o.push({id:c.id,f:String(c.frente).slice(0,90),b:String(c.verso).slice(0,180),t:TIPO[c.tipo]||''})}
+ return o;
+}
+function widget(){var L=list(),cd=cardDay();if(cd){var x=Flash.cards[cd.id];cd.t=x?TIPO[x.tipo]||'':''}return {mis:L.map(function(m){return {t:m.t,c:m.c,n:m.n,ok:m.ok}}),card:cd,cards:cardsW()}}
 
 /* ================= Mapa das tabelas ================= */
 var LANES=[
@@ -350,7 +358,7 @@ function route(h,c){ctx=c;
  praticaHome();
 }
 window.addEventListener('hashchange',function(){if(!/^#\/?tabelas/.test(location.hash)){var t=document.getElementById('tmsheet');if(t)t.remove()}});
-window.Plus={route:route,missoesCard:card,provaCard:provaCard,qdiaCard:qdiaCard,heat:heat,crowns:crowns,missoes:list,widget:widget,setCtx:function(c){ctx=c},tick:tick};
+window.Plus={route:route,missoesCard:card,provaCard:provaCard,qdiaCard:qdiaCard,heat:heat,crowns:crowns,missoes:list,widget:widget,plano:plano,setCtx:function(c){ctx=c},tick:tick};
 setTimeout(tick,1500);
 if(/^#\/?(tabelas|missoes|pratica|exame|qdia|lendario|campos)/.test(location.hash))setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);
 })();
