@@ -457,6 +457,27 @@ public class MainActivity extends Activity {
             Widget.updateAll(MainActivity.this);
         }
 
+        /** Mila com a roupa da loja, em PNG (base64), para os widgets. json = {"feliz":"...", "festa":"...", ...} */
+        @JavascriptInterface
+        public void setMila(String json) {
+            try {
+                JSONObject o = new JSONObject(json);
+                String[] moods = {"feliz", "festa", "foco", "dormindo"};
+                for (String md : moods) {
+                    String b = o.optString(md, "");
+                    java.io.File f = new java.io.File(getFilesDir(), "mila_" + md + ".png");
+                    if (b.isEmpty()) { f.delete(); continue; }
+                    int k = b.indexOf(',');
+                    byte[] png = android.util.Base64.decode(k >= 0 ? b.substring(k + 1) : b, android.util.Base64.DEFAULT);
+                    if (png.length > 400000) continue;
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(f);
+                    out.write(png);
+                    out.close();
+                }
+            } catch (Exception ignored) { }
+            Widget.updateAll(MainActivity.this);
+        }
+
         @JavascriptInterface
         public void setReminder(boolean on, int h, int m) {
             Reminders.set(MainActivity.this, on, Math.max(0, Math.min(23, h)), Math.max(0, Math.min(59, m)));

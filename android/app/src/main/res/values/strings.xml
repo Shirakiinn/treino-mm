@@ -2,4 +2,5 @@
 <resources>
     <string name="widget_desc">Ofensiva, meta de hoje, semana e missões do dia</string>
     <string name="card_desc">Um cartão de SAP MM por dia: toque para ver a resposta</string>
+    <string name="tip_desc">A Mila com uma dica de SAP MM; toque para trocar</string>
 </resources>

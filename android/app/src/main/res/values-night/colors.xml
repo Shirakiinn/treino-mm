@@ -7,4 +7,6 @@
     <color name="w_track">#FF2B3742</color>
     <color name="w_chip">#FF24303A</color>
     <color name="w_card">#FF2A2240</color>
+    <color name="w_gold">#FFFFC83D</color>
+    <color name="w_acc">#FF6CB8FF</color>
 </resources>

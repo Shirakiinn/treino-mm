@@ -60,7 +60,7 @@ function stats(){
 function push(){
  if(!A||!A.setStats)return;
  var s=stats();var nx=window.__nextLesson?window.__nextLesson():null;
- try{A.setStats(JSON.stringify({day:day(),today:s.today,goal:s.goal,streak:s.streak,lastDay:lastActive(),freezes:s.freezes,total:s.total,level:s.level.n,due:s.due,next:nx?('Aula '+nx.n+': '+nx.title):'',nextN:nx?String(nx.n):'',wk:s.week.map(function(w){return w.frz?-1:w.xp}),best:s.best,plus:window.Plus?Plus.widget():null}))}catch(e){}
+ try{A.setStats(JSON.stringify({day:day(),today:s.today,goal:s.goal,streak:s.streak,lastDay:lastActive(),freezes:s.freezes,total:s.total,level:s.level.n,due:s.due,next:nx?('Aula '+nx.n+': '+nx.title):'',nextN:nx?String(nx.n):'',wk:s.week.map(function(w){return w.frz?-1:w.xp}),best:s.best,plus:window.Plus?Plus.widget():null,mila:window.MilaX&&MilaX.widget?MilaX.widget():null}))}catch(e){}
 }
 function lastActive(){var l='';Object.keys(S.xp).forEach(function(k){if(S.xp[k]>0&&k>l)l=k});S.frz.forEach(function(k){if(k>l)l=k});return l}
 
