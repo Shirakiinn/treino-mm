@@ -152,7 +152,30 @@ function earned(){
 function spent(){var l=LJ(),t=0;Object.keys(l.own).forEach(function(id){if(BY[id]&&!BY[id].cons)t+=BY[id].p});l.buys.forEach(function(b){var it=BY[b[1]];if(it)t+=it.p});return t}
 function coins(){return Math.max(0,earned()-spent())}
 function look(){var l=LJ(),o={};Object.keys(l.eq).forEach(function(k){var it=BY[l.eq[k]];if(it&&it.look)for(var x in it.look)o[x]=it.look[x]});return o}
-function applyLook(){if(M&&M.setLook)M.setLook(look())}
+function applyLook(){if(M&&M.setLook)M.setLook(look());wSync()}
+/* ---------------- widgets do Android ---------------- */
+// Mila com a roupa da loja vira PNG para os widgets (só quando a roupa muda)
+var wT=0;
+function wSync(){if(!A||!A.setMila||!M)return;clearTimeout(wT);wT=setTimeout(wDraw,1200)}
+function wDraw(){
+ var lk=look(),key=JSON.stringify(lk);try{if(localStorage.getItem('tmm-wmila')===key)return}catch(e){}
+ var moods=['feliz','festa','foco','dormindo'],out={},n=0;
+ if(!Object.keys(lk).length){try{A.setMila('{}');localStorage.setItem('tmm-wmila',key)}catch(e){}return}
+ moods.forEach(function(md){
+  var im=new Image();
+  im.onload=function(){try{var cv=document.createElement('canvas');cv.width=240;cv.height=288;cv.getContext('2d').drawImage(im,0,0,240,288);out[md]=cv.toDataURL('image/png')}catch(e){}fin()};
+  im.onerror=fin;
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(M.svg(md,240,lk));
+ });
+ function fin(){if(++n<moods.length)return;try{A.setMila(JSON.stringify(out));localStorage.setItem('tmm-wmila',key)}catch(e){}if(M.setLook)M.setLook(lk)}
+}
+// dados para os widgets: nível, moedas, dicas e contagem da prova
+function widget(){
+ var s=G?G.stats():null,lv=s?s.level.n:1,tips=[],p=window.Plus&&Plus.plano?Plus.plano():null,ex='';
+ for(var i=0;i<12;i++){var t=tipAt(tipIdx+1+i);tips.push(['💡 '+(t.c==='piada'?'Piada de SAP':CAT[t.c]||'Dica'),t.t])}
+ if(p&&p.d>0)ex=p.d+(p.d===1?' dia':' dias')+' até a C_TS452';else if(p&&p.d===0)ex='Hoje é dia de prova! Boa sorte!';
+ return {coins:coins(),lv:lvName(lv),tips:tips,exam:ex};
+}
 applyLook();
 function slot(it){return it.look?Object.keys(it.look)[0]:null}
 function owned(it){return it.p===0||!!LJ().own[it.id]}
@@ -312,5 +335,6 @@ function after(h0,h1){
 addEventListener('hashchange',function(){var o=document.getElementById('mpeek');if(o&&Date.now()-lastPeek>1200)o.remove()});
 /* na Trilha: só a dica; o recado do dia (ofensiva, meta) entra no rodízio como mais uma dica */
 function homeTip(f){var t=MS.ord%4===0?{c:'hoje',t:f[1]}:tip();t.mood=t.c==='hoje'?f[0]:['feliz','oi','pensando','foco'][MS.ord%4];return t}
-window.MilaX={homeTip:homeTip,tip:tip,nextTip:nextTip,tipHTML:tipHTML,lvName:lvName,coins:coins,route:route,after:after,peek:peek,look:look,_shop:SHOP,_buy:buy};
+if(G&&G.push)setTimeout(G.push,1800);setTimeout(wSync,4000);
+window.MilaX={widget:widget,wSync:wSync,homeTip:homeTip,tip:tip,nextTip:nextTip,tipHTML:tipHTML,lvName:lvName,coins:coins,route:route,after:after,peek:peek,look:look,_shop:SHOP,_buy:buy};
 })();

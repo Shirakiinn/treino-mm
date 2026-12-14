@@ -19,7 +19,12 @@ class Stats {
     String[] misT = new String[0];    // missões do dia
     int[] misC = new int[0], misN = new int[0];
     boolean[] misOk = new boolean[0];
-    String cardId = "", cardF = "", cardB = "";
+    String cardId = "", cardF = "", cardB = "", cardT = "";
+    int coins = -1;                   // moedas da loja da Mila (-1 = app antigo, não mostra)
+    String lvName = "";               // nome do nível ("Aprendiz de MIGO" etc.)
+    String exam = "";                 // contagem para a prova ("faltam 12 dias")
+    String[] tipC = new String[0], tipT = new String[0]; // dicas da Mila (categoria, texto)
+    String[] cId = new String[0], cF = new String[0], cB = new String[0], cT = new String[0]; // cartões para o widget
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -60,7 +65,25 @@ class Stats {
                         s.misT[i] = x.optString("t", ""); s.misC[i] = x.optInt("c", 0); s.misN[i] = Math.max(1, x.optInt("n", 1)); s.misOk[i] = x.optBoolean("ok", false); }
                 }
                 JSONObject cd = p.optJSONObject("card");
-                if (cd != null) { s.cardId = cd.optString("id", ""); s.cardF = cd.optString("f", ""); s.cardB = cd.optString("b", ""); }
+                if (cd != null) { s.cardId = cd.optString("id", ""); s.cardF = cd.optString("f", ""); s.cardB = cd.optString("b", ""); s.cardT = cd.optString("t", ""); }
+                org.json.JSONArray cs = p.optJSONArray("cards");
+                if (cs != null) {
+                    int n = cs.length(); s.cId = new String[n]; s.cF = new String[n]; s.cB = new String[n]; s.cT = new String[n];
+                    for (int i = 0; i < n; i++) { JSONObject x = cs.optJSONObject(i); if (x == null) x = new JSONObject();
+                        s.cId[i] = x.optString("id", ""); s.cF[i] = x.optString("f", ""); s.cB[i] = x.optString("b", ""); s.cT[i] = x.optString("t", ""); }
+                }
+            }
+            JSONObject mi = o.optJSONObject("mila");
+            if (mi != null) {
+                s.coins = mi.optInt("coins", -1);
+                s.lvName = mi.optString("lv", "");
+                s.exam = mi.optString("exam", "");
+                org.json.JSONArray t = mi.optJSONArray("tips");
+                if (t != null) {
+                    int n = t.length(); s.tipC = new String[n]; s.tipT = new String[n];
+                    for (int i = 0; i < n; i++) { org.json.JSONArray x = t.optJSONArray(i);
+                        s.tipC[i] = x == null ? "" : x.optString(0, ""); s.tipT[i] = x == null ? "" : x.optString(1, ""); }
+                }
             }
         } catch (Exception ignored) { }
         // XP de hoje só vale se os números são de hoje

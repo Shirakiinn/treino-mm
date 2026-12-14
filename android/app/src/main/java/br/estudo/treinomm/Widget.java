@@ -33,6 +33,25 @@ public class Widget extends AppWidgetProvider {
         int[] ids = m.getAppWidgetIds(new ComponentName(c, Widget.class));
         if (ids != null) for (int id : ids) update(c, m, id);
         CardWidget.updateAll(c);
+        TipWidget.updateAll(c);
+    }
+
+    /** Mila com a roupa escolhida na loja (PNG que o app gera); sem ele, usa o desenho padrão. */
+    static void mila(Context c, RemoteViews v, int id, String mood) {
+        try {
+            java.io.File f = new java.io.File(c.getFilesDir(), "mila_" + mood + ".png");
+            if (f.exists()) {
+                android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeFile(f.getPath());
+                if (b != null) { v.setImageViewBitmap(id, b); return; }
+            }
+        } catch (Throwable ignored) { }
+        int r = "festa".equals(mood) ? R.drawable.mila_festa : "feliz".equals(mood) ? R.drawable.mila_feliz
+                : "foco".equals(mood) ? R.drawable.mila_foco : "oi".equals(mood) ? R.drawable.mila_feliz : R.drawable.mila_dormindo;
+        v.setImageViewResource(id, r);
+    }
+
+    static String mood(Stats s) {
+        return s.goalDone() ? "festa" : s.studiedToday() ? "feliz" : s.streak > 0 ? "foco" : "dormindo";
     }
 
     static void update(Context c, AppWidgetManager m, int id) {
@@ -68,7 +87,7 @@ public class Widget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout);
         boolean studied = s.studiedToday(), small = layout == R.layout.widget_small;
         int ink = c.getColor(R.color.w_ink), soft = c.getColor(R.color.w_soft);
-        v.setImageViewResource(R.id.w_mila, s.goalDone() ? R.drawable.mila_festa : studied ? R.drawable.mila_feliz : s.streak > 0 ? R.drawable.mila_foco : R.drawable.mila_dormindo);
+        mila(c, v, R.id.w_mila, mood(s));
         v.setTextViewText(R.id.w_streak, "🔥 " + s.streak);
         v.setTextColor(R.id.w_streak, studied ? Color.parseColor("#ff8a00") : soft);
         String sub;
@@ -82,6 +101,8 @@ public class Widget extends AppWidgetProvider {
         v.setProgressBar(R.id.w_prog, 100, Math.min(100, s.today * 100 / Math.max(1, s.goal)), false);
         v.setTextViewText(R.id.w_goal, s.today + "/" + s.goal + " XP");
         v.setTextViewText(R.id.w_lvl, "Nv " + Math.max(1, s.level));
+        if (s.coins >= 0) { v.setViewVisibility(R.id.w_coin, android.view.View.VISIBLE); v.setTextViewText(R.id.w_coin, "🪙 " + s.coins); }
+        else v.setViewVisibility(R.id.w_coin, android.view.View.GONE);
         v.setTextViewText(R.id.w_due, "🧠 " + s.due);
         // semana: bolinha laranja = estudou, azul = protegido, cinza = não estudou; hoje com a letra sublinhada
         Calendar cal = Calendar.getInstance();
@@ -107,11 +128,16 @@ public class Widget extends AppWidgetProvider {
             } else v.setViewVisibility(MR[i], android.view.View.GONE);
         }
         v.setTextViewText(R.id.w_mn, s.misT.length == 0 ? "abra o app" : done == 3 ? "🏆 3/3" : done + "/3");
-        v.setTextViewText(R.id.w_next, s.next.isEmpty() ? "Treino MM" : "▶ " + s.next);
+        v.setTextViewText(R.id.w_next, !s.next.isEmpty() ? "▶ Próxima: " + s.next : !s.exam.isEmpty() ? "🎯 " + s.exam : "Treino MM");
         v.setOnClickPendingIntent(R.id.w_root, open(c, "#/curso", 20));
         v.setOnClickPendingIntent(R.id.w_due, open(c, "#/revisar", 21));
         v.setOnClickPendingIntent(R.id.w_next, open(c, s.nextN.isEmpty() ? "#/curso" : "#/aula/" + s.nextN, 22));
         v.setOnClickPendingIntent(R.id.w_mis, open(c, "#/missoes", 23));
+        v.setOnClickPendingIntent(R.id.w_coin, open(c, "#/loja", 24));
+        v.setOnClickPendingIntent(R.id.w_lvl, open(c, "#/niveis", 25));
+        v.setOnClickPendingIntent(R.id.w_a0, open(c, s.nextN.isEmpty() ? "#/curso" : "#/aula/" + s.nextN, 26));
+        v.setOnClickPendingIntent(R.id.w_a1, open(c, "#/revisar", 27));
+        v.setOnClickPendingIntent(R.id.w_a2, open(c, "#/sim", 28));
         return v;
     }
 }
