@@ -103,7 +103,7 @@ var CAT={hoje:'Hoje',tx:'Transação',tabela:'Tabela',erro:'Erro comum',conceito
 function tipHTML(t,cls){return '<div class="mtip '+(cls||'')+'" data-tip><small>💡 '+CAT[t.c]+'</small><span>'+esc(t.t)+'</span></div>'}
 
 /* ---------------- níveis ---------------- */
-var NAMES=['Estagiária(o) de MM','Analista júnior','Analista de MM','Analista pleno','Analista sênior','Consultor(a) júnior','Consultor(a) de MM','Consultor(a) sênior','Especialista MM','Engenheiro(a) L2','Engenheiro(a) L3','Engenheiro(a) L4','Arquiteto(a) de soluções','Mestre do S/4HANA','Lenda do MM'];
+var NAMES=['Estagiária(o) de MM','Analista júnior','Analista de MM','Analista pleno','Analista sênior','Consultor(a) júnior','Consultor(a) de MM','Consultor(a) sênior','Especialista MM','Engenheiro(a) L2','Engenheiro(a) L3','Engenheiro(a) L4','Arquiteto(a) de soluções','Mestre do S/4HANA','Lu, a lenda do MM'];
 var LV=[0,100,250,500,900,1400,2000,2800,3800,5000,6500,8500,11000,14000,18000];
 function lvName(n){return NAMES[Math.min(NAMES.length,Math.max(1,n))-1]}
 
@@ -117,30 +117,73 @@ var SHOP=[
  {id:'jk:amarela',cat:'roupa',t:'Jaqueta amarela',p:100,lv:4,look:{jk:'amarela'}},
  {id:'jk:jaleco',cat:'roupa',t:'Jaleco de consultora',p:150,lv:6,look:{jk:'jaleco'}},
  {id:'jk:preta',cat:'roupa',t:'Jaqueta preta Rimini',p:200,lv:8,look:{jk:'preta'}},
+ {id:'jk:banda',cat:'roupa',t:'Camiseta de banda',p:70,lv:1,look:{jk:'banda'}},
+ {id:'jk:xadrez',cat:'roupa',t:'Camisa xadrez de flanela',p:90,lv:2,look:{jk:'xadrez'}},
+ {id:'jk:jeans',cat:'roupa',t:'Jaqueta jeans com patches',p:110,lv:3,look:{jk:'jeans'}},
+ {id:'jk:moletom',cat:'roupa',t:'Moletom de caveirinha',p:130,lv:5,look:{jk:'moletom'}},
+ {id:'jk:couro',cat:'roupa',t:'Jaqueta de couro',p:220,lv:7,look:{jk:'couro'}},
+ {id:'hr:mecha',cat:'cabelo',t:'Mechas roxas',p:80,lv:1,look:{hair:'mecha'}},
+ {id:'hr:pontas',cat:'cabelo',t:'Pontas azuis',p:80,lv:2,look:{hair:'pontas'}},
+ {id:'hr:franja',cat:'cabelo',t:'Franja reta',p:60,lv:1,look:{hair:'franja'}},
+ {id:'hr:vinho',cat:'cabelo',t:'Cabelo vinho',p:120,lv:3,look:{hair:'vinho'}},
+ {id:'hr:rosa',cat:'cabelo',t:'Cabelo rosa',p:140,lv:4,look:{hair:'rosa'}},
+ {id:'hr:roxo',cat:'cabelo',t:'Cabelo roxo',p:140,lv:5,look:{hair:'roxo'}},
+ {id:'hr:preto',cat:'cabelo',t:'Cabelo preto',p:160,lv:6,look:{hair:'preto'}},
+ {id:'mk:delineado',cat:'make',t:'Delineado gatinho',p:40,lv:1,look:{mk:'delineado'}},
+ {id:'mk:vinho',cat:'make',t:'Batom vinho',p:50,lv:1,look:{mk:'vinho'}},
+ {id:'mk:roxo',cat:'make',t:'Batom roxo',p:60,lv:2,look:{mk:'roxo'}},
+ {id:'mk:preto',cat:'make',t:'Batom preto',p:70,lv:3,look:{mk:'preto'}},
+ {id:'mk:sombra',cat:'make',t:'Sombra esfumada',p:80,lv:4,look:{mk:'sombra'}},
+ {id:'mk:gotica',cat:'make',t:'Make gótica completa',p:120,lv:6,look:{mk:'gotica'}},
+ {id:'ac:argolas',cat:'acess',t:'Argolas e piercings',p:50,lv:1,look:{acc:'argolas'}},
+ {id:'ac:corrente',cat:'acess',t:'Corrente prateada',p:70,lv:2,look:{acc:'corrente'}},
+ {id:'ac:rebites',cat:'acess',t:'Ombreiras de rebite',p:90,lv:4,look:{acc:'rebites'}},
+ {id:'ac:spikes',cat:'acess',t:'Gargantilha de spikes',p:110,lv:5,look:{acc:'spikes'}},
  {id:'hd:laco',cat:'cabeca',t:'Laço',p:40,lv:1,look:{head:'laco'}},
  {id:'hd:flor',cat:'cabeca',t:'Florzinha',p:40,lv:1,look:{head:'flor'}},
  {id:'hd:bone',cat:'cabeca',t:'Boné MM',p:70,lv:2,look:{head:'bone'}},
  {id:'hd:capacete',cat:'cabeca',t:'Capacete do almoxarifado',p:90,lv:3,look:{head:'capacete'}},
  {id:'hd:headset',cat:'cabeca',t:'Headset de suporte',p:120,lv:5,look:{head:'headset'}},
  {id:'hd:coroa',cat:'cabeca',t:'Coroa lendária',p:300,lv:10,look:{head:'coroa'}},
+ {id:'hd:gorro',cat:'cabeca',t:'Gorro preto',p:60,lv:1,look:{head:'gorro'}},
+ {id:'hd:bandana',cat:'cabeca',t:'Bandana vermelha',p:70,lv:2,look:{head:'bandana'}},
+ {id:'hd:fones',cat:'cabeca',t:'Fones de ouvido',p:100,lv:4,look:{head:'fones'}},
+ {id:'hd:chifres',cat:'cabeca',t:'Tiara de chifrinhos',p:130,lv:6,look:{head:'chifres'}},
  {id:'fc:oculos',cat:'rosto',t:'Óculos redondos',p:50,lv:1,look:{face:'oculos'}},
  {id:'fc:sol',cat:'rosto',t:'Óculos escuros',p:90,lv:3,look:{face:'sol'}},
  {id:'fc:estrela',cat:'rosto',t:'Estrelinha',p:30,lv:1,look:{face:'estrela'}},
+ {id:'fc:coracao',cat:'rosto',t:'Coraçãozinho preto',p:30,lv:1,look:{face:'coracao'}},
+ {id:'fc:raio',cat:'rosto',t:'Raio no rosto',p:40,lv:2,look:{face:'raio'}},
+ {id:'fc:septo',cat:'rosto',t:'Piercing de septo',p:70,lv:3,look:{face:'septo'}},
+ {id:'fc:redondo',cat:'rosto',t:'Óculos redondos escuros',p:120,lv:5,look:{face:'redondo'}},
  {id:'hn:prancheta',cat:'maos',t:'Prancheta de inventário',p:60,lv:1,look:{hand:'prancheta'}},
  {id:'hn:cafe',cat:'maos',t:'Caneca de café',p:50,lv:1,look:{hand:'cafe'}},
  {id:'hn:notebook',cat:'maos',t:'Notebook',p:110,lv:4,look:{hand:'notebook'}},
  {id:'hn:tablet',cat:'maos',t:'Tablet MM',p:140,lv:6,look:{hand:'tablet'}},
+ {id:'hn:baquetas',cat:'maos',t:'Baquetas',p:70,lv:2,look:{hand:'baquetas'}},
+ {id:'hn:vinil',cat:'maos',t:'Disco de vinil',p:90,lv:3,look:{hand:'vinil'}},
+ {id:'hn:microfone',cat:'maos',t:'Microfone',p:120,lv:5,look:{hand:'microfone'}},
+ {id:'hn:guitarra',cat:'maos',t:'Guitarra',p:250,lv:8,look:{hand:'guitarra'}},
  {id:'bg:verde',cat:'fundo',t:'Fundo menta',p:30,lv:1,look:{bg:'verde'}},
  {id:'bg:sol',cat:'fundo',t:'Pôr do sol',p:60,lv:2,look:{bg:'sol'}},
  {id:'bg:almox',cat:'fundo',t:'Almoxarifado',p:90,lv:3,look:{bg:'almox'}},
  {id:'bg:estrelas',cat:'fundo',t:'Noite estrelada',p:120,lv:5,look:{bg:'estrelas'}},
  {id:'bg:rimini',cat:'fundo',t:'Rimini',p:150,lv:7,look:{bg:'rimini'}},
+ {id:'bg:grafite',cat:'fundo',t:'Muro grafitado',p:90,lv:3,look:{bg:'grafite'}},
+ {id:'bg:vinilbg',cat:'fundo',t:'Vinil gigante',p:110,lv:4,look:{bg:'vinilbg'}},
+ {id:'bg:show',cat:'fundo',t:'Show lotado',p:160,lv:6,look:{bg:'show'}},
+ {id:'bg:palco',cat:'fundo',t:'Palco com holofotes',p:200,lv:9,look:{bg:'palco'}},
+ {id:'set:rock',cat:'set',t:'Visual rock',d:'Camiseta de banda, mechas roxas, delineado, argolas e baquetas.',p:300,lv:5,comps:['jk:banda','hr:mecha','mk:delineado','ac:argolas','hn:baquetas']},
+ {id:'set:lu',cat:'set',t:'Visual da Lu',d:'O visual completo de quem inspirou a Mila: couro, spikes, make gótica, guitarra e palco. Prêmio do último nível.',p:0,lv:15,comps:['jk:couro','hr:mecha','mk:gotica','ac:spikes','hn:guitarra','bg:palco','fc:septo']},
  {id:'up:presente',cat:'up',ic:'💬',t:'Mila mais presente',d:'Ela aparece bem mais vezes para comentar quando você acerta, revisa e estuda.',p:80,lv:1},
  {id:'up:piadas',cat:'up',ic:'🃏',t:'Piadas de SAP',d:'De vez em quando, no lugar de uma dica, a Mila conta uma piada de consultor.',p:50,lv:2},
  {id:'up:frz',cat:'up',ic:'🧊',t:'Proteção de ofensiva',d:'Cobre um dia sem estudo. Você pode guardar até 2.',p:150,lv:1,cons:1}
 ];
-var CATS=[['roupa','👕','Roupas'],['cabeca','🎓','Na cabeça'],['rosto','👀','Rosto'],['maos','📋','Nas mãos'],['fundo','✨','Fundo'],['up','🚀','Upgrades']];
+/* peças com a cara da Lu (rock/alternativo) aparecem primeiro na loja */
+var ROCK={};['jk:banda','jk:xadrez','jk:jeans','jk:moletom','jk:couro','jk:preta','hd:gorro','hd:bandana','hd:fones','hd:chifres','fc:coracao','fc:raio','fc:septo','fc:redondo','fc:sol','hn:baquetas','hn:vinil','hn:microfone','hn:guitarra','bg:grafite','bg:vinilbg','bg:show','bg:palco'].forEach(function(k){ROCK[k]=1});
+var CATS=[['roupa','👕','Roupas'],['cabelo','💈','Cabelo'],['make','💄','Make'],['acess','⛓','Acessórios'],['cabeca','🎓','Na cabeça'],['rosto','👀','Rosto'],['maos','🎸','Nas mãos'],['fundo','✨','Fundo'],['set','🤘','Visuais'],['up','🚀','Upgrades']];
 var BY={};SHOP.forEach(function(i){BY[i.id]=i});
+SHOP.forEach(function(i){if(i.comps){i.look=null;i.setLook={};i.comps.forEach(function(c){var x=BY[c];if(x&&x.look)for(var k in x.look)i.setLook[k]=x.look[k]})}});
 function LJ(){var l=ld('tmm-loja',{});l.own=l.own||{};l.buys=l.buys||[];l.eq=l.eq||{};return l}
 function saveLJ(l){l.t=Date.now();sv('tmm-loja',l);applyLook()}
 function upId(id){return id.indexOf('up:')===0?id:'up:'+id}
@@ -163,7 +206,7 @@ function wDraw(){
  if(!Object.keys(lk).length){try{A.setMila('{}');localStorage.setItem('tmm-wmila','c2'+key)}catch(e){}return}
  moods.forEach(function(md){
   var im=new Image();
-  im.onload=function(){try{var cv=document.createElement('canvas');cv.width=196;cv.height=282;cv.getContext('2d').drawImage(im,-22,-6,240,288);out[md]=cv.toDataURL('image/png')}catch(e){}fin()};
+  im.onload=function(){try{var cv=document.createElement('canvas');var wb=lk.bg?[232,264,-4,-24]:[196,282,-22,-6];cv.width=wb[0];cv.height=wb[1];cv.getContext('2d').drawImage(im,wb[2],wb[3],240,288);out[md]=cv.toDataURL('image/png')}catch(e){}fin()};
   im.onerror=fin;
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(M.svg(md,240,lk));
  });
@@ -178,17 +221,18 @@ function widget(){
 }
 applyLook();
 function slot(it){return it.look?Object.keys(it.look)[0]:null}
-function owned(it){return it.p===0||!!LJ().own[it.id]}
+function owned(it){if(it.p===0)return !it.comps||!G||G.stats().level.n>=it.lv;return !!LJ().own[it.id]}
 function buy(id){
  var it=BY[id],l=LJ(),s=G?G.stats():{level:{n:1}};
  if(!it)return 'Item não existe.';
  if(s.level.n<it.lv)return 'Disponível no nível '+it.lv+'.';
  if(coins()<it.p)return 'Faltam '+(it.p-coins())+' moedas.';
  if(it.cons){if(!G||!G.addFreeze||s.freezes>=2)return 'Você já tem 2 proteções.';l.buys.push([Date.now(),id]);G.addFreeze();saveLJ(l);return ''}
+ if(it.comps){if(!owned(it))l.own[id]=Date.now();it.comps.forEach(function(c){var x=BY[c];l.own[c]=l.own[c]||Date.now();if(slot(x))l.eq[slot(x)]=c});saveLJ(l);return ''}
  if(owned(it))return '';
  l.own[id]=Date.now();if(slot(it))l.eq[slot(it)]=id;saveLJ(l);return '';
 }
-function equip(id){var it=BY[id],l=LJ(),k=slot(it);if(!k)return;if(l.eq[k]===id&&id!=='jk:verde')delete l.eq[k];else l.eq[k]=id;saveLJ(l)}
+function equip(id){var it=BY[id],l=LJ();if(it&&it.comps){it.comps.forEach(function(c){var x=BY[c];l.own[c]=l.own[c]||Date.now();l.eq[slot(x)]=c});saveLJ(l);return}var k=slot(it);if(!k)return;if(l.eq[k]===id&&id!=='jk:verde')delete l.eq[k];else l.eq[k]=id;saveLJ(l)}
 
 /* sincronização: compras por união, visual do aparelho mais recente */
 window.SyncMerge=window.SyncMerge||{};
@@ -236,7 +280,7 @@ function whenFree(f,n){n=n||0;if(document.querySelector('.cel')&&n<60)return set
 function levelUp(n){
  var d=document.createElement('div');d.className='cel lvup';
  var conf='';for(var i=0;i<28;i++)conf+='<i style="--l:'+Math.round(Math.random()*100)+'%;--d:'+(Math.random()*0.8).toFixed(2)+'s;--c:'+['#f5b800','#14a38b','#1f9cf0','#ff6b9a','#8e5cf7'][i%5]+'"></i>';
- var un=SHOP.filter(function(it){return it.lv===n&&it.p>0});
+ var un=SHOP.filter(function(it){return it.lv===n&&(it.p>0||it.comps)});
  d.innerHTML='<div class="cel-conf">'+conf+'</div><div class="cel-in"><div class="cel-m">'+(M?M.svg('festa',140):'')+'</div><small class="lv-k">NÍVEL '+n+'</small><h2>'+esc(lvName(n))+'</h2><p>Você subiu de nível! A Mila te deu um bônus.</p>'+
   '<div class="cel-chips"><div class="chip coin"><small>MOEDAS</small><b>🪙 +40</b></div></div>'+
   (un.length?'<p class="muted">Liberado na loja: '+un.map(function(i){return esc(i.t)}).join(', ')+'</p>':'')+
@@ -252,7 +296,7 @@ function niveis(c){
  var s=G.stats(),lv=s.level,h='';
  h+='<div class="pf lvh"><div class="pf-m">'+(M?M.svg('festa',92):'')+'</div><div class="pf-t"><small>NÍVEL '+lv.n+' DE '+LV.length+'</small><b>'+esc(lvName(lv.n))+'</b><div class="lvbar"><i style="width:'+lv.pct+'%"></i></div><span>'+(lv.n<LV.length?'Faltam '+(lv.to-s.total)+' XP para '+esc(lvName(lv.n+1)):'Nível máximo! Você é lenda.')+'</span></div></div>';
  h+='<div class="lvl">';
- LV.forEach(function(x,i){var n=i+1,st=n<lv.n?'ok':n===lv.n?'cur':'lock',un=SHOP.filter(function(it){return it.lv===n&&it.p>0});
+ LV.forEach(function(x,i){var n=i+1,st=n<lv.n?'ok':n===lv.n?'cur':'lock',un=SHOP.filter(function(it){return it.lv===n&&(it.p>0||it.comps)});
   h+='<div class="lv-i '+st+'"><span class="lv-n">'+(st==='ok'?'✓':n)+'</span><div><b>'+esc(lvName(n))+'</b><small>'+x.toLocaleString('pt-BR')+' XP'+(n>1?' · 🪙 +40':'')+'</small>'+(un.length?'<em>Libera: '+un.map(function(i){return esc(i.t)}).join(', ')+'</em>':'')+'</div>'+(st==='cur'?'<i class="lv-you">VOCÊ</i>':'')+'</div>'});
  h+='</div>';
  h+='<h3 class="mod">Como ganhar XP</h3><div class="card xpw">'+XPWAYS.map(function(w){return '<div><span>'+w[0]+'</span><b>'+w[1]+'</b><em>'+w[2]+'</em></div>'}).join('')+'</div>';
@@ -261,25 +305,26 @@ function niveis(c){
 }
 var shopCat='roupa',sel=null;
 /* recorte do desenho que mostra só a parte do item (para o cartão da loja) */
-var CROP={roupa:'34 126 132 110',cabeca:'22 0 156 118',rosto:'46 62 108 70',maos:'52 146 96 72',fundo:'0 20 200 210'};
+var CROP={roupa:'34 126 132 110',cabeca:'22 0 156 118',rosto:'46 62 108 70',maos:'40 130 140 90',fundo:'0 20 200 210',cabelo:'26 20 148 150',make:'56 70 88 64',acess:'26 90 148 110',set:'0 4 200 236'};
 function itemArt(it,cur){
- var lk=Object.assign({},cur,it.look);if(it.cat==='maos'){lk.bg=null}
- var sv=M?M.svg('feliz',80,lk):'';return sv.replace('viewBox="0 0 200 240"','viewBox="'+CROP[it.cat]+'" preserveAspectRatio="xMidYMid meet"').replace(/width="80" height="96"/,'width="100%" height="100%"');
+ var lk=Object.assign({},cur,it.look||it.setLook);if(it.cat==='maos'){lk.bg=null}
+ var sv=M?M.svg(/roupa|acess/.test(it.cat)?'oi':'feliz',80,lk):'';return sv.replace('viewBox="0 0 200 240"','viewBox="'+CROP[it.cat]+'" preserveAspectRatio="xMidYMid meet"').replace(/width="80" height="96"/,'width="100%" height="100%"');
 }
-function slotName(k){return {jk:'Roupa',head:'Cabeça',face:'Rosto',hand:'Mãos',bg:'Fundo'}[k]}
+function slotName(k){return {jk:'Roupa',head:'Cabeça',face:'Rosto',hand:'Mãos',bg:'Fundo',hair:'Cabelo',mk:'Make',acc:'Acessório'}[k]}
 function loja(c){
  c.header('Loja da Mila','',true);c.nav('mais');
  var s=G?G.stats():{level:{n:1},freezes:0},l=LJ(),cur=look(),it=sel&&BY[sel];
- var pv=it&&it.look?Object.assign({},cur,it.look):cur,co=coins();
- var h='<div class="shop-top"><div class="shop-stage"><div class="shop-m">'+(M?M.svg('feliz',92,pv):'')+'</div><span class="shop-coin">🪙 <b id="coinn">'+co+'</b></span>';
+ var pv=it&&(it.look||it.setLook)?Object.assign({},cur,it.look||it.setLook):cur,co=coins();
+ function isOn(x){return x.comps?x.comps.every(function(c){var y=BY[c];return l.eq[slot(y)]===c}):l.eq[slot(x)]===x.id}
+ var h='<div class="shop-top"><div class="shop-stage"><div class="shop-m">'+(M?M.svg(it&&/roupa|acess/.test(it.cat)?'oi':'feliz',92,pv):'')+'</div><span class="shop-coin">🪙 <b id="coinn">'+co+'</b></span>';
  var eq=Object.keys(l.eq).filter(function(k){return BY[l.eq[k]]&&l.eq[k]!=='jk:verde'});
  h+='<div class="shop-eq">'+(eq.length?eq.map(function(k){return '<button class="eqc" data-off="'+k+'"><small>'+slotName(k)+'</small>'+esc(BY[l.eq[k]].t)+' <i>✕</i></button>'}).join(''):'<span class="eq0">Toque num item para experimentar</span>')+'</div></div>';
  h+='<div class="shop-c" role="tablist">'+CATS.map(function(k){return '<button role="tab" data-c="'+k[0]+'" class="'+(k[0]===shopCat?'on':'')+'"><span>'+k[1]+'</span>'+k[2]+'</button>'}).join('')+'</div></div>';
- var items=SHOP.filter(function(i){return i.cat===shopCat});
+ var items=SHOP.filter(function(i){return i.cat===shopCat}).sort(function(a,b){return (ROCK[b.id]?1:0)-(ROCK[a.id]?1:0)||a.lv-b.lv||a.p-b.p});
  if(shopCat==='up')h+='<div class="ups2">'+items.map(function(u){var ow=!u.cons&&owned(u),lock=s.level.n<u.lv,can=co>=u.p&&!(u.cons&&s.freezes>=2);
   return '<div class="up2'+(ow?' own':'')+'"><span class="up2-i">'+u.ic+'</span><div class="up2-t"><b>'+esc(u.t)+'</b><small>'+esc(u.d)+(u.cons?' Você tem '+s.freezes+' de 2.':'')+'</small></div>'+
    (ow?'<span class="tag ok">Ativo</span>':lock?'<span class="tag lk">🔒 Nível '+u.lv+'</span>':'<button class="pbtn'+(can?'':' no')+'" data-buy="'+u.id+'">🪙 '+u.p+'</button>')+'</div>'}).join('')+'</div>';
- else h+='<div class="shop-g">'+items.map(function(x){var ow=owned(x),lock=s.level.n<x.lv,on=l.eq[slot(x)]===x.id||(x.id==='jk:verde'&&!l.eq.jk);
+ else h+='<div class="shop-g">'+items.map(function(x){var ow=owned(x),lock=s.level.n<x.lv,on=isOn(x)||(x.id==='jk:verde'&&!l.eq.jk);
   var tag=on?'<span class="tag ok">✓ Usando</span>':ow?'<span class="tag">Seu</span>':lock?'<span class="tag lk">🔒 Nível '+x.lv+'</span>':'<span class="tag pr'+(co<x.p?' no':'')+'">🪙 '+x.p+'</span>';
   return '<button class="si'+(on?' on':'')+(lock?' lock':'')+(sel===x.id?' sel':'')+'" data-it="'+x.id+'"><span class="si-art">'+itemArt(x,cur)+'</span><b>'+esc(x.t)+'</b>'+tag+'</button>'}).join('')+'</div>';
  h+='<div style="height:96px"></div>';
@@ -287,13 +332,13 @@ function loja(c){
  /* barra de ação do item escolhido */
  var bar=document.getElementById('shopbar');if(bar)bar.remove();
  if(it&&it.cat!=='up'){
-  var ow=owned(it),lock=s.level.n<it.lv,on=l.eq[slot(it)]===it.id,act;
-  if(on)act=it.id==='jk:verde'?'<button class="btn3d sm ghost" data-x>Fechar</button>':'<button class="btn3d sm ghost" data-off="'+slot(it)+'">Tirar</button>';
+  var ow=owned(it),lock=s.level.n<it.lv,on=isOn(it),act;
+  if(on)act=it.id==='jk:verde'||it.comps?'<button class="btn3d sm ghost" data-x>Fechar</button>':'<button class="btn3d sm ghost" data-off="'+slot(it)+'">Tirar</button>';
   else if(ow)act='<button class="btn3d sm" data-use="'+it.id+'">Usar</button>';
   else if(lock)act='<span class="tag lk">🔒 Libera no nível '+it.lv+'</span>';
   else act='<button class="btn3d sm'+(co<it.p?' no':'')+'" data-buy="'+it.id+'">Comprar · 🪙 '+it.p+'</button>';
   bar=document.createElement('div');bar.id='shopbar';
-  bar.innerHTML='<div class="sb-t"><b>'+esc(it.t)+'</b><small>'+(on?'Você está usando':ow?'Já é seu':lock?esc(lvName(it.lv)):co<it.p?'Faltam '+(it.p-co)+' moedas':'Experimentando na Mila')+'</small></div>'+act+'<button class="sb-x" data-x aria-label="Fechar">✕</button>';
+  bar.innerHTML='<div class="sb-t"><b>'+esc(it.t)+'</b><small>'+(it.comps&&!on?esc(it.d):on?'Você está usando':ow?'Já é seu':lock?esc(lvName(it.lv)):co<it.p?'Faltam '+(it.p-co)+' moedas':'Experimentando na Mila')+'</small></div>'+act+'<button class="sb-x" data-x aria-label="Fechar">✕</button>';
   document.body.appendChild(bar);
  }
  var root=[c.view,bar].filter(Boolean);
