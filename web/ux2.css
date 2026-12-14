@@ -324,3 +324,24 @@ body.home #srch svg{width:20px;height:20px}
 .sb2 .sb-v small{font-size:9.5px;letter-spacing:-.1px}
 body.home #ttl{display:none}
 body.home #srch{margin-left:-2px}
+/* Trilha: Mila alinhada ao balão (mais compacto) */
+.hi{align-items:center;margin:0 0 12px}
+.hi-b{margin-bottom:0}
+.hi-b::before{bottom:auto;top:50%;margin-top:-8px}
+.hi-m{flex-basis:76px}
+/* barra: ícone + número em cima, nome embaixo, centralizado (cabe em celular estreito) */
+.sb2 .sb-i{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:4px;padding:0 3px}
+.sb2 .sb-v{display:contents}
+.sb2 .sb-ic{flex:none}
+.sb2 .sb-ic img.fe{width:18px;height:18px}
+.sb2 .sb-v b{font-size:15px}
+.sb2 .sb-v small{grid-column:1/-1;justify-self:center;text-align:center;font-size:10px;margin-top:1px;max-width:100%}
+.sb2 .sb-ic,.sb2 .sb-ic .fire{display:block;line-height:0}
+/* cabeçalho: o título nunca corta; o subtítulo encolhe */
+#bar #ttl{flex:0 0 auto;white-space:nowrap}
+#bar #sub{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+@media (max-width:380px){#bar #sub{font-size:11px}}
+.cq-en{margin:-4px 0 8px;font-style:italic;color:var(--soft);font-size:13.5px}
+.cq-en small{display:block;font-style:normal;font-weight:900;font-size:10px;letter-spacing:.06em;color:var(--pri)}
+.lend-top{align-items:center;gap:10px}
+.lend-top>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -152,7 +152,7 @@ function home(){
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
   var tp=window.MilaX?MilaX.homeTip(f):null;
-  h+='<div class="hi"><div class="hi-m">'+mila(tp?tp.mood:f[0],84)+'</div><div class="hi-b">'+(tp?MilaX.tipHTML(tp,'solo'):'<p>'+esc(f[1])+'</p>')+'</div></div>'+contCard(nx,nd);
+  h+='<div class="hi"><div class="hi-m">'+mila(tp?tp.mood:f[0],76)+'</div><div class="hi-b">'+(tp?MilaX.tipHTML(tp,'solo'):'<p>'+esc(f[1])+'</p>')+'</div></div>'+contCard(nx,nd);
   var cards=['<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'];
   if(window.Plus)[Plus.missoesCard(),Plus.qdiaCard(),Plus.provaCard()].forEach(function(c){if(c)cards.push(c)});
   h+='<section class="today"><h3 class="mod">Hoje</h3><div class="hs" id="hs">'+cards.map(function(c){return '<div class="hs-i">'+c+'</div>'}).join('')+'</div><div class="hs-dots" id="hsd">'+cards.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></section><h3 class="mod">Trilha</h3>';

@@ -14,7 +14,7 @@ function index(){
  if(D)return;D=window.CONSULTA||{tx:[],tab:[],msg:[]};
  D.tx.forEach(function(x){IDX.push({t:'tx',x:x,s:norm(x.k+' '+x.n+' '+x.d),k:norm(x.k),w:x.d?1:0})});
  D.tab.forEach(function(x){IDX.push({t:'tab',x:x,s:norm(x.k+' '+x.n+' '+x.d+' '+x.f),k:norm(x.k),w:x.d?1:0})});
- D.msg.forEach(function(x){IDX.push({t:'msg',x:x,s:norm(x.k+' '+x.k.replace(' ','')+' '+x.n+' '+x.c+' '+x.v),k:norm(x.k),w:2})});
+ D.msg.forEach(function(x){IDX.push({t:'msg',x:x,s:norm(x.k+' '+x.k.replace(' ','')+' '+x.n+' '+(x.en||'')+' '+x.c+' '+x.v),k:norm(x.k),w:2})});
 }
 function item(r){
  var x=r.x;
@@ -22,7 +22,7 @@ function item(r){
   '<div class="cq-l">'+(x.sim?'<button class="tx" data-tx="'+esc(x.k)+'">Abrir no simulador</button>':'<small class="muted">Fora do simulador</small>')+' '+aulas(x.a)+'</div></div>';
  if(r.t==='tab')return '<div class="cq-i tab"><div class="cq-h"><span class="cq-tag">Tabela</span><b>'+esc(x.k)+'</b><span>'+esc(x.n)+'</span></div>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+
   (x.f?'<p class="cq-f">'+esc(x.f)+'</p>':'')+(x.f?'<div class="cq-l"><button class="tx" data-tx="SE16N">Ver na SE16N</button></div>':'')+'</div>';
- return '<div class="cq-i msg"><div class="cq-h"><span class="cq-tag">Mensagem</span><b>'+esc(x.k)+'</b></div><p class="cq-m">“'+esc(x.n)+'”</p>'+
+ return '<div class="cq-i msg"><div class="cq-h"><span class="cq-tag">Mensagem</span><b>'+esc(x.k)+'</b></div><p class="cq-m">“'+esc(x.n)+'”</p>'+(x.en?'<p class="cq-en"><small>EM INGLÊS</small>“'+esc(x.en)+'”</p>':'')+
   (x.c?'<p><b>Causa:</b> '+esc(x.c)+'</p>':'')+(x.v?'<p><b>Onde olhar:</b> '+esc(x.v)+'</p>':'')+
   '<div class="cq-l">'+String(x.tx||'').split(/,\s*/).filter(Boolean).map(txBtn).join(' ')+'</div></div>';
 }
