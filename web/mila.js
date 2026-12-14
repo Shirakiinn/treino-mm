@@ -158,16 +158,16 @@ function applyLook(){if(M&&M.setLook)M.setLook(look());wSync()}
 var wT=0;
 function wSync(){if(!A||!A.setMila||!M)return;clearTimeout(wT);wT=setTimeout(wDraw,1200)}
 function wDraw(){
- var lk=look(),key=JSON.stringify(lk);try{if(localStorage.getItem('tmm-wmila')===key)return}catch(e){}
+ var lk=look(),key=JSON.stringify(lk);try{if(localStorage.getItem('tmm-wmila')==='c2'+key)return}catch(e){}
  var moods=['feliz','festa','foco','dormindo'],out={},n=0;
- if(!Object.keys(lk).length){try{A.setMila('{}');localStorage.setItem('tmm-wmila',key)}catch(e){}return}
+ if(!Object.keys(lk).length){try{A.setMila('{}');localStorage.setItem('tmm-wmila','c2'+key)}catch(e){}return}
  moods.forEach(function(md){
   var im=new Image();
-  im.onload=function(){try{var cv=document.createElement('canvas');cv.width=240;cv.height=288;cv.getContext('2d').drawImage(im,0,0,240,288);out[md]=cv.toDataURL('image/png')}catch(e){}fin()};
+  im.onload=function(){try{var cv=document.createElement('canvas');cv.width=196;cv.height=282;cv.getContext('2d').drawImage(im,-22,-6,240,288);out[md]=cv.toDataURL('image/png')}catch(e){}fin()};
   im.onerror=fin;
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(M.svg(md,240,lk));
  });
- function fin(){if(++n<moods.length)return;try{A.setMila(JSON.stringify(out));localStorage.setItem('tmm-wmila',key)}catch(e){}if(M.setLook)M.setLook(lk)}
+ function fin(){if(++n<moods.length)return;try{A.setMila(JSON.stringify(out));localStorage.setItem('tmm-wmila','c2'+key)}catch(e){}if(M.setLook)M.setLook(lk)}
 }
 // dados para os widgets: nível, moedas, dicas e contagem da prova
 function widget(){

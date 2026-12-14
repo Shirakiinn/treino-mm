@@ -60,13 +60,14 @@ public class Widget extends AppWidgetProvider {
             Map<SizeF, RemoteViews> map = new HashMap<>();
             map.put(new SizeF(110f, 100f), views(c, s, R.layout.widget_small));
             map.put(new SizeF(220f, 100f), views(c, s, R.layout.widget));
-            map.put(new SizeF(220f, 230f), views(c, s, R.layout.widget_large));
+            map.put(new SizeF(220f, 150f), views(c, s, R.layout.widget_tall));
+            map.put(new SizeF(220f, 260f), views(c, s, R.layout.widget_large));
             m.updateAppWidget(id, new RemoteViews(map));
         } else {
             Bundle o = m.getAppWidgetOptions(id);
             int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
             int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110);
-            int lay = w < 200 ? R.layout.widget_small : h >= 230 ? R.layout.widget_large : R.layout.widget;
+            int lay = w < 200 ? R.layout.widget_small : h >= 260 ? R.layout.widget_large : h >= 150 ? R.layout.widget_tall : R.layout.widget;
             m.updateAppWidget(id, views(c, s, lay));
         }
     }
@@ -135,6 +136,7 @@ public class Widget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.w_mis, open(c, "#/missoes", 23));
         v.setOnClickPendingIntent(R.id.w_coin, open(c, "#/loja", 24));
         v.setOnClickPendingIntent(R.id.w_lvl, open(c, "#/niveis", 25));
+        v.setTextViewText(R.id.w_a0, s.nextN.isEmpty() ? "▶ Curso" : "▶ Aula " + s.nextN);
         v.setOnClickPendingIntent(R.id.w_a0, open(c, s.nextN.isEmpty() ? "#/curso" : "#/aula/" + s.nextN, 26));
         v.setOnClickPendingIntent(R.id.w_a1, open(c, "#/revisar", 27));
         v.setOnClickPendingIntent(R.id.w_a2, open(c, "#/sim", 28));
