@@ -1640,6 +1640,117 @@
 "verso": "Log de modificações (CDHDR/CDPOS).",
 "modulo": "en",
 "id": "c9d3178"
+},
+{
+"tipo": "tx",
+"frente": "OMF4",
+"verso": "Seleção de campos do pedido (chaves NBF, UBF, ME21N, ME22N): obrigatório, opcional, exibir ou ocultar.",
+"aula": 28,
+"tx": "OMF4",
+"modulo": 8,
+"id": "cf1cb2f"
+},
+{
+"tipo": "tx",
+"frente": "OMWC",
+"verso": "Avaliação separada: tipos de avaliação, categorias (ex.: H = origem) e ativação por área.",
+"aula": 21,
+"tx": "OMWC",
+"modulo": 6,
+"id": "c6eef3b"
+},
+{
+"tipo": "tx",
+"frente": "OMW0",
+"verso": "Liga a avaliação separada no mandante.",
+"aula": 21,
+"tx": "OMW0",
+"modulo": 6,
+"id": "cd31bc9"
+},
+{
+"tipo": "tx",
+"frente": "OPPR",
+"verso": "Grupo MRP: define se a proposta externa vira requisição (1) ou ordem planejada (2).",
+"aula": 13,
+"tx": "OPPR",
+"modulo": 4,
+"id": "c25a7a5"
+},
+{
+"tipo": "tx",
+"frente": "OMI4",
+"verso": "Procedimentos de tamanho de lote do MRP (EX, FX, HB, WB, MB).",
+"aula": 13,
+"tx": "OMI4",
+"modulo": 4,
+"id": "c98b827"
+},
+{
+"tipo": "tx",
+"frente": "OMDQ",
+"verso": "Tipos de MRP (PD determinístico, VB ponto de reabastecimento, ND sem planejamento).",
+"aula": 13,
+"tx": "OMDQ",
+"modulo": 4,
+"id": "cf8e7e8"
+},
+{
+"tipo": "tx",
+"frente": "MD14",
+"verso": "Converter ordem planejada em requisição de compra.",
+"aula": 13,
+"tx": "MD14",
+"modulo": 4,
+"id": "c09e944"
+},
+{
+"tipo": "conceito",
+"frente": "Seleção de campos: qual regra vence?",
+"verso": "A mais restritiva: ocultar > exibir > obrigatório > opcional (entre tipo de documento e transação).",
+"aula": 28,
+"modulo": 8,
+"id": "cd9c82a"
+},
+{
+"tipo": "conceito",
+"frente": "Avaliação separada (split valuation)",
+"verso": "O mesmo material com preços diferentes por tipo (ex.: NACIONAL e IMPORTADO). Cada tipo é um registro na MBEW; o cabeçalho soma tudo.",
+"aula": 21,
+"modulo": 6,
+"id": "c96d70a"
+},
+{
+"tipo": "conceito",
+"frente": "Tamanho de lote HB",
+"verso": "Reabastecer até o estoque máximo: proposta = máximo − estoque disponível.",
+"aula": 13,
+"modulo": 4,
+"id": "cfdcd37"
+},
+{
+"tipo": "tabela",
+"frente": "T162",
+"verso": "Seleção de campos dos documentos de compras (chaves da OMF4).",
+"aula": 28,
+"modulo": 8,
+"id": "c2afb0b"
+},
+{
+"tipo": "tabela",
+"frente": "T149D",
+"verso": "Tipos de avaliação (avaliação separada).",
+"aula": 21,
+"modulo": 6,
+"id": "c2e279a"
+},
+{
+"tipo": "tabela",
+"frente": "T438M",
+"verso": "Grupo MRP por centro (OPPR).",
+"aula": 13,
+"modulo": 4,
+"id": "c37ef09"
 }
 ]
 }
