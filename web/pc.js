@@ -39,6 +39,8 @@ function hint(){
 }
 
 /* ---------- Trilha: catálogo de aulas ---------- */
+document.addEventListener('click',function(e){var v=e.target.closest('.pc-va');if(!v)return;e.preventDefault();e.stopPropagation();
+ var nd=document.querySelector('.nd[data-n="'+v.dataset.va+'"]');if(!nd)return;nd.click();var b=document.getElementById('ndva');if(b)b.click()},true);
 var topOnce=0;
 function catalog(){
  if(!document.body.classList.contains('home'))return;
@@ -51,6 +53,7 @@ function catalog(){
   ns.forEach(function(n){var l=byN[n];if(!l)return;var s=st[n];
    h+='<a class="pc-l '+s+'" href="#/aula/'+n+'"><span class="pc-n">'+(s==='done'?'✓':esc(n))+'</span><span class="pc-t"><b>'+esc(l.title)+'</b>'+
     (l.goal?'<small>'+esc(l.goal)+'</small>':'')+((l.tx||[]).length?'<span class="pc-tx">'+l.tx.slice(0,5).map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>':'')+'</span>'+
+    ((C.videos||[]).indexOf(l.n)>=0?'<button class="pc-va" data-va="'+esc(n)+'" aria-label="Videoaula" title="Videoaula">▶</button>':'')+
     '<span class="pc-go">'+(s==='cur'?'Continuar':s==='done'?'Rever':'Abrir')+'</span></a>'});
   var ch=$('.nd.chest',u);
   if(ch)h+='<a class="pc-l rev" href="'+ch.getAttribute('href')+'"><span class="pc-n">🧠</span><span class="pc-t"><b>Revisão do módulo</b><small>Cartões de memória das aulas deste módulo</small></span><span class="pc-go">Revisar</span></a>';
@@ -107,6 +110,23 @@ function spy(t,els){
  els.forEach(function(e){spyObs.observe(e)});
 }
 
+/* ---------- celular: "Nesta aula" e atalho do Material no Perfil ---------- */
+function mobAula(){
+ if(on()||!/^#\/aula\//.test(location.hash))return;var hero=$(':scope>.rd-hero',view),pr=$(':scope>.prose',view);if(!hero||!pr||$('.m-toc',view))return;
+ var hs=[].slice.call(pr.querySelectorAll('h2,h3,.call>.call-h')),rs=$('.aex-rs',view),qz=$('#aex-qz',view);if(rs){rs.id='sec-rs';hs.push(rs)}if(qz)hs.push(qz);
+ if(hs.length<2)return;var lk='';
+ hs.forEach(function(x,i){if(!x.id)x.id='sec-'+i;lk+='<a href="#" data-id="'+x.id+'">'+esc(x===rs?'Resolução':x===qz?'Quiz':x.textContent.replace(/^[^\wÀ-ú]+/,'').replace(/\s*\(.*$/,''))+'</a>'});
+ var d=document.createElement('details');d.className='m-toc';d.innerHTML='<summary>NESTA AULA</summary><nav>'+lk+'</nav>';
+ var after=$('#aex-tk',view)||hero;after.after(d);
+ d.onclick=function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var el=document.getElementById(a.dataset.id);if(el){if(el.tagName==='DETAILS')el.open=true;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}d.open=false};
+}
+function mobPerfil(){
+ if(on()||!/^#\/mais\/?$/.test(location.hash)||$('.m-mat',view))return;var g=$(':scope>.pf-g',view)||$(':scope>.pf',view);if(!g)return;
+ var m=document.createElement('div');m.className='m-mat';
+ m.innerHTML=[['apostila','Apostila'],['mapa','Ciclo de compras'],['erros','Caderno de erros'],['consulta','Consulta rápida']].map(function(x){return '<a href="#/'+x[0]+'"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+ICS[x[0]]+'</svg>'+x[1]+'</a>'}).join('');
+ g.after(m);
+}
+
 /* ---------- painéis em grade (Perfil e Simulados) ---------- */
 /* Revisar: "Tipos de cartão" sobe para perto do topo e ganha explicação */
 var TIPOS={'Inglês de ticket':'Termos em inglês que aparecem nos chamados','Transação':'Para que serve cada código de transação','Tabela':'O que cada tabela do SAP guarda','Erro / ticket':'Mensagens de erro e o que fazer','Conceito':'As ideias por trás do MM'};
@@ -126,7 +146,7 @@ function undo(){
  else{var hi=$('.hi',r),td=$('.today',r);if(hi)view.insertBefore(hi,r);if(td){var c=$(':scope>.cont',view);if(c)c.after(td);else view.insertBefore(td,r)}}
  r.remove();view.classList.remove('pc-2c');
 }
-function run(){hint();meCard();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}catalog();rail();dash();revisar()}
+function run(){hint();meCard();catalog();revisar();mobAula();mobPerfil();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}rail();dash()}
 /* escala fluida: em telas maiores que ~1480px tudo cresce junto (letras, espaços, cartões), até 1,4x */
 function scale(){var z=on()&&!document.body.classList.contains('insim')?Math.max(1,Math.min(1.4,window.innerWidth/1480)):1;
  z=Math.round(z*100)/100;de.style.zoom=z===1?'':String(z);de.style.setProperty('--pcz',z)}
