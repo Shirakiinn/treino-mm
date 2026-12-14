@@ -214,3 +214,66 @@ body.insim{height:100%}
 .tm-det{bottom:calc(84px + env(safe-area-inset-bottom))}
 body.navhide .actions,body.navhide .fl-act{bottom:calc(8px + env(safe-area-inset-bottom))}
 body.navhide .tm-det{bottom:12px}
+
+/* ---------- Mila: dicas, níveis, moedas e loja ---------- */
+.mtip{margin-top:9px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--t-revisar,#f5b800) 14%,var(--card));font:600 13.5px/1.4 var(--fun);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mtip small{font-weight:900;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--t-revisar,#c98f00) 70%,var(--ink))}
+.mtip small img.fe{width:15px;height:15px;vertical-align:-3px}
+.mtip.swap{animation:bubble .4s cubic-bezier(.3,1.5,.5,1) both}
+.mtipw{display:flex;align-items:flex-end;gap:6px;margin:2px 0 12px}
+.mtipw-m{flex:0 0 54px}.mtipw-m svg{display:block;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.mtip.side{flex:1;margin:0 0 8px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:var(--sh1)}
+#mpeek{position:fixed;left:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:flex-end;gap:4px;max-width:min(380px,calc(100% - 20px));animation:mpIn .45s cubic-bezier(.3,1.4,.5,1) both;pointer-events:auto}
+#mpeek.out{animation:mpOut .3s ease-in both}
+.mp-m{flex:0 0 64px}.mp-m svg{display:block}
+.mp-b{background:var(--card);border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 12px;font:800 14px/1.35 var(--fun);box-shadow:0 6px 18px rgba(0,0,0,.18);margin-bottom:18px}
+@keyframes mpIn{from{transform:translate(-120%,0)}to{transform:none}}
+@keyframes mpOut{to{transform:translate(-120%,0);opacity:0}}
+html.noanim #mpeek,html.noanim #mpeek.out{animation:none}
+a.pf-a{text-decoration:none;color:#fff}
+.coinbar{display:flex;align-items:center;gap:8px;margin:-2px 0 12px;padding:10px 14px;border-radius:16px;text-decoration:none;color:var(--ink);font-family:var(--fun);background:linear-gradient(120deg,#fff3c4,#ffe08a);border-bottom:4px solid #e0b100}
+html.dark .coinbar{background:linear-gradient(120deg,#4a3b08,#6b5410);color:#fff3c4;border-color:#8a6d10}
+.coinbar span img.fe{width:28px;height:28px}.coinbar b{font-size:20px;font-weight:900}.coinbar small{font-weight:800;opacity:.8}.coinbar em{margin-left:auto;font-style:normal;font-weight:900;font-size:13.5px}
+.coinbar em img.fe{width:18px;height:18px;vertical-align:-4px}
+.lvh .pf-t span{font-size:13px}
+.lvl{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.lv-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-family:var(--fun);position:relative}
+.lv-i>div{flex:1;display:flex;flex-direction:column}.lv-i b{font-weight:900;font-size:15.5px}.lv-i small{color:var(--soft);font-weight:800;font-size:12.5px}
+.lv-i small img.fe{width:14px;height:14px;vertical-align:-2px}
+.lv-i em{font-style:normal;font-size:12px;font-weight:700;color:var(--soft);margin-top:2px}
+.lv-n{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 16px var(--fun);background:var(--line);color:var(--soft)}
+.lv-i.ok .lv-n{background:#14a38b;color:#fff}
+.lv-i.cur{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.lv-i.cur .lv-n{background:var(--pri);color:#fff;animation:pulse 1.8s ease-in-out infinite}
+.lv-i.lock{opacity:.62}
+.lv-you{font-style:normal;font:900 10.5px var(--fun);letter-spacing:.08em;padding:3px 7px;border-radius:8px;background:var(--pri);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pri) 18%,transparent)}}
+.xpw{display:flex;flex-direction:column;gap:2px;padding:6px 12px}
+.xpw div{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-family:var(--fun)}.xpw div:last-child{border:0}
+.xpw span img.fe{width:24px;height:24px}.xpw b{flex:1;font-weight:800;font-size:14px}.xpw em{font-style:normal;font-weight:900;font-size:13px;color:var(--pri)}
+.shop-h{display:flex;gap:12px;align-items:center;padding:12px;border-radius:22px;margin-bottom:12px;background:linear-gradient(150deg,#fff6d8,#ffe7f0);border:2px solid var(--line)}
+html.dark .shop-h{background:linear-gradient(150deg,#3a3010,#3a1a29)}
+.shop-m{flex:0 0 120px}.shop-m svg{display:block;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.shop-t{flex:1;display:flex;flex-direction:column;gap:6px;font-family:var(--fun);align-items:flex-start}
+.coin-b{font:900 30px var(--fun);display:flex;align-items:center;gap:6px}.coin-b img.fe{width:36px;height:36px}
+.shop-t>small{margin-top:-8px;font-weight:800;color:var(--soft)}
+.shop-t p{margin:0;font-size:13.5px}
+.shop-pv{font-size:16px;font-weight:900}
+.shop-t .btn3d{min-height:42px;padding:8px 14px;font-size:14px}
+.shop-c{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px 12px;padding:2px 4px;scrollbar-width:none}
+.shop-c button{flex:0 0 auto;display:flex;align-items:center;gap:6px;border-radius:14px;border-width:2px;font:800 13.5px var(--fun);padding:8px 12px}
+.shop-c button img.fe{width:20px;height:20px}
+.shop-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.shop-i{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 10px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);font-family:var(--fun);cursor:pointer}
+.shop-i .si-m svg{display:block}
+.shop-i b{font-size:12.5px;font-weight:900;text-align:center;line-height:1.2}
+.shop-i small{font-size:11.5px;font-weight:800;color:var(--soft)}.shop-i small img.fe{width:14px;height:14px;vertical-align:-2px}
+.shop-i.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card))}.shop-i.on small{color:var(--pri)}
+.shop-i.pv{border-color:#f5b800;box-shadow:0 0 0 3px rgba(245,184,0,.3)}
+.shop-i.lock{opacity:.55}
+.ups .li{align-items:center}.ups .n img.fe{width:26px;height:26px}
+.ups .own{font:900 13px var(--fun);color:var(--pri)}.lk{font:800 12.5px var(--fun);color:var(--soft)}
+.ups .btn3d.sm[disabled],.shop-t .btn3d[disabled]{opacity:.5;filter:grayscale(.6)}
+.cel .lv-k{font:900 13px var(--fun);letter-spacing:.1em;color:var(--pri)}
+.chip.coin{background:#fff3c4;color:#7a5b00}.chip.coin img.fe{width:20px;height:20px;vertical-align:-4px}
+.chip.coin small{color:#7a5b00!important;background:#ffe9a0!important}
