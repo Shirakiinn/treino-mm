@@ -99,7 +99,7 @@ function tipAt(k){
 }
 function tip(off){return tipAt(tipIdx+(off||0))}
 function nextTip(){tipIdx=(tipIdx+1)%TIPS.length;MS.ord=tipIdx;save();return tip()}
-var CAT={tx:'Transação',tabela:'Tabela',erro:'Erro comum',conceito:'Conceito',prova:'Dica de prova',suporte:'Dica de suporte',br:'Brasil',estudo:'Dica de estudo',piada:'Piada de SAP'};
+var CAT={hoje:'Hoje',tx:'Transação',tabela:'Tabela',erro:'Erro comum',conceito:'Conceito',prova:'Dica de prova',suporte:'Dica de suporte',br:'Brasil',estudo:'Dica de estudo',piada:'Piada de SAP'};
 function tipHTML(t,cls){return '<div class="mtip '+(cls||'')+'" data-tip><small>💡 '+CAT[t.c]+'</small><span>'+esc(t.t)+'</span></div>'}
 
 /* ---------------- níveis ---------------- */
@@ -310,5 +310,7 @@ function after(h0,h1){
  bindTips(v);
 }
 addEventListener('hashchange',function(){var o=document.getElementById('mpeek');if(o&&Date.now()-lastPeek>1200)o.remove()});
-window.MilaX={tip:tip,nextTip:nextTip,tipHTML:tipHTML,lvName:lvName,coins:coins,route:route,after:after,peek:peek,look:look,_shop:SHOP,_buy:buy};
+/* na Trilha: só a dica; o recado do dia (ofensiva, meta) entra no rodízio como mais uma dica */
+function homeTip(f){var t=MS.ord%4===0?{c:'hoje',t:f[1]}:tip();t.mood=t.c==='hoje'?f[0]:['feliz','oi','pensando','foco'][MS.ord%4];return t}
+window.MilaX={homeTip:homeTip,tip:tip,nextTip:nextTip,tipHTML:tipHTML,lvName:lvName,coins:coins,route:route,after:after,peek:peek,look:look,_shop:SHOP,_buy:buy};
 })();
