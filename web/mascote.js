@@ -27,24 +27,35 @@ function arms(m){
   '<rect x="78" y="168" width="44" height="34" rx="4" fill="'+BX+'"/><rect x="78" y="168" width="44" height="7" fill="'+BXD+'"/><rect x="96" y="168" width="8" height="16" fill="#f1dcb6"/>'+
   '<g stroke="#5b3d1e" stroke-width="1.6"><path d="M85 186v10M88 186v10M90 186v10M94 186v10M97 186v10M99 186v10M103 186v10M106 186v10M108 186v10M112 186v10"/></g>'+
   '<circle cx="80" cy="186" r="7" fill="'+SK+'"/><circle cx="120" cy="186" r="7" fill="'+SK+'"/></g>';
+ var sm=small(LOOK_CUR.hand);
+ TOP=m==='festa'&&sm?'<g transform="translate(162 104) rotate(12) scale(1.3)">'+sm+'</g><circle cx="156" cy="120" r="9" fill="'+SK+'"/>':'';
  if(m==='festa')return up+upR;
  var hi=hand(LOOK_CUR.hand);if(hi)box=hi;
- if(m==='oi')return '<path d="M66 172q-6 12 14 16" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="82" cy="188" r="7" fill="'+SK+'"/>'+upR+'<path d="M166 108l8-6M168 120l9 0M164 96l5-8" stroke="#f5b800" stroke-width="3" stroke-linecap="round"/>';
- if(m==='pensando')return '<path d="M66 172q-6 12 14 16" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="82" cy="188" r="7" fill="'+SK+'"/><path d="M134 170q14-8 2-30" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="130" cy="138" r="8" fill="'+SK+'"/>'+
+ var smL=sm?'<g transform="translate(72 198) rotate(-8) scale(1.25)">'+sm+'</g><circle cx="82" cy="188" r="7" fill="'+SK+'"/>':'';
+ if(m==='oi')return '<path d="M66 172q-6 12 14 16" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="82" cy="188" r="7" fill="'+SK+'"/>'+smL+upR+'<path d="M166 108l8-6M168 120l9 0M164 96l5-8" stroke="#f5b800" stroke-width="3" stroke-linecap="round"/>';
+ if(m==='pensando')return '<path d="M66 172q-6 12 14 16" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="82" cy="188" r="7" fill="'+SK+'"/>'+smL+'<path d="M134 170q14-8 2-30" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="130" cy="138" r="8" fill="'+SK+'"/>'+
   '<g font-family="Nunito,system-ui,sans-serif" font-weight="900" fill="#1f9cf0"><text x="150" y="70" font-size="30">?</text><text x="168" y="48" font-size="18">?</text></g>';
  return box;
 }
 
 /* ---------- visual (loja): jaqueta, cabeça, rosto, mãos e fundo ---------- */
-var LOOK={},LOOK_CUR={};
+var LOOK={},LOOK_CUR={},TOP='';
 var JKS={verde:[JK0,JKD0],azul:['#1f6fd1','#16529c'],roxa:['#8e5cf7','#6a3fd0'],rosa:['#e84a7f','#b8325f'],amarela:['#f5b800','#c98f00'],laranja:['#ff7a2f','#d65a14'],preta:['#2b2d31','#16171a'],jaleco:['#eef2f6','#b9c3cf']};
 function hand(h){
- var hands='<circle cx="80" cy="186" r="7" fill="'+SK+'"/><circle cx="120" cy="186" r="7" fill="'+SK+'"/>';
- var arm='<path d="M68 172q-4 10 14 14M132 172q4 10-14 14" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/>';
- if(h==='prancheta')return '<g>'+arm+'<rect x="76" y="160" width="48" height="44" rx="4" fill="#8d5a2b"/><rect x="81" y="167" width="38" height="33" rx="2" fill="#fff"/><rect x="91" y="156" width="18" height="9" rx="3" fill="#9aa4b1"/><g stroke="#9fb3c8" stroke-width="2.4" stroke-linecap="round"><path d="M86 176h28M86 183h22M86 190h26"/></g><path d="M86 176l3 3 5-6" stroke="#14a38b" stroke-width="2.6" fill="none"/>'+hands+'</g>';
- if(h==='cafe')return '<g>'+arm+'<path d="M112 176q12 0 12 9t-12 9" stroke="#fff" stroke-width="5" fill="none"/><rect x="86" y="170" width="28" height="30" rx="5" fill="#fff"/><rect x="86" y="178" width="28" height="9" fill="#e84a7f"/><text x="100" y="185.5" font-family="Nunito,system-ui,sans-serif" font-size="7" font-weight="900" text-anchor="middle" fill="#fff">SAP?</text><path d="M94 164q-4-5 0-10M104 164q-4-5 0-10" stroke="#b7c2cf" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+hands+'</g>';
- if(h==='notebook')return '<g>'+arm+'<rect x="70" y="160" width="60" height="38" rx="4" fill="#3a4a66"/><rect x="74" y="164" width="52" height="30" rx="2" fill="#bfe3ff"/><rect x="78" y="168" width="22" height="4" fill="#1f6fd1"/><g fill="#8fb6d8"><rect x="78" y="176" width="44" height="3"/><rect x="78" y="182" width="36" height="3"/><rect x="78" y="188" width="40" height="3"/></g><rect x="64" y="197" width="72" height="6" rx="3" fill="#9aa4b1"/>'+hands+'</g>';
- if(h==='tablet')return '<g>'+arm+'<rect x="78" y="158" width="44" height="46" rx="6" fill="#1b2333"/><rect x="82" y="162" width="36" height="38" rx="3" fill="#ffe000"/><text x="100" y="186" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="900" text-anchor="middle" fill="#1b2333">MM</text>'+hands+'</g>';
+ var hands='<circle cx="80" cy="188" r="7" fill="'+SK+'"/><circle cx="120" cy="188" r="7" fill="'+SK+'"/>';
+ var arm='<path d="M68 172q-4 12 14 16M132 172q4 12-14 16" stroke="'+JK+'" stroke-width="14" fill="none" stroke-linecap="round"/>';
+ if(h==='prancheta')return '<g>'+arm+'<rect x="79" y="166" width="42" height="38" rx="4" fill="#a0672f"/><rect x="83" y="171" width="34" height="29" rx="2" fill="#fff"/><rect x="93" y="163" width="14" height="7" rx="2.5" fill="#8c96a3"/><path d="M87 178l2.5 2.5 4-5" stroke="#14a38b" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#a9bccf" stroke-width="2.2" stroke-linecap="round"><path d="M97 178h15M87 186h25M87 193h18"/></g>'+hands+'</g>';
+ if(h==='cafe')return '<g>'+arm+'<path d="M111 176q11 0 11 8t-11 8" stroke="#e84a7f" stroke-width="4.5" fill="none"/><path d="M85 171h28l-2.5 29q-.5 3-3.5 3h-16q-3 0-3.5-3z" fill="#e84a7f"/><path d="M85 171h28" stroke="#c2185b" stroke-width="3" stroke-linecap="round"/><path d="M93 182q6-4 12 0q-6 6-12 0z" fill="#fff" opacity=".9"/><path d="M93 166q-3-4 0-8M103 166q-3-4 0-8" stroke="#b7c2cf" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+hands+'</g>';
+ if(h==='notebook')return '<g>'+arm+'<path d="M74 168h52q3 0 3 3v24H71v-24q0-3 3-3z" fill="#3a4a66"/><rect x="75" y="172" width="50" height="20" rx="1.5" fill="#bfe3ff"/><rect x="79" y="175" width="18" height="3.5" rx="1" fill="#1f6fd1"/><g fill="#8fb6d8"><rect x="79" y="181" width="40" height="2.5"/><rect x="79" y="186" width="30" height="2.5"/></g><path d="M66 195h68l-4 6H70z" fill="#9aa4b1"/>'+hands+'</g>';
+ if(h==='tablet')return '<g>'+arm+'<rect x="82" y="164" width="36" height="40" rx="6" fill="#1b2333"/><rect x="85.5" y="168" width="29" height="32" rx="3" fill="#ffe000"/><text x="100" y="188" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="900" text-anchor="middle" fill="#1b2333">MM</text>'+hands+'</g>';
+ return '';
+}
+/* versão pequena do item, para a mão que está livre nos humores oi, pensando e festa (centro em 0,0) */
+function small(h){
+ if(h==='prancheta')return '<rect x="-11" y="-13" width="22" height="26" rx="2.5" fill="#a0672f"/><rect x="-8.5" y="-9.5" width="17" height="20" rx="1.5" fill="#fff"/><rect x="-5" y="-15" width="10" height="5" rx="2" fill="#8c96a3"/><g stroke="#a9bccf" stroke-width="1.8" stroke-linecap="round"><path d="M-5 -4h10M-5 1h10M-5 6h7"/></g>';
+ if(h==='cafe')return '<path d="M6 -6q8 0 8 6t-8 6" stroke="#e84a7f" stroke-width="3.5" fill="none"/><path d="M-9 -10h17l-1.5 19q-.5 2-2.5 2h-9q-2 0-2.5-2z" fill="#e84a7f"/><path d="M-4 -14q-2-3 0-6M2 -14q-2-3 0-6" stroke="#b7c2cf" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ if(h==='notebook')return '<rect x="-14" y="-11" width="28" height="18" rx="2" fill="#3a4a66"/><rect x="-11.5" y="-8.5" width="23" height="13" rx="1" fill="#bfe3ff"/><path d="M-17 7h34l-2.5 4h-29z" fill="#9aa4b1"/>';
+ if(h==='tablet')return '<rect x="-10" y="-13" width="20" height="26" rx="4" fill="#1b2333"/><rect x="-7.5" y="-10.5" width="15" height="21" rx="2" fill="#ffe000"/><text x="0" y="3.5" font-family="Nunito,system-ui,sans-serif" font-size="7" font-weight="900" text-anchor="middle" fill="#1b2333">MM</text>';
  return '';
 }
 function head(h){
@@ -102,7 +113,7 @@ function svg(mood,size,look){
  '<g class="eyes">'+eyes(mood)+'</g>'+face(L.face)+
  '<ellipse cx="70" cy="117" rx="8" ry="5" fill="#ff8f8f" opacity=".45"/><ellipse cx="130" cy="117" rx="8" ry="5" fill="#ff8f8f" opacity=".45"/>'+
  '<g fill="#c98466" opacity=".55"><circle cx="64" cy="112" r="1.3"/><circle cx="70" cy="109" r="1.3"/><circle cx="75" cy="113" r="1.3"/><circle cx="125" cy="113" r="1.3"/><circle cx="130" cy="109" r="1.3"/><circle cx="136" cy="112" r="1.3"/></g>'+
- mouth(mood)+head(L.head)+extra+'</svg>';
+ mouth(mood)+head(L.head)+(mood==='festa'?TOP:'')+extra+'</svg>';
 }
 window.Mascote={svg:svg,nome:'Mila',setLook:function(l){LOOK=l||{}},jackets:JKS};
 })();
