@@ -16,10 +16,10 @@ html.pc[data-cor=rimini] #nav a.on{background:var(--ry);border-color:var(--ry);c
 html.pc.dark[data-cor=rimini] #nav a.on{background:#ffe000;color:#1d1d1b}
 html.pc[data-cor=rimini] #nav a.on .ni{background:transparent!important;color:inherit}
 html.pc #nav em{position:static;margin-left:auto}
-html.pc .pc-logo{display:flex!important;align-items:center;gap:10px;padding:2px 10px 20px!important;border:0!important;background:none!important;text-transform:none!important;font:900 23px/1 var(--fun)!important;color:var(--acc)!important;letter-spacing:0!important}
+html.pc .pc-logo{display:flex!important;align-items:center;gap:10px;padding:2px 10px 20px!important;border:0!important;background:none!important;text-transform:none!important;font:900 23px/1 var(--fun)!important;color:#14a38b!important;letter-spacing:0!important}
 html.pc .pc-logo img{width:38px;height:38px;border-radius:11px}
 .pc-logo,.pc-ft{display:none}
-html.pc .pc-ft{display:block;margin-top:auto;padding:10px 12px;font:700 12px/1.6 var(--fun);color:var(--soft)}
+html.pc .pc-ft{display:block;margin-top:auto;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--line) 35%,transparent);font:700 12px/1.9 var(--fun);color:var(--soft)}
 html.pc kbd{display:inline-block;min-width:18px;padding:0 5px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;font:800 11px/16px var(--fun);text-align:center;color:var(--ink);background:var(--card)}
 /* topo */
 html.pc #bar{padding:8px 28px;min-height:60px}
@@ -31,14 +31,62 @@ html.pc .sb2 .sb-i:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--lin
 html.pc body.home #bar h1{display:block}
 /* conteúdo */
 html.pc #view{max-width:880px;padding:22px 28px 60px}
-html.pc body.home #view{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-items:start}
-html.pc body.home #view>*{grid-column:1}
-html.pc body.home #view>.pc-rail{grid-column:2;grid-row:1/span 400;position:sticky;top:86px;display:flex;flex-direction:column;gap:14px}
+html.pc #view.pc-2c{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:36px;align-items:start}
+html.pc #view.pc-2c>*{grid-column:1}
+html.pc #view.pc-2c>.pc-rail{grid-column:2;grid-row:1/span 400;position:sticky;top:84px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;padding:2px 4px 8px;margin:0 -4px}
 html.pc .pc-rail .hi{margin:0}
 html.pc .pc-rail .today{margin:0}
 html.pc .pc-rail .hs{flex-direction:column;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
 html.pc .pc-rail .hs-i{flex:0 0 auto!important;width:auto!important;max-width:none!important}
 html.pc .pc-rail .hs-dots{display:none}
+/* Trilha como catálogo: lista de aulas no lugar do caminho */
+html.pc body.home .path{display:none}
+html.pc body.home .unit{margin-bottom:22px}
+.pc-ls{display:none}
+html.pc .pc-ls{display:flex;flex-direction:column;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+html.pc .pc-l{display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;color:var(--ink);border-top:1.5px solid var(--line);transition:background .15s}
+html.pc .pc-l:first-child{border-top:0}
+html.pc .pc-l:hover{background:color-mix(in srgb,var(--u) 7%,transparent)}
+html.pc .pc-n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 14px var(--fun);background:var(--chip,#eef1f4);color:var(--soft);border:2px solid var(--line)}
+html.pc .pc-l.done .pc-n{background:var(--u);border-color:var(--u);color:#fff}
+html.pc .pc-l.cur .pc-n{background:var(--card);border-color:var(--u);color:var(--u);box-shadow:0 0 0 4px color-mix(in srgb,var(--u) 18%,transparent)}
+html.pc .pc-l.cur{background:color-mix(in srgb,var(--u) 6%,transparent)}
+html.pc .pc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html.pc .pc-t b{font:800 15.5px/1.3 var(--fun)}
+html.pc .pc-t small{font-size:13px;color:var(--soft);line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html.pc .pc-tx{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+html.pc .pc-tx i{font:700 11px/1 ui-monospace,Consolas,monospace;font-style:normal;padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--u) 12%,transparent);color:color-mix(in srgb,var(--u) 75%,var(--ink))}
+html.pc .pc-go{flex:0 0 auto;font:800 12.5px var(--fun);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:7px 12px;border-radius:10px;border:2px solid var(--line)}
+html.pc .pc-l.cur .pc-go{background:var(--u);border-color:var(--u);color:#fff;box-shadow:0 3px 0 var(--ud)}
+html.pc .pc-l:hover .pc-go{border-color:var(--u);color:var(--u)}html.pc .pc-l.cur:hover .pc-go{color:#fff}
+html.pc .pc-l.rev .pc-n{font-size:18px}
+/* aula: coluna de leitura + painel fixo */
+html.pc .pc-ar .actions{position:static;padding:0;background:none;flex-direction:column;gap:8px}
+html.pc .pc-ar .actions .btn{width:100%}
+html.pc .pc-ar .pn{margin:0;display:flex;gap:8px}html.pc .pc-ar .pn>*{flex:1;text-align:center}
+html.pc .pc-ar #aex-tk{margin:0}
+html.pc .pc-ar #aex-tk .aex-txt{font-size:14px}
+html.pc .pc-toc{display:flex;flex-direction:column;padding:12px 8px 10px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+html.pc .pc-toc small{font:900 11.5px var(--fun);letter-spacing:.08em;color:var(--soft);padding:0 8px 6px}
+html.pc .pc-toc a{display:block;padding:6px 8px 6px 10px;border-left:3px solid transparent;border-radius:0 8px 8px 0;text-decoration:none;color:var(--soft);font:700 13.5px/1.35 var(--fun)}
+html.pc .pc-toc a.h3{padding-left:22px;font-weight:600;font-size:13px}
+html.pc .pc-toc a:hover{color:var(--ink);background:color-mix(in srgb,var(--line) 40%,transparent)}
+html.pc .pc-toc a.on{color:var(--acc);border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+html.pc #view.pc-2c .prose{max-width:760px}
+/* Perfil e Simulados em grade */
+html.pc #view.pc-dash{max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;align-items:start}
+html.pc #view.pc-dash>*{grid-column:1/-1;margin:0!important}
+html.pc #view.pc-dash>.card:has(+.card),html.pc #view.pc-dash>.card+.card{grid-column:auto;align-self:stretch}
+html.pc #view.pc-dash>h3.mod{margin-top:10px!important}
+html.pc #view.pc-dash>.list:not(.menu){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.pc #view.pc-dash>.list:not(.menu)>.li{margin:0!important;border-radius:14px!important;border:2px solid var(--line)!important}
+html.pc #view.pc-dash .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* simulador: passos da aula encaixados à direita */
+html.pc #simv.pc-dock iframe{width:calc(100% - 400px)}
+html.pc #simv.pc-dock #sheet{left:auto;right:0;top:0;bottom:0;width:400px;box-shadow:-1px 0 0 rgba(0,0,0,.25);padding:0 18px 18px}
+html.pc #simv.pc-dock #sheet .prose{font-size:15px;line-height:1.6}
+/* rodapé da barra lateral */
+html.pc .pc-ft b{color:var(--ink);font-weight:900}
 /* ponteiro e hover onde no celular só há toque */
 html.pc .li,html.pc .tile,html.pc .nd,html.pc .fl-mod,html.pc .qz-op,html.pc .cq-i,html.pc .bk{cursor:pointer}
 html.pc .li:hover,html.pc .tile:hover,html.pc .cq-i:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
@@ -49,7 +97,8 @@ html.pc .prose{font-size:17px;line-height:1.7}
 /* simulador ocupa a tela toda, sem a barra lateral */
 html.pc body.insim{padding-left:0}
 /* barras e avisos fixos: sem abas embaixo, começam depois da barra lateral */
-html.pc .actions,html.pc .fl-act{left:var(--side);bottom:0;padding:12px max(28px,calc((100vw - var(--side) - 824px)/2)) 16px}
+html.pc .actions{position:static;padding:14px 0 0;background:none}
+html.pc .fl-act{left:var(--side);bottom:0;padding:12px max(28px,calc((100vw - var(--side) - 824px)/2)) 16px}
 html.pc .fb-bar{left:var(--side);padding:18px max(28px,calc((100vw - var(--side) - 824px)/2)) 22px}
 html.pc #shopbar{left:calc(var(--side) + 16px);right:16px;bottom:16px}
 html.pc #mpeek{left:calc(var(--side) + 16px);bottom:20px}
@@ -57,3 +106,12 @@ html.pc #jump{bottom:24px;right:24px}
 html.pc #pptimer{bottom:16px}
 html.pc .tm-det{left:calc(var(--side) + 16px);bottom:16px}
 html.pc #view{padding-bottom:120px}
+/* notebook / tela média */
+@media (max-width:1199px){
+ html.pc{--side:208px}
+ html.pc #view.pc-2c{grid-template-columns:minmax(0,1fr) 280px;column-gap:24px}
+ html.pc #view{padding-left:20px;padding-right:20px}
+ html.pc .sb2 .sb-i{min-width:96px}
+}
+html.pc .pc-logo span,html.pc .pc-logo img{filter:none!important;opacity:1!important;font-size:inherit!important;transform:none!important;white-space:nowrap;animation:none!important}
+@media (max-width:1199px){html.pc .pc-logo{font-size:20px!important}}
