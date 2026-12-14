@@ -2268,6 +2268,678 @@
    ],
    "e": "Tipo de suprimento F = externo; E = produção interna; X = ambos.",
    "a": "13"
+  },
+  {
+   "id": "s2p31",
+   "t": "s2p",
+   "q": "Num item de pedido com entrada de mercadorias não valorizada, o que a entrada lança?",
+   "o": [
+    "Só o documento de material; o valor vai para a contabilidade na fatura",
+    "Documento de material e contábil com o valor do pedido",
+    "Só o documento contábil",
+    "Nada: entrada não valorizada não é permitida"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com \"EM não valorizada\" a entrada atualiza quantidade, mas o lançamento de valor acontece na revisão de faturas.",
+   "a": "14"
+  },
+  {
+   "id": "s2p32",
+   "t": "s2p",
+   "q": "Num pedido com revisão de faturas baseada na entrada, chega fatura de 120 UN mas só 100 foram recebidas. O que acontece na MIRO?",
+   "o": [
+    "A MIRO propõe 100 UN; faturar mais que o recebido gera desvio de quantidade (DQ)",
+    "A MIRO aceita 120 sem aviso",
+    "O pedido é aumentado para 120 automaticamente",
+    "A entrada de 20 UN é criada sozinha"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com GR-based IV, a quantidade proposta é a recebida. Quantidade acima disso é desvio de quantidade e pode bloquear a fatura.",
+   "a": "19"
+  },
+  {
+   "id": "s2p33",
+   "t": "s2p",
+   "q": "Qual transação analisa e ajuda a esclarecer o saldo da conta EM/EF (GR/IR) por pedido?",
+   "o": [
+    "MB5S",
+    "ME2N",
+    "MB52",
+    "MR8M"
+   ],
+   "c": [
+    0
+   ],
+   "e": "MB5S lista os saldos EM/EF por pedido: quantidades e valores recebidos x faturados. MR11 faz o ajuste quando a diferença não vai ser faturada.",
+   "a": "29"
+  },
+  {
+   "id": "s2p34",
+   "t": "s2p",
+   "q": "Qual tipo de documento contábil a MIRO usa por padrão para faturas de fornecedor?",
+   "o": [
+    "RE",
+    "WE",
+    "KR",
+    "SA"
+   ],
+   "c": [
+    0
+   ],
+   "e": "RE é o tipo padrão da revisão de faturas logística. WE é o da entrada de mercadorias; KR é fatura de fornecedor lançada direto no FI.",
+   "a": "19"
+  },
+  {
+   "id": "s2p35",
+   "t": "s2p",
+   "q": "Um material com inspeção de qualidade ativa (QM) é recebido com 101. Para qual tipo de estoque ele vai?",
+   "o": [
+    "Estoque em controle de qualidade",
+    "Estoque de utilização livre",
+    "Estoque bloqueado de entrada",
+    "Estoque em trânsito"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com inspeção na entrada ativa, a 101 lança em controle de qualidade (INSME). A liberação do QM leva para o livre.",
+   "a": "14"
+  },
+  {
+   "id": "s2p36",
+   "t": "s2p",
+   "q": "Qual relatório mostra os pedidos de um fornecedor e, com o parâmetro WE101, só os que ainda faltam receber?",
+   "o": [
+    "ME2L",
+    "ME5A",
+    "MB51",
+    "ME80FN só para contratos"
+   ],
+   "c": [
+    0
+   ],
+   "e": "ME2L lista pedidos por fornecedor; o parâmetro de seleção WE101 filtra os itens com entrada em aberto. ME2M faz o mesmo por material.",
+   "a": "8"
+  },
+  {
+   "id": "s2p37",
+   "t": "s2p",
+   "q": "Qual movimento estorna uma devolução ao fornecedor (122)?",
+   "o": [
+    "123",
+    "102",
+    "161",
+    "124"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A 123 estorna a 122. A 102 estorna a 101; a 161 é devolução por pedido de devolução; a 124 devolve do estoque bloqueado de entrada.",
+   "a": "14"
+  },
+  {
+   "id": "s2p38",
+   "t": "s2p",
+   "q": "Num pedido sem material (só texto) para consumo, o que o item precisa ter para ser lançado?",
+   "o": [
+    "Grupo de mercadorias e classificação contábil",
+    "Classe de avaliação",
+    "Registro info obrigatório",
+    "Lote"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Sem material, o sistema precisa do grupo de mercadorias e da classificação contábil (ex.: K com centro de custo) para achar a conta.",
+   "a": "7"
+  },
+  {
+   "id": "esp19",
+   "t": "esp",
+   "q": "Na entrada do produto subcontratado (101 com pedido L), qual movimento lança o consumo dos componentes?",
+   "o": [
+    "543",
+    "541",
+    "542",
+    "261"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A 541 envia os componentes ao subcontratado; na entrada do produto, a 543 baixa os componentes do estoque com o fornecedor (O).",
+   "a": "12"
+  },
+  {
+   "id": "esp20",
+   "t": "esp",
+   "q": "Num pedido de transferência (STO) com entrega do SD, qual transação cria as entregas de saída?",
+   "o": [
+    "VL10B",
+    "ME2O",
+    "MIGO 351",
+    "VL02N só para picking"
+   ],
+   "c": [
+    0
+   ],
+   "e": "VL10B cria entregas de saída para pedidos de transferência. Com entrega, a saída é lançada pela entrega (movimento 641).",
+   "a": "16"
+  },
+  {
+   "id": "esp21",
+   "t": "esp",
+   "q": "Qual movimento transfere material entre dois centros em uma etapa só?",
+   "o": [
+    "301",
+    "303",
+    "305",
+    "311"
+   ],
+   "c": [
+    0
+   ],
+   "e": "301 é transferência centro a centro em uma etapa. 303 retira e 305 recebe (duas etapas). 311 é entre depósitos do mesmo centro.",
+   "a": "16"
+  },
+  {
+   "id": "esp22",
+   "t": "esp",
+   "q": "Qual indicador de estoque especial representa o estoque em consignação do fornecedor?",
+   "o": [
+    "K",
+    "O",
+    "E",
+    "W"
+   ],
+   "c": [
+    0
+   ],
+   "e": "K = consignação do fornecedor; O = material com subcontratado; E = estoque de ordem do cliente; W = consignação no cliente.",
+   "a": "12"
+  },
+  {
+   "id": "esp23",
+   "t": "esp",
+   "q": "Como se registra a retirada de material em pipeline (ex.: energia)?",
+   "o": [
+    "Saída com estoque especial P (ex.: 201 P)",
+    "Entrada 101 com pedido",
+    "Transferência 411 K",
+    "MIRO sem pedido"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O pipeline não tem estoque nem entrada: a retirada é registrada com estoque especial P e liquidada depois na MRKO.",
+   "a": "12"
+  },
+  {
+   "id": "esp24",
+   "t": "esp",
+   "q": "No processo de terceiros (fornecedor entrega direto ao cliente), como fica a entrada de mercadorias?",
+   "o": [
+    "Não há entrada física no estoque; pode haver uma entrada estatística",
+    "Entrada 101 obrigatória no estoque livre",
+    "Entrada no estoque em trânsito",
+    "Entrada no estoque bloqueado"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A mercadoria não passa pela empresa. A entrada, se configurada, é só estatística (sem estoque), e a fatura segue o pedido.",
+   "a": "12"
+  },
+  {
+   "id": "md19",
+   "t": "md",
+   "q": "Como se disponibiliza um material existente para um novo centro?",
+   "o": [
+    "MM01 com o mesmo material, escolhendo as visões e o novo centro",
+    "MM02 mudando o centro",
+    "MM03 copiando a tela",
+    "Só criando outro número de material"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Estender o material é criar as visões no novo nível organizacional pela MM01 (gera a MARC e, se preciso, MARD/MBEW).",
+   "a": "4"
+  },
+  {
+   "id": "md20",
+   "t": "md",
+   "q": "O material é estocado em UN mas comprado em caixas de 12. Onde isso fica no mestre?",
+   "o": [
+    "Unidade de pedido na visão Compras e o fator nas unidades alternativas",
+    "Só no registro info",
+    "Só no pedido, digitando sempre",
+    "Na lista de fontes"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A unidade de pedido (BSTME) e a conversão para a unidade básica (unidades alternativas, MARM) ficam no mestre de material.",
+   "a": "4"
+  },
+  {
+   "id": "md21",
+   "t": "md",
+   "q": "O que acontece ao marcar um material para eliminação (MM06)?",
+   "o": [
+    "Ele fica sinalizado e é apagado depois pelo arquivamento",
+    "Ele é apagado na hora",
+    "Só some da MM03",
+    "Os documentos dele são estornados"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A marcação bloqueia o uso conforme o status e o objeto só sai de verdade no arquivamento.",
+   "a": "4"
+  },
+  {
+   "id": "md22",
+   "t": "md",
+   "q": "Em qual tabela ficam os dados do fornecedor por organização de compras (moeda, condição de pagamento, ERS)?",
+   "o": [
+    "LFM1",
+    "LFA1",
+    "LFB1",
+    "EINE"
+   ],
+   "c": [
+    0
+   ],
+   "e": "LFA1 = dados gerais; LFB1 = dados da empresa (conta de reconciliação); LFM1 = dados de compras por organização.",
+   "a": "5"
+  },
+  {
+   "id": "md23",
+   "t": "md",
+   "q": "No S/4HANA, o que acontece ao chamar XK01 para criar um fornecedor?",
+   "o": [
+    "É redirecionado para a BP (parceiro de negócios)",
+    "Cria o fornecedor do jeito antigo",
+    "Dá erro de transação inexistente",
+    "Abre a ME11"
+   ],
+   "c": [
+    0
+   ],
+   "e": "No S/4 o fornecedor é mantido como parceiro de negócios; as transações antigas levam para a BP.",
+   "a": "5"
+  },
+  {
+   "id": "md24",
+   "t": "md",
+   "q": "Qual transação lista materiais por tipo, centro e outros critérios?",
+   "o": [
+    "MM60",
+    "MM50",
+    "MMBE",
+    "MB52"
+   ],
+   "c": [
+    0
+   ],
+   "e": "MM60 é a lista de materiais. MM50 mostra visões a completar; MMBE e MB52 são de estoque.",
+   "a": "4"
+  },
+  {
+   "id": "fonte19",
+   "t": "fonte",
+   "q": "Uma entrada da lista de fontes pode apontar para um contrato?",
+   "o": [
+    "Sim, para o contrato e o item do contrato",
+    "Não, só para fornecedores",
+    "Só para registros info",
+    "Só para centros fornecedores"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A lista de fontes aceita fornecedor, contrato (com item) ou centro fornecedor como fonte.",
+   "a": "10"
+  },
+  {
+   "id": "fonte20",
+   "t": "fonte",
+   "q": "Onde se diz que um material usa cotização (quota arrangement)?",
+   "o": [
+    "No campo de uso da cotização no mestre de material",
+    "Só na lista de fontes",
+    "No tipo de documento",
+    "No registro info"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O mestre de material tem a chave de utilização da cotização, que diz em quais processos (pedido, requisição, MRP) ela vale.",
+   "a": "10"
+  },
+  {
+   "id": "fonte21",
+   "t": "fonte",
+   "q": "Qual sequência cria pedido de cotação, registra as cotações e compara os preços?",
+   "o": [
+    "ME41, ME47, ME49",
+    "ME21N, MIGO, MIRO",
+    "ME51N, ME57, ME59N",
+    "ME11, ME01, MEQ1"
+   ],
+   "c": [
+    0
+   ],
+   "e": "ME41 cria o pedido de cotação (RFQ), ME47 registra a cotação do fornecedor e ME49 compara os preços.",
+   "a": "10"
+  },
+  {
+   "id": "fonte22",
+   "t": "fonte",
+   "q": "O que se faz com as cotações perdedoras?",
+   "o": [
+    "Marca-se o indicador de rejeição e pode-se emitir mensagem de rejeição",
+    "Elas são apagadas automaticamente",
+    "Viram contratos",
+    "Nada, ficam abertas para sempre"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Na cotação (ME47) marca-se a rejeição; uma mensagem pode avisar o fornecedor.",
+   "a": "10"
+  },
+  {
+   "id": "fonte23",
+   "t": "fonte",
+   "q": "Uma requisição na ME57 não recebe fonte na atribuição automática, mas existe registro info. Qual é uma causa provável?",
+   "o": [
+    "O registro info não está marcado como fornecedor regular e não há lista de fontes",
+    "O material não tem grupo de compradores",
+    "O pedido não foi liberado",
+    "O fornecedor tem ERS"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Sem lista de fontes e com mais de um registro info (ou sem fornecedor regular), o sistema não escolhe sozinho.",
+   "a": "10"
+  },
+  {
+   "id": "fonte24",
+   "t": "fonte",
+   "q": "Um centro fornecedor como fonte na lista de fontes leva a que documento?",
+   "o": [
+    "Pedido de transferência (STO)",
+    "Pedido normal NB com fornecedor externo",
+    "Contrato",
+    "Pedido de cotação"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com centro fornecedor como fonte, a requisição vira pedido de transferência entre centros.",
+   "a": "16"
+  },
+  {
+   "id": "config21",
+   "t": "config",
+   "q": "O que define se um campo do pedido é obrigatório, opcional ou oculto?",
+   "o": [
+    "A seleção de campos por tipo de documento e pela transação/atividade",
+    "Só o tipo de material",
+    "O perfil do usuário na SU01",
+    "O esquema de cálculo"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A tela do pedido combina chaves de seleção de campos do tipo de documento, da transação e de outros (categoria de item, classificação).",
+   "a": "28"
+  },
+  {
+   "id": "config22",
+   "t": "config",
+   "q": "Como é definido o intervalo de números dos pedidos?",
+   "o": [
+    "Faixas de numeração atribuídas aos tipos de documento de compras",
+    "Pelo centro",
+    "Pelo fornecedor",
+    "Pelo grupo de compradores"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Cada tipo de documento recebe um intervalo de numeração interno e/ou externo.",
+   "a": "8"
+  },
+  {
+   "id": "config23",
+   "t": "config",
+   "q": "No padrão, em qual nível fica a área de avaliação (valuation area)?",
+   "o": [
+    "Centro",
+    "Empresa sempre",
+    "Depósito",
+    "Organização de compras"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O recomendado (e quase sempre usado) é avaliar no nível do centro; a opção por empresa é definida uma vez e é difícil de mudar (OX14 / configuração global).",
+   "a": "21"
+  },
+  {
+   "id": "config24",
+   "t": "config",
+   "q": "Onde se define que o movimento 201 exige centro de custo?",
+   "o": [
+    "Na seleção de campos do tipo de movimento (OMJJ)",
+    "No mestre de material",
+    "Na OBYC",
+    "No tipo de documento de compras"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A OMJJ define, por tipo de movimento, quais campos são obrigatórios, opcionais ou ocultos.",
+   "a": "15"
+  },
+  {
+   "id": "config1",
+   "t": "config",
+   "q": "Um campo do pedido aparece como \"Obrigatório\" pela chave do tipo de documento e como \"Oculto\" pela chave da transação ME21N. Como o campo fica na tela?",
+   "o": [
+    "Oculto",
+    "Obrigatório",
+    "Opcional",
+    "Só exibição"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Na seleção de campos vale a influência mais restritiva: ocultar > exibir > obrigatório > opcional. Por isso o campo some.",
+   "a": "28"
+  },
+  {
+   "id": "config2",
+   "t": "config",
+   "q": "Em qual transação se mantêm as chaves de seleção de campos dos documentos de compras (pedido)?",
+   "o": [
+    "OMF4",
+    "OMJJ",
+    "OMS2",
+    "OME4"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A OMF4 (visão V_T162) mantém as chaves de seleção de campos dos documentos de compras, como NBF e ME21N.",
+   "a": "28"
+  },
+  {
+   "id": "config3",
+   "t": "config",
+   "q": "O que liga um tipo de documento de pedido (ex.: NB) à sua chave de seleção de campos?",
+   "o": [
+    "O tipo de documento, na tabela T161 (campo chave de seleção)",
+    "O grupo de compras",
+    "O tipo de material, na OMS2",
+    "O tipo de movimento, na OMJJ"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Cada tipo de documento de compras tem uma chave de seleção de campos (T161); a OMF4 define o comportamento de cada grupo de campos para essa chave.",
+   "a": "28"
+  },
+  {
+   "id": "config4",
+   "t": "config",
+   "q": "Você quer que o campo \"Grupo de mercadorias\" seja obrigatório só na criação do pedido, e não na modificação. Qual chave ajustar?",
+   "o": [
+    "A chave da transação ME21N",
+    "A chave do tipo de documento NBF",
+    "A chave da transação ME22N",
+    "A chave UBF"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Existem chaves por transação (ME21N para criar, ME22N para modificar) além da chave do tipo de documento. Ajustando só a ME21N, a regra vale apenas na criação.",
+   "a": "28"
+  },
+  {
+   "id": "md1",
+   "t": "md",
+   "q": "Para ativar a avaliação separada (split valuation) de um material, o que precisa estar preenchido no mestre de material?",
+   "o": [
+    "A categoria de avaliação na visão Contabilidade",
+    "O tipo de avaliação na visão Compras",
+    "O grupo de mercadorias",
+    "O indicador de lote obrigatório"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A categoria de avaliação (ex.: H, origem) na visão Contabilidade 1 indica que o material é avaliado em separado; cada tipo de avaliação vira um registro próprio na MBEW.",
+   "a": "21"
+  },
+  {
+   "id": "md2",
+   "t": "md",
+   "q": "Qual transação ativa a avaliação separada no sistema como um todo?",
+   "o": [
+    "OMW0",
+    "OMWC",
+    "OMJJ",
+    "OBYC"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A OMW0 liga a avaliação separada no mandante. A OMWC é onde se definem tipos, categorias e a ativação por área de avaliação.",
+   "a": "21"
+  },
+  {
+   "id": "md3",
+   "t": "md",
+   "q": "O material ACO-1020 tem 600 KG do tipo NACIONAL a 11,00 e 400 KG do tipo IMPORTADO a 13,50. Qual o preço médio do registro de cabeçalho (sem tipo)?",
+   "o": [
+    "12,00",
+    "11,00",
+    "13,50",
+    "12,25"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O cabeçalho soma os tipos: (600×11,00 + 400×13,50) / 1.000 = (6.600 + 5.400) / 1.000 = 12,00.",
+   "a": "21"
+  },
+  {
+   "id": "md4",
+   "t": "md",
+   "q": "Na entrada de mercadorias (MIGO 101) de um material com avaliação separada, o que acontece se o tipo de avaliação ficar em branco?",
+   "o": [
+    "O sistema exige o tipo de avaliação antes de lançar",
+    "O estoque entra no cabeçalho sem tipo",
+    "O sistema escolhe o tipo mais barato",
+    "A entrada é lançada e o tipo é definido na MIRO"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com avaliação separada, o estoque é sempre mantido por tipo de avaliação, então o campo é obrigatório na MIGO.",
+   "a": "21"
+  },
+  {
+   "id": "mrp1",
+   "t": "mrp",
+   "q": "Na OPPR, o grupo MRP 0020 está com o indicador \"2\" e o grupo 0010 com o indicador \"1\". O que muda no MRP?",
+   "o": [
+    "Materiais do grupo 0020 recebem ordens planejadas; os do 0010, requisições de compra",
+    "Materiais do 0020 não são planejados",
+    "Materiais do 0010 viram pedidos de compra direto",
+    "Nada muda: o indicador só vale para o MD01N"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O indicador de criação de requisição de compra define se a proposta externa vira requisição (1) ou ordem planejada (2), que depois pode ser convertida na MD14.",
+   "a": "13"
+  },
+  {
+   "id": "mrp2",
+   "t": "mrp",
+   "q": "Qual transação converte uma ordem planejada de aquisição externa em requisição de compra?",
+   "o": [
+    "MD14",
+    "MD04",
+    "ME57",
+    "ME59N"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A MD14 converte ordem planejada em requisição de compra. A ME59N gera pedidos a partir de requisições e a ME57 atribui fontes.",
+   "a": "13"
+  },
+  {
+   "id": "mrp3",
+   "t": "mrp",
+   "q": "Onde se define o procedimento de tamanho de lote \"HB\" (reabastecer até o estoque máximo)?",
+   "o": [
+    "OMI4",
+    "OMDQ",
+    "OPPR",
+    "OMDU"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A OMI4 mantém os procedimentos de tamanho de lote (EX, FX, HB, WB, MB). A OMDQ define os tipos de MRP (PD, VB, V1, ND).",
+   "a": "13"
+  },
+  {
+   "id": "mrp4",
+   "t": "mrp",
+   "q": "O material OLE-15W tem tipo de MRP VB, ponto de reabastecimento 80, estoque máximo 300 e tamanho de lote HB. Com estoque 60 e nada pendente, qual quantidade o MRP propõe?",
+   "o": [
+    "240",
+    "80",
+    "300",
+    "20"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Com VB, o estoque ficou abaixo do ponto de reabastecimento (60 < 80). Com HB, propõe o que falta para chegar ao máximo: 300 − 60 = 240.",
+   "a": "13"
   }
  ],
  "tarefas": [
@@ -2347,7 +3019,6 @@
    "titulo": "Transferência entre centros com pedido",
    "tx": [
     "MIGO",
-    "MB5T",
     "MMBE"
    ],
    "contexto": "Pedido UB 4500000450 do centro 1100 para o 1200.",
@@ -2624,6 +3295,266 @@
   },
   {
    "id": "T21",
+   "t": "s2p",
+   "titulo": "Devolução ao fornecedor",
+   "tx": [
+    "MIGO",
+    "ME23N"
+   ],
+   "contexto": "Receba 50 UN do pedido 4500000456 e devolva 5 UN ao fornecedor porque vieram com defeito.",
+   "criterios": [
+    "Entrada 101 lançada com 50 UN",
+    "Devolução com movimento 122 referenciando o pedido",
+    "No histórico do pedido (ME23N) a 122 aparece com sinal negativo",
+    "Quantidade ainda a receber subiu 5 UN"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T22",
+   "t": "s2p",
+   "titulo": "Nota de crédito do fornecedor",
+   "tx": [
+    "MIRO",
+    "ME23N",
+    "FBL1N"
+   ],
+   "contexto": "O fornecedor cobrou a mais numa fatura já lançada do pedido 4500000456 e mandou uma nota de crédito de 2 UN.",
+   "criterios": [
+    "MIRO com operação \"Nota de crédito\" referenciando o pedido",
+    "Quantidade 2 e valor conferindo com o preço do pedido",
+    "No histórico do pedido a nota de crédito aparece como fatura com sinal contrário",
+    "Na FBL1N do fornecedor a partida de crédito está em aberto"
+   ],
+   "aula": 20
+  },
+  {
+   "id": "T23",
+   "t": "s2p",
+   "titulo": "Entrada no bloqueado e liberação",
+   "tx": [
+    "MIGO",
+    "MMBE"
+   ],
+   "contexto": "Receba o pedido 4500000456 com o movimento 103 (estoque bloqueado de entrada) e só depois de conferir libere com o 105.",
+   "criterios": [
+    "Movimento 103 lançado: não entra no estoque livre",
+    "MMBE mostra a quantidade em \"EM bloqueado\"",
+    "Movimento 105 referenciando o documento 103",
+    "Depois do 105 a quantidade aparece no estoque livre"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T24",
+   "t": "s2p",
+   "titulo": "Pagar o fornecedor",
+   "tx": [
+    "F110",
+    "FBL1N"
+   ],
+   "contexto": "Pague as faturas em aberto do fornecedor 200150 com o programa de pagamento.",
+   "criterios": [
+    "F110 com parâmetros: empresa 1000, fornecedor 200150, data de hoje",
+    "Proposta conferida antes de executar",
+    "Execução do pagamento concluída",
+    "Na FBL1N as faturas aparecem como compensadas (com documento de compensação)"
+   ],
+   "aula": 29
+  },
+  {
+   "id": "T25",
+   "t": "s2p",
+   "titulo": "Ticket: fatura não bate com o pedido",
+   "tx": [
+    "ME23N",
+    "SE16N"
+   ],
+   "contexto": "Um usuário diz que a fatura do pedido 4500000456 foi lançada com quantidade diferente da entrada. Investigue só olhando as tabelas.",
+   "criterios": [
+    "SE16N na EKBE filtrando pelo pedido",
+    "Separou VGABE 1 (entradas) de VGABE 2 (faturas) e comparou as quantidades",
+    "Abriu a fatura na RBKP/RSEG pelo número do EKBE-BELNR",
+    "Escreveu a conclusão do ticket: qual documento está diferente"
+   ],
+   "aula": 25
+  },
+  {
+   "id": "T26",
+   "t": "esp",
+   "titulo": "Lançamento de ERS (autofaturamento)",
+   "tx": [
+    "MIGO",
+    "MRRL",
+    "ME23N"
+   ],
+   "contexto": "O fornecedor 200160 trabalha com ERS: a fatura sai sozinha a partir da entrada.",
+   "criterios": [
+    "Entrada de mercadorias de um pedido do 200160",
+    "MRRL executada para o fornecedor 200160",
+    "Documento de fatura gerado sem MIRO",
+    "Histórico do pedido mostra a fatura gerada pela MRRL"
+   ],
+   "aula": 20
+  },
+  {
+   "id": "T27",
+   "t": "md",
+   "titulo": "Alterar material e achar quem mudou",
+   "tx": [
+    "MM02",
+    "MM03"
+   ],
+   "contexto": "Mude o grupo de compradores do PAR-M8 no centro 1100 e depois mostre o registro da mudança.",
+   "criterios": [
+    "MM02 na visão Compras do centro 1100",
+    "Grupo de compradores alterado e gravado",
+    "MM03 > Ambiente > Modificações mostra campo, valor antigo e novo",
+    "Sabe dizer em quais tabelas isso fica (CDHDR/CDPOS)"
+   ],
+   "aula": 4
+  },
+  {
+   "id": "T28",
+   "t": "md",
+   "titulo": "Material com lote e vencimento",
+   "tx": [
+    "MIGO",
+    "MSC3N",
+    "MMBE"
+   ],
+   "contexto": "Receba o óleo OLE-15W criando um lote novo com data de vencimento.",
+   "criterios": [
+    "MIGO com lote novo e data de vencimento na aba Lote",
+    "MSC3N mostra o lote com vencimento e classificação",
+    "MMBE mostra o estoque por lote",
+    "Sabe por que o lote 099 não deve ser usado (vencido)"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T29",
+   "t": "md",
+   "titulo": "Material com número de série",
+   "tx": [
+    "MIGO",
+    "IQ03"
+   ],
+   "contexto": "Receba 1 UN da furadeira FUR-18V informando o número de série.",
+   "criterios": [
+    "MIGO pediu o número de série na entrada",
+    "Série informada e documento lançado",
+    "IQ03 mostra o equipamento com o status de estoque",
+    "Sabe em qual tabela fica a série no documento (SER03)"
+   ],
+   "aula": 14
+  },
+  {
+   "id": "T30",
+   "t": "fonte",
+   "titulo": "Contrato como fonte da requisição",
+   "tx": [
+    "ME01",
+    "ME51N",
+    "ME57"
+   ],
+   "contexto": "A empresa quer que as requisições do material do contrato 4600000010 já proponham o contrato.",
+   "criterios": [
+    "ME01 com entrada apontando para o contrato 4600000010",
+    "Entrada marcada como relevante para determinação de fonte",
+    "Requisição criada sem fornecedor",
+    "Na ME57 a requisição aparece com o contrato como fonte"
+   ],
+   "aula": 10
+  },
+  {
+   "id": "T31",
+   "t": "fonte",
+   "titulo": "Registro info e preço proposto",
+   "tx": [
+    "ME11",
+    "ME21N"
+   ],
+   "contexto": "Crie um registro info do PAR-M8 com outro fornecedor e veja qual preço o pedido propõe.",
+   "criterios": [
+    "ME11 com fornecedor, material, organização de compras 1000 e centro",
+    "Preço líquido e moeda gravados",
+    "Pedido do mesmo fornecedor traz o preço do registro info sem digitar",
+    "Sabe onde isso fica (EINA/EINE)"
+   ],
+   "aula": 6
+  },
+  {
+   "id": "T32",
+   "t": "contrato",
+   "titulo": "Programa de remessas",
+   "tx": [
+    "ME38",
+    "ME33L",
+    "ME2L"
+   ],
+   "contexto": "Use o programa de remessas 5500000010 para marcar as datas de entrega do mês.",
+   "criterios": [
+    "ME38 com divisões (datas e quantidades) gravadas",
+    "ME33L mostra o programa com as divisões",
+    "Sabe a diferença entre contrato (ME31K) e programa de remessas (ME31L)"
+   ],
+   "aula": 9
+  },
+  {
+   "id": "T33",
+   "t": "estoque",
+   "titulo": "Consumo para centro de custo e estorno",
+   "tx": [
+    "MIGO",
+    "MB51"
+   ],
+   "contexto": "Dê baixa de 5 UN de PAR-M8 para um centro de custo e depois estorne porque foi lançado errado.",
+   "criterios": [
+    "MIGO A07 com movimento 201 e centro de custo",
+    "MIGO A03 estornando o documento (movimento 202)",
+    "MB51 mostra o 201 e o 202 ligados",
+    "Estoque voltou ao saldo anterior"
+   ],
+   "aula": 15
+  },
+  {
+   "id": "T34",
+   "t": "estoque",
+   "titulo": "Bloquear e liberar estoque",
+   "tx": [
+    "MIGO",
+    "MMBE"
+   ],
+   "contexto": "O controle de qualidade pediu para bloquear 10 UN de PAR-M8 e liberar no dia seguinte.",
+   "criterios": [
+    "Movimento 344 (livre para bloqueado) lançado",
+    "MMBE mostra 10 UN em bloqueado",
+    "Movimento 343 (bloqueado para livre) lançado",
+    "Sabe a diferença entre bloqueado (SPEME) e controle de qualidade (INSME)"
+   ],
+   "aula": 16
+  },
+  {
+   "id": "T35",
+   "t": "mrp",
+   "titulo": "MRP e conversão em pedido",
+   "tx": [
+    "MD02",
+    "MD04",
+    "ME59N"
+   ],
+   "contexto": "Rode o MRP para o PAR-M8 e transforme a requisição gerada em pedido automaticamente.",
+   "criterios": [
+    "MD02 executado para o material e centro 1100",
+    "MD04 mostra a requisição de compra gerada",
+    "ME59N converteu a requisição em pedido",
+    "MD04 depois mostra o pedido no lugar da requisição"
+   ],
+   "aula": 13
+  },
+  {
+   "id": "T36",
    "t": "config",
    "titulo": "Customizing: seleção de campos do pedido",
    "tx": [
@@ -2640,7 +3571,7 @@
    "aula": "8"
   },
   {
-   "id": "T22",
+   "id": "T37",
    "t": "config",
    "titulo": "Avaliação separada (nacional x importado)",
    "tx": [
@@ -2661,7 +3592,7 @@
    "aula": "21"
   },
   {
-   "id": "T23",
+   "id": "T38",
    "t": "mrp",
    "titulo": "Customizing do MRP e conversão de ordem planejada",
    "tx": [
@@ -2680,6 +3611,43 @@
     "Proposta convertida (MD14 para ordem planejada)"
    ],
    "aula": "13"
+  },
+  {
+   "id": "T39",
+   "t": "config",
+   "titulo": "Esconder um campo só na modificação do pedido",
+   "tx": [
+    "OMF4",
+    "ME22N",
+    "ME21N"
+   ],
+   "contexto": "O time pediu que o grupo de mercadorias não possa ser mexido depois que o pedido existe, mas continue editável na criação.",
+   "criterios": [
+    "Na OMF4, a chave ME22N deixa \"Grupo de mercadorias\" como \"Exibir\"",
+    "A chave ME21N continua com o grupo como opcional ou obrigatório",
+    "Na ME22N do pedido 4500000456 o campo aparece cinza",
+    "Na ME21N o campo continua editável"
+   ],
+   "aula": "28"
+  },
+  {
+   "id": "T40",
+   "t": "md",
+   "titulo": "Consumir o tipo de avaliação certo",
+   "tx": [
+    "MMBE",
+    "MIGO",
+    "MB51",
+    "SE16N"
+   ],
+   "contexto": "O aço ACO-1020 do centro 1100 tem estoque NACIONAL e IMPORTADO. A produção pediu 50 KG do importado para o centro de custo 4300.",
+   "criterios": [
+    "Conferiu os dois tipos na MMBE (ou MBEW na SE16N)",
+    "MIGO 201 com tipo de avaliação IMPORTADO e centro de custo 4300",
+    "MB51 mostra o documento com o tipo IMPORTADO",
+    "O estoque IMPORTADO caiu para 350 KG e o NACIONAL não mudou"
+   ],
+   "aula": "21"
   }
  ]
 }
