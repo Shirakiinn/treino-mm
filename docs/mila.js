@@ -236,29 +236,61 @@ function niveis(c){
  h+='<h3 class="mod">Moedas da Mila</h3><div class="card"><p class="muted" style="margin-top:0">Você ganha 🪙 1 moeda a cada 5 XP, 40 a cada nível novo, 10 por meta diária batida e 5 por conquista. Gaste na loja com roupinhas, acessórios e upgrades para a Mila.</p><a class="btn3d w" href="#/loja">🛍️ Abrir a loja · 🪙 '+coins()+'</a></div>';
  c.view.innerHTML=h;
 }
-var shopCat='roupa',preview=null;
+var shopCat='roupa',sel=null;
+/* recorte do desenho que mostra só a parte do item (para o cartão da loja) */
+var CROP={roupa:'34 126 132 110',cabeca:'22 0 156 118',rosto:'46 62 108 70',maos:'52 146 96 72',fundo:'0 20 200 210'};
+function itemArt(it,cur){
+ var lk=Object.assign({},cur,it.look);if(it.cat==='maos'){lk.bg=null}
+ var sv=M?M.svg('feliz',80,lk):'';return sv.replace('viewBox="0 0 200 240"','viewBox="'+CROP[it.cat]+'" preserveAspectRatio="xMidYMid meet"').replace(/width="80" height="96"/,'width="100%" height="100%"');
+}
+function slotName(k){return {jk:'Roupa',head:'Cabeça',face:'Rosto',hand:'Mãos',bg:'Fundo'}[k]}
 function loja(c){
  c.header('Loja da Mila','',true);c.nav('mais');
- var s=G?G.stats():{level:{n:1},freezes:0},l=LJ(),cur=look(),pv=preview?Object.assign({},cur,BY[preview].look||{}):cur;
- var h='<div class="shop-h"><div class="shop-m">'+(M?M.svg(preview?'oi':'feliz',120,pv):'')+'</div><div class="shop-t"><span class="coin-b">🪙 <b>'+coins()+'</b></span><small>moedas</small>'+
-  (preview?'<b class="shop-pv">'+esc(BY[preview].t)+'</b>'+buyBtn(BY[preview],s)+'<button class="btn sec" id="pvx">Cancelar</button>':'<p class="muted">Toque num item para experimentar na Mila.</p>')+'</div></div>';
- h+='<div class="seg shop-c">'+CATS.map(function(k){return '<button data-c="'+k[0]+'" class="'+(k[0]===shopCat?'on':'')+'">'+k[1]+'<span>'+k[2]+'</span></button>'}).join('')+'</div>';
+ var s=G?G.stats():{level:{n:1},freezes:0},l=LJ(),cur=look(),it=sel&&BY[sel];
+ var pv=it&&it.look?Object.assign({},cur,it.look):cur,co=coins();
+ var h='<div class="shop-top"><div class="shop-stage"><div class="shop-m">'+(M?M.svg('feliz',92,pv):'')+'</div><span class="shop-coin">🪙 <b id="coinn">'+co+'</b></span>';
+ var eq=Object.keys(l.eq).filter(function(k){return BY[l.eq[k]]&&l.eq[k]!=='jk:verde'});
+ h+='<div class="shop-eq">'+(eq.length?eq.map(function(k){return '<button class="eqc" data-off="'+k+'"><small>'+slotName(k)+'</small>'+esc(BY[l.eq[k]].t)+' <i>✕</i></button>'}).join(''):'<span class="eq0">Toque num item para experimentar</span>')+'</div></div>';
+ h+='<div class="shop-c" role="tablist">'+CATS.map(function(k){return '<button role="tab" data-c="'+k[0]+'" class="'+(k[0]===shopCat?'on':'')+'"><span>'+k[1]+'</span>'+k[2]+'</button>'}).join('')+'</div></div>';
  var items=SHOP.filter(function(i){return i.cat===shopCat});
- if(shopCat==='up')h+='<div class="list ups">'+items.map(function(it){var ow=!it.cons&&owned(it),lock=s.level.n<it.lv;
-  return '<div class="li"><span class="n">'+it.ic+'</span><span class="t"><b>'+esc(it.t)+'</b><small>'+esc(it.d)+(it.cons?' Você tem '+s.freezes+'.':'')+'</small></span>'+(ow?'<span class="own">✓ Seu</span>':lock?'<span class="lk">🔒 Nível '+it.lv+'</span>':'<button class="btn3d sm" data-buy="'+it.id+'"'+(coins()<it.p||(it.cons&&s.freezes>=2)?' disabled':'')+'>🪙 '+it.p+'</button>')+'</div>'}).join('')+'</div>';
- else h+='<div class="shop-g">'+items.map(function(it){var ow=owned(it),lock=s.level.n<it.lv,on=l.eq[slot(it)]===it.id||(it.id==='jk:verde'&&!l.eq.jk);
-  return '<button class="shop-i'+(on?' on':'')+(lock?' lock':'')+(preview===it.id?' pv':'')+'" data-it="'+it.id+'"><span class="si-m">'+(M?M.svg('feliz',62,Object.assign({},cur,it.look)):'')+'</span><b>'+esc(it.t)+'</b><small>'+(on?'Usando':ow?'Seu · tocar p/ usar':lock?'🔒 Nível '+it.lv:'🪙 '+it.p)+'</small></button>'}).join('')+'</div>';
+ if(shopCat==='up')h+='<div class="ups2">'+items.map(function(u){var ow=!u.cons&&owned(u),lock=s.level.n<u.lv,can=co>=u.p&&!(u.cons&&s.freezes>=2);
+  return '<div class="up2'+(ow?' own':'')+'"><span class="up2-i">'+u.ic+'</span><div class="up2-t"><b>'+esc(u.t)+'</b><small>'+esc(u.d)+(u.cons?' Você tem '+s.freezes+' de 2.':'')+'</small></div>'+
+   (ow?'<span class="tag ok">Ativo</span>':lock?'<span class="tag lk">🔒 Nível '+u.lv+'</span>':'<button class="pbtn'+(can?'':' no')+'" data-buy="'+u.id+'">🪙 '+u.p+'</button>')+'</div>'}).join('')+'</div>';
+ else h+='<div class="shop-g">'+items.map(function(x){var ow=owned(x),lock=s.level.n<x.lv,on=l.eq[slot(x)]===x.id||(x.id==='jk:verde'&&!l.eq.jk);
+  var tag=on?'<span class="tag ok">✓ Usando</span>':ow?'<span class="tag">Seu</span>':lock?'<span class="tag lk">🔒 Nível '+x.lv+'</span>':'<span class="tag pr'+(co<x.p?' no':'')+'">🪙 '+x.p+'</span>';
+  return '<button class="si'+(on?' on':'')+(lock?' lock':'')+(sel===x.id?' sel':'')+'" data-it="'+x.id+'"><span class="si-art">'+itemArt(x,cur)+'</span><b>'+esc(x.t)+'</b>'+tag+'</button>'}).join('')+'</div>';
+ h+='<div style="height:96px"></div>';
  c.view.innerHTML=h;
- c.view.querySelectorAll('.shop-c button').forEach(function(b){b.onclick=function(){shopCat=b.dataset.c;preview=null;loja(c)}});
- c.view.querySelectorAll('[data-it]').forEach(function(b){b.onclick=function(){var it=BY[b.dataset.it];if(owned(it)){preview=null;equip(it.id);loja(c)}else{preview=it.id;loja(c);scrollTo({top:0,behavior:'smooth'})}}});
- c.view.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){var id=b.dataset.buy,e=buy(id);if(e){c.toast(e);return}var it=BY[id];preview=null;loja(c);peek('festa',it.cons?'Proteção guardada! Sua ofensiva está segura. 🧊':it.cat==='up'?'Upgrade ativado: '+it.t+'!':'Amei o presente: '+it.t+'! Obrigada! 💖',3200)}});
- var x=c.view.querySelector('#pvx');if(x)x.onclick=function(){preview=null;loja(c)};
+ /* barra de ação do item escolhido */
+ var bar=document.getElementById('shopbar');if(bar)bar.remove();
+ if(it&&it.cat!=='up'){
+  var ow=owned(it),lock=s.level.n<it.lv,on=l.eq[slot(it)]===it.id,act;
+  if(on)act=it.id==='jk:verde'?'<button class="btn3d sm ghost" data-x>Fechar</button>':'<button class="btn3d sm ghost" data-off="'+slot(it)+'">Tirar</button>';
+  else if(ow)act='<button class="btn3d sm" data-use="'+it.id+'">Usar</button>';
+  else if(lock)act='<span class="tag lk">🔒 Libera no nível '+it.lv+'</span>';
+  else act='<button class="btn3d sm'+(co<it.p?' no':'')+'" data-buy="'+it.id+'">Comprar · 🪙 '+it.p+'</button>';
+  bar=document.createElement('div');bar.id='shopbar';
+  bar.innerHTML='<div class="sb-t"><b>'+esc(it.t)+'</b><small>'+(on?'Você está usando':ow?'Já é seu':lock?esc(lvName(it.lv)):co<it.p?'Faltam '+(it.p-co)+' moedas':'Experimentando na Mila')+'</small></div>'+act+'<button class="sb-x" data-x aria-label="Fechar">✕</button>';
+  document.body.appendChild(bar);
+ }
+ var root=[c.view,bar].filter(Boolean);
+ function bq(q,f){root.forEach(function(r){r.querySelectorAll(q).forEach(function(b){b.onclick=function(e){e.stopPropagation();f(b)}})})}
+ bq('.shop-c button',function(b){shopCat=b.dataset.c;sel=null;loja(c)});
+ bq('[data-it]',function(b){sel=sel===b.dataset.it?null:b.dataset.it;loja(c)});
+ bq('[data-use]',function(b){equip(b.dataset.use);sel=null;loja(c);if(window.UX)UX.hap(15)});
+ bq('[data-off]',function(b){var L=LJ();delete L.eq[b.dataset.off];saveLJ(L);sel=null;loja(c)});
+ bq('[data-x]',function(){sel=null;loja(c)});
+ bq('[data-buy]',function(b){var id=b.dataset.buy,x=BY[id],e=buy(id);if(e){c.toast(e);return}
+  sel=null;loja(c);burst();if(window.UX)UX.hap(30);
+  peek('festa',x.cons?'Proteção guardada! Sua ofensiva está segura. 🧊':x.cat==='up'?'Upgrade ativado: '+x.t+'!':'Amei o presente: '+x.t+'! Obrigada! 💖',3200)});
+ var cb=c.view.querySelector('.shop-c .on');if(cb&&cb.scrollIntoView)cb.scrollIntoView({inline:'center',block:'nearest'});
 }
-function buyBtn(it,s){
- if(s.level.n<it.lv)return '<span class="lk">🔒 Disponível no nível '+it.lv+' ('+esc(lvName(it.lv))+')</span>';
- return '<button class="btn3d" data-buy="'+it.id+'"'+(coins()<it.p?' disabled':'')+'>Comprar · 🪙 '+it.p+'</button>'+(coins()<it.p?'<small class="muted">Faltam '+(it.p-coins())+' moedas</small>':'');
+function burst(){
+ if(document.documentElement.classList.contains('noanim'))return;var st=document.querySelector('.shop-stage');if(!st)return;
+ for(var i=0;i<14;i++){var e=document.createElement('i');e.className='spark';e.style.setProperty('--a',(i*360/14)+'deg');e.style.setProperty('--c',['#f5b800','#14a38b','#1f9cf0','#ff6b9a','#8e5cf7'][i%5]);st.appendChild(e);(function(e){setTimeout(function(){e.remove()},900)})(e)}
 }
-function route(h,c){if(h[0]==='niveis')niveis(c);else{if(h[0]!=='loja')preview=null;loja(c)}}
+addEventListener('hashchange',function(){if(!/^#\/loja/.test(location.hash)){sel=null;var b=document.getElementById('shopbar');if(b)b.remove()}});
+function route(h,c){if(h[0]==='niveis')niveis(c);else loja(c)}
 
 /* balão de dica no topo das abas Revisar e Simulados */
 function bindTips(root){
