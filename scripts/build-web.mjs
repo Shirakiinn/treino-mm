@@ -168,7 +168,7 @@ if (fs.existsSync(fc)) {
   (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.en = e.k; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
   fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
 }
-for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'mila.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js', 'ico.js', 'plus.js', 'ux2.js', 'ux2.css']) {
+for (const f of ['index.html', 'app.css', 'app.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'mila.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js', 'ico.js', 'plus.js', 'ux2.js', 'ux2.css', 'pc.js', 'pc.css', 'favicon.png', 'icon-512.png', 'manifest.json']) {
   if (fs.existsSync(path.join(ROOT, 'web', f))) fs.copyFileSync(path.join(ROOT, 'web', f), path.join(OUT, f));
 }
 fs.mkdirSync(path.join(OUT, 'fe'), { recursive: true });
