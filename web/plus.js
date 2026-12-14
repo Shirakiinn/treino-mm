@@ -338,7 +338,7 @@ function campos(){
    (CQ.ans!=null?'<div class="qz-fb '+(it.o[CQ.ans]===f[0]?'ok':'no')+'"><b>'+esc(f[0])+'</b>'+(f[5]?' · campo técnico '+esc(f[5]):'')+'</div><button class="btn3d w" id="cqn" style="margin-top:12px">Continuar</button>':'')+'</div>';
   ctx.view.innerHTML=h;
   var box=document.getElementById('cqs'),img=box.querySelector('img'),hd=box.querySelector('.cq-hide');
-  function place(){var bw=box.clientWidth,cw=Math.min(S.w,340),sc=bw/cw,cx=f[1]+f[3]/2,x0=Math.max(0,Math.min(S.w-cw,cx-cw/2)),ch=Math.round(bw*0.62/sc),y0=Math.max(0,f[2]+f[4]/2-ch/2);
+  function place(){var bw=box.clientWidth,cw=Math.min(S.w,document.documentElement.classList.contains('pc')?720:340),sc=bw/cw,cx=f[1]+f[3]/2,x0=Math.max(0,Math.min(S.w-cw,cx-cw/2)),ch=Math.round(bw*0.62/sc),y0=Math.max(0,f[2]+f[4]/2-ch/2);
    box.style.height=Math.round(ch*sc)+'px';img.style.width=Math.round(S.w*sc)+'px';img.style.transform='translate('+(-x0*sc)+'px,'+(-y0*sc)+'px)';
    hd.style.left=((f[1]-x0-3)*sc)+'px';hd.style.top=((f[2]-y0-2)*sc)+'px';hd.style.width=((f[3]+6)*sc)+'px';hd.style.height=((f[4]+4)*sc)+'px'}
   if(img.complete)place();else img.onload=place;

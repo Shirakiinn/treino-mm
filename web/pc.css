@@ -167,3 +167,26 @@ html.pc #nav a.pc-me:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--l
 html.pc #nav a.pc-me span{filter:none!important;opacity:1!important;font-size:inherit!important;transform:none!important;animation:none!important}
 html.pc #nav a.pc-me b{text-transform:none;letter-spacing:0}
 html.pc #nav .pc-me em{position:static;min-width:0;padding:0;margin:0;font-size:0;display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#f5b800,#ff8a00);animation:none}
+/* ===== ajuste 3 ===== */
+/* Material: itens maiores, ocupando melhor a lateral */
+html.pc .pc-sec{margin-top:16px;padding-top:16px;gap:4px}
+html.pc .pc-sec small{font-size:11.5px;padding-bottom:8px}
+html.pc #nav a.pc-s{font-size:15px;padding:10px 12px;gap:14px}
+html.pc .pc-s svg{width:23px;height:23px;flex-basis:23px}
+/* Revisar no PC: blocos suaves, em grade */
+html.pc .fl-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html.pc .fl-en{box-shadow:0 3px 0 var(--line);border-color:var(--line);background:var(--card);color:var(--ink)}
+html.pc .fl-en b{color:var(--ink)}html.pc .fl-en small{color:var(--soft);opacity:1}
+html.pc .fl-en.cp{border-top:4px solid var(--t-sim)}html.pc .fl-en:not(.cp):not(.wk){border-top:4px solid #ff9600}html.pc .fl-en.wk{border-top:4px solid #ff4b4b}
+html.pc .fl-en:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+html.pc .fl-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html.pc .fl-mod{background:var(--card);color:var(--ink);border:2px solid var(--line);border-left:6px solid var(--u);box-shadow:0 3px 0 var(--line);margin:0;padding:14px 14px 12px}
+html.pc .fl-mod b{color:var(--u)}
+html.pc .fl-mod small{color:var(--ink);opacity:.85}
+html.pc .fl-mod i{color:var(--soft);opacity:1}
+html.pc .fl-mod:hover{border-color:color-mix(in srgb,var(--u) 45%,var(--line));border-left-color:var(--u);background:color-mix(in srgb,var(--u) 5%,var(--card))}
+html.pc .fl-leg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:8px}
+html.pc .fl-leg span{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:2px solid color-mix(in srgb,var(--c) 35%,var(--line));color:var(--ink);letter-spacing:0}
+html.pc .fl-leg span b{font:900 13.5px var(--fun);color:var(--c)}
+html.pc .fl-leg span small{font:600 12px/1.35 var(--fun);color:var(--soft)}
+html.pc .qd-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html.pc .qd-o button{margin:0!important}
