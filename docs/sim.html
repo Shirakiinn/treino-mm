@@ -692,7 +692,7 @@ const TREE=[
     ['Material mestre',[['MM01','Criar material'],['MM02','Modificar material'],['MM03','Exibir material'],['MM60','Lista de materiais'],['Outras funções',[['MMPV','Encerrar período'],['MMRV','Períodos permitidos']]]]],
     ['Avaliação',[['MR21','Modificação de preço'],['CKM3','Análise de preço do material']]]]],
    ['Parceiro de negócios',[['BP','Manter parceiro de negócios'],['XK03','Exibir fornecedor (antiga)']]]]],
-  ['Ferramentas',[['Customizing',[['SPRO','Executar projeto (IMG)'],['SM30','Atualizar visões de tabela'],['SCU3','Logs de modificação de tabelas'],['Atalhos de customizing',[['OX10','Centros'],['OX09','Depósitos'],['OME4','Grupos de compradores'],['OMSF','Grupos de mercadorias'],['OMR6','Tolerâncias da fatura'],['OBYC','Determinação de contas'],['OMJJ','Tipos de movimento'],['FTXP','Códigos de IVA'],['OMS2','Tipos de material'],['OMSK','Classes de avaliação'],['M/06','Tipos de condição'],['M/08','Esquema de cálculo'],['OMFJ','Determinação do esquema'],['MEK1','Registros de condição'],['SNRO','Intervalos de numeração'],['OMF4','Seleção de campos do pedido'],['OMW0','Ativar avaliação separada'],['OMWC','Configurar avaliação separada'],['OMDU','Ativar MRP no centro'],['OPPQ','Parâmetros MRP do centro'],['OPPR','Grupos MRP'],['OMDQ','Tipos de MRP'],['OMI4','Procedimentos de tamanho de lote']]]]]]],
+  ['Ferramentas',[['Customizing',[['SPRO','Executar projeto (IMG)'],['SM30','Atualizar visões de tabela'],['SCU3','Logs de modificação de tabelas'],['Atalhos de customizing',[['OX10','Centros'],['OX09','Depósitos'],['OME4','Grupos de compradores'],['OMSF','Grupos de mercadorias'],['OMR6','Tolerâncias da fatura'],['OBYC','Determinação de contas'],['OMJJ','Tipos de movimento'],['FTXP','Códigos de IVA'],['OMS2','Tipos de material'],['OMSK','Classes de avaliação'],['M/06','Tipos de condição'],['M/08','Esquema de cálculo'],['OMFJ','Determinação do esquema'],['MEK1','Registros de condição'],['SNRO','Intervalos de numeração'],['OMF4','Seleção de campos do pedido'],['OMW0','Ativar avaliação separada'],['OMWC','Configurar avaliação separada'],['OMDU','Ativar MRP no centro'],['OPPQ','Parâmetros MRP do centro'],['OPPR','Grupos MRP'],['OMDQ','Tipos de MRP'],['OMI4','Procedimentos de tamanho de lote'],['CL02','Classes de liberação'],['CL24N','Classificação das estratégias de liberação'],['CT04','Características'],['CL20N','Classificação de objetos']]]]]]],
   ['Contabilidade',[['Contabilidade financeira',[['FB03','Exibir documento'],['FBL1N','Partidas de fornecedores'],['Contas a pagar',[['F110','Programa de pagamento automático'],['F-53','Lançar saída de pagamentos'],['F-44','Compensar fornecedor'],['FBRA','Anular compensação']]],['FB08','Estornar documento'],['FBL3N','Partidas de contas do Razão']]],['Localização Brasil',[['J1B3N','Exibir nota fiscal'],['J1BNFE','Monitor NF-e'],['J1BTAX','Manutenção de impostos']]]]],
   ['Ferramentas de suporte',[['Dados',[['SE16N','Navegador de dados'],['SE11','Dicionário ABAP']]],['Erros e logs',[['ST22','Dumps ABAP'],['SM21','Log do sistema'],['SLG1','Log de aplicação'],['SM13','Registros de atualização'],['SU53','Última falha de autorização'],['SE91','Mensagens']]],['Jobs',[['SM37','Síntese de jobs']]],['Transporte e notas',[['SE09','Transport Organizer'],['STMS','Gestão de transportes'],['SCC4','Clientes'],['SNOTE','Note Assistant']]]]]],1]
 ];
@@ -722,7 +722,7 @@ function prView(){
  else if(T.tab==='av')tp=row('Preço de avaliação',out(m&&it.qty?nf(r2((MD.info[it.mat+'|'+(it.fix||'200150')]||0.5)*pn(it.qty))):'',12,'',1)+' BRL')+row('Requisitante',inp(ip+'.req',{w:12,h:'EBAN-AFNAM'}));
  else if(T.tab==='fs'){const srcs=Object.keys(MD.info).filter(k=>k.startsWith(it.mat+'|')).map(k=>k.split('|')[1]);
   tp=row('Fornecedor fixo',inp(ip+'.fix',{w:10,f4:'ven',h:'EBAN-FLIEF'})+`<span class="dsc">${esc((MD.ven[it.fix]||{}).n||'')}</span>`)+row('Org. compras',inp(ip+'.ekorg',{w:5,h:'EBAN-EKORG'}))+`<div class="hint" style="margin-top:6px">Fontes de suprimento com registro info: ${srcs.length?srcs.map(v=>`${v} (${esc(MD.ven[v].n)}, ${nf(MD.info[it.mat+'|'+v])} BRL)`).join('; '):'nenhuma'}</div>`}
- else if(T.tab==='lib'){const d=S.pr[T.no]||{},v=d.items?prVal(d):0;tp=row('Grupo de liberação',out(d.rel?'01':'',3,'EBAN-FRGGR'))+row('Estratégia',out(d.rel?'S1':'',3,'EBAN-FRGST'))+row('Status',out(relTxt(T.pend||d.rel),32,'EBAN-FRGZU'))+row('Valor total',out(nf(v),14,'',1)+' BRL')+`<div class="gw" style="max-height:none;margin-top:6px"><table class="g alv"><thead><tr><th>Código</th><th>Descrição</th><th>Status</th></tr></thead><tbody><tr><td>G1</td><td>Gerente de compras</td><td>${(T.pend||d.rel)==='L'?'✔ Liberado':d.rel?'Pendente':'-'}</td></tr></tbody></table></div><div class="hint" style="margin-top:6px">Requisições acima de ${nf(MD.rel.pr)} BRL exigem liberação (ME54N individual, ME55 coletiva).</div>`}
+ else if(T.tab==='lib')tp=relPane(S.pr[T.no],'R');
  else if(T.tab==='st'){const p=T.ro&&S.pr[T.no]?S.pr[T.no].items[T.sel]:null;tp=row('Status de processamento',out(p&&p.po?'Pedido criado':'Não editado',22))+row('Pedido',out(p&&p.po?p.po+' / '+p.poi:'',16))}
  return `${gbox('',`<div class="r">${sel('bsart',[['NB','NB Requisição de compra']],{w:24,h:'EBAN-BSART'})}<span style="margin-left:18px">Origem: ${T.ro?'Requisição '+esc(T.no):'Manual'}</span>${T.ro&&T.by?`<span style="margin-left:18px">Criado por ${esc(T.by)} em ${esc(T.dt)}</span>`:''}</div>`)}
  ${sect('h','Cabeçalho',`<div class="gb" style="padding-top:8px"><textarea data-b="htxt" rows="3" style="width:100%" ${T.ro?'readonly':''} placeholder="Texto de cabeçalho">${esc(T.htxt||'')}</textarea></div>`)}
@@ -754,7 +754,7 @@ TX.ME51N={t:()=> 'Criar requisição de compra',prog:['SAPLMEGUI','0014'],menu:[
  enter(){if(prCheck(false)){msg('S','Verificação concluída; nenhuma mensagem');render()}},
  check(){if(prCheck(true))msg('S','Nenhuma mensagem durante a verificação');},
  save(){if(!prCheck(true))return;const items=T.items.filter(x=>x.mat).map(x=>({...x,qty:pn(x.qty),po:'',poi:0}));
-  const no=String(S.nr.pr++);S.pr[no]={bsart:'NB',dt:today(),by:U,items,htxt:T.htxt};const rb=prVal(S.pr[no])>MD.rel.pr;if(rb)S.pr[no].rel='B';S.lastPR=no;done('me51n');persist();
+  const no=String(S.nr.pr++);S.pr[no]={bsart:'NB',dt:today(),by:U,items,htxt:T.htxt};const rb=relInit(S.pr[no],'R');S.lastPR=no;done('me51n');persist();
   T=prInit({});clean();render();msg('S',`Requisição de compra ${no} criada`+(rb?' (sujeita a liberação: libere na ME54N)':''))}
 };
 TX.ME53N={t:()=>T.no?`Exibir requisição de compra ${T.no}`:'Exibir requisição de compra',prog:['SAPLMEGUI','0014'],menu:['Requisição de compra','Processar','Ir para','Ambiente','Sistema','Ajuda'],
@@ -779,7 +779,7 @@ function poView0(){
  if(T.htab==='org')ht=`<div class="cols"><div>${row('Org. compras',inp('h.ekorg',{w:5,f4:'ekorg',h:'EKKO-EKORG',req:1})+`<span class="dsc">${esc(MD.ekorg[H.ekorg]||'')}</span>`)}${row('Grupo compradores',inp('h.ekgrp',{w:4,f4:'ekgrp',h:'EKKO-EKGRP',req:1})+`<span class="dsc">${esc(MD.ekgrp[H.ekgrp]||'')}</span>`)}${row('Empresa',inp('h.bukrs',{w:5,h:'EKKO-BUKRS',req:1})+`<span class="dsc">${esc(MD.bukrs[H.bukrs]||'')}</span>`)}</div></div>`;
  else if(T.htab==='pg')ht=row('Condições pgto.',out(v?v.zt:'',5,'EKKO-ZTERM')+`<span class="dsc">${esc(v?v.ztt:'')}</span>`)+row('Moeda',out('BRL',5,'EKKO-WAERS'))+row('Taxa de câmbio',out('1,00000',10,'',1));
  else if(T.htab==='end')ht=v?row('Nome',out(v.n,34))+row('Rua',out(v.rua,34))+row('Cidade / UF',out(v.c+' / '+v.uf,24))+row('CNPJ',out(v.cnpj,20)):'<span class="hint">Informe o fornecedor e dê Enter.</span>';
- else if(T.htab==='rel'){const d=S.po[T.no]||{},st=T.pend||d.rel;ht=`<div class="cols"><div>${row('Grupo de liberação',out(d.rel?'02':'',3,'EKKO-FRGGR'))}${row('Estratégia',out(d.rel?'P1':'',3,'EKKO-FRGSX'))}${row('Indicador',out(st==='B'?'B Bloqueado':st==='L'?'R Liberado':'',14,'EKKO-FRGKE'))}</div><div>${row('Status',out(relTxt(st),30))}${row('Valor líquido',out(nf(d.items?poVal(d):0),14,'',1)+' BRL')}</div></div><div class="gw" style="max-height:none;margin-top:4px"><table class="g alv"><thead><tr><th>Código</th><th>Descrição</th><th>Status</th></tr></thead><tbody><tr><td>C1</td><td>Diretor de compras</td><td>${st==='L'?'✔ Liberado':d.rel?'Pendente':'-'}</td></tr></tbody></table></div><div class="hint">Pedidos acima de ${nf(MD.rel.po)} BRL ficam bloqueados (sem saída de mensagem nem entrada de mercadorias) até a liberação.</div>`}
+ else if(T.htab==='rel')ht=relPane(S.po[T.no],'P');
  else if(T.htab==='st'){let enc=0,forn=0,fat=0;T.items.forEach(x=>{const p=pn(x.price)||0,pe=pn(x.per)||1;enc+=(pn(x.qty)||0)*p/pe;forn+=grQ(x)*p/pe;fat+=ivQ(x)*p/pe});
   ht=`<div class="cols"><div>${row('Encomendado',out(nf(enc),14,'',1)+' BRL')}${row('Fornecido',out(nf(forn),14,'',1)+' BRL')}${row('Faturado',out(nf(fat),14,'',1)+' BRL')}</div><div>${row('Status',out(T.ro?'Ativo':'Em processamento',20))}${row('Criado por',out(H.by||U,12))}</div></div>`}
  let itp='';const q=pn(it.qty)||0,pr=pn(it.price)||0,pe=pn(it.per)||1,base=r2(q*pr/pe);
@@ -871,7 +871,7 @@ TX.ME21N={t:()=> 'Criar pedido',prog:['SAPLMEGUI','0014'],menu:['Pedido','Proces
   const items=T.items.filter(x=>x.mat).map(x=>({...x,qty:pn(x.qty),price:pn(x.price),per:pn(x.per)||1,pri:Number(x.pri)||0,hist:[]}));
   const no=String(S.nr.po++);S.po[no]={bsart:H.bsart,...(H.bsart==='UB'?{reswk:H.reswk}:{}),lifnr:H.lifnr,bedat:H.bedat||today(),ekorg:H.ekorg,ekgrp:H.ekgrp,bukrs:H.bukrs,by:U,items};
   items.forEach((x,i)=>{if(x.pr&&S.pr[x.pr]){const p=S.pr[x.pr].items[(x.pri/10)-1];if(p){p.po=no;p.poi=(i+1)*10}}});
-  const rb=poVal(S.po[no])>MD.rel.po;if(rb)S.po[no].rel='B';
+  const rb=relInit(S.po[no],'P');
   S.lastPO=no;done('me21n');persist();T=poInit({});clean();render();msg('S',`${H.bsart==='UB'?'Pedido de transferência':'Pedido normal'} criado sob o nº ${no}`+(rb?' (bloqueado: aguardando liberação na ME29N)':''))},
  act:{docov(){T.dov=!T.dov;render()},
   adopt(el){const no=el.dataset.no,i=+el.dataset.i,p=S.pr[no].items[i];if(S.pr[no].rel==='B')return msg('E',`A requisição de compra ${no} ainda não foi liberada`,'A requisição está sujeita a estratégia de liberação e ainda não foi liberada. Libere na ME54N ou ME55.');
@@ -1221,7 +1221,7 @@ TX.ME22N={t:()=>T.no?`Pedido normal ${T.no} Criado por ${T.h.by||''}`:'Modificar
  save(){if(!T.no)return msg('E','Selecione um pedido com Outro pedido (Shift+F5)');const r=poCheck(true);if(!r)return;
   for(let i=0;i<T.items.length;i++){const x=T.items[i];if(!x.mat)continue;const g=grQ({hist:x.hist||[]});if(pn(x.qty)<g){T.sel=i;return err(`A quantidade não pode ficar abaixo da já fornecida (${qf(g,x.um)} ${x.um})`,fid(`items.${i}.qty`))}}
   const d=S.po[T.no];const oldIt=d.items,oldV=poVal(d);T.items.filter(x=>x.mat).forEach((x,i)=>{const o=oldIt[i];if(!o)return logChg('PEDIDO',T.no,`Item ${(i+1)*10} criado`,'',x.mat);[['qty','Quantidade'],['price','Preço líquido'],['dt','Data de remessa'],['iva','Código do IVA']].forEach(([k,l])=>{const a=k==='qty'||k==='price'?pn(o[k]):o[k],n=k==='qty'||k==='price'?pn(x[k]):x[k];if(String(a)!==String(n))logChg('PEDIDO',T.no,`Item ${(i+1)*10} ${l}`,k==='price'?nf(a):a,k==='price'?nf(n):n)})});d.items=T.items.filter(x=>x.mat).map(x=>({...x,qty:pn(x.qty),price:pn(x.price),per:pn(x.per)||1,pri:Number(x.pri)||0,hist:x.hist||[]}));d.ekgrp=T.h.ekgrp;
-  if(poVal(d)>MD.rel.po&&(d.rel!=='B')&&(!d.rel||poVal(d)>oldV)){if(d.rel)logChg('PEDIDO',T.no,'Status de liberação',relTxt(d.rel),relTxt('B'));d.rel='B'}
+  relRe(d,oldV,T.no,'P');
   done('me22n');persist();const no=T.no;T=TX.ME22N.init({no});clean();render();msg('S',`Pedido normal ${no} modificado`)},
  act:{other(){askDoc('Selecionar documento','Pedido','po',S.lastPO,'EKKO-EBELN',no=>{if(!S.po[no])return msg('E',`Documento de compras ${no} não existe`);S.lastPO=no;T=TX.ME22N.init({no});clean();render();msg('S','')})},
   disp(){go('ME23N',{no:T.no})}}
@@ -1445,10 +1445,13 @@ const CFG=[
    ['Pedido: definir layout de tela no nível do documento (seleção de campos)','OMF4',()=>null,'V_T162'],
    ['Pedido: chave de seleção de campos por tipo de documento','',()=>null,'V_T161F'],
    ['Requisição: definir tipos de documento','',()=>ROT(['Tipo','Denominação','Intervalo nº interno'],[['NB','Requisição de compra','10']])],
-   ['Procedimento de liberação: valores-limite (requisição e pedido)','CL24N',()=>null,'V_T16FS'],
+   ['Procedimento de liberação: classes e características (FRG_EBAN, FRG_EKKO)','CL02',()=>null,'V_KSML'],
+   ['Procedimento de liberação: grupos de liberação','',()=>null,'V_T16FG'],
+   ['Procedimento de liberação: códigos de liberação','',()=>null,'V_T16FC'],
+   ['Procedimento de liberação: estratégias (códigos, pré-requisitos, status)','',()=>null,'V_T16FSX'],
+   ['Procedimento de liberação: classificação das estratégias','CL24N',()=>null,'V_CL24N'],
+   ['Procedimento de liberação: simulação (qual estratégia cada documento recebe)','',()=>relSim()],
    ['Lista de fontes: definir obrigatoriedade no nível do centro','',()=>null,'V_T001W_EORD'],
-   ['Procedimento de liberação: estratégias da requisição','',()=>ROT(['Grupo','Estratégia','Condição','Código de liberação','Responsável'],[['01','S1',`Valor total > ${nf(MD.rel.pr)} BRL`,'G1','Gerente de compras']])],
-   ['Procedimento de liberação: estratégias do pedido','',()=>ROT(['Grupo','Estratégia','Condição','Código de liberação','Responsável'],[['02','P1',`Valor líquido > ${nf(MD.rel.po)} BRL`,'C1','Coordenador de suprimentos']])],
    ['Determinação de preço: tipos de condição','M/06',()=>null,'V_T685A'],
    ['Determinação de preço: esquema de cálculo','M/08',()=>null,'V_T683S'],
    ['Determinação de preço: determinação do esquema','OMFJ',()=>null,'V_T683V'],
@@ -1625,7 +1628,7 @@ function mrpRun(pl,mats){let nPR=0,nM=0;const out=[];
   let av=free-(m.ss||0),made=0;const pr=[];
   if(m.mrp==='VB'){if(free<=(m.ss||0)){const q=(m.ss||0)*2;pr.push([today(),q])}}
   else{if(av<0){pr.push([today(),-av]);av=0}E.forEach(e=>{av+=e[1];if(av<0){pr.push([e[0],-av]);av=0}})}
-  pr.forEach(([dt,q])=>{const no=String(S.nr.pr++),f=srcFix(mat,pl);const d={bsart:'NB',dt:today(),by:'MRP',mrp:1,items:[{mat,t:m.t,qty:q,um:m.um,dt,gm:m.gm,pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};if(prVal(d)>MD.rel.pr)d.rel='B';S.pr[no]=d;made++;nPR++;out.push([mat,no,dt,q,m.um])});
+  pr.forEach(([dt,q])=>{const no=String(S.nr.pr++),f=srcFix(mat,pl);const d={bsart:'NB',dt:today(),by:'MRP',mrp:1,items:[{mat,t:m.t,qty:q,um:m.um,dt,gm:m.gm,pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};relInit(d,'R');S.pr[no]=d;made++;nPR++;out.push([mat,no,dt,q,m.um])});
   if(!made)out.push([mat,'-','',0,m.um])});
  return {nPR,nM,out}}
 function mrpTx(single){return {t:()=>T.scr?'Resultado do planejamento':(single?'Planejamento de necessidades: material individual':'Planejamento de necessidades: centro'),prog:()=>[single?'SAPMM61X':'RMMRP000',T.scr?'0200':'0100'],menu:['Planejamento','Processar','Sistema','Ajuda'],
@@ -1656,7 +1659,7 @@ TX.ME59N={t:()=>T.scr?'Log de criação automática de pedidos':'Criação autom
  act:{openpo(el){go('ME23N',{no:el.dataset.no})},
   exec(){const by={},skip=[];Object.entries(S.pr).forEach(([no,d])=>d.items.forEach((x,i)=>{if(x.po||(T.pl&&x.pl!==T.pl)||(T.grp&&x.grp!==T.grp))return;if(d.rel==='B'){skip.push(['',x.fix,`${no}/${(i+1)*10}`,'Requisição não liberada']);return}if(!x.fix||!MD.ven[x.fix]){skip.push(['','',`${no}/${(i+1)*10}`,'Sem fornecedor fixo atribuído']);return}if(srcBlk(x.mat,x.pl,x.fix)){skip.push(['',x.fix,`${no}/${(i+1)*10}`,'Fornecedor bloqueado na lista de fontes']);return}(by[x.fix]=by[x.fix]||[]).push([no,i,x])}));
    const res=[];Object.entries(by).forEach(([v,L])=>{const ven=MD.ven[v];const items=L.map(([no,i,x])=>{const m=MD.mat[x.mat];const price=MD.info[x.mat+'|'+v]??avgP(x.mat,x.pl);return {mat:x.mat,t:x.t,qty:x.qty,um:x.um,dt:x.dt,price,per:1,cur:'BRL',gm:x.gm,pl:x.pl,sl:x.sl,iva:m.use==='Uso e consumo'?'I0':(ven.uf==='SP'?'I1':'I2'),pr:no,pri:(i+1)*10,gr:true,hist:[]}});
-    const po=String(S.nr.po++),d={bsart:'NB',lifnr:v,bedat:today(),ekorg:'1000',ekgrp:L[0][2].grp||'001',bukrs:'1000',by:U,items};if(poVal(d)>MD.rel.po)d.rel='B';S.po[po]=d;S.lastPO=po;
+    const po=String(S.nr.po++),d={bsart:'NB',lifnr:v,bedat:today(),ekorg:'1000',ekgrp:L[0][2].grp||'001',bukrs:'1000',by:U,items};relInit(d,'P');S.po[po]=d;S.lastPO=po;
     L.forEach(([no,i],k)=>{S.pr[no].items[i].po=po;S.pr[no].items[i].poi=(k+1)*10});res.push([po,v+' '+ven.n,L.map(l=>l[0]+'/'+(l[1]+1)*10).join(', '),d.rel==='B'?'Pedido criado (aguarda liberação)':'Pedido criado'])});
    T.res=[...res,...skip];T.scr=1;persist();done('me59n');render();msg(res.length?'S':'W',res.length?`${res.length} pedido(s) criado(s)`:'Nenhum pedido criado; veja o log')}}};
 
@@ -1980,7 +1983,7 @@ TX.ME52N={...TX.ME51N,t:()=>T.no?`Modificar requisição de compra ${T.no}`:'Mod
  save(){if(!T.no)return;const d=S.pr[T.no];if(d.items.some((x,i)=>x.po&&T.items[i]&&(pn(T.items[i].qty)!==pn(x.qty)||T.items[i].mat!==x.mat)))return err('Item já convertido em pedido não pode ser modificado');if(!prCheck(true))return;
   const old=prVal(d);T.items.filter(x=>x.mat).forEach((x,i)=>{const o=d.items[i];if(o&&pn(o.qty)!==pn(x.qty))logChg('REQUISICAO',T.no,`Item ${(i+1)*10} Quantidade`,o.qty,pn(x.qty))});
   d.items=T.items.filter(x=>x.mat).map((x,i)=>({...x,qty:pn(x.qty),po:(d.items[i]||{}).po||'',poi:(d.items[i]||{}).poi||0}));const nv=prVal(d);let rb='';
-  if(nv>MD.rel.pr&&(!d.rel||(d.rel==='L'&&nv>old))){d.rel='B';rb=' (sujeita a nova liberação)'}persist();done('me52n');const no=T.no;T=TX.ME52N.init({no});clean();render();msg('S',`Requisição de compra ${no} modificada${rb}`)},
+  {const w=d.rel;relRe(d,old,T.no,'R');if(d.rel==='B'&&w!=='B')rb=' (sujeita a nova liberação)'}persist();done('me52n');const no=T.no;T=TX.ME52N.init({no});clean();render();msg('S',`Requisição de compra ${no} modificada${rb}`)},
  act:{...TX.ME51N.act,other(){askDoc('Selecionar documento','Requisição de compra','pr',T.no,'EBAN-BANFN',no=>{if(!S.pr[no])return msg('E',`Requisição de compra ${no} não existe`);T=TX.ME52N.init({no});clean();render();msg('S','')})}}};
 TX.ME9F=rpt({st:'Mensagens: processar pedidos',lt:'Pedidos com mensagem NEU a processar',prog:'RM06ENDR_ALV',init:()=>({lifnr:''}),
  sel:()=>gbox('Seleção',row('Fornecedor',inp('lifnr',{w:10,f4:'ven'}))+row('Tipo de mensagem',out('NEU',4)+'<span class="dsc">Impressão/e-mail do pedido</span>')),check:()=>{},done:'me9f',
@@ -2464,7 +2467,49 @@ function svSegSave(){const F=T.f,t=T.svm.t,bk=MD.bklas[String(F.cl).trim()],tk=M
  const p=pn(F.prc);if(!p||p<=0)return err('Introduzir preço','f-f-prc');
  svVal(T.mat,T.pl,t,0,0);S.prc=S.prc||{};S.prc[`${T.mat}|${T.pl}|${t}`]=p;if(!S.val[`${T.mat}|${T.pl}`])S.val[`${T.mat}|${T.pl}`]={q:0,v:0};done('mm01_sv');persist();const no=T.mat;T=TX.MM01.init();clean();render();msg('S',`Material ${no} criado para o tipo de avaliação ${t}`)}
 
-const BASECFG=JSON.parse(JSON.stringify({pl:MD.pl,sl:MD.sl,ekgrp:MD.ekgrp,bsart:MD.bsart,iva:MD.iva,bwart:MD.bwart,gm:MD.gm,mtart:MD.mtart,bklas:MD.bklas,kschl:MD.kschl,kalsm:MD.kalsm,kdet:MD.kdet,venk:MD.venk,conds:MD.conds,rel:MD.rel,tol:MD.tol,ovtol:MD.ovtol,fsk:MD.fsk,fsel:MD.fsel,svon:MD.svon,bwtar:MD.bwtar,bwtty:MD.bwtty,bwloc:MD.bwloc,mrpt:MD.mrpt,lotp:MD.lotp,mrpg:MD.mrpg,mrpact:MD.mrpact}));
+/* ===================== LOTE I: estratégia de liberação completa (requisição e pedido) ===================== */
+const RCHR={GNETW:{FRG_EKKO:'CEKKO-GNETW',FRG_EBAN:'CEBAN-GSWRT',t:'Valor total'},BSART:{FRG_EKKO:'CEKKO-BSART',FRG_EBAN:'CEBAN-BSART',t:'Tipo de documento'},EKGRP:{FRG_EKKO:'CEKKO-EKGRP',FRG_EBAN:'CEBAN-EKGRP',t:'Grupo de compradores'},WERKS:{FRG_EKKO:'CEKKO-WERKS',FRG_EBAN:'CEBAN-WERKS',t:'Centro'}};
+const RCLS={P:'FRG_EKKO',R:'FRG_EBAN'};
+MD.rcl=MD.rcl||{FRG_EKKO:'GNETW,BSART',FRG_EBAN:'GNETW,BSART'};
+MD.rgrp=MD.rgrp||{'01':{t:'Requisições de compra',obj:'R'},'02':{t:'Pedidos de compra',obj:'P'}};
+MD.rcod=MD.rcod||{'01|G1':'Gerente de compras','01|G2':'Diretor industrial','02|C1':'Diretor de compras','02|C2':'Gerente geral'};
+MD.rstr=MD.rstr||{'01|S1':{t:'Requisição acima de 10 mil',codes:'G1',seq:1},'01|S2':{t:'Requisição acima de 100 mil',codes:'G1,G2',seq:1},'02|P1':{t:'Pedido acima de 50 mil',codes:'C1',seq:1},'02|P2':{t:'Pedido acima de 200 mil',codes:'C1,C2',seq:1}};
+MD.rcls=MD.rcls||{'01|S1':{vmin:10000,vmax:100000,bsart:'NB',ekgrp:'',werks:''},'01|S2':{vmin:100000,vmax:0,bsart:'NB',ekgrp:'',werks:''},'02|P1':{vmin:50000,vmax:200000,bsart:'NB',ekgrp:'',werks:''},'02|P2':{vmin:200000,vmax:0,bsart:'NB',ekgrp:'',werks:''}};
+const lst=s=>String(s||'').split(',').map(z=>z.trim().toUpperCase()).filter(Boolean);
+const rclList=cls=>lst((MD.rcl||{})[cls]);
+const robj=g=>(MD.rgrp[g]||{}).obj||'P';
+const rval=(d,o)=>o==='R'?{GNETW:prVal(d),BSART:d.bsart,EKGRP:(d.items[0]||{}).grp,WERKS:(d.items[0]||{}).pl}:{GNETW:poVal(d),BSART:d.bsart,EKGRP:d.ekgrp,WERKS:(d.items[0]||{}).pl};
+function relCands(d,o){const inc=rclList(RCLS[o]),ch=rval(d,o),out=[];
+ for(const[k,c] of Object.entries(MD.rcls)){const[g]=k.split('|');if(!MD.rstr[k]||!MD.rgrp[g]||robj(g)!==o||!c)continue;let any=0,ok=1;
+  if(inc.includes('GNETW')&&(c.vmin||c.vmax)){any=1;if(c.vmin&&!(ch.GNETW>c.vmin))ok=0;if(c.vmax&&ch.GNETW>c.vmax)ok=0}
+  for(const[x,f] of [['BSART','bsart'],['EKGRP','ekgrp'],['WERKS','werks']])if(inc.includes(x)&&lst(c[f]).length){any=1;if(!lst(c[f]).includes(String(ch[x]||'').toUpperCase()))ok=0}
+  if(any&&ok)out.push(k)}return out}
+function relFind(d,o){const c=relCands(d,o);if(c.length!==1)return null;const[g,s]=c[0].split('|');return {grp:g,str:s}}
+const rs=(d,o)=>d.rels||(d.rel?(o==='R'?{grp:'01',str:'S1',done:d.rel==='L'?['G1']:[]}:{grp:'02',str:'P1',done:d.rel==='L'?['C1']:[]}):null);
+const relCodes=r=>{const s=r&&MD.rstr[r.grp+'|'+r.str];const L=s?lst(s.codes):[];return L.length?L:[r&&r.grp==='01'?'G1':'C1']};
+const relSeq=r=>{const s=r&&MD.rstr[r.grp+'|'+r.str];return s?!!s.seq:true};
+function relInit(d,o){const s=relFind(d,o);if(s){d.rel='B';d.rels={...s,done:[]};if(o==='R'&&s.str==='S1'&&rval(d,o).GNETW<10000)done('cfg_V_CL24N_s1');return true}delete d.rel;delete d.rels;return false}
+function relRe(d,oldV,no,o){const s=relFind(d,o),r=rs(d,o),obj=o==='R'?'REQUISICAO':'PEDIDO',v=o==='R'?prVal(d):poVal(d);
+ if(!s){if(d.rel==='B'){logChg(obj,no,'Status de liberação',relTxt(d.rel),relTxt(''));delete d.rel;delete d.rels}return}
+ if(d.rel==='B'&&r&&r.str===s.str&&r.grp===s.grp&&!r.done.length)return;
+ if(!d.rel||!r||r.str!==s.str||r.grp!==s.grp||v>oldV){logChg(obj,no,'Status de liberação',relTxt(d.rel),relTxt('B')+` (estratégia ${s.str})`);d.rel='B';d.rels={...s,done:[]}}}
+function relPane(d,o){if(!d||!d.rel)return '<span class="hint">Documento não sujeito a liberação (nenhuma estratégia determinada pela classificação).</span>';
+ const r=rs(d,o),st=MD.rstr[r.grp+'|'+r.str]||{},cs=relCodes(r),dn=T.pdone||r.done,full=cs.every(c=>dn.includes(c)),act=cur==='ME29N'||cur==='ME54N',P=o==='R'?'EBAN':'EKKO';
+ const rows=cs.map((c,i)=>{const ok=dn.includes(c),pre=relSeq(r)&&i>0?cs[i-1]:'',can=!ok&&(!pre||dn.includes(pre));return `<tr><td>${esc(c)}</td><td>${esc(MD.rcod[r.grp+'|'+c]||'')}</td><td>${esc(pre||'-')}</td><td>${ok?'✔ Liberado':can?'Pendente':'Aguarda '+esc(pre)}</td>${act?`<td class="${can?'lk':''}" data-act="${can?'relit':''}" data-c="${esc(c)}">${can?'Liberar':''}</td>`:''}</tr>`}).join('');
+ return `<div class="cols"><div>${row('Grupo de liberação',out(r.grp,3,P+'-FRGGR'))}${row('Estratégia',out(r.str,3,P+'-FRGS'+(o==='R'?'T':'X'))+`<span class="dsc">${esc(st.t||'')}</span>`)}${row('Indicador',out(full?'R Liberado':'B Bloqueado',14,P+'-FRGKE'))}</div><div>${row('Status',out(full?'Liberado':'Bloqueado: aguardando liberação',30,P+'-FRGZU'))}${row('Valor total',out(nf(o==='R'?prVal(d):poVal(d)),14,'',1)+' BRL')}</div></div><div class="gw" style="max-height:none;margin-top:4px"><table class="g alv"><thead><tr><th>Código</th><th>Descrição</th><th>Pré-requisito</th><th>Status</th>${act?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div><div class="hint">A estratégia vem da classificação (CL24N) com as características da classe ${RCLS[o]} (CL02). ${o==='R'?'Requisição bloqueada não pode virar pedido.':'Pedido bloqueado não gera mensagem nem aceita entrada de mercadorias.'}</div>`}
+function relTxFns(o){const D=()=>o==='R'?S.pr:S.po,tab=o==='R'?'tab':'htab',tv=o==='R'?'lib':'rel',tc=o==='R'?'ME54N':'ME29N',lbl=o==='R'?'Requisição de compra':'Pedido normal',obj=o==='R'?'REQUISICAO':'PEDIDO';
+ return {save(){const d=D()[T.no];if(!d)return;if(T.pdone==null)return msg('W','Nenhuma modificação');const r={...rs(d,o)},was=d.rel;r.done=T.pdone.slice();d.rels=r;const full=relCodes(r).every(c=>r.done.includes(c));d.rel=full?'L':'B';
+   logChg(obj,T.no,'Status de liberação',relTxt(was),relTxt(d.rel)+` (${r.str}: ${r.done.join(',')||'-'})`);delete T.pdone;persist();done(tc.toLowerCase());if(relCodes(r).length>1&&full)done('rel_multi'+(o==='R'?'_pr':''));const no=T.no;T=TX[tc].init({no});render();msg('S',`${lbl} ${no} modificad${o==='R'?'a':'o'}`+(full?(o==='R'?' (liberada)':' (liberado)'):''))},
+  relit(el){const d=D()[T.no];if(!d||!d.rel)return msg('E','O documento não está sujeito a liberação');const r=rs(d,o),cs=relCodes(r),dn=(T.pdone||r.done).slice();let c=el&&el.dataset&&el.dataset.c;
+   if(!c)c=cs.find(z=>!dn.includes(z));if(!c)return msg('W','O documento já está liberado');if(dn.includes(c))return msg('W',`Já liberado com o código ${c}`);const i=cs.indexOf(c);
+   if(relSeq(r)&&i>0&&!dn.includes(cs[i-1]))return err(`Liberação com o código ${c} não é possível: falta a liberação com ${cs[i-1]}`,null,`Na estratégia ${r.str} o código ${c} tem como pré-requisito o código ${cs[i-1]} (customizing da estratégia de liberação). Libere primeiro com ${cs[i-1]}.`);
+   dn.push(c);T.pdone=dn;T[tab]=tv;render();msg('S',`Liberação efetuada com o código ${c}; grave para confirmar`)},
+  relrev(){const d=D()[T.no];if(!d||!d.rel)return msg('E','O documento não está sujeito a liberação');const r=rs(d,o),dn=(T.pdone||r.done).slice();if(!dn.length)return msg('E','Não há liberação para cancelar');
+   if(o==='P'&&d.rel==='L'&&d.items.some(x=>x.hist.length))return msg('E','A liberação não pode ser cancelada: já existem entradas ou faturas');if(o==='R'&&d.items.some(x=>x.po))return msg('E','A liberação não pode ser cancelada: já existe pedido');
+   const c=dn.pop();T.pdone=dn;T[tab]=tv;render();msg('S',`Liberação com ${c} cancelada; grave para confirmar`)}}}
+function relList(o,code,grp){const src=o==='R'?S.pr:S.po;return Object.entries(src).filter(([k,d])=>{if(d.rel!=='B')return false;const r=rs(d,o);if(r.grp!==grp)return false;const cs=relCodes(r),i=cs.indexOf(code);return i>=0&&!r.done.includes(code)&&(!relSeq(r)||i===0||r.done.includes(cs[i-1]))})}
+
+const BASECFG=JSON.parse(JSON.stringify({pl:MD.pl,sl:MD.sl,ekgrp:MD.ekgrp,bsart:MD.bsart,iva:MD.iva,bwart:MD.bwart,gm:MD.gm,mtart:MD.mtart,bklas:MD.bklas,kschl:MD.kschl,kalsm:MD.kalsm,kdet:MD.kdet,venk:MD.venk,conds:MD.conds,rel:MD.rel,tol:MD.tol,ovtol:MD.ovtol,fsk:MD.fsk,fsel:MD.fsel,svon:MD.svon,bwtar:MD.bwtar,bwtty:MD.bwtty,bwloc:MD.bwloc,mrpt:MD.mrpt,lotp:MD.lotp,mrpg:MD.mrpg,mrpact:MD.mrpact,rcl:MD.rcl,rgrp:MD.rgrp,rcod:MD.rcod,rstr:MD.rstr,rcls:MD.rcls}));
 const used={
  pl:k=>Object.keys(S.stock).some(z=>z.split('|')[1]===k&&Object.values(S.stock[z]).some(q=>q))||Object.values(S.po).some(d=>d.items.some(x=>x.pl===k)),
  sl:k=>Object.keys(S.stock).some(z=>z.split('|')[2]===k&&Object.values(S.stock[z]).some(q=>q)),
@@ -2487,10 +2532,10 @@ const CV={
   rows:()=>[{tk:'PP',t:'Diferença de preço',abs:nf(MD.tol.pa),pct:nf(MD.tol.pp,1)}],
   check(R){for(let i=0;i<R.length;i++){if(!(pn(R[i].abs)>=0))return ['Valor absoluto inválido',i,'abs'];if(!(pn(R[i].pct)>=0))return ['Percentual inválido',i,'pct']}return ''},
   apply(R){const r=R[0];MD.tol.pa=pn(r.abs);MD.tol.pp=pn(r.pct)}},
- V_T16FS:{t:'Estratégias de liberação (valor-limite)',tab:'T16FS / CL24N',tc:'',fixed:1,cols:[C('obj','Objeto',6,{key:1}),C('t','Documento',18,{ro:1}),C('grp','Grupo',4,{ro:1}),C('str','Estratégia',5,{ro:1}),C('val','Liberação acima de (BRL)',12,{num:1}),C('code','Código de liberação',5)],
-  rows:()=>[{obj:'EBAN',t:'Requisição de compra',grp:'01',str:'S1',val:nf(MD.rel.pr),code:MD.rel.cpr||'G1'},{obj:'EKKO',t:'Pedido',grp:'02',str:'P1',val:nf(MD.rel.po),code:MD.rel.cpo||'C1'}],
-  check(R){for(let i=0;i<R.length;i++){if(!(pn(R[i].val)>0))return ['Informe um valor-limite maior que zero',i,'val'];if(!/^[A-Z0-9]{2}$/i.test(String(R[i].code||'').trim()))return ['Código de liberação tem 2 caracteres',i,'code']}return ''},
-  apply(R){MD.rel.pr=pn(R[0].val);MD.rel.po=pn(R[1].val);MD.rel.cpr=String(R[0].code).toUpperCase();MD.rel.cpo=String(R[1].code).toUpperCase()}},
+ V_T16FS:{t:'Estratégias de liberação (valor-limite)',tab:'T16FS / CL24N',tc:'',fixed:1,cols:[C('obj','Objeto',6,{key:1}),C('t','Documento',18,{ro:1}),C('grp','Grupo',4,{ro:1}),C('str','Estratégia',5,{ro:1}),C('val','Liberação acima de (BRL)',12,{num:1}),C('code','Código de liberação',5,{ro:1})],
+  rows:()=>[{obj:'EBAN',t:'Requisição de compra',grp:'01',str:'S1',val:nf(MD.rcls['01|S1']?MD.rcls['01|S1'].vmin:MD.rel.pr),code:relCodes({grp:'01',str:'S1'})[0]||'G1'},{obj:'EKKO',t:'Pedido',grp:'02',str:'P1',val:nf(MD.rcls['02|P1']?MD.rcls['02|P1'].vmin:MD.rel.po),code:relCodes({grp:'02',str:'P1'})[0]||'C1'}],
+  check(R){for(let i=0;i<R.length;i++){if(!(pn(R[i].val)>0))return ['Informe um valor-limite maior que zero',i,'val'];}return ''},
+  apply(R){MD.rel.pr=pn(R[0].val);MD.rel.po=pn(R[1].val);if(MD.rcls['01|S1'])MD.rcls['01|S1'].vmin=MD.rel.pr;if(MD.rcls['02|P1'])MD.rcls['02|P1'].vmin=MD.rel.po}},
  V_OVTOL:{t:'Tolerância de fornecimento em excesso (entrada de mercadorias)',tab:'T169P',tc:'',fixed:1,cols:[C('par','Parâmetro',34,{key:1}),C('val','Valor (%)',8,{num:1})],rows:()=>[{par:'Tolerância de excesso padrão',val:nf(MD.ovtol,1)}],
   check(R){const v=pn(R[0].val);return v>=0&&v<=100?'':['Percentual entre 0 e 100',0,'val']},apply(R){MD.ovtol=pn(R[0].val)}},
  V_T007A:{t:'Códigos de IVA (impostos sobre entradas)',tab:'T007A / FTXP',tc:'FTXP',cols:[C('iva','IVA',3,{key:1}),C('t','Descrição',40),C('icms','ICMS %',6,{num:1}),C('ipi','IPI %',6,{num:1}),C('pis','PIS %',6,{num:1}),C('cof','COFINS %',6,{num:1}),C('nocred','Sem crédito',4,{chk:1})],
@@ -2634,7 +2679,7 @@ function mrpRun2(pl,mats,banpr){let nPR=0,nM=0,nPO=0;const out=[];S.plo=S.plo||{
    E.forEach(e=>{av+=e[1];if(av<0){const q=size(-av,av+ss);pr.push([e[0],q]);av+=q}})}
   let made=0;pr.forEach(([dt,q])=>{q=r2(q);if(!(q>0))return;made++;
    if(ind==='2'){const no=String(S.nr.plo++).padStart(10,'0');S.plo[no]={mat,pl,qty:q,um:m.um,dt,dtc:today(),by:'MRP'};nPO++;out.push([mat,no,dt,q,m.um,'OrdPlan'])}
-   else{const no=String(S.nr.pr++),f=srcFix(mat,pl);const d={bsart:'NB',dt:today(),by:'MRP',mrp:1,items:[{mat,t:m.t,qty:q,um:m.um,dt,gm:m.gm,pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};if(prVal(d)>MD.rel.pr)d.rel='B';S.pr[no]=d;nPR++;out.push([mat,no,dt,q,m.um,'Req.cpr.'])}});
+   else{const no=String(S.nr.pr++),f=srcFix(mat,pl);const d={bsart:'NB',dt:today(),by:'MRP',mrp:1,items:[{mat,t:m.t,qty:q,um:m.um,dt,gm:m.gm,pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};relInit(d,'R');S.pr[no]=d;nPR++;out.push([mat,no,dt,q,m.um,'Req.cpr.'])}});
   if(!made)out.push([mat,'-','',0,m.um,''])});
  if(mats.some(k=>{const m=MD.mat[k];return m&&(MD.lotp[m.lot]||{}).lsk!=='E'}))done('mrp_lot');if(nPO)done('mrp_plo');
  return {nPR,nM,nPO,out}}
@@ -2643,10 +2688,55 @@ TX.MD14={t:()=>'Converter ordem planejada em requisição de compra',prog:['SAPM
  view(){const o=(S.plo||{})[String(T.no).trim()];return gbox('',row('Ordem planejada',inp('no',{w:11,f4:'plo',req:1,h:'PLAF-PLNUM'})))+(o?gbox('Dados da ordem planejada',row('Material',out(o.mat,12)+`<span class="dsc">${esc((MD.mat[o.mat]||{}).t||'')}</span>`)+row('Centro',out(o.pl,5,'PLAF-PLWRK'))+row('Quantidade',out(qf(o.qty,o.um),10,'PLAF-GSMNG',1)+' '+esc(o.um))+row('Data de remessa',out(o.dt,10,'PLAF-PEDTR'))+row('Criada por',out(o.by,8))):'')+'<div class="hint">Grave (Ctrl+S) para converter a ordem planejada em requisição de compra. A requisição convertida não é apagada no próximo MRP.</div>'},
  enter(){T.no=String(T.no).trim();if(T.no&&!(S.plo||{})[T.no])return err(`Ordem planejada ${T.no} não existe`,'f-no');render();msg('S','')},
  save(){const no=String(T.no).trim(),o=(S.plo||{})[no];if(!o)return err(`Ordem planejada ${no||'(vazia)'} não existe`,'f-no','Ordens planejadas nascem do MRP quando o grupo MRP do material (OPPR) tem indicador de criação 2, ou quando a MD01N roda com "2 Ordens planejadas" e o material não tem grupo MRP.');
-  const m=MD.mat[o.mat],f=srcFix(o.mat,o.pl),pno=String(S.nr.pr++);const d={bsart:'NB',dt:today(),by:U,items:[{mat:o.mat,t:m.t,qty:o.qty,um:o.um,dt:o.dt,gm:m.gm,pl:o.pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};if(prVal(d)>MD.rel.pr)d.rel='B';
+  const m=MD.mat[o.mat],f=srcFix(o.mat,o.pl),pno=String(S.nr.pr++);const d={bsart:'NB',dt:today(),by:U,items:[{mat:o.mat,t:m.t,qty:o.qty,um:o.um,dt:o.dt,gm:m.gm,pl:o.pl,sl:'0001',grp:m.ekgrp,ekorg:'1000',req:'MRP',fix:f?f.lifnr:'',po:'',poi:0}]};relInit(d,'R');
   S.pr[pno]=d;delete S.plo[no];S.lastPR=pno;done('md14');persist();T=TX.MD14.init({});render();msg('S',`Ordem planejada ${no} convertida na requisição de compra ${pno}`)}};
 
-function applyCfg(){const B=JSON.parse(JSON.stringify(BASECFG));['pl','sl','ekgrp','bsart','iva','bwart','gm','mtart','bklas','kschl','kalsm','kdet','venk','conds','fsk','fsel','bwtar','bwtty','bwloc','mrpt','lotp','mrpg','mrpact'].forEach(k=>{for(const z in MD[k])delete MD[k][z];Object.assign(MD[k],B[k])});Object.assign(MD.rel,B.rel);delete MD.rel.cpr;delete MD.rel.cpo;Object.assign(MD.tol,B.tol);MD.ovtol=B.ovtol;MD.svon=B.svon;MD.srcreq={};MD.mvoff={};
+/* ---- visões do lote I: estratégia de liberação ---- */
+const RCL2=Object.values(RCLS);
+Object.assign(CV,{
+ V_KSML:{t:'Classes de liberação (tipo 032) e suas características',tab:'KLAH / KSML / CABN',tc:'CL02',fixed:1,cols:[C('cls','Classe',9,{key:1}),C('atnam','Característica',13,{key:1}),C('t','Denominação',22,{ro:1}),C('inc','Atribuída à classe',4,{chk:1})],
+  rows:()=>RCL2.flatMap(cls=>Object.entries(RCHR).map(([k,v])=>({cls,_k:k,atnam:v[cls],t:v.t,inc:rclList(cls).includes(k)}))),
+  check(R){for(const cls of RCL2)if(!R.some(r=>r.cls===cls&&r.inc))return [`A classe ${cls} precisa de pelo menos uma característica`,R.findIndex(r=>r.cls===cls),'inc'];return ''},
+  apply(R){const o={};RCL2.forEach(c=>o[c]=R.filter(r=>r.cls===c&&r.inc).map(r=>r._k||Object.keys(RCHR).find(k=>RCHR[k][c]===r.atnam)).join(','));MD.rcl=o}},
+ V_T16FG:{t:'Grupos de liberação',tab:'T16FG',tc:'',cols:[C('grp','Grupo de liberação',3,{key:1}),C('obj','Objeto (R requisição, P pedido)',3),C('t','Denominação',26),C('cls','Classe',10,{calc:r=>RCLS[String(r.obj||'').trim().toUpperCase()]||''})],
+  rows:()=>Object.entries(MD.rgrp).map(([k,v])=>({grp:k,obj:v.obj,t:v.t})),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.grp=String(r.grp||'').trim().toUpperCase();r.obj=String(r.obj||'').trim().toUpperCase();if(!/^[A-Z0-9]{2}$/.test(r.grp))return ['O grupo de liberação tem 2 caracteres',i,'grp'];if(R.findIndex(z=>z.grp===r.grp)!==i)return ['Grupo duplicado',i,'grp'];if(!RCLS[r.obj])return ['Objeto: R (requisição de compra) ou P (pedido)',i,'obj'];if(!String(r.t||'').trim())return ['Preencha a denominação',i,'t']}
+   for(const o of old)if(!R.some(r=>r.grp===o.grp)&&(Object.keys(MD.rcod).some(k=>k.startsWith(o.grp+'|'))||Object.keys(MD.rstr).some(k=>k.startsWith(o.grp+'|'))))return [`O grupo ${o.grp} tem códigos ou estratégias; elimine-os antes`,-1];
+   for(const o of old){const n=R.find(r=>r.grp===o.grp);if(n&&n.obj!==o.obj&&Object.keys(MD.rstr).some(k=>k.startsWith(o.grp+'|')))return [`O grupo ${o.grp} tem estratégias; o objeto não pode mudar`,R.indexOf(n),'obj']}return ''},
+  apply(R){for(const z in MD.rgrp)delete MD.rgrp[z];R.forEach(r=>MD.rgrp[r.grp]={t:String(r.t).trim(),obj:r.obj})}},
+ V_T16FC:{t:'Códigos de liberação',tab:'T16FC',tc:'',cols:[C('grp','Grupo',3,{key:1}),C('code','Código de liberação',3,{key:1}),C('t','Denominação (quem libera)',30)],
+  rows:()=>Object.entries(MD.rcod).map(([k,v])=>{const[a,b]=k.split('|');return {grp:a,code:b,t:v}}),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.grp=String(r.grp||'').trim().toUpperCase();r.code=String(r.code||'').trim().toUpperCase();if(!MD.rgrp[r.grp])return [`Grupo de liberação ${r.grp||'(vazio)'} não existe`,i,'grp'];if(!/^[A-Z0-9]{2}$/.test(r.code))return ['O código de liberação tem 2 caracteres',i,'code'];if(R.findIndex(z=>z.grp===r.grp&&z.code===r.code)!==i)return ['Código duplicado',i,'code'];if(!String(r.t||'').trim())return ['Preencha a denominação',i,'t']}
+   for(const o of old)if(!R.some(r=>r.grp===o.grp&&r.code===o.code)&&Object.entries(MD.rstr).some(([k,s])=>k.startsWith(o.grp+'|')&&lst(s.codes).includes(o.code)))return [`O código ${o.code} é usado em estratégia; tire-o da estratégia antes`,-1];return ''},
+  apply(R){for(const z in MD.rcod)delete MD.rcod[z];R.forEach(r=>MD.rcod[r.grp+'|'+r.code]=String(r.t).trim())}},
+ V_T16FSX:{t:'Estratégias de liberação: códigos, pré-requisitos e status',tab:'T16FS / T16FV / T16FK',tc:'',cols:[C('grp','Grupo',3,{key:1}),C('str','Estratégia',3,{key:1}),C('t','Denominação',22),C('codes','Códigos na ordem (ex.: C1,C2)',12),C('seq','Pré-requisito: cada código exige o anterior',3,{chk:1}),C('stat','Status de liberação',30,{calc:r=>{const L=lst(r.codes);return L.length?'B Bloqueado → '+L.map((c,i)=>i===L.length-1?c+' → R Liberado':c).join(' → '):''}})],
+  rows:()=>Object.entries(MD.rstr).map(([k,v])=>{const[a,b]=k.split('|');return {grp:a,str:b,t:v.t,codes:v.codes,seq:!!v.seq}}),
+  check(R,old){for(let i=0;i<R.length;i++){const r=R[i];r.grp=String(r.grp||'').trim().toUpperCase();r.str=String(r.str||'').trim().toUpperCase();if(!MD.rgrp[r.grp])return [`Grupo de liberação ${r.grp||'(vazio)'} não existe`,i,'grp'];if(!/^[A-Z0-9]{2}$/.test(r.str))return ['A estratégia tem 2 caracteres',i,'str'];if(R.findIndex(z=>z.grp===r.grp&&z.str===r.str)!==i)return ['Estratégia duplicada',i,'str'];
+    const L=lst(r.codes);if(!L.length)return ['Informe pelo menos um código de liberação',i,'codes'];for(const c of L)if(!MD.rcod[r.grp+'|'+c])return [`Código de liberação ${c} não existe no grupo ${r.grp}`,i,'codes'];if(new Set(L).size!==L.length)return ['Código repetido na estratégia',i,'codes'];r.codes=L.join(',')}
+   for(const o of old)if(!R.some(r=>r.grp===o.grp&&r.str===o.str)&&[...Object.values(S.po),...Object.values(S.pr)].some(d=>d.rel==='B'&&d.rels&&d.rels.grp===o.grp&&d.rels.str===o.str))return [`Há documentos bloqueados com a estratégia ${o.str}; libere-os antes`,-1];return ''},
+  apply(R){for(const z in MD.rstr)delete MD.rstr[z];R.forEach(r=>MD.rstr[r.grp+'|'+r.str]={t:String(r.t||'').trim(),codes:r.codes,seq:r.seq?1:0})}},
+ V_CL24N:{t:'Classificação das estratégias (valores das características)',tab:'AUSP (classes FRG_EBAN / FRG_EKKO)',tc:'CL24N',fixed:1,cols:[C('grp','Grupo',3,{key:1}),C('str','Estratégia',3,{key:1}),C('cls','Classe',9,{calc:r=>RCLS[robj(r.grp)]}),C('vmin','Valor total acima de (BRL)',10,{num:1}),C('vmax','Valor total até (vazio = sem limite)',10,{num:1}),C('bsart','Tipo de documento (ex.: NB,FO)',8),C('ekgrp','Grupo de compradores',6),C('werks','Centro',6)],
+  rows:()=>Object.keys(MD.rstr).map(k=>{const[a,b]=k.split('|'),c=MD.rcls[k]||{};return {grp:a,str:b,vmin:c.vmin?nf(c.vmin):'',vmax:c.vmax?nf(c.vmax):'',bsart:c.bsart||'',ekgrp:c.ekgrp||'',werks:c.werks||''}}),
+  check(R){for(let i=0;i<R.length;i++){const r=R[i],cls=RCLS[robj(r.grp)],inc=rclList(cls);for(const[ch,f] of [['GNETW','vmin'],['GNETW','vmax'],['BSART','bsart'],['EKGRP','ekgrp'],['WERKS','werks']])if(String(r[f]||'').trim()&&!inc.includes(ch))return [`A característica ${RCHR[ch][cls]} não está na classe ${cls} (CL02): não pode ter valor`,i,f];
+    const a=String(r.vmin||'').trim()?pn(r.vmin):0,b=String(r.vmax||'').trim()?pn(r.vmax):0;if(!(a>=0)||!(b>=0))return ['Valor inválido',i,'vmin'];if(b&&b<=a)return ['O limite superior tem de ser maior que o inferior',i,'vmax'];
+    for(const f of ['bsart','ekgrp','werks'])r[f]=lst(r[f]).join(',');const bs=robj(r.grp)==='R'?{NB:1}:MD.bsart;for(const t of lst(r.bsart))if(!bs[t])return [`Tipo de documento ${t} não existe para ${robj(r.grp)==='R'?'requisição':'pedido'}`,i,'bsart'];for(const t of lst(r.ekgrp))if(!MD.ekgrp[t])return [`Grupo de compradores ${t} não existe`,i,'ekgrp'];for(const t of lst(r.werks))if(!MD.pl[t])return [`Centro ${t} não existe`,i,'werks']}return ''},
+  apply(R){for(const z in MD.rcls)delete MD.rcls[z];R.forEach(r=>MD.rcls[r.grp+'|'+r.str]={vmin:String(r.vmin||'').trim()?pn(r.vmin):0,vmax:String(r.vmax||'').trim()?pn(r.vmax):0,bsart:r.bsart||'',ekgrp:r.ekgrp||'',werks:r.werks||''})}}
+});
+['CL02:V_KSML','CT04:V_KSML','CL24N:V_CL24N','CL20N:V_CL24N'].forEach(x=>{const[tc,v]=x.split(':');TX[tc]=cvTx(v)});
+const relSim=()=>ROT(['Documento','Objeto','Tipo','Grp.compr.','Centro','Valor total','Estratégias candidatas','Resultado','Status atual'],[...Object.entries(S.pr).map(([k,d])=>[k,'R',d]),...Object.entries(S.po).filter(([k,d])=>d.lifnr).map(([k,d])=>[k,'P',d])].map(([k,o,d])=>{const c=relCands(d,o),v=rval(d,o),r=d.rels;return [k,o==='R'?'Requisição':'Pedido',d.bsart,v.EKGRP||'',v.WERKS||'',nf(v.GNETW),c.map(z=>z.replace('|','/')).join(', ')||'-',c.length===1?'Estratégia '+c[0].split('|')[1]:c.length>1?'Ambígua: nenhuma estratégia (não bloqueia)':'Sem liberação',relTxt(d.rel)+(r?' '+r.str+' ('+(r.done.join(',')||'-')+')':'')]}));
+/* ME29N / ME28 e ME54N / ME55 com vários códigos */
+TX.ME29N.tb=()=>btn('other','oth','','Outro pedido (Shift+F5)')+btn('relit','ok','Liberar','Liberar com o próximo código pendente')+btn('relrev','canc','Cancelar liberação','Cancelar a última liberação')+'<span class="sep"></span>'+btn('printprev','prt','Mensagens');
+{const F=relTxFns('P');TX.ME29N.save=F.save;Object.assign(TX.ME29N.act,{relit:F.relit,relrev:F.relrev})}
+TX.ME54N.tb=()=>btn('other','oth','','Outra requisição (Shift+F5)')+btn('relit','ok','Liberar','Liberar com o próximo código pendente')+btn('relrev','canc','Cancelar liberação','Cancelar a última liberação');
+{const F=relTxFns('R');TX.ME54N.save=F.save;Object.assign(TX.ME54N.act,{relit:F.relit,relrev:F.relrev})}
+const relRpt=o=>rpt({st:o==='R'?'Liberação coletiva de requisições de compra':'Liberar documentos de compras',lt:o==='R'?'Requisições a liberar':'Pedidos a liberar',prog:o==='R'?'RM06BF00':'RM06EF00',init:()=>({frgco:o==='R'?'G1':'C1',frggr:o==='R'?'01':'02'}),
+ sel:()=>gbox('Seleção',row('Código de liberação',inp('frgco',{w:3,h:(o==='R'?'EBAN':'EKKO')+'-FRGCO'}))+row('Grupo de liberação',inp('frggr',{w:3,h:(o==='R'?'EBAN':'EKKO')+'-FRGGR'}))),
+ check:()=>{T.frgco=String(T.frgco||'').trim().toUpperCase();T.frggr=String(T.frggr||'').trim().toUpperCase();if(!MD.rcod[T.frggr+'|'+T.frgco])return [`Código de liberação ${T.frgco} não existe no grupo ${T.frggr}`,'f-frgco'];if(robj(T.frggr)!==o)return [`O grupo ${T.frggr} é de ${robj(T.frggr)==='R'?'requisições':'pedidos'}`,'f-frggr']},
+ data:()=>[[{l:o==='R'?'Requisição':'Pedido',lk:o==='R'?'relpr':'relpo'},{l:o==='R'?'Materiais':'Fornecedor'},{l:'Data'},{l:'Valor total',n:1,f:v=>nf(v)},{l:'Estratégia'},{l:'Liberado por'},{l:'Status'}],relList(o,T.frgco,T.frggr).map(([k,d])=>{const r=rs(d,o);return [k,o==='R'?d.items.map(x=>x.mat).join(', '):d.lifnr+' '+(MD.ven[d.lifnr]||{n:''}).n,o==='R'?d.dt:d.bedat,o==='R'?prVal(d):poVal(d),r.str,r.done.join(',')||'-',relTxt(d.rel)]})],note:`Só aparecem os documentos em que o código pode liberar agora (pré-requisitos cumpridos). Clique para abrir na ${o==='R'?'ME54N':'ME29N'}.`});
+TX.ME55=relRpt('R');TX.ME55.act.relpr=el=>go('ME54N',{no:el.dataset.no});
+TX.ME28=relRpt('P');TX.ME28.act.relpo=el=>go('ME29N',{no:el.dataset.no});
+
+function applyCfg(){const B=JSON.parse(JSON.stringify(BASECFG));['pl','sl','ekgrp','bsart','iva','bwart','gm','mtart','bklas','kschl','kalsm','kdet','venk','conds','fsk','fsel','bwtar','bwtty','bwloc','mrpt','lotp','mrpg','mrpact','rcl','rgrp','rcod','rstr','rcls'].forEach(k=>{for(const z in MD[k])delete MD[k][z];Object.assign(MD[k],B[k])});Object.assign(MD.rel,B.rel);delete MD.rel.cpr;delete MD.rel.cpo;Object.assign(MD.tol,B.tol);MD.ovtol=B.ovtol;MD.svon=B.svon;MD.srcreq={};MD.mvoff={};
  const Cf=S.cfg||{};for(const v in Cf){const d=CV[v];if(d&&!d.live)try{d.apply(JSON.parse(JSON.stringify(Cf[v])))}catch(e){}}}
 applyCfg();
 const strip=R=>R.map(r=>{const o={...r};delete o._new;delete o.mk;return o});
@@ -3054,7 +3144,7 @@ const XSTEPS=[
   ['cfg_V_T001L','OX09','Crie o depósito 0004 "Peças de reposição" e transfira PAR-M8 para ele na MIGO (311).',{}],
   ['cfg_V_T169G','OMR6','Baixe a tolerância PP para 5 BRL / 1 % e lance uma MIRO com diferença de preço pequena: veja a fatura bloqueada.',{}],
   ['cfg_V_156','OMJJ','Desative o 551 na MIGO e tente sucatear: leia a mensagem. Depois reative.',{}],
-  ['cfg_V_T16FS','SM30','Visão V_T16FS: baixe o limite de liberação do pedido para 1.000 BRL e crie um pedido acima disso.',{v:'V_T16FS'}],
+  ['cfg_V_CL24N_s1','CL24N','Visão V_CL24N: baixe o limite da estratégia S1 da requisição para 1.000 BRL e crie uma requisição acima disso.',{}],
   ['cfg_V_T001W_EORD','SM30','Visão V_T001W_EORD: torne a lista de fontes obrigatória no centro 1100 e crie um pedido com fornecedor fora da lista.',{v:'V_T001W_EORD'}],
   ['cfg_V_T030','OBYC','Inclua a entrada BSX para a classe 3050 (conta 113400) e lance a entrada do pedido 4500000454.',{}],
   ['cfg_SNRO','SNRO','Mude o próximo número de pedido para 4500000900 e crie um pedido.',{}],
@@ -3069,6 +3159,12 @@ const XSTEPS=[
   ['cfg_V_T438M','OPPR','Mude o grupo MRP 0010 do centro 1100 para indicador 2 e rode a MD02 para PAR-M8: veja a ordem planejada e converta na MD14.',{}],
   ['mrp_lot','MM02','Mude PAR-M8 para tamanho de lote FX com lote fixo de 10.000 PC e rode a MD02: compare as quantidades na MD04.',{}],
   ['cfg_V_T399D','OMDU','Desative o MRP no centro 1200 e tente rodar a MD01N nele. Depois reative.',{}]]],
+ ['Customizing: estratégia de liberação',[
+  ['rel_multi','ME29N','Crie um pedido NB acima de 200.000 BRL: ele recebe a estratégia P2 (C1 e C2). Na ME29N tente liberar com C2 antes de C1, leia a mensagem e depois libere na ordem.',{}],
+  ['cfg_V_T16FSX','SM30','Visão V_T16FSX: tire o pré-requisito da P2 e veja na ME28 (código C2, grupo 02) que o pedido já aparece para C2.',{v:'V_T16FSX'}],
+  ['cfg_V_KSML','CL02','Atribua CEKKO-EKGRP à classe FRG_EKKO. Antes, tente pôr o grupo 002 na classificação (CL24N) e leia o erro.',{}],
+  ['cfg_V_CL24N','CL24N','Faça a P1 valer só para o grupo de compradores 001 e crie um pedido de 60.000 BRL com o grupo 002: ele não bloqueia. Confira na simulação do SPRO.',{}],
+  ['rel_multi_pr','ME54N','Crie uma requisição acima de 100.000 BRL (estratégia S2, códigos G1 e G2) e libere na ME54N ou na ME55.',{}]]],
  ['Números de série e FB08',[
   ['ser201','MIGO','A07 Saída 201 de 1 UN de FUR-18V do centro 1100, depósito 0002, para o CC 4300: informe o número de série (F4). Depois veja na IQ03.',{act:'A07'}],
   ['iq09','IQ09','Liste os números de série da furadeira e veja quais estão em estoque.',{}],
@@ -3125,6 +3221,10 @@ const XSTEPS=[
   ['md04','MD04','Veja a situação de PAR-M8: estoque, pedidos, requisições e a necessidade da ordem fictícia.']]]
 ];
 const GH={
+ CL24N:{what:'Classificação das estratégias de liberação: os valores das características (valor total, tipo de documento, grupo de compradores, centro) que decidem qual estratégia o documento recebe. Se mais de uma servir, nenhuma é determinada.',tb:'AUSP, T16FS'},
+ CL20N:{what:'Classificação de objetos. No simulador, abre a classificação das estratégias de liberação.',tb:'AUSP, KSSK'},
+ CL02:{what:'Classes de liberação FRG_EBAN (requisição) e FRG_EKKO (pedido), tipo 032, e as características atribuídas (CT04).',tb:'KLAH, KSML, CABN'},
+ CT04:{what:'Características da liberação (CEBAN-*, CEKKO-*). No simulador, abre a atribuição às classes.',tb:'CABN, KSML'},
  OMF4:{what:'Seleção de campos do pedido: para cada chave (tipo de documento NBF/UBF e transação ME21N/ME22N) cada grupo de campos é obrigatório, opcional, só exibição ou oculto. Vale o mais restritivo: ocultar > exibir > obrigatório > opcional.',tb:'T162, T161-FSKEY'},
  OMW0:{what:'Ativa a avaliação separada no mandante.',tb:'TCURM'},
  OMWC:{what:'Configura a avaliação separada: tipos de avaliação globais, categorias e definições locais (categorias ativas por área de avaliação).',tb:'T149D, T149C, T149'},
