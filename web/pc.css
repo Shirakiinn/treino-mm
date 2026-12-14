@@ -99,8 +99,8 @@ html.pc .prose{font-size:17px;line-height:1.7}
 html.pc body.insim{padding-left:0}
 /* barras e avisos fixos: sem abas embaixo, começam depois da barra lateral */
 html.pc .actions{position:static;padding:14px 0 0;background:none}
-html.pc .fl-act{left:var(--side);bottom:0;padding:12px max(28px,calc((100vw - var(--side) - 824px)/2)) 16px}
-html.pc .fb-bar{left:var(--side);padding:18px max(28px,calc((100vw - var(--side) - 824px)/2)) 22px}
+html.pc .fl-act{left:var(--side);bottom:0;padding:12px max(28px,calc(50% - 412px)) 16px}
+html.pc .fb-bar{left:var(--side);padding:18px max(28px,calc(50% - 412px)) 22px}
 html.pc #shopbar{left:calc(var(--side) + 16px);right:16px;bottom:16px}
 html.pc #mpeek{left:calc(var(--side) + 16px);bottom:20px}
 html.pc #jump{bottom:24px;right:24px}
@@ -161,7 +161,6 @@ html.pc .pc-chev svg{width:22px;height:22px}
 html.pc .unit.pc-fold .pc-chev{transform:rotate(-90deg)}
 html.pc .unit.pc-fold .pc-ls{display:none}
 html.pc .unit .ub{position:relative;top:auto}
-@media (min-width:1600px){html.pc{--side:272px}}
 html.pc #nav a.pc-s{display:flex;flex-direction:row;text-transform:none;letter-spacing:0;font:700 14px var(--fun);padding:7px 12px;border:0;border-radius:12px;gap:12px}
 html.pc #nav a.pc-me{display:flex;flex-direction:row;text-transform:none;letter-spacing:0;padding:10px 12px;border:2px solid var(--line);border-radius:14px;color:var(--ink);gap:10px}
 html.pc #nav a.pc-me:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--card)}

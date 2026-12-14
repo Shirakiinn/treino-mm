@@ -77,7 +77,7 @@ function rail(){
  view.classList.toggle('pc-2c',!!$(':scope>.pc-rail',view));
  stick();
 }
-function stick(){var r=$(':scope>.pc-rail',view);if(!r)return;r.classList.toggle('stick',r.offsetHeight<window.innerHeight-100)}
+function stick(){var r=$(':scope>.pc-rail',view);if(!r)return;r.classList.toggle('stick',r.offsetHeight*(+getComputedStyle(de).getPropertyValue('--pcz')||1)<window.innerHeight-100)}
 addEventListener('resize',stick);setInterval(stick,1500);
 function aulaRail(){
  var r=document.createElement('aside');r.className='pc-rail pc-ar';
@@ -119,7 +119,11 @@ function undo(){
  r.remove();view.classList.remove('pc-2c');
 }
 function run(){hint();meCard();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}catalog();rail();dash()}
-function apply(){de.classList.toggle('pc',wide());run()}
+/* escala fluida: em telas maiores que ~1480px tudo cresce junto (letras, espaços, cartões), até 1,4x */
+function scale(){var z=on()&&!document.body.classList.contains('insim')?Math.max(1,Math.min(1.4,window.innerWidth/1480)):1;
+ z=Math.round(z*100)/100;de.style.zoom=z===1?'':String(z);de.style.setProperty('--pcz',z)}
+new MutationObserver(scale).observe(document.body,{attributes:true,attributeFilter:['class']});
+function apply(){de.classList.toggle('pc',wide());scale();run()}
 new MutationObserver(function(){run()}).observe(view,{childList:true});
 addEventListener('hashchange',function(){setTimeout(run,0)});
 addEventListener('resize',apply);apply();
