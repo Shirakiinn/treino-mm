@@ -33,7 +33,7 @@ function meCard(){
 function hint(){
  var h=location.hash;
  ft.innerHTML=/^#\/revisar\/(sessao|m|en)/.test(h)?'<kbd>Espaço</kbd> resposta · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> nota':
-  /^#\/provas\/./.test(h)?'<kbd>A</kbd>–<kbd>D</kbd> escolhe · <kbd>Enter</kbd> confirma':
+  view.querySelector('.qz-ops')?'<kbd>A</kbd>–<kbd>D</kbd> escolhe · <kbd>Enter</kbd> confirma':
   /^#\/aula\//.test(h)?'<kbd>←</kbd> <kbd>→</kbd> aulas · <kbd>P</kbd> praticar':
   '<kbd>1</kbd>–<kbd>5</kbd> abas · <kbd>/</kbd> busca';
 }
@@ -108,6 +108,14 @@ function spy(t,els){
 }
 
 /* ---------- painéis em grade (Perfil e Simulados) ---------- */
+/* Revisar: "Tipos de cartão" sobe para perto do topo e ganha explicação */
+var TIPOS={'Inglês de ticket':'Termos em inglês que aparecem nos chamados','Transação':'Para que serve cada código de transação','Tabela':'O que cada tabela do SAP guarda','Erro / ticket':'Mensagens de erro e o que fazer','Conceito':'As ideias por trás do MM'};
+function revisar(){
+ if(location.hash!=='#/revisar')return;var lg=$(':scope>.fl-leg',view);if(!lg||lg.dataset.pc)return;lg.dataset.pc=1;
+ var h3=lg.previousElementSibling,st=$(':scope>.fl-stats',view);
+ [].forEach.call(lg.children,function(sp){var t=sp.textContent;sp.innerHTML='<b>'+esc(t)+'</b><small>'+esc(TIPOS[t]||'')+'</small>'});
+ if(st&&h3){st.after(h3);h3.after(lg)}
+}
 function dash(){view.classList.toggle('pc-dash',on()&&/^#\/(mais|provas)\/?$/.test(location.hash))}
 
 /* ---------- aplicar ---------- */
@@ -118,7 +126,7 @@ function undo(){
  else{var hi=$('.hi',r),td=$('.today',r);if(hi)view.insertBefore(hi,r);if(td){var c=$(':scope>.cont',view);if(c)c.after(td);else view.insertBefore(td,r)}}
  r.remove();view.classList.remove('pc-2c');
 }
-function run(){hint();meCard();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}catalog();rail();dash()}
+function run(){hint();meCard();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}catalog();rail();dash();revisar()}
 /* escala fluida: em telas maiores que ~1480px tudo cresce junto (letras, espaços, cartões), até 1,4x */
 function scale(){var z=on()&&!document.body.classList.contains('insim')?Math.max(1,Math.min(1.4,window.innerWidth/1480)):1;
  z=Math.round(z*100)/100;de.style.zoom=z===1?'':String(z);de.style.setProperty('--pcz',z)}
