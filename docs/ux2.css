@@ -303,3 +303,5 @@ body.navhide #shopbar{bottom:calc(14px + env(safe-area-inset-bottom))}
 .cel .lv-k{font:900 13px var(--fun);letter-spacing:.1em;color:var(--pri)}
 .chip.coin{background:#fff3c4;color:#7a5b00}.chip.coin img.fe{width:20px;height:20px;vertical-align:-4px}
 .chip.coin small{color:#7a5b00!important;background:#ffe9a0!important}
+.mtip.solo{margin:0;padding:0;background:none}
+.hi-b:has(.mtip.solo){padding:11px 13px}

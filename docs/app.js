@@ -150,7 +150,8 @@ function home(){
  var nd=nDone(),nx=next(),s=G?G.stats():null;
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
-  h+='<div class="hi"><div class="hi-m">'+mila(f[0],84)+'</div><div class="hi-b"><p>'+esc(f[1])+'</p>'+(window.MilaX?MilaX.tipHTML(MilaX.tip()):'')+'</div></div>'+contCard(nx,nd);
+  var tp=window.MilaX?MilaX.homeTip(f):null;
+  h+='<div class="hi"><div class="hi-m">'+mila(tp?tp.mood:f[0],84)+'</div><div class="hi-b">'+(tp?MilaX.tipHTML(tp,'solo'):'<p>'+esc(f[1])+'</p>')+'</div></div>'+contCard(nx,nd);
   var cards=['<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'];
   if(window.Plus)[Plus.missoesCard(),Plus.qdiaCard(),Plus.provaCard()].forEach(function(c){if(c)cards.push(c)});
   h+='<section class="today"><h3 class="mod">Hoje</h3><div class="hs" id="hs">'+cards.map(function(c){return '<div class="hs-i">'+c+'</div>'}).join('')+'</div><div class="hs-dots" id="hsd">'+cards.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></section><h3 class="mod">Trilha</h3>';
@@ -173,7 +174,7 @@ function home(){
  h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>';
  h+='<a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>Livro-texto do curso</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
- C.course.extras.forEach(function(x){h+='<a class="li" href="#/extra/'+x.id+'"><span class="n">+</span><span class="t"><b>'+esc(x.title)+'</b></span><span class="ch">›</span></a>'});
+ C.course.extras.filter(function(x,i,all){var k=all.map(function(e){return e.title}).findIndex(function(t){return /^Depois do curso/.test(t)});return k<0||i<=k}).forEach(function(x){h+='<a class="li" href="#/extra/'+x.id+'"><span class="n">+</span><span class="t"><b>'+esc(x.title)+'</b></span><span class="ch">›</span></a>'});
  h+='</div>';
  view.innerHTML=h;
  view.querySelectorAll('.nd[data-n]').forEach(function(b){b.onclick=function(e){e.stopPropagation();pop(b)}});
