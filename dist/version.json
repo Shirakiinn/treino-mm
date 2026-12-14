@@ -1,6 +1,6 @@
 {
- "version": 34,
- "notes": "Barra do topo",
+ "version": 35,
+ "notes": "Barra simétrica",
  "built": "2026-12-14",
  "zip": "bundle.zip",
  "minShell": 3,
