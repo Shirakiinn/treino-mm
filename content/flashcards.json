@@ -1751,6 +1751,65 @@
 "aula": 13,
 "modulo": 4,
 "id": "c37ef09"
+},
+{
+"tipo": "tx",
+"frente": "CL24N",
+"verso": "Classificar as estratégias de liberação (faixa de valor, tipo de documento) na classe 032.",
+"aula": 11,
+"tx": "CL24N",
+"modulo": 3,
+"id": "c05fa27"
+},
+{
+"tipo": "tx",
+"frente": "CT04",
+"verso": "Criar característica (ex.: GNETW valor líquido, BSART tipo de documento).",
+"aula": 11,
+"tx": "CT04",
+"modulo": 3,
+"id": "cfd8b7a"
+},
+{
+"tipo": "tx",
+"frente": "CL02",
+"verso": "Criar classe (ex.: FRG_EKKO, tipo 032) e atribuir as características.",
+"aula": 11,
+"tx": "CL02",
+"modulo": 3,
+"id": "c1a5653"
+},
+{
+"tipo": "conceito",
+"frente": "Estratégia de liberação: grupo x código",
+"verso": "Grupo junta as estratégias de requisição ou pedido; código é quem aprova (C1, C2...).",
+"aula": 11,
+"modulo": 3,
+"id": "ca6d4b8"
+},
+{
+"tipo": "conceito",
+"frente": "Faixas de liberação que se sobrepõem",
+"verso": "Nenhuma estratégia é determinada e o documento não bloqueia.",
+"aula": 11,
+"modulo": 3,
+"id": "c116a73"
+},
+{
+"tipo": "conceito",
+"frente": "Pré-requisito de liberação",
+"verso": "Diz qual código precisa liberar antes do outro (C1 antes de C2).",
+"aula": 11,
+"modulo": 3,
+"id": "c0c6205"
+},
+{
+"tipo": "tabela",
+"frente": "T16FS",
+"verso": "Estratégias de liberação (códigos e pré-requisitos).",
+"aula": 11,
+"modulo": 3,
+"id": "c0b2bdb"
 }
 ]
 }

@@ -2940,6 +2940,134 @@
    ],
    "e": "Com VB, o estoque ficou abaixo do ponto de reabastecimento (60 < 80). Com HB, propõe o que falta para chegar ao máximo: 300 − 60 = 240.",
    "a": "13"
+  },
+  {
+   "id": "config5",
+   "t": "config",
+   "q": "Na estratégia de liberação com classificação, onde se definem as características (como valor líquido GNETW e tipo de documento BSART) que decidem qual estratégia o documento recebe?",
+   "o": [
+    "Na classe de liberação (CL02), ligando as características criadas na CT04",
+    "No tipo de documento (V_T161)",
+    "No grupo de compradores (OME4)",
+    "Na tolerância de preço (OMR6)"
+   ],
+   "c": [
+    0
+   ],
+   "e": "As características (CT04) são atribuídas à classe de liberação (CL02, classe tipo 032 como FRG_EKKO). Depois cada estratégia recebe valores dessas características na classificação (CL24N).",
+   "a": "11"
+  },
+  {
+   "id": "config6",
+   "t": "config",
+   "q": "Um pedido NB de 250.000 BRL deve passar por C1 e depois C2. Onde se define que C2 só pode liberar depois de C1?",
+   "o": [
+    "Nos pré-requisitos da estratégia de liberação",
+    "No código de liberação C2",
+    "Na classe FRG_EKKO",
+    "No grupo de liberação 02"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Na estratégia (V_T16FSX) os códigos ficam em ordem e os pré-requisitos dizem quem precisa liberar antes. Liberar C2 antes de C1 dá erro.",
+   "a": "11"
+  },
+  {
+   "id": "config7",
+   "t": "config",
+   "q": "Duas estratégias de pedido têm faixas de valor que se sobrepõem para o mesmo documento. O que acontece?",
+   "o": [
+    "Nenhuma estratégia é determinada e o documento não fica bloqueado",
+    "O sistema usa a primeira em ordem alfabética",
+    "O documento fica bloqueado para sempre",
+    "O sistema escolhe a de maior valor"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Se a classificação encaixa o documento em mais de uma estratégia, o sistema não determina nenhuma. Por isso as faixas na CL24N não podem se sobrepor.",
+   "a": "11"
+  },
+  {
+   "id": "config8",
+   "t": "config",
+   "q": "A característica CEKKO-EKGRP (grupo de compradores) existe, mas mudar o grupo do pedido não altera a estratégia. Qual a causa mais provável?",
+   "o": [
+    "A característica não está atribuída à classe de liberação",
+    "O grupo de compradores não existe na OME4",
+    "Falta código de liberação para o grupo",
+    "A estratégia está sem pré-requisitos"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Só as características atribuídas à classe (CL02) entram na determinação. Primeiro atribua a característica, depois informe os valores na classificação de cada estratégia.",
+   "a": "11"
+  },
+  {
+   "id": "config9",
+   "t": "config",
+   "q": "Qual transação mantém a classificação das estratégias de liberação (os valores, como faixa de valor e tipo de documento)?",
+   "o": [
+    "CL24N",
+    "ME29N",
+    "CT04",
+    "OMR6"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A CL24N (ou CL20N) classifica cada estratégia com os valores das características. CT04 cria característica; ME29N libera o pedido.",
+   "a": "11"
+  },
+  {
+   "id": "s2p1",
+   "t": "s2p",
+   "q": "Na ME29N, qual a diferença entre o grupo de liberação e o código de liberação?",
+   "o": [
+    "O grupo junta as estratégias de um tipo de objeto (requisição ou pedido); o código identifica quem libera",
+    "O grupo é o comprador; o código é o fornecedor",
+    "O grupo define o valor; o código define a moeda",
+    "Não há diferença"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Grupo (ex.: 02 pedidos) liga a classe ao objeto e agrupa estratégias. Código (ex.: C1) é o \"carimbo\" de quem aprova, e a autorização do usuário diz quais códigos ele pode usar.",
+   "a": "11"
+  },
+  {
+   "id": "s2p2",
+   "t": "s2p",
+   "q": "Na ME28 (liberação em massa de pedidos), quais dados o sistema pede para listar os pedidos a liberar?",
+   "o": [
+    "O código de liberação e o grupo de liberação",
+    "Somente o fornecedor",
+    "O centro e o depósito",
+    "O número da requisição"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A liberação em massa filtra pelos documentos que esperam aquele código naquele grupo.",
+   "a": "11"
+  },
+  {
+   "id": "config25",
+   "t": "config",
+   "q": "Uma requisição de 150.000 BRL caiu na estratégia S2 (G1 e depois G2). Depois de G1 liberar, qual o status?",
+   "o": [
+    "Ainda bloqueada: falta G2 para liberar de fato",
+    "Liberada, porque o primeiro código já basta",
+    "Rejeitada",
+    "Sem estratégia"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O documento só fica liberado quando todos os códigos da estratégia liberam, na ordem dos pré-requisitos.",
+   "a": "11"
   }
  ],
  "tarefas": [
@@ -3648,6 +3776,63 @@
     "O estoque IMPORTADO caiu para 350 KG e o NACIONAL não mudou"
    ],
    "aula": "21"
+  },
+  {
+   "id": "T41",
+   "t": "config",
+   "titulo": "Pedido grande com dois aprovadores",
+   "tx": [
+    "CL24N",
+    "SM30",
+    "ME21N",
+    "ME29N"
+   ],
+   "contexto": "Pedidos NB acima de 200.000 BRL precisam de C1 e depois C2. Confira a configuração e faça um pedido passar pelos dois.",
+   "criterios": [
+    "Na CL24N, a estratégia P2 tem valor acima de 200.000 e tipo NB",
+    "Na V_T16FSX, P2 tem C1 antes de C2 (pré-requisito)",
+    "Criou um pedido acima de 200.000 e ele ficou bloqueado",
+    "Tentou liberar C2 antes de C1 e leu o erro",
+    "Liberou C1 e C2 na ME29N e o pedido ficou liberado"
+   ],
+   "aula": "11"
+  },
+  {
+   "id": "T42",
+   "t": "config",
+   "titulo": "Liberação por grupo de compradores",
+   "tx": [
+    "CL02",
+    "CL24N",
+    "ME21N",
+    "ME29N"
+   ],
+   "contexto": "A diretoria quer que a estratégia P1 valha só para o grupo de compradores 001. Pedidos do grupo 002 de 60.000 não devem bloquear.",
+   "criterios": [
+    "Atribuiu a característica do grupo de compradores (EKGRP) à classe FRG_EKKO",
+    "Na CL24N, a P1 ficou só com o grupo 001",
+    "Pedido de 60.000 do grupo 002 saiu sem bloqueio",
+    "Pedido de 60.000 do grupo 001 ficou bloqueado para C1"
+   ],
+   "aula": "11"
+  },
+  {
+   "id": "T43",
+   "t": "config",
+   "titulo": "Requisição a partir de 1.000 BRL",
+   "tx": [
+    "CL24N",
+    "ME51N",
+    "ME54N"
+   ],
+   "contexto": "Compras pediu que requisições a partir de 1.000 BRL passem pelo gerente (G1).",
+   "criterios": [
+    "Na CL24N, a S1 começa em 1.000 sem sobrepor a S2",
+    "Criou requisição acima de 1.000 e ela pediu liberação",
+    "Liberou com G1 na ME54N",
+    "Usou a simulação do SPRO para conferir qual estratégia o documento recebe"
+   ],
+   "aula": "11"
   }
  ]
 }
