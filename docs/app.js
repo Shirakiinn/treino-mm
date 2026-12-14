@@ -119,10 +119,11 @@ function mila(m,s){return M?M.svg(m,s):''}
 window.__nextLesson=function(){return next()};
 function statbar(){
  if(!G)return '';var s=G.stats(),due=window.Flash?Flash.dueCount():0;
- return '<div class="sb"><a href="#/mais" class="sb-i'+(s.studiedToday?' hot':'')+'" title="Ofensiva"><span class="fire">🔥</span><b>'+s.streak+'</b></a>'+
-  '<a href="#/mais" class="sb-i" title="Proteções de ofensiva"><span>🧊</span><b>'+s.freezes+'</b></a>'+
-  '<a href="#/revisar" class="sb-i" title="Cartões para revisar"><span>🧠</span><b>'+due+'</b></a>'+
-  '<a href="#/mais" class="sb-i" title="XP total"><span>⚡</span><b>'+s.total+'</b></a>'+(window.MilaX?'<a href="#/loja" class="sb-i" title="Moedas da Mila"><span>🪙</span><b>'+MilaX.coins()+'</b></a>':'')+'</div>';
+ var c=function(href,cls,ic,n,l,t){return '<a href="'+href+'" class="sb-i '+cls+'" title="'+t+'"><span class="sb-ic">'+ic+'</span><span class="sb-v"><b>'+n+'</b><small>'+l+'</small></span></a>'};
+ return '<div class="sb sb2">'+c('#/mais','s-fire'+(s.studiedToday?' hot':''),'<span class="fire">🔥</span>',s.streak,'ofensiva','Ofensiva: dias seguidos estudando')+
+  c('#/revisar','s-rev','🧠',due,'revisar','Cartões para revisar hoje')+
+  c('#/niveis','s-xp','⚡',s.total,'XP','XP total (toque para ver o nível)')+
+  (window.MilaX?c('#/loja','s-coin','🪙',MilaX.coins(),'moedas','Moedas da Mila: gaste na loja'):'')+'</div>';
 }
 function goalRing(s){var p=Math.min(1,s.today/s.goal),r=22,c=2*Math.PI*r;
  return '<svg class="ring" viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="28" cy="28" r="'+r+'" fill="none" stroke="'+(p>=1?'#f5b800':'#14a38b')+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor">'+(p>=1?'✓':Math.round(p*100)+'%')+'</text></svg>'}
