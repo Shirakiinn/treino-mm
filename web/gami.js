@@ -20,7 +20,7 @@ function applyFreezes(){
  Object.keys(S.xp).concat(S.frz).forEach(function(k){if(k<today&&(!last||k>last))last=k});
  if(!last||active(y))return;
  var miss=[],k=addDays(last,1);while(k<=y){miss.push(k);k=addDays(k,1)}
- if(miss.length&&miss.length<=S.freezes){S.freezes-=miss.length;S.frz=S.frz.concat(miss);S.usedFrz=miss;save()}
+ if(miss.length&&miss.length<=S.freezes){S.freezes-=miss.length;S.frzT=Date.now();S.frz=S.frz.concat(miss);S.usedFrz=miss;save()}
 }
 function streak(){
  var k=day(),n=0;if(!active(k))k=addDays(k,-1);
@@ -71,7 +71,7 @@ function addXP(n,motivo,extra){
  var after=stats(),news=[];
  if(after.streak>S.best)S.best=after.streak;
  // a cada 7 dias de ofensiva ganha uma proteção (máximo 2)
- if(after.streak>before.streak&&after.streak%7===0&&S.freezes<2){S.freezes++;news.push({ic:'🧊',t:'Proteção de ofensiva',d:'Ganhou 1 proteção: ela cobre um dia sem estudo.'})}
+ if(after.streak>before.streak&&after.streak%7===0&&S.freezes<2){S.freezes++;S.frzT=Date.now();news.push({ic:'🧊',t:'Proteção de ofensiva',d:'Ganhou 1 proteção: ela cobre um dia sem estudo.'})}
  if(!before.doneToday&&after.doneToday){S.cnt.meta=(S.cnt.meta||0)+1}
  if(motivo)S.cnt[motivo]=(S.cnt[motivo]||0)+1;
  var chk=function(c,id){if(c){var a=unlock(id);if(a)news.push(a)}};
@@ -100,7 +100,9 @@ window.SyncMerge[KEY]=function(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(
  for(k in (y.ach||{}))if(!x.ach[k])x.ach[k]=y.ach[k];
  for(k in (y.cnt||{}))x.cnt[k]=Math.max(x.cnt[k]||0,y.cnt[k]);
  (y.frz||[]).forEach(function(d){if(x.frz.indexOf(d)<0)x.frz.push(d)});
- x.best=Math.max(x.best||0,y.best||0);x.freezes=Math.min(x.freezes==null?1:x.freezes,y.freezes==null?1:y.freezes);
+ x.best=Math.max(x.best||0,y.best||0);
+ if(x.frzT||y.frzT){if((y.frzT||0)>(x.frzT||0)){x.freezes=y.freezes;x.frzT=y.frzT}}
+ else x.freezes=Math.min(x.freezes==null?1:x.freezes,y.freezes==null?1:y.freezes);
  if(y.goal!=null&&x.goal==null)x.goal=y.goal;
  return JSON.stringify(x);
 };
@@ -111,7 +113,8 @@ window.Gami={
  setGoal:function(g){S.goal=g;save();push()},
  reload:function(){S=load();applyFreezes();push()},
  usedFreezes:function(){var u=S.usedFrz;if(u){delete S.usedFrz;save()}return u||null},
- push:push
+ push:push,
+ addFreeze:function(){if(S.freezes>=2)return false;S.freezes++;S.frzT=Date.now();save();push();return true}
 };
 setTimeout(push,1500);
 })();
