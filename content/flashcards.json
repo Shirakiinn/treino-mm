@@ -1810,6 +1810,58 @@
 "aula": 11,
 "modulo": 3,
 "id": "c0b2bdb"
+},
+{
+"tipo": "tx",
+"frente": "MB1C",
+"verso": "Entrada de mercadorias outros no ECC (ex.: 501 sem pedido). No S/4HANA dá M7 499 \"transação obsoleta\": faça na MIGO.",
+"aula": 14,
+"tx": "MB1C",
+"modulo": 5,
+"id": "c3b6371"
+},
+{
+"tipo": "tx",
+"frente": "MB1A",
+"verso": "Saída de mercadorias no ECC (ex.: 201 para centro de custo, 551 sucata). No S/4HANA use a MIGO A07.",
+"aula": 15,
+"tx": "MB1A",
+"modulo": 5,
+"id": "c83539c"
+},
+{
+"tipo": "tx",
+"frente": "MB1B",
+"verso": "Transferência no ECC (311 entre depósitos, 301 entre centros). No S/4HANA use a MIGO A08.",
+"aula": 16,
+"tx": "MB1B",
+"modulo": 5,
+"id": "c9f32df"
+},
+{
+"tipo": "tx",
+"frente": "XK01",
+"verso": "Criar fornecedor no ECC (dados gerais LFA1, empresa LFB1, compras LFM1). MK01 cria só compras, FK01 só contabilidade. No S/4HANA leva para a BP.",
+"aula": 5,
+"tx": "XK01",
+"modulo": 2,
+"id": "cb6aedc"
+},
+{
+"tipo": "erro",
+"frente": "M7 499 Transação MB1C obsoleta",
+"verso": "O sistema é S/4HANA: as MB* de movimento de mercadorias não existem mais (nota SAP 1804812). Faça o movimento na MIGO. No ECC 6.0 elas ainda funcionam.",
+"aula": 14,
+"modulo": 5,
+"id": "cba1d64"
+},
+{
+"tipo": "conceito",
+"frente": "Como saber se o cliente está no ECC ou no S/4HANA pelo print?",
+"verso": "Sistema > Status mostra o release. Outras pistas: fornecedor na XK01/XK03 (ECC) ou na BP (S/4); documento de material em MKPF/MSEG (ECC) ou MATDOC (S/4); MRP Live (MD01N) só no S/4.",
+"aula": 25,
+"modulo": 8,
+"id": "c21b51b"
 }
 ]
 }

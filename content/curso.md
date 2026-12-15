@@ -581,6 +581,7 @@ Fonte: [Criar parceiros de negócios](https://learning.sap.com/courses/purchasin
 
 1. `XK03` do 200150: ache CNPJ (STCD1), condição de pagamento e conta de reconciliação.
 2. `BP` \[S/4\]: exiba o mesmo parceiro e veja os papéis FLVN00 e FLVN01.
+3. ECC: em Configurações > Simulador, troque o sistema para ECC 6.0 e crie um fornecedor na `XK01` (deixe o número em branco: numeração interna). Depois volte para o S/4HANA e tente a `XK01` de novo: ela leva para a BP.
 
 **Confira:** em que papel do BP fica a org. de compras? E a empresa?
 
@@ -1077,6 +1078,7 @@ Fontes: [Registro de saídas não planejadas](https://learning.sap.com/courses/i
 1. `MIGO` A07, 201: saída de 20 UN para centro de custo.
 2. `MB21`: reserva de 40 UN para centro de custo; `MB25`: liste as reservas; `MIGO` A07 com referência à reserva.
 3. `MIGO` 551: sucateamento de 5 UN.
+4. ECC: com o simulador em ECC 6.0, faça a mesma saída 201 na `MB1A` e confira o documento na `MB03`. No S/4HANA a MB1A dá "transação obsoleta" (M7 499).
 
 **Confira:** que conta a saída 201 debita? E a 551?
 
