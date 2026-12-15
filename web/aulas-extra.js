@@ -108,7 +108,7 @@ var MAP=[
  {k:'lib',ic:'✅',t:'4. Liberação',d:'Acima do limite, o pedido espera aprovação no sistema.',a:['11'],tx:['ME29N','ME28','ME54N'],tb:['EKKO','EBAN']},
  {k:'em',ic:'📦',t:'5. Entrada de mercadoria',d:'A MIGO recebe: documento de material e lançamento D Estoque / C GR/IR.',a:['14','16'],tx:['MIGO','MB51','MMBE'],tb:['MATDOC','MSEG','EKBE','MARD']},
  {k:'est',ic:'🏭',t:'6. Estoque e inventário',d:'Saídas, reservas, transferências, inventário e fechamento do período.',a:['15','17','18'],tx:['MB21','MI01','MI07','MB52','MB5B','MMRV'],tb:['MARD','MBEW','RESB','IKPF','ISEG','MARV']},
- {k:'fat',ic:'💰',t:'7. Fatura e nota fiscal',d:'A MIRO confere pedido x entrada x fatura e grava a NF; IBS/CBS aparecem aqui.',a:['19','20','22','23','23B'],tx:['MIRO','MIR4','MRBR','MR8M','J1B3N','J1BNFE'],tb:['RBKP','RSEG','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX']},
+ {k:'fat',ic:'💰',t:'7. Fatura e nota fiscal',d:'A MIRO confere pedido x entrada x fatura e grava a NF; IBS/CBS aparecem aqui.',a:['19','20','22','23','23B','23C'],tx:['MIRO','MIR4','MRBR','MR8M','J1B3N','J1BNFE'],tb:['RBKP','RSEG','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX']},
  {k:'cont',ic:'📒',t:'8. Contabilidade',d:'Cada movimento acha sua conta pela OBYC; a GR/IR fecha entrada x fatura.',a:['21','29'],tx:['FB03','FBL3N','OBYC','MR11','CKM3','MR21'],tb:['BKPF','ACDOCA','BSEG','T030']},
  {k:'pag',ic:'🏦',t:'9. Pagamento (FI)',d:'A fatura vira partida em aberto do fornecedor e o F110 paga.',a:['29'],tx:['F110','FBL1N','FBRA'],tb:['BSIK','BSAK']},
  {k:'sup',ic:'🛠️',t:'Suporte: onde investigar',d:'Ferramentas que valem para qualquer etapa quando algo dá errado.',a:['24','25','26','27','28','30'],tx:['SE16N','SE11','SU53','ST22','SLG1','SM13','SE91','SE09','STMS'],tb:[],side:1}

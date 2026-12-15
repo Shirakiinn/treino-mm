@@ -2,7 +2,7 @@
 
 Dec 12, 2026 · @Arthur
 
-Este é o seu curso de SAP MM: 37 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
+Este é o seu curso de SAP MM: 38 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
 
 Cada aula tem quatro partes:
 
@@ -28,7 +28,7 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 4. Planejamento | 13 MRP baseado em consumo | MD01N, MD03, MD04, MD05 | — |
 | 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV | Cap. 5 |
 | 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC | Cap. 5, 6 |
-| 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização | J1BTAX, FTXP, J1B3N, J1BNFE | Cap. 7 |
+| 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, SE09, STMS | Cap. 7 |
 | 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9 |
 
 Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
@@ -1582,6 +1582,74 @@ As notas técnicas da NF-e (NT 2025.001 e 2025.002) são públicas no Portal Nac
     - [ ] Fornecedor bloqueado
 
     Por quê: É dado fiscal (J1BTAX, cClassTrib, CST), não de MM.
+
+### Aula 23C. Aplicar uma entrega fiscal de IBS/CBS, do release note ao teste
+
+**Chamado INC0050232 · Prioridade 2 · Fiscal:** "Chegou o pacote fiscal BR-2026.12, que corrige a regra de IBS/CBS da chapa de aço comprada de Minas. Podem aplicar em produção e confirmar que as notas novas saem com CBS e IBS?"
+
+**Objetivo:** aplicar uma correção fiscal como o suporte faz no dia a dia: ler o release note, reproduzir o problema antes, importar o transporte, testar depois e dizer ao cliente o que a correção resolve e o que não resolve.
+
+**Entenda:**
+
+- **Como uma entrega fiscal chega.** Na Rimini Street, a equipe de atualizações fiscais pesquisa a lei, os desenvolvedores mudam os objetos, o QA testa, e o cliente recebe os objetos com instruções de instalação, release notes e um guia dos objetos para testar e levar à produção ([Rimini Street: tax, legal and regulatory updates](https://www.riministreet.com/solutions/support-services/tax-legal-regulatory-updates)). Na SAP o caminho equivalente seria uma nota aplicada pela SNOTE. Nos dois casos o trabalho do suporte é o mesmo: entender o que muda, aplicar na ordem certa e provar que funcionou. \[Suposição: o pacote BR-2026.12, a request e os objetos desta aula são fictícios. Confirme com o time L4 o formato real das entregas.\]
+- **Leia o release note antes de tudo.** Ele diz o problema corrigido, os pré-requisitos, os objetos, os passos manuais e como testar. Pular essa leitura é a causa mais comum de "apliquei e não funcionou".
+- **Reproduza antes, teste depois.** Sem um "antes" documentado (print da NF com CBS zerada, log da SLG1), você não consegue provar que a correção resolveu.
+- **Transporte, não digitação.** Produção não aceita customizing direto (SCC4): a correção vem numa request, que se confere na SE09 (objetos) e se importa na STMS, na ordem DEV > QAS > PRD.
+- **A correção não é retroativa.** Documentos já lançados continuam como estão. O que fazer com eles (estornar e lançar de novo, ajuste manual ou nada, já que em 2026 o IBS e a CBS são informativos) é decisão do fiscal do cliente, não do suporte.
+
+**Release note do pacote (fictício):**
+
+> **BR-2026.12 · IBS/CBS: regra para NCM 7208.39.90 em entradas interestaduais**
+>
+> **Problema corrigido:** NF-e de entrada de NCM 7208.39.90 com CFOP 2101 grava CBS e IBS com valor zero; a SLG1 (objeto J1BNFE, subobjeto REFORMA) mostra "Nenhuma regra de IBS/CBS encontrada".
+>
+> **Objetos:** request `DEVK900140` com a tabela de regras (entrada nova: NCM 7208.39.90, CFOP 2101, CST 000, cClassTrib 000001, CBS 0,90%, IBS UF 0,10%) e o programa de determinação.
+>
+> **Pré-requisito:** request `DEVK900101` (regras iniciais) já importada.
+>
+> **Passos manuais:** nenhum.
+>
+> **Teste:** lance uma entrada e uma fatura de NCM 7208.39.90 de fornecedor de fora de SP e confira CBS e IBS na J1B3N e o log na SLG1.
+>
+> **Limitação:** não reprocessa notas já lançadas.
+
+**Leia:** Apostila, cap. 7.5; aulas 23B (o diagnóstico da NF 4520) e 28 (transportes).
+
+**Pratique:**
+
+1. **Antes:** `MIRO` do pedido 4500000457 (chapa CHP-AC2 do fornecedor 200160, de MG), que já tem 1.000 KG recebidos e não faturados. Abra a NF na `J1B3N` e o log na `SLG1`: CBS e IBS zerados, "nenhuma regra".
+2. `SE09`: selecione a request `DEVK900140` e veja os objetos. Confira na lista que a `DEVK900101` (pré-requisito) já foi importada.
+3. `STMS`: importe a `DEVK900140` em PRD.
+4. `J1BTAX`, aba Reforma: IBS/CBS: a regra nova aparece.
+5. **Depois:** `MIGO` 101 dos outros 1.000 KG do pedido 4500000457 e `MIRO`. Na `J1B3N`, CBS e IBS calculados; na `SLG1`, "Regra IBS/CBS encontrada".
+6. Escreva a resposta ao cliente em 4 linhas: o que foi aplicado, como você testou, o que mudou e o que não mudou (notas antigas).
+
+**Confira:** por que você lançou a fatura do passo 1 antes de importar? O que você responderia se o fiscal pedisse para "corrigir a NF 4520 pela STMS"?
+
+**Resolução do chamado:** Leia o release note, reproduza o erro (NF com CBS zerada e log "nenhuma regra"), confira os objetos e o pré-requisito na SE09, importe a DEVK900140 na STMS e teste com uma nota nova do mesmo NCM e CFOP: CBS e IBS calculados e log verde. Responda ao cliente com o antes e o depois e deixe claro que as notas já lançadas não mudam; o que fazer com elas é decisão do fiscal. O chamado fecha quando a request estiver importada e uma NF nova de NCM 7208.39.90 sair com CBS.
+
+**Quiz:**
+
+1. Antes de importar uma correção fiscal em produção, o primeiro passo é:
+    - [x] Ler o release note e reproduzir o problema para ter o "antes"
+    - [ ] Importar logo, porque o pacote já foi testado
+    - [ ] Pedir ao usuário para lançar notas até funcionar
+
+    Por quê: o release note diz pré-requisitos, passos manuais e como testar; sem o "antes" você não prova a correção.
+
+2. Depois de importar a regra nova, a NF 4520 (lançada antes) passa a ter CBS?
+    - [ ] Sim, a STMS reprocessa as notas
+    - [x] Não, a correção vale para documentos novos
+    - [ ] Só se rodar a MMPV
+
+    Por quê: correções de customizing e de determinação não são retroativas; documentos antigos são decisão do fiscal.
+
+3. Por que a correção chega numa request de transporte e não digitada em produção?
+    - [x] Porque produção não aceita modificações (SCC4) e toda mudança precisa passar por DEV e QAS
+    - [ ] Porque a J1BTAX não existe em produção
+    - [ ] Porque a SE09 é mais rápida
+
+    Por quê: o cliente de produção é fechado a modificações; o transporte garante rastreabilidade e teste antes.
 
 ## Módulo 8. Engenheiro de suporte SAP
 
