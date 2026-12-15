@@ -33,7 +33,7 @@ function ensureSim(){
 }
 window.addEventListener('message',function(e){
  if(e.data&&e.data.app==='tts'){var d=e.data;if(A&&A.speak){if(d.stop)A.stopSpeak();else A.speak(d.text,d.rate||1,d.id)}return}
- if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
+ if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='guia'){if(e.data.fim){var G=window.Gami;if(G)G.addXP(e.data.ajuda?10:20,'guia');toast(e.data.ajuda?'Guia concluído: +10 XP':'Guia sem ajuda: +20 XP')}return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
  if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});simPost({cmd:'caps',tts:!!(A&&A.speak)});var q=queue;queue=[];q.forEach(simPost);var l=activeLesson&&byN[activeLesson];simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
 });
 var queue=[];
@@ -44,6 +44,15 @@ var VIDEOS=C.videos||[];
 function playAula(n){
  ensureSim();simPost({cmd:'aula',n:n});if(location.hash!=='#/sim')location.hash='#/sim';
  if(A&&!A.speak)toast('Para ouvir a narração, instale a versão nova do app (Mais > Atualizar).','Baixar',function(){A.open('https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk')},8000);
+}
+/* Me guie: você opera o simulador e ele aponta o próximo campo (web/guia.js) */
+var GUIAS=C.guias||[];
+function temGuia(n){return GUIAS.some(function(x){return String(x)===String(n)})}
+function playGuia(n){activeLesson=n;ensureSim();simPost({cmd:'guia',n:n});if(location.hash!=='#/sim')location.hash='#/sim'}
+/* os três modos de praticar a aula: Assistir (videoaula), Me guie e Sozinho */
+function modos(l){
+ var v=VIDEOS.indexOf(+l.n)>=0,g=temGuia(l.n);if(!v&&!g)return '';
+ return '<div class="modos"><small>PRATIQUE EM '+(v&&g?'3':'2')+' MODOS</small><div>'+(v?'<button class="btn vabtn" id="va">▶ Assistir</button>':'')+(g?'<button class="btn gubtn" id="gu">🧭 Me guie</button>':'')+'<button class="btn sec" id="solo">🖥️ Sozinho</button></div></div>';
 }
 function openTx(tx){ensureSim();simPost({cmd:'go',tx:tx});if(location.hash!=='#/sim')location.hash='#/sim';}
 document.addEventListener('click',function(e){
@@ -67,7 +76,8 @@ $('#simrot').onclick=function(){sets.rot=!sets.rot;save(LS.set,sets);orient(sets
 $('#simsteps').onclick=function(){
  var l=byN[activeLesson];if(!l)return;
  $('#sheett').textContent='Aula '+l.n+'. '+l.title;
- $('#sheetb').innerHTML=l.steps+'<p><a class="btn sec w" href="#/aula/'+l.n+'">Abrir a aula inteira</a></p>';
+ $('#sheetb').innerHTML=(temGuia(l.n)?'<p><button class="btn w gubtn" id="sheetgu">🧭 Me guie nesta aula</button></p>':'')+l.steps+'<p><a class="btn sec w" href="#/aula/'+l.n+'">Abrir a aula inteira</a></p>';
+ if($('#sheetgu'))$('#sheetgu').onclick=function(){$('#sheet').hidden=true;playGuia(l.n)};
  $('#sheet').hidden=false;
 };
 $('#sheetx').onclick=function(){$('#sheet').hidden=true};
@@ -244,13 +254,15 @@ function lesson(n){
  activeLesson=n;save(LS.last,n);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
  var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
- var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+(VIDEOS.indexOf(+n)>=0?'<button class="btn w vabtn" id="va">▶ Assistir a videoaula</button>':'')+'<div class="prose">'+l.html+'</div>'+
+ var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+modos(l)+'<div class="prose">'+l.html+'</div>'+
   '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';
  view.innerHTML=h;
  enhance($('.prose'));bindRead();
  if(window.AulaExtra)AulaExtra.render(l,view);
  if($('#va'))$('#va').onclick=function(){playAula(+n)};
+ if($('#gu'))$('#gu').onclick=function(){playGuia(l.n)};
+ if($('#solo'))$('#solo').onclick=function(){$('#prat').onclick()};
  $('#prat').onclick=function(){if(l.tx[0])openTx(l.tx[0]);else location.hash='#/sim';};
  $('#feito').onclick=function(){
   if(done[n]){delete done[n];save(LS.done,done);lesson(n);return}
