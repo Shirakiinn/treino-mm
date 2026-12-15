@@ -1099,7 +1099,7 @@ TX.MIRO={t:()=> 'Registrar fatura recebida: Empresa 1000',prog:['SAPLMR1M','6000
  save(){if(!miroCheck(true))return;{const pc=perOk(T.budat);if(pc!==true)return err(pc,'f-budat',PERLONG)}const d=S.po[T.po],no=T.parkNo||String(S.nr.iv++),t=miroTot();if(T.parkNo&&S.park)delete S.park[T.parkNo];
   const sg=T.trans==='2'?-1:1,its=[];T.items.filter(x=>x.ok).forEach(x=>{const pi=d.items[x.poi/10-1],a=sg*pn(x.amt),q=T.trans==='3'?0:sg*pn(x.qty);pi.hist.push({tp:'RE-L',mov:'',doc:no,dt:T.budat,qty:q,val:a});its.push({poi:x.poi,mat:x.mat,qty:q,um:x.um,amt:a,iva:x.iva});
    const diff=T.trans==='2'?0:r2(a-x.gra);if(diff){const vk=`${pi.mat}|${pi.pl}`,f=tax(diff,pi.iva).stock;if(S.val[vk]&&MD.mat[pi.mat].ctl==='V')S.val[vk].v=r2(S.val[vk].v+f);{const t=pi.bwtar||pi.bwtl;if(t&&isSV(pi.mat)&&MD.mat[pi.mat].ctl==='V'){svVal(pi.mat,pi.pl,t,0,f);done('miro_sv')}}}});
-  const dn=String(S.nr.nf++);S.nf[dn]={nftype:T.nftype,nfenum:String(T.nfenum).trim(),series:T.series,dt:T.bldat,lifnr:T.lifnr,iv:no,acckey:T.acckey,items:its};S.lastNF=dn;S.lastIV=no;
+  const dn=String(S.nr.nf++);S.nf[dn]={nftype:T.nftype,nfenum:String(T.nfenum).trim(),series:T.series,dt:T.bldat,lifnr:T.lifnr,iv:no,acckey:T.acckey,items:its};if(nfRuleMiss(T.lifnr,its))S.nf[dn].cbs0=true;nfRuleLog(dn,T.lifnr,its);S.lastNF=dn;S.lastIV=no;
   S.iv[no]={dt:T.budat,xblnr:T.xblnr||T.nfenum,lifnr:T.lifnr,amt:sg*t.amt,cred:T.trans==='2'||undefined,sub:T.trans==='3'||undefined,po:T.po,by:U,nf:dn,items:its};
   const tb=T.trans==='1'?miroTol():{blk:false};if(T.trans!=='1')done(T.trans==='2'?'mirocm':'mirosd');if(tb.blk){S.iv[no].blk='R';S.iv[no].pdiff=tb.diff;done('mirob')}
   done('miro');persist();T=miroInit({});clean();render();msg(tb.blk?'W':'S',`Documento nº ${no} criado`+(tb.blk?' (bloqueado para pagamento)':''),tb.blk?`A diferença de preço de ${nf(tb.diff)} BRL passa da tolerância PP (${nf(MD.tol.pa)} BRL ou ${nf(MD.tol.pp,1)} %). A fatura foi lançada com bloqueio R; libere na MRBR.`:undefined)},
@@ -3499,6 +3499,17 @@ function venTx(code,cria,sc){const V=VSC[sc],tit=(cria?'Criar':'Modificar')+' fo
 TX.XK01=venTx('XK01',1,'X');TX.XK02=venTx('XK02',0,'X');TX.MK01=venTx('MK01',1,'M');TX.MK02=venTx('MK02',0,'M');TX.FK01=venTx('FK01',1,'F');TX.FK02=venTx('FK02',0,'F');
 TX.MK03=TX.XK03;TX.FK03=TX.XK03;
 
+/* ===== Entrega fiscal (aula 23C): pacote BR-2026.12 cria a regra de IBS/CBS que faltava para NCM 7208.39.90 em CFOP interestadual ===== */
+const TLR_ID='DEVK900140';
+const TLR=()=>({id:TLR_ID,d:'Pacote fiscal BR-2026.12: regra IBS/CBS NCM 7208.39.90 (CFOP 2101)',o:'TLR_BR',st:'L',imp:false,obj:[['R3TR','TABU','ZTMM_REF_REGRA (fictícia): entradas da regra'],['R3TR','PROG','ZJ1B_REF_DETERMINA (fictício): determinação'],['R3TR','DOCU','Release note BR-2026.12 e guia dos objetos']]});
+function tlrOK(){return trAll().some(r=>r.id===TLR_ID&&r.imp)}
+function nfRuleMiss(lifnr,its){if(tlrOK())return false;const v=MD.ven[lifnr];return !!v&&v.uf!=='SP'&&its.some(x=>(MD.mat[x.mat]||{}).ncm==='7208.39.90')}
+function nfRuleLog(dn,lifnr,its){if(!its.some(x=>(MD.mat[x.mat]||{}).ncm==='7208.39.90'))return;const miss=!!S.nf[dn].cbs0;S.alog=S.alog||[];
+ S.alog.unshift({o:'J1BNFE',so:'REFORMA',dt:today(),hr:new Date().toTimeString().slice(0,8),u:U,ext:'NF '+dn,m:miss?[['E','Nenhuma regra de IBS/CBS encontrada para NCM 7208.39.90, CFOP 2101'],['W',`CBS e IBS gravados com valor zero na NF ${dn}`]]:[['S',`Regra IBS/CBS encontrada: cClassTrib 000001${tlrOK()?' (pacote BR-2026.12)':''}`],['S','CBS 0,90 % e IBS 0,10 % calculados']]})}
+if(!S.tlr){S.tr=S.tr||[];if(!S.tr.some(r=>r.id===TLR_ID))S.tr.push(TLR());S.tlr=1;persist()}
+{const _sd=seed;seed=function(){const z=_sd.apply(this,arguments);z.tr=(z.tr||[]).concat([TLR()]);z.tlr=1;return z}}
+{const _v=TX.J1BTAX.view;TX.J1BTAX.view=function(){let h=_v.apply(this,arguments);if(T.tab==='ref'&&tlrOK()){h=h.replace('</tbody>','<tr class="rsl"><td>7208.39.90</td><td>2101</td><td>000</td><td>000001</td><td>0,90 %</td><td>0,10 %</td><td>0,00 %</td><td>01.01.2026</td></tr></tbody>').replace(/Não há regra para NCM 7208\.39\.90 com CFOP 2101: por isso a NF 4520 saiu com CBS e IBS zerados \(veja SLG1\)\./,`Regra de NCM 7208.39.90 com CFOP 2101 criada pela request ${TLR_ID} (pacote BR-2026.12). Vale para documentos novos: a NF 4520 e as outras já lançadas não mudam.`)}return h}}
+
 T=TX.SMEN.init({});render();msg('S','');$('#cmd').focus();
 window.__ev=c=>eval(c);
 }
@@ -4206,6 +4217,53 @@ A[19]={title:'Fatura bloqueada por preço',end:'Agora, sozinho: pré-edite uma f
  {key:'save',say:'**Grave** para liberar de vez.',until:function(){return /liberado/i.test(q('#msg').innerText)}},
  {info:1,say:'Fatura liberada: agora o F110 pode pagar. Em chamado, "a fatura não foi paga" muitas vezes é isto: bloqueio R esquecido na MRBR.'}
 ]};
+A['23C']={title:'Entrega fiscal IBS/CBS',end:'Agora escreva a resposta ao cliente: o que foi aplicado, como testou, o que mudou e o que não mudou.',steps:[
+ {info:1,say:'Vamos aplicar o pacote fiscal BR-2026.12: **reproduzir o erro antes**, conferir e importar a request, e **testar depois** com uma nota nova. Leia o release note na aula se ainda não leu.'},
+ {info:1,say:function(E){return E('tlrOK()')?'Atenção: a request DEVK900140 já foi importada neste simulador, então o "antes" não vai reproduzir. Para refazer do zero, use Sistema > Restaurar dados no simulador.':'A request ainda não foi importada: o erro vai aparecer no "antes".'}},
+ {tx:'MIRO',say:'**Antes.** Abra a `MIRO`.'},
+ {sel:'#f-po',val:'4500000457',say:'Pedido `4500000457`: chapa CHP-AC2 do fornecedor 200160, de MG, com 1.000 KG recebidos e não faturados.'},
+ {key:'enter',say:'**Enter** para trazer o item.',until:function(){return !!q('#f-items-0-amt')},fix:'Se disser que não há entrada pendente, a fatura já foi feita: siga para a SE09.'},
+ {sel:'#f-xblnr',val:/\S+/,say:'**Referência** da nota, por exemplo `000004500-1`.',show:function(){put('#f-xblnr','000004500-1')}},
+ {sel:'#f-amt',val:function(E){var t=E('miroTot()');return E('nf')(t.it+t.ipi)},say:function(E){var t=E('miroTot()');return '**Montante**: `'+E('nf')(t.it+t.ipi)+'`.'}},
+ {key:'enter',say:'**Enter**: saldo zero.',until:function(E){return Math.abs(E('miroTot()').bal)<0.005}},
+ {click:aba('nf'),say:'Aba **Nota fiscal**.',until:function(){return !!q('#f-nfenum')}},
+ {sel:'#f-nfenum',val:/^\d{9}$/,say:'NF-e `000004500`.',show:function(){put('#f-nfenum','000004500')}},
+ {key:'save',say:'**Grave** a fatura.',until:novo('IV')},
+ {tx:'J1B3N',say:'Abra a `J1B3N` para ver a NF que acabou de nascer.'},
+ {key:'enter',say:'O número já vem preenchido. **Enter**.',until:function(E){return E('cur')==='J1B3N'&&!q('#f-no')}},
+ {click:aba('imp'),say:'Aba **Impostos**.',until:function(){var t=q(aba('imp'));return !!t&&/\bon\b/.test(t.className)}},
+ {info:1,say:'CBS e IBS **zerados** e cClassTrib vazio: o erro se reproduz. Esse é o seu "antes".'},
+ {tx:'SLG1',say:'Confira o log: abra a `SLG1`.'},
+ {key:'exec',say:'Objeto J1BNFE já vem. **Execute** (F8).',until:function(E){return E('cur')==='SLG1'&&E('T.scr')===1}},
+ {info:1,say:'Primeira linha: "Nenhuma regra de IBS/CBS encontrada para NCM 7208.39.90, CFOP 2101". É exatamente o problema que o release note diz corrigir.'},
+ {tx:'SE09',say:'Agora a request. Abra a `SE09`.'},
+ {click:function(){var tr=[].slice.call(document.querySelectorAll('#ct tr')).filter(function(t){return /DEVK900140/.test(t.innerText)})[0];return tr&&tr.querySelector('[data-act=trs]')},say:'Selecione a linha da `DEVK900140` (o quadradinho no começo da linha).',until:function(){var tr=[].slice.call(document.querySelectorAll('#ct tr.rsl'));return tr.some(function(t){return /DEVK900140/.test(t.innerText)})}},
+ {click:'#at [data-act=trobj]',say:'Toque em **Objetos** e confira tabela, programa e documentação.',until:pop(/R3TR|Objetos/)},
+ {info:1,say:'Confira também na lista que a `DEVK900101` (o pré-requisito) já está importada. Feche a janela.'},
+ {tx:'STMS',say:'Abra a `STMS` (fila de importação de produção).'},
+ {click:function(){var tr=[].slice.call(document.querySelectorAll('#ct tr')).filter(function(t){return /DEVK900140/.test(t.innerText)})[0];return tr&&tr.querySelector('[data-act=trs]')},say:'Selecione a `DEVK900140`.',until:function(){return [].slice.call(document.querySelectorAll('#ct tr.rsl')).some(function(t){return /DEVK900140/.test(t.innerText)})}},
+ {click:'#at [data-act=imp]',say:'**Importar request** e confirme com **Sim**.',until:function(E){return !!E('tlrOK()')},show:function(E){var b=q('#at [data-act=imp]');if(b)b.click();setTimeout(function(){var y=[].slice.call(document.querySelectorAll('#ovl button')).filter(function(x){return /Sim/.test(x.innerText)})[0];if(y)y.click()},300)}},
+ {tx:'J1BTAX',say:'Confira a regra: abra a `J1BTAX`.'},
+ {click:aba('ref'),say:'Aba **Reforma: IBS/CBS**: a linha nova de NCM 7208.39.90 com CFOP 2101 aparece destacada.',until:function(){var t=q(aba('ref'));return !!t&&/\bon\b/.test(t.className)}},
+ {tx:'MIGO',say:'**Depois.** Faça uma nota nova do mesmo material. Abra a `MIGO`.'},
+ {sel:'#f-no',val:'4500000457',say:'Entrada (A01) do pedido `4500000457`: os outros 1.000 KG.'},
+ {key:'enter',say:'**Enter**.',until:function(){return !!q('#f-items-0-ok')}},
+ OK_MIGO,
+ {key:'save',say:'**Lance**.',until:novo('MD')},
+ {tx:'MIRO',say:'Agora a `MIRO`.'},
+ {sel:'#f-po',val:'4500000457',say:'Pedido `4500000457`.'},
+ {key:'enter',say:'**Enter**.',until:function(){return !!q('#f-items-0-amt')}},
+ {sel:'#f-xblnr',val:/\S+/,say:'Referência `000004501-1`.',show:function(){put('#f-xblnr','000004501-1')}},
+ {sel:'#f-amt',val:function(E){var t=E('miroTot()');return E('nf')(t.it+t.ipi)},say:function(E){var t=E('miroTot()');return '**Montante**: `'+E('nf')(t.it+t.ipi)+'`.'}},
+ {key:'enter',say:'**Enter**.',until:function(E){return Math.abs(E('miroTot()').bal)<0.005}},
+ {click:aba('nf'),say:'Aba **Nota fiscal**.',until:function(){return !!q('#f-nfenum')}},
+ {sel:'#f-nfenum',val:/^\d{9}$/,say:'NF-e `000004501`.',show:function(){put('#f-nfenum','000004501')}},
+ {key:'save',say:'**Grave**.',until:novo('IV')},
+ {tx:'J1B3N',say:'Abra a `J1B3N`.'},
+ {key:'enter',say:'**Enter**.',until:function(E){return E('cur')==='J1B3N'&&!q('#f-no')}},
+ {click:aba('imp'),say:'Aba **Impostos**: CBS 0,90% e IBS 0,10% calculados, CST 000 e cClassTrib 000001. Correção comprovada.',until:function(){var t=q(aba('imp'));return !!t&&/\bon\b/.test(t.className)}},
+ {info:1,say:'A NF do "antes" continua zerada: a correção não é retroativa. Na resposta ao cliente, diga o que foi aplicado, o teste com antes e depois, e que as notas antigas ficam para o fiscal decidir.'}
+]};
 })();
 
 /* Chamado da aula dentro do simulador: mostra o chamado da aula ativa e o fecha sozinho
@@ -4253,6 +4311,7 @@ var CHECK={
  22:function(){return D('j1b3n')&&D('j1btax')},
  23:function(){return D('j1b3n')},
  '23B':function(){return D('j1btax')&&D('slg1')},
+ '23C':function(){return ev('tlrOK()')&&Object.keys(St().nf).some(function(k){var n=St().nf[k];return k!=='4520'&&k!=='4521'&&!n.cbs0&&(n.items||[]).some(function(x){return x.mat==='CHP-AC2'})})},
  25:function(){return D('se16n')&&D('se11')},
  26:function(){return D('sm13')},
  27:function(){return D('se91')},
