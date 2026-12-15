@@ -209,5 +209,260 @@ A['23C']={title:'Entrega fiscal IBS/CBS',end:'Agora escreva a resposta ao client
  {key:'enter',say:'**Enter**.',until:function(E){return E('cur')==='J1B3N'&&!q('#f-no')}},
  {click:aba('imp'),say:'Aba **Impostos**: CBS 0,90% e IBS 0,10% calculados, CST 000 e cClassTrib 000001. Correção comprovada.',until:function(){var t=q(aba('imp'));return !!t&&/\bon\b/.test(t.className)}},
  {info:1,say:'A NF do "antes" continua zerada: a correção não é retroativa. Na resposta ao cliente, diga o que foi aplicado, o teste com antes e depois, e que as notas antigas ficam para o fiscal decidir.'}
+]};/* ---------- mais aulas (2026-12-15) ---------- */
+var scr1=function(E){return E('T.scr')===1};
+function tab(v,say){return {click:aba(v),say:say,until:function(){var t=q(aba(v));return !!t&&/\bon\b/.test(t.className)}}}
+var POPOK={click:'#ovl [data-pb="0"]',say:'Confirme com o botão ✓ da janela.',until:function(){var o=q('#ovl');return !o||o.hidden}};
+
+A['P1']={title:'Menu do SAP',end:'Agora, sozinho: abra pela árvore três transações de Gestão de estoques e de Revisão de faturas.',steps:[
+ {tx:'SMEN',say:'Você está no **Menu de acesso fácil** (`SMEN`). Se não estiver, digite `SMEN` no campo de comando.'},
+ {info:1,say:'A árvore à esquerda é o menu padrão: **Logística > Administração de materiais** reúne Compras, Administração de estoques e Revisão de faturas, lado a lado. Cada folha é uma transação.'},
+ {click:function(){return q('[data-act=run][data-tc="ME23N"]')},say:'Abra a `ME23N` pela árvore: em Compras > Pedido, toque em **ME23N - Exibir**.',until:function(E){return E('cur')==='ME23N'},show:function(E){E('go("ME23N")')}},
+ {info:1,say:'Mesma transação, aberta pelo menu. No dia a dia quase todo mundo digita o código, mas a árvore ajuda a descobrir onde as coisas ficam.'}
+]};
+A['P2']={title:'Contabilidade da entrada',end:'Agora, sozinho: faça outra entrada parcial e compare o documento contábil com o da fatura (MIR4 > Documento contábil).',steps:[
+ {tx:'MIGO',say:'Abra a `MIGO`.'},
+ {sel:'#f-no',val:'4500000456',say:'Ação A01, pedido `4500000456`.'},
+ {key:'enter',say:'**Enter**.',until:function(){return !!q('#f-items-0-ok')}},
+ OK_MIGO,
+ {key:'save',say:'**Lance** a entrada.',until:novo('MD')},
+ {sel:'#f-act',val:'A04',say:'Troque a ação para **A04 Exibir** (o documento que você acabou de lançar já vem no número).'},
+ {key:'enter',say:'**Enter** para abrir o documento.',until:function(E){return E('T.act')==='A04'&&!!E('T.loaded')}},
+ {click:'#at [data-act=fidoc]',say:'Toque em **Doc.FI** (documento contábil).',until:pop(/BSX|113100/)},
+ {info:1,say:'Débito no **estoque** (BSX, chave 89) e crédito na **GR/IR** (WRX, chave 96). O estoque sobe e nasce a "dívida" de mercadoria recebida e ainda não faturada.'}
+]};
+A['P3']={title:'Preço e controle de preço',end:'Agora, sozinho: faça uma entrada com preço diferente no pedido e veja se o preço do material muda.',steps:[
+ {tx:'MM03',say:'Abra a `MM03`.'},
+ {key:'enter',say:'Material `PAR-M8` já vem. **Enter**.',until:pop(/Seleção de visões/)},
+ {sel:'#ovl input[data-v=ct]',say:'Deixe marcada a visão **Contabilidade 1**.',until:function(){var e=q('#ovl input[data-v=ct]');return !!e&&e.checked},show:function(){var e=q('#ovl input[data-v=ct]');if(e&&!e.checked)e.click()}},
+ {click:'#ovl [data-pb="0"]',say:'Confirme (✓).',until:pop(/Níveis organizacionais/)},
+ {click:'#ovl [data-pb="0"]',say:'Centro e depósito já vêm. Confirme de novo.',until:scr1},
+ tab('ct','Abra a aba **Contabilidade 1**.'),
+ {info:1,say:'Anote o **controle de preço** (S = padrão, V = médio móvel) e o preço. Com S, entradas com outro preço não mudam o preço do material: a diferença vai para conta de diferença de preço.'}
+]};
+A['P5']={title:'Fiscal na NF',end:'Agora, sozinho: ache o código de imposto do item na ME23N e compare com a NF.',steps:[
+ {tx:'J1B3N',say:'Abra a `J1B3N` (exibir nota fiscal).'},
+ {sel:'#f-no',val:'4521',say:'Documento `4521` (a NF da entrada do pedido 4500000455).'},
+ {key:'enter',say:'**Enter**.',until:scr1},
+ {info:1,say:'Na aba de itens: **NCM** (classificação fiscal do produto) e **CFOP** (1 = dentro do estado, 2 = de outro estado).'},
+ tab('imp','Aba **Impostos**: ICMS, IPI, PIS, COFINS e, desde 2026, CBS e IBS.'),
+ {tx:'ME23N',say:'Agora o código de imposto do pedido: abra a `ME23N`.'},
+ tab('fat','No item, aba **Fatura**: o **código do imposto** (IVA) decide o cálculo de tudo isso.')
+]};
+A[2]={title:'Estrutura organizacional',end:'Agora, sozinho: desenhe a árvore da Alfa (empresa, centros, depósitos, org. de compras).',steps:[
+ {tx:'MMBE',say:'Abra a `MMBE` (síntese de estoques).'},
+ {key:'exec',say:'Material `PAR-M8`. **Execute** (F8).',until:function(){return !q('#f-mat')}},
+ {info:1,say:'A árvore mostra **empresa 1000 > centros 1100 e 1200 > depósitos**. Estoque é sempre de um material num centro e depósito.'},
+ {tx:'ME23N',say:'Abra a `ME23N` (pedido 4500000456).'},
+ tab('org','No cabeçalho, aba **Dados organizacionais**: org. de compras 1000, grupo de compradores 001 e empresa 1000.')
+]};
+A[4]={title:'Mestre de material',end:'Agora, sozinho: crie um material na MM01 e mude o grupo de compradores na MM02.',steps:[
+ {tx:'MM03',say:'Abra a `MM03`.'},
+ {key:'enter',say:'Material `PAR-M8`. **Enter**.',until:pop(/Seleção de visões/)},
+ {sel:'#ovl input[data-v=mrp]',say:'Marque também **MRP 1**.',until:function(){var e=q('#ovl input[data-v=mrp]');return !!e&&e.checked},show:function(){var e=q('#ovl input[data-v=mrp]');if(e&&!e.checked)e.click()}},
+ {click:'#ovl [data-pb="0"]',say:'Confirme (✓).',until:pop(/Níveis organizacionais/)},
+ {click:'#ovl [data-pb="0"]',say:'Confirme os níveis (centro 1100, depósito 0001).',until:scr1},
+ tab('co','Aba **Compras**: grupo de compradores e unidade de pedido.'),
+ tab('mrp','Aba **MRP 1**: tipo de MRP (VB = ponto de reabastecimento) e ponto de reabastecimento.'),
+ tab('ct','Aba **Contabilidade 1**: classe de avaliação, controle de preço e preço. É de onde o OBYC tira a conta de estoque.')
+]};
+A[5]={title:'Fornecedor',end:'Agora, sozinho: troque o simulador para ECC 6.0 (Configurações > Simulador) e crie um fornecedor na XK01.',steps:[
+ {tx:'XK03',say:'Abra a `XK03` (exibir fornecedor).'},
+ {key:'enter',say:'Fornecedor `200150`, empresa e org. de compras 1000. **Enter**.',until:scr1},
+ tab('ctl','Aba **Dados de controle**: o CNPJ (campo STCD1).'),
+ tab('pg','Aba **Pagamentos**: conta de reconciliação (211000) e condição de pagamento.'),
+ tab('cp','Aba **Dados de compras**: moeda e condição do lado de compras (tabela LFM1).'),
+ {info:1,say:'No S/4HANA esse mesmo cadastro vive na **BP** (papéis FLVN00 e FLVN01). No ECC, na XK01/XK02/XK03.'}
+]};
+A[6]={title:'Registro info',end:'Agora, sozinho: mude o preço na ME12 com validade futura e crie a lista de fontes na ME01.',steps:[
+ {tx:'ME13',say:'Abra a `ME13` (exibir registro info).'},
+ {key:'enter',say:'Fornecedor `200150`, material `PAR-M8`. **Enter**.',until:scr1},
+ {info:1,say:'Anote o **preço** e o **código de imposto**: é daqui que o pedido puxa o preço quando ninguém digita.'},
+ {tx:'ME11',say:'Agora crie um registro info: abra a `ME11`.'},
+ {sel:'#f-mat',val:'CHP-AC2',say:'Fornecedor `200150` (já vem) e material `CHP-AC2`.'},
+ {key:'enter',say:'**Enter**.',until:scr1,fix:'Se já existir registro para esse par, use outro material, como LUV-NIT.'},
+ {sel:'#f-price',val:/\d/,say:'**Preço** líquido: por exemplo `9,10`.',show:function(){put('#f-price','9,10')}},
+ {key:'save',say:'**Grave**.',until:function(){return /Registro info \d+ criado/.test(q('#msg').innerText)}}
+]};
+A[8]={title:'Pedido a fundo',end:'Agora, sozinho: faça um pedido com dois itens (um de estoque e um K) e use Verificar antes de gravar.',steps:[
+ {tx:'ME22N',say:'Abra a `ME22N` (modificar pedido). O 4500000456 já vem.'},
+ {sel:'#f-items-0-dt',val:/\d\d\.\d\d\.20\d\d/,say:'Mude a **data de remessa** do item para `'+d7()+'`.',show:function(){put('#f-items-0-dt',d7())}},
+ {key:'save',say:'**Grave**.',until:function(){return /modificado/i.test(q('#msg').innerText)}},
+ {info:1,say:'Para ver quem mudou o quê: no cabeçalho, menu **Ambiente > Modificações**. É a primeira coisa que se olha em "o pedido mudou sozinho".'},
+ {tx:'ME2L',say:'Ache o pedido pelo fornecedor: abra a `ME2L`.'},
+ {key:'exec',say:'Fornecedor `200150`. **Execute** (F8).',until:scr1}
+]};
+A[9]={title:'Contrato',end:'Agora, sozinho: crie um pedido com referência ao contrato e veja a quantidade liberada na ME33K.',steps:[
+ {tx:'ME31K',say:'Abra a `ME31K` (criar contrato).'},
+ {sel:'#f-typ',val:'MK',say:'Fornecedor `200150` e tipo **MK** (contrato de quantidade).'},
+ {key:'enter',say:'**Enter**.',until:scr1},
+ {sel:'#f-to',val:/\d\d\.\d\d\.20\d\d/,say:'**Fim da validade**: daqui a um ano, por exemplo `31.12.2027`.',show:function(){put('#f-to','31.12.2027')}},
+ {sel:'#f-items-0-mat',val:'PAR-M8',say:'Item: material `PAR-M8`.'},
+ {sel:'#f-items-0-qty',val:'10000',say:'**Quantidade prevista**: `10000`.'},
+ {sel:'#f-items-0-price',val:/\d/,say:'**Preço**: `0,43`.',show:function(){put('#f-items-0-price','0,43')}},
+ {key:'enter',say:'**Enter**.',until:function(){var e=q('#f-items-0-t');return !!e&&!!e.value}},
+ {key:'save',say:'**Grave**.',until:function(){return /Contrato \d+ criado/.test(q('#msg').innerText)}},
+ {info:1,say:'Contrato criado. Pedidos com referência a ele (campo Contrato no item da ME21N) vão abatendo a quantidade liberada.'}
+]};
+A[10]={title:'Compras automáticas',end:'Agora, sozinho: crie uma cota 70/30 na MEQ1 e veja qual fornecedor a requisição pega.',steps:[
+ {tx:'ME57',say:'Abra a `ME57` (atribuir e processar requisições).'},
+ {key:'exec',say:'Centro `1100`. **Execute** (F8).',until:scr1},
+ {info:1,say:'A lista mostra as requisições em aberto e se já têm **fonte** (fornecedor fixo, registro info, contrato).'},
+ {tx:'ME59N',say:'Agora a conversão automática: abra a `ME59N`.'},
+ {key:'exec',say:'**Execute** (F8): requisições com fonte única viram pedidos sozinhas.',until:scr1}
+]};
+A[11]={title:'Estratégia de liberação',end:'Agora, sozinho: faça uma requisição acima de R$ 10.000 e libere na ME54N.',steps:[
+ {tx:'ME21N',say:'Abra a `ME21N`.'},
+ {sel:'#f-h-lifnr',val:'200150',say:'Fornecedor `200150`.'},
+ {sel:'#f-items-0-mat',val:'PAR-M8',say:'Material `PAR-M8`.'},
+ {sel:'#f-items-0-qty',val:'120000',say:'Quantidade `120000` (dá uns R$ 54.000, acima do limite de R$ 50.000).'},
+ {sel:'#f-items-0-dt',val:/\d\d\.\d\d\.20\d\d/,say:'Data de remessa `'+d7()+'`.',show:function(){put('#f-items-0-dt',d7())}},
+ {key:'enter',say:'**Enter**.',until:function(){var e=q('#f-items-0-price');return !!e&&!!e.value}},
+ {key:'save',say:'**Grave**. Leia a mensagem: o pedido nasce bloqueado.',until:novo('PO')},
+ {tx:'ME29N',say:'Abra a `ME29N` (liberar pedido). O seu pedido já vem.'},
+ tab('rel','Aba **Estratégia de liberação**: código G1 e status.'),
+ {click:'#at [data-act=relit]',say:'Toque em **Liberar**.',until:function(E){return /liberad/i.test(q('#msg').innerText)||E('T.relok')}},
+ {key:'save',say:'**Grave**.',until:function(E){return E('S.po[S.lastPO].rel')==='L'}},
+ {info:1,say:'Liberado: agora o pedido pode ser impresso e recebido. "Pedido não sai para o fornecedor" muitas vezes é liberação pendente.'}
+]};
+A[13]={title:'MRP',end:'Agora, sozinho: baixe o estoque abaixo do ponto de reabastecimento, rode o MRP e leia o log na MD05.',steps:[
+ {tx:'MD04',say:'Abra a `MD04` (lista de necessidades/estoque).'},
+ {key:'enter',say:'Material `PAR-M8`, centro `1100`. **Enter**.',until:scr1},
+ {info:1,say:'Cada linha é um elemento: estoque, requisições, pedidos, reservas. A coluna de quantidade disponível mostra o saldo no tempo.'},
+ {tx:'MD03',say:'Agora rode o MRP de um material: abra a `MD03`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {tx:'MD05',say:'E leia o resultado na `MD05` (lista MRP).'},
+ {key:'enter',say:'**Enter**.',until:scr1}
+]};
+A[18]={title:'Relatórios de estoque',end:'Agora, sozinho: rode a MB5B numa data passada e confira o período na MMRV.',steps:[
+ {tx:'MB52',say:'Abra a `MB52` (estoques em depósito).'},
+ {sel:'#f-pl',val:'1100',say:'Centro `1100`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'Estoque **com valor** por depósito. Se a MMBE e a MB52 discordarem, lembre: a MMBE mostra também estoque em trânsito e especial.'},
+ {tx:'MB51',say:'Agora os movimentos: abra a `MB51`.'},
+ {sel:'#f-mat',val:'PAR-M8',say:'Material `PAR-M8`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'Cada linha é um documento de material (MKPF/MSEG; no S/4HANA, MATDOC). Toque num documento para abri-lo.'}
+]};
+A[20]={title:'ERS e GR/IR',end:'Agora, sozinho: lance um débito posterior na MIRO e uma nota de crédito.',steps:[
+ {tx:'MRRL',say:'Abra a `MRRL` (autofaturação ERS).'},
+ {sel:'#f-lifnr',val:'200160',say:'Fornecedor `200160` (tem ERS ativo).'},
+ {key:'exec',say:'**Execute** (F8) em modo de teste.',until:scr1},
+ {info:1,say:'Com ERS o fornecedor não manda fatura: o sistema fatura sozinho a partir das entradas, com o preço do pedido. Tire o "teste" para lançar de verdade.'},
+ {tx:'MR11',say:'Agora a limpeza da GR/IR: abra a `MR11`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'A MR11 lista pedidos com saldo na GR/IR que não vão mais se resolver (ex.: entregou menos e não vai faturar) e lança a diferença.'}
+]};
+A[21]={title:'Avaliação e contas',end:'Agora, sozinho: ache na OBYC as contas de BSX e WRX da classe 3000.',steps:[
+ {tx:'MR21',say:'Abra a `MR21` (modificação de preço).'},
+ {sel:'#f-items-0-mat',val:'PAR-M8',say:'Material `PAR-M8`.'},
+ {key:'enter',say:'**Enter**: aparece o preço atual.',until:function(){var e=q('#f-items-0-cur');return !!e&&!!e.value}},
+ {sel:'#f-items-0-np',val:/\d/,say:'**Novo preço**: `0,40`.',show:function(){put('#f-items-0-np','0,40')}},
+ {key:'save',say:'**Grave**.',until:function(){return /modificação de preço \d+ lançado/i.test(q('#msg').innerText)}},
+ {info:1,say:'O estoque foi reavaliado: a diferença vai para a conta de reavaliação (UMB). Confira o histórico de valor do material na `CKM3`.'},
+ {tx:'CKM3',say:'Abra a `CKM3`.'},
+ {key:'enter',say:'**Enter**.',until:scr1}
+]};
+A[22]={title:'Impostos no MM',end:'Agora, sozinho: confira a aba Imposto de uma MIRO e o monitor J1BNFE.',steps:[
+ {tx:'ME23N',say:'Abra a `ME23N` (pedido 4500000456).'},
+ tab('fat','No item, aba **Fatura**: código do imposto `I1`.'),
+ tab('cnd','Aba **Condições**: as condições fiscais calculadas a partir desse código.'),
+ {tx:'J1BTAX',say:'Agora veja como os impostos são configurados: `J1BTAX`.'},
+ tab('ipi','Aba **IPI**: alíquota por NCM. A aba ICMS mostra por UF de origem e destino.'),
+ {tx:'FTXP',say:'E o código de imposto em si: `FTXP`.'},
+ {info:1,say:'Cada código (I1, I2, I0) diz quais impostos e alíquotas entram e se há crédito. Código errado no pedido = imposto errado na nota.'}
+]};
+A[23]={title:'IBS/CBS no P2P',end:'Agora, sozinho: refaça o P2P da aula 3 e acompanhe CBS e IBS em cada tela.',steps:[
+ {tx:'ME23N',say:'Abra a `ME23N` (pedido 4500000456).'},
+ tab('cnd','No item, aba **Condições**: CBS 0,9% e IBS 0,1% aparecem, mas o **valor líquido não muda** (ano-teste 2026).'),
+ {tx:'J1B3N',say:'Abra a `J1B3N`.'},
+ {sel:'#f-no',val:'4521',say:'NF `4521`.'},
+ {key:'enter',say:'**Enter**.',until:scr1},
+ tab('imp','Aba **Impostos**: CST, cClassTrib, base e valores de CBS e IBS.')
+]};
+A['23B']={title:'Chamado da NF 4520',end:'Agora, sozinho: escreva o diagnóstico do chamado em 4 linhas (sintoma, onde viu, causa, quem corrige).',steps:[
+ {tx:'J1B3N',say:'O sintoma: abra a `J1B3N`.'},
+ {sel:'#f-no',val:'4520',say:'NF `4520`.'},
+ {key:'enter',say:'**Enter**.',until:scr1},
+ tab('imp','Aba **Impostos**: CBS e IBS zerados e cClassTrib vazio.'),
+ {tx:'SLG1',say:'O log: abra a `SLG1`.'},
+ {key:'exec',say:'Objeto J1BNFE. **Execute** (F8).',until:scr1},
+ {info:1,say:'"Nenhuma regra de IBS/CBS encontrada para NCM 7208.39.90, CFOP 2101". Logo abaixo, a referência a um dump.'},
+ {tx:'ST22',say:'O dump do dia: abra a `ST22`.'},
+ {info:1,say:'Leia tipo de erro, programa e "O que aconteceu". Depois confira na `J1BTAX`, aba Reforma, que a regra realmente não existe.'},
+ {tx:'J1BTAX',say:'Abra a `J1BTAX`.'},
+ tab('ref','Aba **Reforma: IBS/CBS**: não há linha para 7208.39.90 com 2101. Causa achada: é customizing fiscal, não erro de MM.')
+]};
+A[25]={title:'Tabelas do MM',end:'Agora, sozinho: siga material (MARA > MARC > MARD > MBEW) e fatura (RBKP > RSEG) na SE16N.',steps:[
+ {tx:'SE16N',say:'Abra a `SE16N`.'},
+ {sel:'#f-tab',val:'EKKO',say:'Tabela `EKKO` (cabeçalho do pedido).'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'Uma linha por pedido. Agora desça para os itens: volte (F3) e troque a tabela para `EKPO`.'},
+ {key:'back',say:'**Volte** (F3).',until:function(E){return E('T.scr')===0}},
+ {sel:'#f-tab',val:'EKBE',say:'Agora a tabela `EKBE` (histórico do pedido: entradas e faturas).'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {tx:'SE11',say:'Por último, a estrutura: abra a `SE11`.'},
+ {sel:'#f-tab',val:'EKPO',say:'Tabela `EKPO`.'},
+ {key:'enter',say:'**Enter**: campos, chaves e elementos de dados.',until:scr1}
+]};
+A[26]={title:'Logs e autorizações',end:'Agora, sozinho: leia um job na SM37, o log do sistema na SM21 e uma atualização na SM13.',steps:[
+ {tx:'SE16N',say:'Vamos provocar um erro de autorização: abra a `SE16N`.'},
+ {sel:'#f-tab',val:'PA0008',say:'Tabela `PA0008` (salários, de RH).'},
+ {key:'exec',say:'**Execute** (F8).',until:function(){return /autoriza/i.test(q('#msg').innerText)}},
+ {tx:'SU53',say:'Logo em seguida, abra a `SU53`.'},
+ {info:1,say:'Objeto e campo que faltaram. É o print que o suporte pede em todo "sem autorização".'},
+ {tx:'ST22',say:'Agora os dumps: `ST22`.'},
+ {info:1,say:'Tipo de erro, programa, linha e "O que aconteceu". Anote sempre data, hora e usuário do dump.'}
+]};
+A[12]={title:'Consignação',end:'Agora, sozinho: faça a subcontratação do pedido 4500000452 (ME2O com 541, depois entrada 101 com 543 automático).',steps:[
+ {tx:'MIGO',say:'Abra a `MIGO`. Vamos receber o pedido de **consignação** (item K).'},
+ {sel:'#f-act',val:'A01',say:'Ação **A01 Entrada de mercadorias**, referência **R01 Pedido**.'},
+ {sel:'#f-no',val:'4500000451',say:'Pedido `4500000451` (fornecedor 200170, luva nitrílica, item K).'},
+ {key:'enter',say:'**Enter** para trazer o item.',until:function(){return !!q('#f-items-0-ok')}},
+ OK_MIGO,
+ {key:'save',say:'**Lance**. O estoque entra como consignação: é do fornecedor, sem valor no seu balanço.',until:novo('MD')},
+ {info:1,say:'Sem lançamento contábil: até aqui você não deve nada. A dívida nasce no **consumo**.'},
+ {sel:'#f-act',val:'A07',say:'Agora o consumo: ação **A07 Saída de mercadorias**.'},
+ {sel:'#f-bwart',val:'201',say:'Movimento `201` (consumo para centro de custo).'},
+ {sel:'#f-sobkz',val:'K',say:'Estoque especial **K Consignação**.'},
+ {sel:'#f-items-0-mat',val:'LUV-NIT',say:'Material `LUV-NIT`.'},
+ {sel:'#f-items-0-qty',val:'500',say:'Quantidade `500`.'},
+ {sel:'#f-items-0-sl',val:'0002',say:'Depósito `0002` (onde a entrada caiu).'},
+ {sel:'#f-items-0-kostl',val:'4100',say:'Centro de custo `4100`.'},
+ {sel:'#f-items-0-lifnr',val:'200170',say:'Fornecedor dono do estoque: `200170`.'},
+ {key:'save',say:'**Lance** o consumo.',until:novo('MD')},
+ {info:1,say:'Agora sim: o consumo vira dívida com o fornecedor (crédito na conta de consignação), a ser liquidada.'},
+ {tx:'MRKO',say:'Liquide na `MRKO`.'},
+ {sel:'#f-lifnr',val:'200170',say:'Fornecedor `200170`.'},
+ {key:'exec',say:'**Execute** (F8): aparecem as retiradas a liquidar.',until:scr1},
+ {click:'[data-act="settle"]',say:'Clique em **Liquidar**.',until:function(E){var k=E("S.konsl||[]");return k.length>0&&k.every(function(x){return !!x.iv})}},
+ {info:1,say:'A MRKO gerou o documento de faturamento (fatura do fornecedor) para os consumos. É a resposta do chamado: o estoque K é do fornecedor até o consumo.'}
+]};
+A[27]={title:'Mensagens',end:'Agora, sozinho: use /h antes de gravar na ME21N e avance com F5 a F8.',steps:[
+ {tx:'SE91',say:'Abra a `SE91` (mensagens).'},
+ {sel:'#f-cls',val:'M7',say:'Classe `M7` (gestão de estoques).'},
+ {key:'enter',say:'**Enter**: a lista mostra as mensagens da classe.'},
+ {click:'[data-act="msel"][data-no="0"]',say:'Marque a primeira mensagem (quadrinho à esquerda da linha).',until:function(E){return E('T.wu')===0}},
+ {click:'[data-act="wu"]',say:'Clique em **Onde utilizado**.',until:function(){var o=q('#ovl');return !!o&&!o.hidden}},
+ POPOK,
+ {info:1,say:'Com classe e número (ex.: M7 021 "déficit de estoque") você acha o texto longo e os programas que emitem a mensagem ("onde utilizado").'}
+]};
+A[28]={title:'Customizing e transportes',end:'Agora, sozinho: faça as tarefas T13 a T17 da aba Simulados.',steps:[
+ {tx:'SPRO',say:'Abra a `SPRO` (guia de implementação).'},
+ {info:1,say:'É a árvore de todo o customizing. Em Gestão de materiais > Compras > Pedido ficam os tipos de documento (NB).'},
+ {tx:'SE09',say:'Agora os transportes: `SE09`.'},
+ {info:1,say:'Cada request leva objetos de DEV para QAS e PRD. "Liberada" = pronta para importar.'},
+ {tx:'STMS',say:'A fila de importação de produção: `STMS`.'},
+ {tx:'SCC4',say:'Por que não se muda customizing direto em produção: `SCC4`.'},
+ {info:1,say:'O cliente 100 (produção) está como **sem modificações permitidas**. Toda mudança vem por transporte.'}
+]};
+A[29]={title:'Integração MM-FI',end:'Agora, sozinho: rode o F110 para o fornecedor 200150 e veja a fatura ficar compensada na FBL1N.',steps:[
+ {tx:'FBL1N',say:'Abra a `FBL1N` (partidas do fornecedor).'},
+ {sel:'#f-lifnr',val:'200150',say:'Fornecedor `200150`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'Faturas em aberto e compensadas. Status, vencimento e bloqueio são o que o contas a pagar pergunta.'},
+ {tx:'FBL3N',say:'Agora a conta GR/IR: `FBL3N`.'},
+ {key:'exec',say:'Conta `211400`. **Execute** (F8).',until:scr1},
+ {info:1,say:'Partidas abertas da GR/IR: entrada sem fatura ou fatura sem entrada. Cada uma leva a um pedido.'}
 ]};
 })();
