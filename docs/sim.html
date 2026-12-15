@@ -3396,6 +3396,109 @@ $('#guide').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.da
 $('#guide').addEventListener('click',e=>{const k=e.target.closest('[data-tk]');if(k){S.done['tk'+k.dataset.tk]=1;persist();guide();return}const b=e.target.closest('[data-g]');if(b){let o={};try{o=JSON.parse(b.dataset.o||'{}')}catch(x){}go(b.dataset.g,o);return}
  if(e.target.id==='rst')popup('Restaurar dados',`<div class="lt"><p>Apagar os documentos e materiais criados e o progresso dos exercícios e voltar aos dados iniciais?</p></div>`,[{l:'Sim',ic:'ok',f(){S=seed();batchSeed();paySeed();serSeed();applyCfg();for(const k in MD.mat)if(!BASEMAT.includes(k))delete MD.mat[k];MD.info={...BASEINFO};persist();closePop();clean();go('SMEN');msg('S','Dados iniciais restaurados')}},{l:'Não',ic:'canc',f:closePop}])});
 
+/* ===== Release do sistema: S/4HANA ou ECC 6.0 =====
+   ECC 6.0 é o que a maior parte dos clientes de suporte de terceiros usa. No ECC: fornecedor na XK01/XK02 (MK0x compras, FK0x contabilidade),
+   transações MB clássicas (MB1A, MB1B, MB1C, MB03), sem MATDOC/ACDOCA e sem MRP Live. No S/4HANA: a XK01 leva para a BP e as MB* dão M7 499. */
+const RELK='simgui-rel';
+const ECC=()=>{try{return localStorage.getItem(RELK)==='ecc'}catch(e){return false}};
+function setRel(v){try{localStorage.setItem(RELK,v==='ecc'?'ecc':'s4')}catch(e){}document.documentElement.classList.toggle('rel-ecc',ECC());relSb();clean();go('SMEN');msg('S',ECC()?'Sistema trocado para SAP ECC 6.0 (EHP8)':'Sistema trocado para SAP S/4HANA')}
+function relSb(){const e=document.querySelector('.sb .si');if(e)e.textContent=ECC()?'ECC (1) 100':'TRN (1) 100'}
+document.documentElement.classList.toggle('rel-ecc',ECC());relSb();
+const REL_TXT=()=>ECC()?'SAP ECC 6.0 EHP8 (simulado)':'SAP S/4HANA 2023 (simulado)';
+const ECC_ONLY={MB1A:1,MB1B:1,MB1C:1,MB03:1,XK01:1,XK02:1,MK01:1,MK02:1,FK01:1,FK02:1};
+const S4_ONLY={MD01N:'No ECC 6.0 não há MRP Live: use a MD01 (MRP total) ou a MD03 (material único).'};
+{const _go=go;go=function(tc,o){const c=String(tc).toUpperCase();
+ if(ECC_ONLY[c]&&!ECC()){
+  if(/^(XK|MK|FK)0[12]$/.test(c)){_go('BP',o);done('s4bp');return msg('I',`No S/4HANA a ${c} foi substituída pela BP (parceiro de negócios, papéis FLVN00/FLVN01)`)}
+  done('m7499');return msg('E',`Transação ${c} obsoleta`,`Mensagem M7 499. No SAP S/4HANA as transações MB* de movimento de mercadorias não estão mais disponíveis (nota SAP 1804812): use a MIGO. No ECC 6.0 elas ainda funcionam. Para treinar o ECC, troque o release em Sistema > Status.`)}
+ if(ECC()&&S4_ONLY[c])return msg('E',`A transação ${c} não existe neste release`,S4_ONLY[c]);
+ return _go(tc,o)}}
+{const _st=GA.status;GA.status=function(){_st.apply(this,arguments);const o=$('#ovl');if(!o)return;const sp=[...o.querySelectorAll('.tech span')].find(x=>x.textContent==='simulado');if(sp)sp.textContent=REL_TXT();
+ const h=o.querySelector('.hint');if(h&&!o.querySelector('#relsw')){const d=document.createElement('div');d.className='hint';d.style.marginTop='6px';d.innerHTML=`Treinar em outro release: <a href="#" id="relsw">${ECC()?'voltar para o S/4HANA':'trocar para o SAP ECC 6.0'}</a>`;h.after(d);d.querySelector('#relsw').onclick=e=>{e.preventDefault();closePop();setRel(ECC()?'s4':'ecc')}}}}
+window.addEventListener('message',e=>{const d=e.data||{};if(d.cmd==='rel')setRel(d.v)});
+/* SE16N: tabelas que só existem no S/4HANA */
+{const _ex=TX.SE16N.act.exec;TX.SE16N.act.exec=function(){const t=String(T.tab||'').trim().toUpperCase();
+ if(ECC()&&['MATDOC','ACDOCA','MATDOC_EXTRACT'].includes(t))return err(`A tabela ${t} não está ativa ou não existe`,'f-tab',t==='MATDOC'?'No ECC 6.0 o documento de material fica em MKPF (cabeçalho) e MSEG (itens). A MATDOC é do S/4HANA.':'No ECC 6.0 o documento contábil fica em BKPF (cabeçalho) e BSEG (itens). A ACDOCA (Universal Journal) é do S/4HANA.');
+ return _ex.apply(this,arguments)}}
+{const _v=TX.XK03.view;TX.XK03.view=function(){const h=_v.apply(this,arguments);return ECC()?h.replace(/<div class="hint">No S\/4HANA[^<]*<\/div>/,'<div class="hint">No ECC 6.0 o fornecedor é mantido nas transações XK01/XK02/XK03 (MK0x: só compras; FK0x: só contabilidade).</div>'):h}}
+
+/* ----- MB1A / MB1B / MB1C: movimentos clássicos, lançados pelo mesmo motor da MIGO ----- */
+S.vx=S.vx||{};Object.assign(MD.ven,S.vx);
+const MBC={
+ MB1A:{act:'A07',bw:'201',t:'Saída de mercadorias',p:'0400',ok:['201','551']},
+ MB1B:{act:'A08',bw:'311',t:'Registrar transferência',p:'0400',ok:['311','301']},
+ MB1C:{act:'A01',bw:'501',t:'Entrada de mercadorias outros',p:'0400',ok:['501']}};
+const mbBlank=()=>({mat:'',t:'',qty:'',um:'',charg:''});
+function mbTx(code){const c=MBC[code];return {t:()=>`${c.t}: ${T.scr?'novos itens':'tela inicial'}`,prog:()=>['SAPMM07M',T.scr?'0421':c.p],menu:['Documento material','Processar','Ir para','Detalhes','Ambiente','Sistema','Ajuda'],guard:1,
+ init:()=>({ecc:1,scr:0,bldat:today(),budat:today(),bwart:c.bw,pl:'1100',sl:'0001',sl2:'',pl2:'',kostl:'',items:[mbBlank(),mbBlank(),mbBlank()],sel:0}),
+ view(){if(!T.ecc)return '';
+  if(!T.scr)return gbox('',row('Data do documento',inp('bldat',{w:10,req:1,h:'MKPF-BLDAT'}))+row('Data de lançamento',inp('budat',{w:10,req:1,h:'MKPF-BUDAT'})))+
+   gbox('Valores propostos para itens do documento',row('Tipo de movimento',inp('bwart',{w:4,req:1,f4:'bwart',h:'RM07M-BWARTWA'})+`<span class="dsc">${esc(MD.bwart[T.bwart]||'')}</span>`)+row('Centro',inp('pl',{w:5,req:1,f4:'pl',h:'RM07M-WERKS'}))+row('Depósito',inp('sl',{w:5,req:1,f4:'sl',h:'RM07M-LGORT'}))+
+    (code==='MB1A'?row('Centro de custo',inp('kostl',{w:7,f4:'kostl',h:'COBL-KOSTL'})+`<span class="dsc">${esc(MD.kostl[T.kostl]||'')}</span>`):'')+
+    (code==='MB1B'?row('Centro receptor',inp('pl2',{w:5,f4:'pl',h:'RM07M-UMWRK'}))+row('Depósito receptor',inp('sl2',{w:5,f4:'sl',h:'RM07M-UMLGO'})):''))+
+   '<div class="hint">Transação clássica do ECC: tela inicial com os valores propostos e depois a lista de itens. No S/4HANA o mesmo movimento se faz na MIGO.</div>';
+  return gbox('',row('Tipo de movimento',out(T.bwart,4)+`<span class="dsc">${esc(MD.bwart[T.bwart]||'')}</span>`)+row('Centro / depósito',out(T.pl,5)+' '+out(T.sl,5))+
+    (code==='MB1A'?row('Centro de custo',out(T.kostl,7)+`<span class="dsc">${esc(MD.kostl[T.kostl]||'')}</span>`):'')+(code==='MB1B'?row('Receptor',out(T.pl2||T.pl,5)+' '+out(T.sl2,5)):''))+
+   grid('items',[{k:'n',l:'Item',w:3,calc:(r,i)=>i+1},{k:'mat',l:'Material',w:10,f4:'mat',h:'MSEG-MATNR'},{k:'t',l:'Texto breve',w:24,ro:1},{k:'qty',l:'Quantidade',w:9,num:1,h:'MSEG-ERFMG'},{k:'um',l:'UM',w:3,ro:1},{k:'charg',l:'Lote',w:10,h:'MSEG-CHARG'}],T.items,{sel:T.sel,mh:240})},
+ enter(){if(!T.scr){T.bwart=String(T.bwart||'').trim();
+   if(!c.ok.includes(T.bwart))return err(`Tipo de movimento ${T.bwart||'(vazio)'} não permitido na transação ${code}`,'f-bwart',`Na ${code} o simulador aceita ${c.ok.join(', ')}.`);
+   if(!okDate(T.budat))return err('Data de lançamento inválida','f-budat');if(!MD.pl[T.pl])return err(`Centro ${T.pl} não existe`,'f-pl');if(!MD.sl[T.sl])return err(`Depósito ${T.sl||'(vazio)'} não existe`,'f-sl');
+   if(code==='MB1A'&&T.bwart==='201'&&!MD.kostl[T.kostl])return err('Introduzir centro de custo válido (F4)','f-kostl');
+   if(code==='MB1B'){if(!T.pl2)T.pl2=T.pl;if(T.bwart==='311'&&T.pl2!==T.pl)return err('Com o 311 o centro receptor é o mesmo centro; para outro centro use o 301','f-pl2');if(T.bwart==='301'&&T.pl2===T.pl)return err('O 301 é entre centros: informe outro centro receptor','f-pl2');if(!MD.sl[T.sl2])return err('Introduzir depósito receptor','f-sl2')}
+   T.scr=1;render();return msg('S','')}
+  for(let i=0;i<T.items.length;i++){const x=T.items[i];if(!x.mat)continue;x.mat=String(x.mat).trim().toUpperCase();const m=MD.mat[x.mat];if(!m)return err(`Material ${x.mat} não existe`,fid(`items.${i}.mat`));x.t=m.t;x.um=m.um}
+  if(T.items.every(x=>x.mat))T.items.push(mbBlank());render();msg('S','')},
+ back(){if(T.scr){T.scr=0;render();return true}},
+ save(){if(!T.scr)return TX[code].enter();TX[code].enter();if(curMsg&&curMsg.t==='E')return;
+  if(!T.items.some(x=>x.mat))return err('Nenhum item preenchido');
+  const m=migoInit({act:c.act});m.ref='R10';m.bwart=T.bwart;m.sobkz='';m.bldat=T.bldat;m.budat=T.budat;m.loaded=true;
+  m.items=T.items.filter(x=>x.mat).map(x=>({...blankMv2(),mat:x.mat,t:x.t,qty:x.qty,um:x.um,charg:x.charg||'',pl:T.pl,sl:T.sl,sl2:T.sl2||'',pl2:(T.pl2&&T.pl2!==T.pl)?T.pl2:'',kostl:T.kostl||'',ok:true}));
+  const keep=T,md0=S.lastMD,oe=err;let ef=null;
+  err=function(t,f,l){ef=f;msg('E',t,l);return false};T=m;
+  try{TX.MIGO.act.post()}catch(e){console.error(e)}finally{err=oe;T=keep}
+  if(S.lastMD!==md0){const no=S.lastMD;S.md[no].tc=code;persist();done(code.toLowerCase());T=TX[code].init();clean();render();return msg('S',`Documento material ${no} lançado`)}
+  const cm=curMsg;render();if(cm)msg(cm.t,cm.x,cm.lng);if(ef){const e=document.getElementById(ef);if(e){e.classList.add('er');e.focus()}}}}}
+TX.MB1A=mbTx('MB1A');TX.MB1B=mbTx('MB1B');TX.MB1C=mbTx('MB1C');
+TX.MB03={t:()=>T.scr?'Exibir documento material '+T.no+': síntese':'Exibir documento material: tela inicial',prog:()=>['SAPMM07M',T.scr?'0421':'0460'],menu:['Documento material','Processar','Ir para','Ambiente','Sistema','Ajuda'],
+ init:o=>({ecc:1,scr:0,no:o.no||S.lastMD||'',gj:today().slice(-4)}),
+ view(){if(!T.ecc)return '';if(!T.scr)return gbox('',row('Documento material',inp('no',{w:10,req:1,h:'RM07M-MBLNR'}))+row('Exercício',inp('gj',{w:4,h:'RM07M-MJAHR'})));
+  const d=S.md[T.no];return gbox('',row('Documento material',out(T.no,10))+row('Data de lançamento',out(d.dt,10,'MKPF-BUDAT'))+row('Criado por',out(d.by||'',12,'MKPF-USNAM'))+row('Transação',out(d.tc||'MIGO',6,'MKPF-TCODE2')))+
+   `<div class="gw"><table class="g alv"><thead><tr><th>Item</th><th>TMv</th><th>Material</th><th>Texto breve</th><th class="nr">Quantidade</th><th>UM</th><th>Centro</th><th>Depósito</th><th>Lote</th></tr></thead><tbody>${d.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.mov)}</td><td>${esc(x.mat)}</td><td>${esc((MD.mat[x.mat]||{}).t||'')}</td><td class="nr">${qf(x.qty,x.um)}</td><td>${esc(x.um)}</td><td>${esc(x.pl)}</td><td>${esc(x.sl||'')}</td><td>${esc(x.charg||'')}</td></tr>`).join('')}</tbody></table></div>`+
+   '<div class="hint">No ECC o documento de material fica nas tabelas MKPF (cabeçalho) e MSEG (itens).</div>'},
+ enter(){if(!T.scr){T.no=String(T.no||'').trim();if(!S.md[T.no])return err(`O documento ${T.no||'(vazio)'} não existe no exercício ${T.gj}`,'f-no');T.scr=1;done('mb03');render();msg('S','')}},
+ back(){if(T.scr){T.scr=0;render();return true}}};
+
+/* ----- XK01/XK02, MK01/MK02, FK01/FK02: fornecedor no ECC ----- */
+const ZT={Z030:'30 dias líquido',Z028:'28 dias líquido',Z000:'À vista'};
+const VSC={X:{n:'',tabs:[['end','Endereço'],['ctl','Dados de controle'],['pg','Pagamentos'],['cp','Dados de compras']]},M:{n:' (compras)',tabs:[['end','Endereço'],['ctl','Dados de controle'],['cp','Dados de compras']]},F:{n:' (contabilidade)',tabs:[['end','Endereço'],['ctl','Dados de controle'],['pg','Pagamentos']]}};
+function venTx(code,cria,sc){const V=VSC[sc],tit=(cria?'Criar':'Modificar')+' fornecedor'+V.n;return {t:()=>T.scr?`${tit}: ${(V.tabs.find(x=>x[0]===T.tab)||[,''])[1]}`:`${tit}: tela inicial`,prog:()=>['SAPMF02K',T.scr?'0110':cria?'0100':'0101'],menu:['Fornecedor','Processar','Ir para','Detalhes','Ambiente','Sistema','Ajuda'],guard:1,
+ init:o=>({ecc:1,scr:0,lifnr:cria?'':(o.lifnr||'200150'),bukrs:'1000',ekorg:'1000',ktokk:'KRED',tab:'end',n:'',rua:'',c:'',uf:'',cnpj:'',zt:'Z030',ers:''}),
+ view(){if(!T.ecc)return '';if(!T.scr)return gbox('',row('Fornecedor',inp('lifnr',{w:10,f4:cria?null:'ven',req:!cria,h:'RF02K-LIFNR'}))+(sc!=='M'?row('Empresa',inp('bukrs',{w:5,h:'RF02K-BUKRS'})):'')+(sc!=='F'?row('Org. compras',inp('ekorg',{w:5,f4:'ekorg',h:'RF02K-EKORG'})):'')+(cria?row('Grupo de contas',inp('ktokk',{w:5,req:1,h:'RF02K-KTOKK'})+'<span class="dsc">KRED Fornecedores (numeração interna)</span>'):''))+
+   (cria?'<div class="hint">Deixe o fornecedor em branco: o grupo de contas KRED usa numeração interna.</div>':'');
+  let tp='';
+  if(T.tab==='end')tp=gbox('Nome',row('Nome',inp('n',{w:35,req:1,h:'LFA1-NAME1'})))+gbox('Endereço',row('Rua/nº',inp('rua',{w:30,h:'LFA1-STRAS'}))+row('Cidade',inp('c',{w:20,req:1,h:'LFA1-ORT01'}))+row('Região (UF)',inp('uf',{w:3,req:1,h:'LFA1-REGIO'}))+row('País',out('BR',3,'LFA1-LAND1')));
+  else if(T.tab==='ctl')tp=gbox('Dados fiscais',row('CNPJ',inp('cnpj',{w:20,req:1,h:'LFA1-STCD1'}))+row('Inscrição estadual',out('ISENTO',14,'LFA1-STCD3')));
+  else if(T.tab==='pg')tp=gbox('Gestão de contas (empresa '+esc(T.bukrs)+')',row('Conta de reconciliação',out('211000',8,'LFB1-AKONT')+'<span class="dsc">Fornecedores nacionais</span>')+row('Condições de pagamento',inp('zt',{w:5,req:1,h:'LFB1-ZTERM'})+`<span class="dsc">${esc(ZT[T.zt]||'')}</span>`));
+  else tp=gbox('Dados de condições (org. compras '+esc(T.ekorg)+')',row('Moeda do pedido',out('BRL',4,'LFM1-WAERS'))+row('Condições de pagamento',inp('zt',{w:5,req:1,h:'LFM1-ZTERM'})+`<span class="dsc">${esc(ZT[T.zt]||'')}</span>`)+row('Autofaturação (ERS)',inp('ers',{w:2,h:'LFM1-XERSY'})+'<span class="dsc">X = sim</span>'));
+  return gbox('',row('Fornecedor',out(T.lifnr||'(interno)',10)+`<span class="dsc">${esc(T.n)}</span>`))+tabs('tab',V.tabs)+`<div class="tp">${tp}</div>`+'<div class="hint">Navegue pelas abas, confira os dados e grave. No ECC são as tabelas LFA1 (geral), LFB1 (empresa) e LFM1 (compras).</div>'},
+ enter(){if(!T.scr){T.lifnr=String(T.lifnr||'').trim();
+   if(cria){if(T.lifnr&&MD.ven[T.lifnr])return err(`O fornecedor ${T.lifnr} já existe`,'f-lifnr','Para mudar um fornecedor existente use a '+code.replace('01','02')+'.');if(T.lifnr)return err('O grupo de contas KRED usa numeração interna: deixe o fornecedor em branco','f-lifnr');if(String(T.ktokk).toUpperCase()!=='KRED')return err(`Grupo de contas ${T.ktokk||'(vazio)'} não existe`,'f-ktokk','No simulador existe o grupo KRED (fornecedores nacionais).')}
+   else{const v=MD.ven[T.lifnr];if(!v)return err(`Fornecedor ${T.lifnr||'(vazio)'} não existe`,'f-lifnr');Object.assign(T,{n:v.n,rua:v.rua||'',c:v.c,uf:v.uf,cnpj:v.cnpj,zt:v.zt,ers:v.ers?'X':''})}
+   T.scr=1;render();return msg('S','')}
+  render();msg('S','')},
+ back(){if(T.scr){T.scr=0;render();return true}},
+ save(){if(!T.scr)return TX[code].enter();
+  if(!String(T.n).trim()){T.tab='end';return err('Preencher o nome do fornecedor','f-n')}
+  if(!String(T.c).trim()){T.tab='end';return err('Preencher a cidade','f-c')}
+  T.uf=String(T.uf||'').trim().toUpperCase();if(!/^[A-Z]{2}$/.test(T.uf)){T.tab='end';return err('Região (UF) inválida: use a sigla, ex. SP','f-uf')}
+  if(!/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(String(T.cnpj).trim())){T.tab='ctl';return err('CNPJ inválido: use o formato 00.000.000/0000-00','f-cnpj','Mensagem de verificação do número fiscal (país BR). O suporte costuma ver este erro quando o CNPJ vem sem máscara de uma interface.')}
+  T.zt=String(T.zt||'').trim().toUpperCase();if(!ZT[T.zt]){T.tab=sc==='M'?'cp':'pg';return err(`Condição de pagamento ${T.zt||'(vazia)'} não existe`,'f-zt','Condições do simulador: Z030, Z028 e Z000.')}
+  let no=T.lifnr;if(cria){const ns=Object.keys(MD.ven).map(Number).filter(n=>n>=200000&&n<300000);no=String(Math.max(...ns)+10)}
+  const old=MD.ven[no]||{},v={...old,n:String(T.n).trim(),rua:String(T.rua).trim(),c:String(T.c).trim(),uf:T.uf,cnpj:String(T.cnpj).trim(),zt:T.zt,ztt:ZT[T.zt]};if(sc!=='F')v.ers=String(T.ers).trim().toUpperCase()==='X';
+  MD.ven[no]=v;S.vx[no]=v;persist();done(code.toLowerCase());T=TX[code].init({});clean();render();msg('S',cria?`Fornecedor ${no} criado na empresa ${'1000'}${sc!=='F'?' e org. compras 1000':''}`:`Fornecedor ${no} modificado`)}}}
+TX.XK01=venTx('XK01',1,'X');TX.XK02=venTx('XK02',0,'X');TX.MK01=venTx('MK01',1,'M');TX.MK02=venTx('MK02',0,'M');TX.FK01=venTx('FK01',1,'F');TX.FK02=venTx('FK02',0,'F');
+TX.MK03=TX.XK03;TX.FK03=TX.XK03;
+
 T=TX.SMEN.init({});render();msg('S','');$('#cmd').focus();
 window.__ev=c=>eval(c);
 }

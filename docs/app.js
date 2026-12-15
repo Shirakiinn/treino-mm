@@ -372,6 +372,8 @@ function config(sub){
   var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
   h='<div class="card"><b>Layout</b>'+seg('smode',[['mob','📱 Modo celular'],['classic','🖥 SAP clássico']],simMode())+
    '<p class="muted">Mesmas transações, campos e mensagens. O modo celular empilha os campos e mostra tabelas como cartões; o clássico mostra a janela igual ao SAP GUI.</p></div>'+
+   '<div class="card"><b>Sistema</b>'+seg('srel',[['s4','S/4HANA'],['ecc','ECC 6.0']],localStorage.getItem('simgui-rel')||'s4')+
+   '<p class="muted">O ECC 6.0 é o que a maioria dos clientes de suporte usa: fornecedor na XK01/XK02 (MK0x e FK0x), MB1A, MB1B, MB1C e MB03, documento de material em MKPF/MSEG. No S/4HANA a XK01 leva para a BP e as MB* dão "transação obsoleta" (M7 499). Também dá para trocar em Sistema > Status.</p></div>'+
    '<div class="card"><b>Tema da janela</b>'+seg('thm',th,sets.theme)+'</div>'+
    '<div class="card"><b>No modo clássico, ao abrir</b>'+seg('rot',[['1','Girar para horizontal'],['0','Seguir o celular']],sets.rot?'1':'0')+
    '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>';
@@ -395,6 +397,7 @@ function config(sub){
  onSeg('canim',function(v){localStorage.setItem('tmm-anim',v);applyTheme();route()});
  onSeg('thm',function(v){sets.theme=v;save(LS.set,sets);simPost({cmd:'theme',t:v});route()});
  onSeg('smode',function(v){localStorage.setItem('tmm-sim-mode',v);simPost({cmd:'mode',mode:v});route()});
+ onSeg('srel',function(v){localStorage.setItem('simgui-rel',v);simPost({cmd:'rel',v:v});route()});
  onSeg('rot',function(v){sets.rot=v==='1';save(LS.set,sets);route()});
  var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
  var z=$('#zera');if(z)z.onclick=function(){toast('Apagar as aulas concluídas?','Apagar',function(){done={};save(LS.done,done);route()},6000)};
