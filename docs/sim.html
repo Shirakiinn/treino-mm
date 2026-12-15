@@ -3499,6 +3499,26 @@ function venTx(code,cria,sc){const V=VSC[sc],tit=(cria?'Criar':'Modificar')+' fo
 TX.XK01=venTx('XK01',1,'X');TX.XK02=venTx('XK02',0,'X');TX.MK01=venTx('MK01',1,'M');TX.MK02=venTx('MK02',0,'M');TX.FK01=venTx('FK01',1,'F');TX.FK02=venTx('FK02',0,'F');
 TX.MK03=TX.XK03;TX.FK03=TX.XK03;
 
+/* ----- ECC completo: árvore de menu, BP, MRP total clássico e dicionário trocam junto com o release ----- */
+TX.MD01={...mrpTx(false),t:()=>T.scr?'Resultado do planejamento':'Planejamento total: centro',prog:()=>['RMMRP000',T.scr?'0200':'0100']};
+S4_ONLY.BP='No ECC 6.0 deste cliente o fornecedor não é parceiro de negócios (sem CVI): use a XK03 para exibir, a XK01/XK02 para criar e modificar (MK0x só compras, FK0x só contabilidade).';
+{const _e=TX.SE11.enter;TX.SE11.enter=function(){const t=String(T.tab||'').trim().toUpperCase();
+ if(!T.scr&&ECC()&&['MATDOC','ACDOCA','MATDOC_EXTRACT'].includes(t))return err(`Tabela ${t} não existe`,'f-tab',t==='ACDOCA'?'No ECC 6.0 o documento contábil fica em BKPF/BSEG.':'No ECC 6.0 o documento de material fica em MKPF/MSEG.');
+ return _e.apply(this,arguments)}}
+function eccTree(n){
+ const c=JSON.parse(JSON.stringify(n));
+ const walk=(arr,f)=>arr.forEach((x,i)=>{f(x,i,arr);if(Array.isArray(x[1]))walk(x[1],f)});
+ walk([c],(x,i,arr)=>{
+  if(!Array.isArray(x[1]))return;
+  if(x[0]==='Dados mestre')x[1]=x[1].map(y=>y[0]==='XK03'?['Fornecedor',[['Compras',[['MK01','Criar'],['MK02','Modificar'],['MK03','Exibir']]],['Central',[['XK01','Criar'],['XK02','Modificar'],['XK03','Exibir']]]]]:y);
+  if(x[0]==='Administração de estoques')x[1]=x[1].map(y=>y[0]==='MIGO'?['Movimento de mercadorias',[['MIGO','Movimento de mercadorias'],['MB1C','Outras entradas'],['MB1A','Saída de mercadorias'],['MB1B','Registrar transferência'],['Documento material',[['MB03','Exibir']]]]]:y);
+  if(x[0]==='Planejamento de necessidades')x[1]=x[1].map(y=>y[0]==='MD01N'?['MD01','Planejamento total (centro)']:y);
+  if(x[0]==='Contas a pagar')x[1]=[['Dados mestre',[['FK01','Criar fornecedor'],['FK02','Modificar fornecedor'],['FK03','Exibir fornecedor']]],...x[1]];
+  if(x[0]==='Administração de materiais'){}
+ });
+ walk([c],(x)=>{if(Array.isArray(x[1]))x[1]=x[1].filter(y=>y[0]!=='Parceiro de negócios')});
+ return c}
+{const _td=treeData;treeData=function(){const r=_td.apply(this,arguments);if(!ECC())return r;return r.map((n,i)=>n[0]==='Menu standard'?eccTree(n):n)}}
 /* ===== Entrega fiscal (aula 23C): pacote BR-2026.12 cria a regra de IBS/CBS que faltava para NCM 7208.39.90 em CFOP interestadual ===== */
 const TLR_ID='DEVK900140';
 const TLR=()=>({id:TLR_ID,d:'Pacote fiscal BR-2026.12: regra IBS/CBS NCM 7208.39.90 (CFOP 2101)',o:'TLR_BR',st:'L',imp:false,obj:[['R3TR','TABU','ZTMM_REF_REGRA (fictícia): entradas da regra'],['R3TR','PROG','ZJ1B_REF_DETERMINA (fictício): determinação'],['R3TR','DOCU','Release note BR-2026.12 e guia dos objetos']]});
@@ -4292,7 +4312,7 @@ var CHECK={
  2:function(){return D('mmbe')&&D('me23n')},
  3:function(){return pr()&&po(function(d,n){return md(function(x){return x.po===n&&x.mov==='101'})&&iv(function(f){return f.po===n})})},
  4:function(){return D('mm01')&&D('mm02')},
- 5:function(){return D('xk03')&&D('bp')},
+ 5:function(){return D('xk03')&&(D('bp')||D('xk01')||D('xk02'))},
  6:function(){return D('me13')&&(D('me11')||D('me12'))},
  7:function(){return D('me51n')&&D('me52n')},
  8:function(){return D('me21n')&&D('me22n')},
