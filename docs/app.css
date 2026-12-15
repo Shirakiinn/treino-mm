@@ -603,3 +603,11 @@ body.insim #pptimer{display:block}
 .qz-cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-family:var(--fun);font-weight:800}.qz-cf span{flex:1 0 100%;font-size:14px;color:var(--soft)}
 .qz-cf button{flex:1;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:800 14px var(--fun)}
 .qz-cfn{font-size:13.5px;color:var(--soft);font-weight:700;margin:8px 0 0}
+/* três modos de praticar a aula: Assistir, Me guie, Sozinho */
+.modos{margin:6px 0 14px}
+.modos small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut,#6b7785);margin:0 0 6px}
+.modos>div{display:flex;gap:8px;flex-wrap:wrap}
+.modos .btn{flex:1 1 0;min-width:96px;margin:0;font-size:15px;padding-left:8px;padding-right:8px}
+.modos .vabtn{margin:0}
+.gubtn{background:#1db954;color:#06210f}
+html.dark .gubtn{background:#1db954;color:#06210f}
