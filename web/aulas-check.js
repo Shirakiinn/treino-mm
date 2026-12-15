@@ -24,7 +24,7 @@ var CHECK={
  2:function(){return D('mmbe')&&D('me23n')},
  3:function(){return pr()&&po(function(d,n){return md(function(x){return x.po===n&&x.mov==='101'})&&iv(function(f){return f.po===n})})},
  4:function(){return D('mm01')&&D('mm02')},
- 5:function(){return D('xk03')&&D('bp')},
+ 5:function(){return D('xk03')&&(D('bp')||D('xk01')||D('xk02'))},
  6:function(){return D('me13')&&(D('me11')||D('me12'))},
  7:function(){return D('me51n')&&D('me52n')},
  8:function(){return D('me21n')&&D('me22n')},
