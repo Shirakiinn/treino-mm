@@ -986,7 +986,7 @@ TX.MIRO={t:()=> 'Registrar fatura recebida: Empresa 1000',prog:['SAPLMR1M','6000
  save(){if(!miroCheck(true))return;{const pc=perOk(T.budat);if(pc!==true)return err(pc,'f-budat',PERLONG)}const d=S.po[T.po],no=T.parkNo||String(S.nr.iv++),t=miroTot();if(T.parkNo&&S.park)delete S.park[T.parkNo];
   const sg=T.trans==='2'?-1:1,its=[];T.items.filter(x=>x.ok).forEach(x=>{const pi=d.items[x.poi/10-1],a=sg*pn(x.amt),q=T.trans==='3'?0:sg*pn(x.qty);pi.hist.push({tp:'RE-L',mov:'',doc:no,dt:T.budat,qty:q,val:a});its.push({poi:x.poi,mat:x.mat,qty:q,um:x.um,amt:a,iva:x.iva});
    const diff=T.trans==='2'?0:r2(a-x.gra);if(diff){const vk=`${pi.mat}|${pi.pl}`,f=tax(diff,pi.iva).stock;if(S.val[vk]&&MD.mat[pi.mat].ctl==='V')S.val[vk].v=r2(S.val[vk].v+f);{const t=pi.bwtar||pi.bwtl;if(t&&isSV(pi.mat)&&MD.mat[pi.mat].ctl==='V'){svVal(pi.mat,pi.pl,t,0,f);done('miro_sv')}}}});
-  const dn=String(S.nr.nf++);S.nf[dn]={nftype:T.nftype,nfenum:String(T.nfenum).trim(),series:T.series,dt:T.bldat,lifnr:T.lifnr,iv:no,acckey:T.acckey,items:its};S.lastNF=dn;S.lastIV=no;
+  const dn=String(S.nr.nf++);S.nf[dn]={nftype:T.nftype,nfenum:String(T.nfenum).trim(),series:T.series,dt:T.bldat,lifnr:T.lifnr,iv:no,acckey:T.acckey,items:its};if(nfRuleMiss(T.lifnr,its))S.nf[dn].cbs0=true;nfRuleLog(dn,T.lifnr,its);S.lastNF=dn;S.lastIV=no;
   S.iv[no]={dt:T.budat,xblnr:T.xblnr||T.nfenum,lifnr:T.lifnr,amt:sg*t.amt,cred:T.trans==='2'||undefined,sub:T.trans==='3'||undefined,po:T.po,by:U,nf:dn,items:its};
   const tb=T.trans==='1'?miroTol():{blk:false};if(T.trans!=='1')done(T.trans==='2'?'mirocm':'mirosd');if(tb.blk){S.iv[no].blk='R';S.iv[no].pdiff=tb.diff;done('mirob')}
   done('miro');persist();T=miroInit({});clean();render();msg(tb.blk?'W':'S',`Documento nº ${no} criado`+(tb.blk?' (bloqueado para pagamento)':''),tb.blk?`A diferença de preço de ${nf(tb.diff)} BRL passa da tolerância PP (${nf(MD.tol.pa)} BRL ou ${nf(MD.tol.pp,1)} %). A fatura foi lançada com bloqueio R; libere na MRBR.`:undefined)},
@@ -3385,6 +3385,17 @@ function venTx(code,cria,sc){const V=VSC[sc],tit=(cria?'Criar':'Modificar')+' fo
   MD.ven[no]=v;S.vx[no]=v;persist();done(code.toLowerCase());T=TX[code].init({});clean();render();msg('S',cria?`Fornecedor ${no} criado na empresa ${'1000'}${sc!=='F'?' e org. compras 1000':''}`:`Fornecedor ${no} modificado`)}}}
 TX.XK01=venTx('XK01',1,'X');TX.XK02=venTx('XK02',0,'X');TX.MK01=venTx('MK01',1,'M');TX.MK02=venTx('MK02',0,'M');TX.FK01=venTx('FK01',1,'F');TX.FK02=venTx('FK02',0,'F');
 TX.MK03=TX.XK03;TX.FK03=TX.XK03;
+
+/* ===== Entrega fiscal (aula 23C): pacote BR-2026.12 cria a regra de IBS/CBS que faltava para NCM 7208.39.90 em CFOP interestadual ===== */
+const TLR_ID='DEVK900140';
+const TLR=()=>({id:TLR_ID,d:'Pacote fiscal BR-2026.12: regra IBS/CBS NCM 7208.39.90 (CFOP 2101)',o:'TLR_BR',st:'L',imp:false,obj:[['R3TR','TABU','ZTMM_REF_REGRA (fictícia): entradas da regra'],['R3TR','PROG','ZJ1B_REF_DETERMINA (fictício): determinação'],['R3TR','DOCU','Release note BR-2026.12 e guia dos objetos']]});
+function tlrOK(){return trAll().some(r=>r.id===TLR_ID&&r.imp)}
+function nfRuleMiss(lifnr,its){if(tlrOK())return false;const v=MD.ven[lifnr];return !!v&&v.uf!=='SP'&&its.some(x=>(MD.mat[x.mat]||{}).ncm==='7208.39.90')}
+function nfRuleLog(dn,lifnr,its){if(!its.some(x=>(MD.mat[x.mat]||{}).ncm==='7208.39.90'))return;const miss=!!S.nf[dn].cbs0;S.alog=S.alog||[];
+ S.alog.unshift({o:'J1BNFE',so:'REFORMA',dt:today(),hr:new Date().toTimeString().slice(0,8),u:U,ext:'NF '+dn,m:miss?[['E','Nenhuma regra de IBS/CBS encontrada para NCM 7208.39.90, CFOP 2101'],['W',`CBS e IBS gravados com valor zero na NF ${dn}`]]:[['S',`Regra IBS/CBS encontrada: cClassTrib 000001${tlrOK()?' (pacote BR-2026.12)':''}`],['S','CBS 0,90 % e IBS 0,10 % calculados']]})}
+if(!S.tlr){S.tr=S.tr||[];if(!S.tr.some(r=>r.id===TLR_ID))S.tr.push(TLR());S.tlr=1;persist()}
+{const _sd=seed;seed=function(){const z=_sd.apply(this,arguments);z.tr=(z.tr||[]).concat([TLR()]);z.tlr=1;return z}}
+{const _v=TX.J1BTAX.view;TX.J1BTAX.view=function(){let h=_v.apply(this,arguments);if(T.tab==='ref'&&tlrOK()){h=h.replace('</tbody>','<tr class="rsl"><td>7208.39.90</td><td>2101</td><td>000</td><td>000001</td><td>0,90 %</td><td>0,10 %</td><td>0,00 %</td><td>01.01.2026</td></tr></tbody>').replace(/Não há regra para NCM 7208\.39\.90 com CFOP 2101: por isso a NF 4520 saiu com CBS e IBS zerados \(veja SLG1\)\./,`Regra de NCM 7208.39.90 com CFOP 2101 criada pela request ${TLR_ID} (pacote BR-2026.12). Vale para documentos novos: a NF 4520 e as outras já lançadas não mudam.`)}return h}}
 
 T=TX.SMEN.init({});render();msg('S','');$('#cmd').focus();
 window.__ev=c=>eval(c);
