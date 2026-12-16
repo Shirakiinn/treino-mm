@@ -1,6 +1,6 @@
 {
- "version": 62,
- "notes": "Visual fix",
+ "version": 63,
+ "notes": "Base de módulos",
  "built": "2026-12-16",
  "zip": "bundle.zip",
  "minShell": 3,
