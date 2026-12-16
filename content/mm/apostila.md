@@ -441,6 +441,14 @@ Clientes da Rimini não recebem as notas SAP; a Rimini [entrega a própria solu�
 
 &#91;Suposição\] Não sei os nomes de objetos, condições e códigos que a solução da Rimini usa. Se você puder mandar um print ou ticket (sem dados do cliente), esta seção pode ser ajustada para o que você vê no dia a dia.
 
+### 7.6 NF-e de entrada: do XML ao SAP
+
+- O XML do fornecedor chega à mensageria (GRC NF-e, DRC ou terceiros), que confere assinatura e autorização na SEFAZ e mostra a nota num monitor (no DRC, `EDOC_COCKPIT`).
+- O monitor compara o XML com o pedido: `xPed`/`nItemPed`, CNPJ do emitente, NCM, quantidade (`qCom`) e preço (`vUnCom`); na reforma, também o grupo `IBSCBS` (CST e cClassTrib).
+- Verde: entrada (MIGO) e fatura (MIRO) a partir do XML. Vermelho: divergência, o comprador corrige o pedido ou a nota é recusada. Amarelo: falta o pedido, alguém atribui.
+- Manifestação do destinatário: 210210 Ciência, 210200 Confirmação, 210220 Desconhecimento, 210240 Operação não realizada.
+- Interfaces que chegam por EDI viram IDocs: `WE02` mostra controle, segmentos e status (53 ok, 51 erro, 64 esperando, 69 editado) e a `BD87` reprocessa depois de corrigida a causa.
+
 ## 8. Cola: transações e tabelas
 
 As listas abaixo cobrem o que mais aparece em tickets de MM. Para ver o conteúdo de qualquer tabela, quem tem acesso usa `SE16N` (ou `SE16H`); para ver os campos, `SE11`.

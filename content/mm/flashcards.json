@@ -1690,6 +1690,57 @@
 "aula": "8C",
 "modulo": 3,
 "id": "c1301d0"
+},
+{
+"tipo": "tx",
+"frente": "EDOC_COCKPIT",
+"verso": "Monitor das NF-e de entrada (DRC): confere XML x pedido, manifestação e leva à MIGO/MIRO.",
+"aula": "22B",
+"tx": "EDOC_COCKPIT",
+"modulo": 7,
+"id": "cd10bb9"
+},
+{
+"tipo": "conceito",
+"frente": "Manifestação do destinatário",
+"verso": "210210 Ciência, 210200 Confirmação, 210220 Desconhecimento, 210240 Operação não realizada.",
+"aula": "22B",
+"modulo": 7,
+"id": "c4a0a9c"
+},
+{
+"tipo": "erro",
+"frente": "NF-e vermelha no monitor de entrada",
+"verso": "Divergência com o pedido (preço, quantidade, CNPJ, NCM). Não dar entrada: corrigir o pedido ou recusar (210240).",
+"aula": "22B",
+"modulo": 7,
+"id": "c0e7770"
+},
+{
+"tipo": "tx",
+"frente": "WE02",
+"verso": "Exibe IDocs: controle, segmentos e status (53 ok, 51 erro, 64 esperando, 69 editado).",
+"aula": 26,
+"tx": "WE02",
+"modulo": 8,
+"id": "c9fef02"
+},
+{
+"tipo": "tx",
+"frente": "BD87",
+"verso": "Reprocessa IDocs de entrada (51, 64, 69) depois de corrigir a causa.",
+"aula": 26,
+"tx": "BD87",
+"modulo": 8,
+"id": "c832a88"
+},
+{
+"tipo": "conceito",
+"frente": "Fiori Launchpad (/UI2/FLP)",
+"verso": "Apps no navegador do S/4HANA; cada um tem transação de GUI equivalente (ex.: F1076 = MMBE).",
+"aula": 1,
+"modulo": 1,
+"id": "c8eb2a4"
 }
 ]
 }

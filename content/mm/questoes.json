@@ -3116,6 +3116,54 @@
    ],
    "e": "MMRV/MMPV são o período do MM. O do FI fica na OB52, por tipo de conta; a MIRO precisa de K e S abertos.",
    "a": "18"
+  },
+  {
+   "id": "s2p43",
+   "t": "s2p",
+   "q": "No monitor de entrada, a NF-e está vermelha porque o preço unitário do XML é maior que o do pedido. O que fazer?",
+   "o": [
+    "Não dar entrada: o comprador confirma o preço e corrige o pedido, ou a nota é recusada (210240)",
+    "Dar entrada e deixar a MIRO bloquear",
+    "Alterar o preço no XML",
+    "Lançar a entrada sem pedido"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O XML é assinado e não muda. A divergência se resolve no pedido ou recusando a operação.",
+   "a": "22B"
+  },
+  {
+   "id": "s2p44",
+   "t": "s2p",
+   "q": "Qual evento de manifestação do destinatário informa que a mercadoria da NF-e foi recusada?",
+   "o": [
+    "210240 Operação não realizada",
+    "210210 Ciência da operação",
+    "210200 Confirmação da operação",
+    "110111 Cancelamento"
+   ],
+   "c": [
+    0
+   ],
+   "e": "210240 diz à SEFAZ que a operação não aconteceu. 110111 é o cancelamento, que só o emitente faz.",
+   "a": "22B"
+  },
+  {
+   "id": "s2p45",
+   "t": "s2p",
+   "q": "Um IDoc de entrada ORDRSP está com status 51 porque o pedido informado não existe (dígitos trocados). Qual é o caminho?",
+   "o": [
+    "Corrigir o segmento na WE02 (status 69) e reprocessar na BD87",
+    "Reprocessar na BD87 várias vezes",
+    "Criar um pedido com o número errado",
+    "Apagar o IDoc"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Reprocessar sem corrigir dá 51 de novo. Editar o segmento guarda o original (status 70) e deixa o IDoc pronto para a BD87.",
+   "a": "26"
   }
  ],
  "tarefas": [
@@ -3900,6 +3948,23 @@
     "Enviou pela SOST o e-mail do pedido 4500000893 e ele ficou verde"
    ],
    "aula": "8C"
+  },
+  {
+   "id": "T45",
+   "t": "s2p",
+   "titulo": "NF-e de entrada do XML à fatura",
+   "tx": [
+    "EDOC_COCKPIT",
+    "MIGO",
+    "MIRO"
+   ],
+   "contexto": "Chegaram as NF-e 7781, 7790 e 4533 no monitor de entrada.",
+   "criterios": [
+    "Registrou a manifestação 210210 na 7781 e lançou entrada e fatura pelo monitor",
+    "Resolveu a 7790 corrigindo o pedido ou registrando 210240",
+    "Atribuiu o pedido 4500000895 à 4533 e lançou a entrada"
+   ],
+   "aula": "22B"
   }
  ]
 }

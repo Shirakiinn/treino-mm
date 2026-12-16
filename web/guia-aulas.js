@@ -475,6 +475,13 @@ A['8C']={title:'Saída do pedido',end:'Agora, sozinho: crie o registro NEU do 20
  {tx:'SOST',say:'Abra a `SOST` (fila de envio).'},
  {info:1,say:'O e-mail do 4500000893 está **amarelo**: parado na fila. A causa fica na `SCOT`, onde o nó SMTP está inativo.'}
 ]};
+A['22B']={title:'NF-e de entrada',end:'Agora, sozinho: resolva a NF-e 7790 (vermelha) e a 4533 (amarela), lançando a entrada da 4533 pelo monitor.',steps:[
+ {tx:'EDOC_COCKPIT',say:'Abra o `EDOC_COCKPIT` (monitor das NF-e de entrada).'},
+ {info:1,say:'Verde = conferida com o pedido; vermelho = divergência; amarelo = sem pedido. Clique na NF-e **7781** para abrir.'},
+ {info:1,say:'A aba **Conferência** compara cada campo do XML com o pedido. Na aba **XML** ache `xPed`, `qCom`, `vUnCom` e o grupo `IBSCBS`.'},
+ {info:1,say:'Use **Manifestar** e registre **210210 Ciência da operação**. Depois **Lançar entrada**: a MIGO abre com o pedido e o número da NF na nota de remessa.'},
+ {info:1,say:'Na MIGO marque o item OK e lance. Volte ao monitor: a nota fica com **Entrada lançada** e **Lançar fatura** leva os dados do XML para a MIRO.'}
+]};
 A['11B']={title:'Configurar a liberação',end:'Agora, sozinho: crie um pedido acima de R$ 200.000 e libere C1 e C2 na ME29N; depois faça as tarefas T41 a T43.',steps:[
  {info:1,say:'A ordem do customizing é: **características > classe > grupo > códigos > estratégias > valores (CL24N)**. Vamos olhar cada peça.'},
  {tx:'CT04',say:'Abra a `CT04` (características).'},
