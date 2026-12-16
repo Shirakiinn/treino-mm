@@ -134,9 +134,10 @@ var hasUp;
 function tipAt(k){
  var md=window.Modulos?Modulos.ativo():'mm',ok=function(m){return m==='g'||m===md};
  if(hasUp('piadas')&&k%4===3){var jl=JOKES.filter(function(j){return ok(j[1])});if(jl.length)return {c:'piada',t:jl[(k>>2)%jl.length][0]}}
- /* anda na ordem embaralhada até achar uma dica do módulo ativo ou geral */
- for(var i=0;i<TIPS.length;i++){var t=TIPS[MS.perm[(k+i)%TIPS.length]];if(ok(t[2]))return {c:t[0],t:t[1]}}
- return {c:'estudo',t:'Bons estudos!'};
+ /* só as dicas do módulo ativo e as gerais, na ordem embaralhada; cada k é uma dica diferente */
+ var L=MS.perm.map(function(i){return TIPS[i]}).filter(function(t){return t&&ok(t[2])});
+ if(!L.length)return {c:'estudo',t:'Bons estudos!'};
+ var t=L[k%L.length];return {c:t[0],t:t[1]};
 }
 function tip(off){return tipAt(tipIdx+(off||0))}
 function nextTip(){tipIdx=(tipIdx+1)%TIPS.length;MS.ord=tipIdx;save();return tip()}
