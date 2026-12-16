@@ -1,4 +1,6 @@
-/* Sincronização entre aparelhos usando um gist secreto do GitHub do próprio usuário.
+/* Sincronização entre aparelhos. Dois jeitos de guardar na nuvem:
+   - Conta (login Google ou e-mail, web/conta.js): documento users/{uid} no Firestore. É o padrão.
+   - Gist secreto do GitHub do próprio usuário (jeito antigo, com token).
    Guarda: progresso do curso (tmm-done, tmm-last), XP/ofensiva (tmm-gami), revisão (tmm-srs), quizzes e os dados do simulador (simgui-*).
    Offline: as mudanças ficam no aparelho e sobem quando a internet voltar. */
 (function(){
@@ -42,12 +44,21 @@ function scan(){
 }
 function mergeDone(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(e){}try{y=JSON.parse(b)||{}}catch(e){}for(var k in y)if(!(k in x)||y[k]>x[k])x[k]=y[k];return JSON.stringify(x)}
 
+/* onde fica a cópia na nuvem: conta (se entrou) ou gist */
+function backend(){
+ if(window.Conta&&Conta.signedIn())return {read:Conta.readData,write:Conta.writeData};
+ if(localStorage.getItem(K.tok)){var gid;return {
+  read:function(){return findGist().then(function(id){gid=id;return readRemote(id)})},
+  write:function(o){var files={};files[FILE]={content:JSON.stringify(o)};return gh('PATCH','/gists/'+gid,{files:files})}
+ }}
+ return null;
+}
 function sync(reason){
- if(busy||!localStorage.getItem(K.tok))return Promise.resolve(null);
+ var be=backend();
+ if(busy||!be)return Promise.resolve(null);
  if(!navigator.onLine)return Promise.resolve(null);
  busy=true;emit('start');scan();
- var gid;
- return findGist().then(function(id){gid=id;return readRemote(id)}).then(function(remote){
+ return be.read().then(function(remote){
   remote=remote&&remote.keys?remote:{keys:{}};
   var base=get(K.base,{}),dirty=get(K.dirty,{}),now=Date.now();
   var all={};keys().forEach(function(k){all[k]=1});Object.keys(remote.keys).forEach(function(k){if(synced(k))all[k]=1});
@@ -71,9 +82,8 @@ function sync(reason){
   });
   var done=function(){put(K.base,base);put(K.dirty,{});var info={at:Date.now(),applied:applied,pushed:pushed};put(K.last,info);busy=false;emit('done',info);return info};
   if(!pushed)return done();
-  var files={};files[FILE]={content:JSON.stringify({updated:new Date().toISOString(),keys:out})};
-  return gh('PATCH','/gists/'+gid,{files:files}).then(done);
- }).catch(function(e){busy=false;if(e.message==='token'){emit('error','token')}else emit('error',e.message);return null});
+  return be.write({updated:new Date().toISOString(),keys:out}).then(done);
+ }).catch(function(e){busy=false;emit('error',e.message);return null});
 }
 
 var timer=null;
@@ -85,12 +95,20 @@ function start(){
  window.addEventListener('online',function(){sync('online')});
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&scan())sync('saiu');if(document.visibilityState==='visible')sync('voltou')});
 }
+/* apaga do aparelho tudo que sincroniza (ao sair da conta ou ao entrar com outra pessoa) */
+function wipe(){keys().forEach(function(k){localStorage.removeItem(k)});[K.base,K.dirty,K.last].forEach(function(k){localStorage.removeItem(k)})}
 window.Sync={
  on:function(f){listeners.push(f)},
- connected:function(){return !!localStorage.getItem(K.tok)},
+ connected:function(){return !!localStorage.getItem(K.tok)||!!(window.Conta&&Conta.signedIn())},
+ viaGist:function(){return !!localStorage.getItem(K.tok)},
+ wipe:wipe,
+ /* nova nuvem neste aparelho: o que já existe aqui conta como mudança local (mescla na primeira vez) */
+ fresh:function(){put(K.base,{});localStorage.removeItem(K.dirty);localStorage.removeItem(K.last)},
+ dirty:function(){return scan()},
  last:function(){return get(K.last,null)},
  now:function(){scan();return sync('manual')},
  connect:function(token){
+  if(window.Conta&&Conta.signedIn())return Promise.reject(new Error('conta'));
   localStorage.setItem(K.tok,token.trim());localStorage.removeItem(K.gist);
   return gh('GET','/user').then(function(u){
    /* primeira vez neste aparelho: tudo que já existe aqui conta como mudança local */
@@ -101,5 +119,5 @@ window.Sync={
  disconnect:function(){[K.tok,K.gist,K.base,K.dirty,K.last].forEach(function(k){localStorage.removeItem(k)})},
  start:start
 };
-if(localStorage.getItem(K.tok))start();
+if(backend())start();
 })();
