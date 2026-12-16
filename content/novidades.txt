@@ -1,3 +1,6 @@
+Apostila update
+Apostila de MM com quatro capítulos novos: compras avançadas (contratos, fontes e liberação), MRP, ferramentas do suporte e casos clássicos de chamado. Mais 24 cartões de revisão.
+
 Chamados clássicos
 Cinco casos novos na fila de chamados do simulador: estoque que aparece zerado, fornecedor que não aparece no pedido, item que some da MIGO, requisição que não vira pedido e entrada com quantidade errada. O chamado da aula 18 agora fecha sozinho.
 

@@ -24,12 +24,12 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 0. Antes do MM | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Processos ponta a ponta · P5 Fiscal brasileiro · P6 A prova C\_TS452 | SMEN, FB03, MM03, J1B3N | Cap. 1, 4, 5, 7 |
 | 1. Fundamentos | 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
-| 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4 |
-| 4. Planejamento | 13 MRP baseado em consumo · 13B Configurar o MRP | MD01N, MD03, MD04, MD05, MD14, OMDQ, OMI4, OPPR | — |
+| 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4, 10 |
+| 4. Planejamento | 13 MRP baseado em consumo · 13B Configurar o MRP | MD01N, MD03, MD04, MD05, MD14, OMDQ, OMI4, OPPR | Cap. 11 |
 | 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV | Cap. 5 |
 | 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas · 21B Avaliação separada | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC, OMWC, OMS2, OMSK | Cap. 5, 6 |
 | 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, SE09, STMS | Cap. 7 |
-| 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9 |
+| 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9, 12, 13 |
 
 Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
 
@@ -823,7 +823,7 @@ Fontes: [Configurar a seleção de campos nos documentos de compras](https://lea
 
 Fontes: [Trabalho com contratos](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/trabalho-com-contratos_ac451c0a-e9ad-44f0-b7dd-13b415097f43_pt-BR) e [Trabalhando com programas de remessas](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/trabalhando-com-programas-de-remessas_d4bad6de-390d-4d72-8e24-9edb4852d1a1_pt-BR), SAP Learning.
 
-**Leia:** SAP: unidade 2 do S4520 | BR ("Fontes de suprimento e condições").
+**Leia:** Apostila, cap. 10.1. SAP: unidade 2 do S4520 | BR ("Fontes de suprimento e condições").
 
 **Pratique:**
 
@@ -872,7 +872,7 @@ Fontes: [Trabalho com contratos](https://learning.sap.com/courses/purchasing-in-
 
 Fontes: [Controle da determinação da fonte com listas de opções de fornecimento](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/controle-da-determinacao-da-fonte-de-suprimento-com-listas-de-opcoes-de-fornecimento_a556c636-e0a0-4b7d-90cc-e8dfe378299c_pt-BR), [Controle da determinação com cotizações](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/controle-da-determinacao-da-fonte-de-suprimento-com-cotizacoes_ec1059fc-47d0-48f7-9ebd-a448b37213bf_pt-BR) e [Processamento de requisições não atribuídas](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/processamento-de-requisicoes-de-compra-nao-atribuidas_b55f07bf-17d3-4e05-b42e-a7cfb2c8968e_pt-BR), SAP Learning. O pré-requisito do `ME59N` (indicador "pedido automático" no material e no fornecedor) não está nessas lições; vem da apostila.
 
-**Leia:** SAP: unidades 3 e 4 do S4520 | BR (determinação da fonte e otimização de compras), unidade "Automated Procurement Process" do S4500.
+**Leia:** Apostila, cap. 10.2. SAP: unidades 3 e 4 do S4520 | BR (determinação da fonte e otimização de compras), unidade "Automated Procurement Process" do S4500.
 
 **Pratique:**
 
@@ -923,7 +923,7 @@ Fontes: [Controle da determinação da fonte com listas de opções de fornecime
 
 Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/liberar-requisicoes-de-compra_a877f21b-6e84-48d8-862d-61bbd2f89d17_pt-BR) e [Liberação de documentos de compra](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/liberacao-de-documentos-de-compra_eb25aaa7-0741-43db-81c0-be545c8bc8e7_pt-BR), SAP Learning.
 
-**Leia:** SAP: unidade 5 do S4520 | BR ("Processos de liberação de documento"), incluindo o workflow flexível do S/4.
+**Leia:** Apostila, cap. 10.3. SAP: unidade 5 do S4520 | BR ("Processos de liberação de documento"), incluindo o workflow flexível do S/4.
 
 **Pratique:**
 
@@ -974,7 +974,7 @@ Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purch
 
 Fonte: [Configuring Release Procedures in Customizing](https://learning.sap.com/courses/purchasing-in-sap-s-4hana/configuring-release-procedures-in-customizing), SAP Learning.
 
-**Leia:** Aula 11 (o uso da liberação). SAP: unidade 5 do S4520 | BR, lição de customizing do procedimento de liberação.
+**Leia:** Apostila, cap. 10.3, e a aula 11 (o uso da liberação). SAP: unidade 5 do S4520 | BR, lição de customizing do procedimento de liberação.
 
 **Pratique:** (no `SPRO`, pasta "Customizing: estratégia de liberação")
 
@@ -1077,7 +1077,7 @@ Fontes: [Execução do processo de materiais do fornecedor em consignação](htt
 
 Fontes: [Introdução ao MRP baseado no consumo](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/introducao-ao-mrp-baseado-no-consumo_f4cef532-7533-442a-8e0c-374b9351144b_pt-BR), [Cálculo das necessidades líquidas](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreender-o-calculo-das-necessidades-liquidas-para-o-mrp-do-ponto-de-reabastecimento_a67a5fbb-a5b0-4245-ba64-acbef93cbdae_pt-BR), [Cálculo do tamanho do lote](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreensao-do-calculo-do-tamanho-do-lote_f775f979-2481-411f-989b-11c6a0c94ef5_pt-BR) e [Planejamento utilizando o MRP Live](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/planejamento-utilizando-o-mrp-live_dc470728-f1f2-4d93-97c8-7af876b36a30_pt-BR), SAP Learning. Parte do cálculo de necessidades líquidas está só em vídeo na fonte.
 
-**Leia:** SAP: [Consumption-Based Planning and Forecasting in SAP Cloud ERP](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp) (S4525, há versão | BR), unidades 1 e 3.
+**Leia:** Apostila, cap. 11. SAP: [Consumption-Based Planning and Forecasting in SAP Cloud ERP](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp) (S4525, há versão | BR), unidades 1 e 3.
 
 **Pratique:**
 
@@ -1129,7 +1129,7 @@ Fontes: [Introdução ao MRP baseado no consumo](https://learning.sap.com/course
 
 Fontes: [Planning with Classic MRP](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp/scheduling-planning-runs) e [Cálculo do tamanho do lote](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreensao-do-calculo-do-tamanho-do-lote_f775f979-2481-411f-989b-11c6a0c94ef5_pt-BR), SAP Learning.
 
-**Leia:** Aula 13 (o uso do MRP). SAP: unidades de configuração do S4525.
+**Leia:** Apostila, cap. 11.1 e 11.3, e a aula 13 (o uso do MRP). SAP: unidades de configuração do S4525.
 
 **Pratique:** (no `SPRO`, pasta "Planejamento de necessidades (MRP)")
 
@@ -1880,7 +1880,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Objetivo:** ler um ticket e montar as perguntas certas antes de abrir o SAP: o quê, onde (mandante, empresa, centro), quando começou, mensagem exata, documento de exemplo e o que mudou.
 
-**Leia:** Apostila, cap. 9.1 e 9.2.
+**Leia:** Apostila, cap. 9.1, 9.2 e 13 (casos clássicos).
 
 **Pratique:**
 
@@ -1920,7 +1920,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Objetivo:** achar qualquer documento de MM direto nas tabelas e saber como elas se ligam.
 
-**Leia:** Apostila, cap. 8 (cola de tabelas).
+**Leia:** Apostila, cap. 8 (cola de tabelas) e 12.1.
 
 **Pratique:**
 
@@ -1965,6 +1965,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 **Objetivo:** saber onde olhar para cada tipo de falha.
 
 **Fonte oficial:** a SAP não tem lição aberta no SAP Learning sobre essas transações, e o SAP Help Portal não pôde ser lido daqui. O conteúdo desta aula vem da apostila e da prática no simulador. Para aprofundar, busque no help.sap.com por "ABAP Runtime Error ST22", "System Log SM21" e "SU53 authorization check".
+
+**Leia:** Apostila, cap. 12.2 e 12.3.
 
 **Pratique:**
 
@@ -2011,6 +2013,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Entenda (resumo da fonte oficial):** o debugger para a execução num **breakpoint** (do usuário, que fica salvo depois do logoff) e deixa seguir passo a passo: **F5** entra em cada instrução, **F6** passa por cima de uma chamada, **F7** sai da rotina atual, **F8** continua até o próximo breakpoint. Há breakpoints de instrução (param em qualquer comando de um tipo, como `MESSAGE`), de exceção e condicionais. **Watchpoint** para quando uma variável muda. Na visão de variáveis dá para ver e, com autorização, alterar valores, inclusive tabelas internas. Fonte: [Debugging an ABAP Program](https://learning.sap.com/courses/basic-abap-programming/debugging-an-abap-program_d070e545-efd5-4d87-8b75-20f18d7b7d3b), SAP Learning (mostrado no Eclipse/ADT; no SAP GUI a lógica e as teclas são as mesmas, e o `/h` liga o debug antes da próxima ação).
 
+**Leia:** Apostila, cap. 12.4.
+
 **Pratique:**
 
 1. `/h` antes de gravar no `ME21N` e avance com F5/F6/F7/F8. (o `/h` já existe no simulador)
@@ -2050,6 +2054,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 **Chamado INC0050229 · Prioridade 2 · Almoxarifado:** "O erro de conta da tinta TIN-AZ foi corrigido em QAS, mas em produção continua."
 
 **Objetivo:** saber onde mora a configuração, como ela anda entre ambientes e o que é uma nota SAP.
+
+**Leia:** Apostila, cap. 12.5 e 12.6.
 
 **Pratique:**
 
@@ -2132,6 +2138,8 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 **Chamado INC0050231 · Prioridade 2 · Coordenação L4:** "Plantão de fim de semana: a fila de chamados do simulador tem casos abertos. Resolva pelo menos cinco e documente diagnóstico, evidência e solução de cada um."
 
 **Objetivo:** resolver do zero, no simulador, casos que aparecem no suporte de MM. Escreva para cada um: diagnóstico, evidência (transação, tabela, print) e solução.
+
+**Leia:** Apostila, cap. 13 (casos clássicos).
 
 1. "A MIRO bloqueia por preço todas as faturas do fornecedor 200150." (tolerância de 50 BRL ou 5%, liberação no MRBR)
 2. "O MIGO dá erro de conta não definida para BSX." (pedido 4500000454, material TIN-AZ, classe 3050; corrija no OBYC pelo SPRO, grave a request no SE09 e importe no STMS)

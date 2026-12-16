@@ -1645,16 +1645,16 @@
 "tipo": "tx",
 "frente": "OMF4",
 "verso": "Seleção de campos do pedido (chaves NBF, UBF, ME21N, ME22N): obrigatório, opcional, exibir ou ocultar.",
-"aula": 28,
+"aula": "8B",
 "tx": "OMF4",
-"modulo": 8,
+"modulo": 3,
 "id": "cf1cb2f"
 },
 {
 "tipo": "tx",
 "frente": "OMWC",
 "verso": "Avaliação separada: tipos de avaliação, categorias (ex.: H = origem) e ativação por área.",
-"aula": 21,
+"aula": "21B",
 "tx": "OMWC",
 "modulo": 6,
 "id": "c6eef3b"
@@ -1663,7 +1663,7 @@
 "tipo": "tx",
 "frente": "OMW0",
 "verso": "Liga a avaliação separada no mandante.",
-"aula": 21,
+"aula": "21B",
 "tx": "OMW0",
 "modulo": 6,
 "id": "cd31bc9"
@@ -1672,7 +1672,7 @@
 "tipo": "tx",
 "frente": "OPPR",
 "verso": "Grupo MRP: define se a proposta externa vira requisição (1) ou ordem planejada (2).",
-"aula": 13,
+"aula": "13B",
 "tx": "OPPR",
 "modulo": 4,
 "id": "c25a7a5"
@@ -1681,7 +1681,7 @@
 "tipo": "tx",
 "frente": "OMI4",
 "verso": "Procedimentos de tamanho de lote do MRP (EX, FX, HB, WB, MB).",
-"aula": 13,
+"aula": "13B",
 "tx": "OMI4",
 "modulo": 4,
 "id": "c98b827"
@@ -1690,7 +1690,7 @@
 "tipo": "tx",
 "frente": "OMDQ",
 "verso": "Tipos de MRP (PD determinístico, VB ponto de reabastecimento, ND sem planejamento).",
-"aula": 13,
+"aula": "13B",
 "tx": "OMDQ",
 "modulo": 4,
 "id": "cf8e7e8"
@@ -1699,7 +1699,7 @@
 "tipo": "tx",
 "frente": "MD14",
 "verso": "Converter ordem planejada em requisição de compra.",
-"aula": 13,
+"aula": "13B",
 "tx": "MD14",
 "modulo": 4,
 "id": "c09e944"
@@ -1724,7 +1724,7 @@
 "tipo": "conceito",
 "frente": "Tamanho de lote HB",
 "verso": "Reabastecer até o estoque máximo: proposta = máximo − estoque disponível.",
-"aula": 13,
+"aula": "13B",
 "modulo": 4,
 "id": "cfdcd37"
 },
@@ -1756,7 +1756,7 @@
 "tipo": "tx",
 "frente": "CL24N",
 "verso": "Classificar as estratégias de liberação (faixa de valor, tipo de documento) na classe 032.",
-"aula": 11,
+"aula": "11B",
 "tx": "CL24N",
 "modulo": 3,
 "id": "c05fa27"
@@ -1774,7 +1774,7 @@
 "tipo": "tx",
 "frente": "CL02",
 "verso": "Criar classe (ex.: FRG_EKKO, tipo 032) e atribuir as características.",
-"aula": 11,
+"aula": "11B",
 "tx": "CL02",
 "modulo": 3,
 "id": "c1a5653"
@@ -1783,7 +1783,7 @@
 "tipo": "conceito",
 "frente": "Estratégia de liberação: grupo x código",
 "verso": "Grupo junta as estratégias de requisição ou pedido; código é quem aprova (C1, C2...).",
-"aula": 11,
+"aula": "11B",
 "modulo": 3,
 "id": "ca6d4b8"
 },
@@ -1791,7 +1791,7 @@
 "tipo": "conceito",
 "frente": "Faixas de liberação que se sobrepõem",
 "verso": "Nenhuma estratégia é determinada e o documento não bloqueia.",
-"aula": 11,
+"aula": "11B",
 "modulo": 3,
 "id": "c116a73"
 },
@@ -1799,7 +1799,7 @@
 "tipo": "conceito",
 "frente": "Pré-requisito de liberação",
 "verso": "Diz qual código precisa liberar antes do outro (C1 antes de C2).",
-"aula": 11,
+"aula": "11B",
 "modulo": 3,
 "id": "c0c6205"
 },
@@ -1862,6 +1862,211 @@
 "aula": 25,
 "modulo": 8,
 "id": "c21b51b"
+},
+{
+"tipo": "tx",
+"frente": "M/08",
+"verso": "Esquema de cálculo de compras (ex.: RM0000): ordem dos tipos de condição e subtotais.",
+"aula": "8B",
+"tx": "M/08",
+"modulo": 3,
+"id": "ca18edb"
+},
+{
+"tipo": "tx",
+"frente": "MEK1",
+"verso": "Criar registro de condição de compras (desconto, frete) por fornecedor/material.",
+"aula": "8B",
+"tx": "MEK1",
+"modulo": 3,
+"id": "c0d3081"
+},
+{
+"tipo": "tx",
+"frente": "OMFJ",
+"verso": "Determinação do esquema de cálculo: grupo de esquema da org. de compras + do fornecedor > esquema.",
+"aula": "8B",
+"tx": "OMFJ",
+"modulo": 3,
+"id": "cad3aae"
+},
+{
+"tipo": "conceito",
+"frente": "Seleção de campos: chaves em conflito",
+"verso": "Vale a mais restritiva: ocultar > exibir > obrigatório > opcional.",
+"aula": "8B",
+"modulo": 3,
+"id": "c953b07"
+},
+{
+"tipo": "tx",
+"frente": "ME33K",
+"verso": "Exibir contrato (acordo de longo prazo) e quanto já foi consumido.",
+"aula": 9,
+"tx": "ME33K",
+"modulo": 3,
+"id": "ceb1a88"
+},
+{
+"tipo": "tx",
+"frente": "ME35K",
+"verso": "Liberar contrato sujeito a estratégia de liberação.",
+"aula": 11,
+"tx": "ME35K",
+"modulo": 3,
+"id": "c2f6f0a"
+},
+{
+"tipo": "tx",
+"frente": "ME55",
+"verso": "Liberação coletiva de requisições de compra.",
+"aula": 11,
+"tx": "ME55",
+"modulo": 3,
+"id": "c576429"
+},
+{
+"tipo": "tx",
+"frente": "MEQ1",
+"verso": "Manter regra de cotas: divide o volume de um material entre fornecedores por percentual.",
+"aula": 10,
+"tx": "MEQ1",
+"modulo": 3,
+"id": "cf2dcab"
+},
+{
+"tipo": "conceito",
+"frente": "Ordem da determinação de fonte",
+"verso": "Regra de cotas > lista de fontes (fixa/bloqueada) > contratos e info records. Fonte única vira fornecedor fixo.",
+"aula": 10,
+"modulo": 3,
+"id": "cc07957"
+},
+{
+"tipo": "tx",
+"frente": "MD03",
+"verso": "MRP de um material só. Bom para reproduzir um chamado de planejamento.",
+"aula": 13,
+"tx": "MD03",
+"modulo": 4,
+"id": "c7f0bd2"
+},
+{
+"tipo": "tx",
+"frente": "MD05",
+"verso": "Lista MRP: resultado e mensagens de exceção da última execução.",
+"aula": 13,
+"tx": "MD05",
+"modulo": 4,
+"id": "cddf876"
+},
+{
+"tipo": "tx",
+"frente": "OMDU",
+"verso": "Ativar o planejamento de necessidades no centro.",
+"aula": "13B",
+"tx": "OMDU",
+"modulo": 4,
+"id": "c811f2a"
+},
+{
+"tipo": "conceito",
+"frente": "Tipos de MRP PD, VB, ND",
+"verso": "PD: MRP pelas necessidades. VB: ponto de reabastecimento manual. ND: sem planejamento.",
+"aula": 13,
+"modulo": 4,
+"id": "c0bf74b"
+},
+{
+"tipo": "conceito",
+"frente": "Tamanho de lote EX x FX",
+"verso": "EX: pede exatamente a falta. FX: pede sempre a quantidade fixa (ou múltiplos).",
+"aula": "13B",
+"modulo": 4,
+"id": "cc1d5b7"
+},
+{
+"tipo": "conceito",
+"frente": "Indicador de criação do grupo MRP",
+"verso": "Decide se o MRP cria requisição de compra (1) ou ordem planejada (2).",
+"aula": "13B",
+"modulo": 4,
+"id": "c2cab29"
+},
+{
+"tipo": "tx",
+"frente": "OMS2",
+"verso": "Tipos de material: referência de categoria de conta, atualização de quantidade e valor.",
+"aula": "21B",
+"tx": "OMS2",
+"modulo": 6,
+"id": "c0d8cbe"
+},
+{
+"tipo": "tx",
+"frente": "OMSK",
+"verso": "Classes de avaliação e a referência de categoria de conta de cada uma.",
+"aula": "21B",
+"tx": "OMSK",
+"modulo": 6,
+"id": "c45fa17"
+},
+{
+"tipo": "conceito",
+"frente": "Categoria x tipo de avaliação",
+"verso": "Categoria = critério (ex.: H origem). Tipos = valores (NACIONAL, IMPORTADO), cada um com estoque e preço próprios.",
+"aula": "21B",
+"modulo": 6,
+"id": "c660c4a"
+},
+{
+"tipo": "tx",
+"frente": "SCU3",
+"verso": "Log de alterações das tabelas de customizing: quem mudou o quê e quando.",
+"aula": 28,
+"tx": "SCU3",
+"modulo": 8,
+"id": "c1f7716"
+},
+{
+"tipo": "erro",
+"frente": "Estoque zerado na MIGO, mas o material está na prateleira",
+"verso": "Veja o tipo de estoque na MMBE: costuma estar em controle de qualidade ou bloqueado. Liberar com 321/343.",
+"aula": 30,
+"modulo": 8,
+"id": "cc7207d"
+},
+{
+"tipo": "erro",
+"frente": "Fornecedor não aparece no pedido",
+"verso": "Fornecedor sem dados de compras na org. de compras (ampliar na BP papel FLVN01 / MK01) ou bloqueado para compras.",
+"aula": 30,
+"modulo": 8,
+"id": "c9602e6"
+},
+{
+"tipo": "erro",
+"frente": "MIGO: documento não contém itens selecionáveis",
+"verso": "Item com Remessa final marcada, já todo entregue ou pedido não liberado. Veja ME23N (histórico e aba Remessa).",
+"aula": 30,
+"modulo": 8,
+"id": "ccf6c8d"
+},
+{
+"tipo": "erro",
+"frente": "Requisição não vira pedido na ME59N",
+"verso": "Requisição bloqueada pela liberação ou sem fornecedor fixo. ME53N > liberar na ME54N ou atribuir na ME57.",
+"aula": 30,
+"modulo": 8,
+"id": "c896df7"
+},
+{
+"tipo": "erro",
+"frente": "Entrada lançada com quantidade errada",
+"verso": "Estornar o documento na MIGO (A03, 102) e lançar de novo. Não ajustar com saída nem inventário.",
+"aula": 30,
+"modulo": 8,
+"id": "ce7dfd6"
 }
 ]
 }
