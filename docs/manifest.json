@@ -1,6 +1,6 @@
 {
- "name": "Treino MM",
- "short_name": "Treino MM",
+ "name": "Treino SAP",
+ "short_name": "Treino SAP",
  "description": "Curso de SAP MM com simulador, revisão e simulados",
  "start_url": "./",
  "scope": "./",

@@ -1,4 +1,4 @@
-/* Treino MM: curso + apostila + simulador num app só. Funciona no app Android e no navegador. */
+/* Treino SAP: curso + apostila + simulador num app só. Funciona no app Android e no navegador. */
 (function(){
 'use strict';
 var C = window.CONTEUDO, A = window.AndroidApp || null;
@@ -89,7 +89,7 @@ $('#simsteps').onclick=function(){
 $('#sheetx').onclick=function(){$('#sheet').hidden=true};
 
 /* ---------- telas ---------- */
-function header(t,s,back){ttl.textContent=t;sub.textContent=s||'';bk.hidden=!back;$('#stats').innerHTML='';document.body.classList.toggle('home',t==='Treino MM');}
+function header(t,s,back){ttl.textContent=t;sub.textContent=s||'';bk.hidden=!back;$('#stats').innerHTML='';document.body.classList.toggle('home',t==='Treino SAP');}
 bk.onclick=function(){history.back()};
 function nav(v){document.documentElement.dataset.tab=v||'';document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)})}
 function nDone(){return lessons.filter(function(l){return done[l.n]}).length}
@@ -163,12 +163,13 @@ function contCard(nx,nd){
   '<div class="cont-a"><a class="btn3d inv" href="#/aula/'+nx.n+'">'+(nd?'Continuar':'Começar')+' · +50 XP</a>'+(vid?'<button class="btn3d ghost" data-va="'+nx.n+'" aria-label="Videoaula">▶</button>':'')+'</div><span class="cont-ic">'+(vid?'🎓':'📖')+'</span></div>';
 }
 function home(){
- header('Treino MM','');nav('curso');
+ if(window.Modulos&&Modulos.primeiro()){location.replace('#/modulos/inicio');return}
+ header('Treino SAP','');nav('curso');
  var nd=nDone(),nx=next(),s=G?G.stats():null;
  var h='';$('#stats').innerHTML=statbar();
  if(s){var f=falaMila(s,nx);
   var tp=window.MilaX?MilaX.homeTip(f):null;
-  h+='<div class="hi"><div class="hi-m">'+mila(tp?tp.mood:f[0],76)+'</div><div class="hi-b">'+(tp?MilaX.tipHTML(tp,'solo'):'<p>'+esc(f[1])+'</p>')+'</div></div>'+contCard(nx,nd);
+  h+='<div class="hi"><div class="hi-m">'+mila(tp?tp.mood:f[0],76)+'</div><div class="hi-b">'+(tp?MilaX.tipHTML(tp,'solo'):'<p>'+esc(f[1])+'</p>')+'</div></div>'+(window.Modulos?Modulos.pick():'')+contCard(nx,nd);
   var cards=['<div class="goal3"><div>'+goalRing(s)+'</div><div class="goal3-t"><b>Meta diária</b><span>'+s.today+' / '+s.goal+' XP</span></div><a class="btn3d sm'+(window.Flash&&Flash.dueCount()?'':' ghost')+'" href="#/revisar">🧠 Revisar</a></div>'];
   if(window.Plus)[Plus.missoesCard(),Plus.qdiaCard(),Plus.provaCard()].forEach(function(c){if(c)cards.push(c)});
   h+='<section class="today"><h3 class="mod">Hoje</h3><div class="hs" id="hs">'+cards.map(function(c){return '<div class="hs-i">'+c+'</div>'}).join('')+'</div><div class="hs-dots" id="hsd">'+cards.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></section><h3 class="mod">Trilha</h3>';
@@ -322,10 +323,11 @@ function perfil(){
  var lvn=window.MilaX?MilaX.lvName(lv.n):'Nível '+lv.n;
  var h='<a class="pf pf-a" href="#/niveis"><div class="pf-m">'+mila(s.doneToday?'festa':'feliz',92)+'</div><div class="pf-t"><small>NÍVEL '+lv.n+' · VER NÍVEIS ›</small><b>'+esc(lvn)+'</b><div class="lvbar"><i style="width:'+lv.pct+'%"></i></div><span>'+s.total+' / '+lv.to+' XP</span></div></a>';
  h+='<div class="pf-g"><div><span>🔥</span><b>'+s.streak+'</b><small>ofensiva</small></div><div><span>🏅</span><b>'+s.best+'</b><small>recorde</small></div><div><span>⚡</span><b>'+s.total+'</b><small>XP total</small></div><div><span>🎓</span><b>'+nDone()+'</b><small>aulas</small></div></div>'+(window.MilaX?'<a class="coinbar" href="#/loja"><span>🪙</span><b>'+MilaX.coins()+'</b><small>moedas</small><em>🛍️ Loja da Mila ›</em></a>':'');
+ if(window.Modulos)h+=Modulos.perfilCard();
  var mx=Math.max(s.goal,Math.max.apply(null,s.week.map(function(x){return x.xp})));
  h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc(18px + (100% - 18px) * '+(s.goal/mx).toFixed(3)+')"></em></div>'+
   '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Se você passar um dia sem estudar, ela é usada sozinha: a ofensiva não zera, mas o dia não soma. Você ganha uma a cada 7 dias seguidos (ou compra na loja).</p></div>'+histCard();
- h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
+ h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+(a.mod?a.mod.toUpperCase()+' · ':'')+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
  return h;
 }
 function reminderCard(){
@@ -337,7 +339,7 @@ function reminderCard(){
   '<div class="rem"><label class="sw"><input type="checkbox" id="remon"'+(r.on?' checked':'')+'><span></span></label><span>'+(r.on?'Ligado':'Desligado')+'</span><input type="time" id="remh" value="'+hh+'"'+(r.on?'':' disabled')+'></div>'+
   (r.on&&r.perm===false?'<p class="muted" style="color:#d32f2f">As notificações do app estão bloqueadas no Android. <a href="#" id="remperm">Permitir</a></p>':'')+
   '<button class="btn sec w" id="remtest" style="margin-top:8px">Testar notificação agora</button>'+
-  '<p class="muted"><b>Widget:</b> segure o dedo num espaço vazio da tela inicial › Widgets › Treino MM. Ele mostra a ofensiva, a meta de hoje e os cartões para revisar.</p></div>';
+  '<p class="muted"><b>Widget:</b> segure o dedo num espaço vazio da tela inicial › Widgets › Treino (procure pela Mila). Ele mostra a ofensiva, a meta de hoje e os cartões para revisar.</p></div>';
 }
 function bindPerfil(){
  var g=$('#goal');if(g)g.onclick=function(e){var b=e.target.closest('button');if(!b)return;G.setGoal(+b.dataset.g);route()};
@@ -416,7 +418,7 @@ function config(sub){
  }else if(sub==='dados'){
   h='<div class="card"><b>Progresso do curso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas. XP, ofensiva e revisão não são apagados.</p><button class="btn3d red w" id="zera">Zerar aulas concluídas</button></div>';
  }else if(sub==='sobre'){
-  h='<div class="card about"><div>'+mila('oi',110)+'</div><p><b>Treino MM</b> · material de estudo pessoal. A Mila é a mascote, inspirada numa engenheira de MM de verdade (Lu Vieira).</p><p class="muted">Referências: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p></div>';
+  h='<div class="card about"><div>'+mila('oi',110)+'</div><p><b>Treino SAP</b> · material de estudo pessoal. A Mila é a mascote, inspirada numa engenheira de MM de verdade (Lu Vieira).</p><p class="muted">Referências: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p></div>';
  }
  view.innerHTML=h;
  bindSync();bindPerfil();
@@ -512,6 +514,7 @@ function route(){
  else if(/^(niveis|loja)$/.test(h[0])&&window.MilaX)MilaX.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(social|u)$/.test(h[0])&&window.Social)Social.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(conta|entrar-app)$/.test(h[0])&&window.ContaUI)ContaUI.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,legacy:{html:syncCard,bind:bindSync}});
+ else if(h[0]==='modulos'&&window.Modulos)Modulos.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);

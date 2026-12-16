@@ -13,7 +13,7 @@ var byN={};C.course.modules.forEach(function(m){m.lessons.forEach(function(l){by
 
 /* ---------- barra lateral ---------- */
 var lg=document.createElement('a');lg.className='pc-logo';lg.href='#/curso';
-lg.innerHTML='<img src="icon.png" alt=""><span>Treino MM</span>';nav.insertBefore(lg,nav.firstChild);
+lg.innerHTML='<img src="icon.png" alt=""><span>Treino SAP</span>';nav.insertBefore(lg,nav.firstChild);
 var ICS={apostila:'<path d="M224,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h64a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/>',
  mapa:'<path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/>',
  erros:'<path d="M208,24H72A32,32,0,0,0,40,56V224a8,8,0,0,0,8,8H192a8,8,0,0,0,0-16H56a16,16,0,0,1,16-16H208a8,8,0,0,0,8-8V32A8,8,0,0,0,208,24Zm-8,160H72a31.82,31.82,0,0,0-16,4.29V56A16,16,0,0,1,72,40H200Z"/>',
@@ -146,7 +146,7 @@ function undo(){
  else{var hi=$('.hi',r),td=$('.today',r);if(hi)view.insertBefore(hi,r);if(td){var c=$(':scope>.cont',view);if(c)c.after(td);else view.insertBefore(td,r)}}
  r.remove();view.classList.remove('pc-2c');
 }
-function run(){hint();meCard();catalog();revisar();mobAula();mobPerfil();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino MM'&&!document.body.classList.contains('home')?tt.textContent+' · Treino MM':'Treino MM';if(!on()){undo();view.classList.remove('pc-dash');return}rail();dash()}
+function run(){hint();meCard();catalog();revisar();mobAula();mobPerfil();var tt=document.getElementById('ttl');document.title=tt&&tt.textContent&&tt.textContent!=='Treino SAP'&&!document.body.classList.contains('home')?tt.textContent+' · Treino SAP':'Treino SAP';if(!on()){undo();view.classList.remove('pc-dash');return}rail();dash()}
 /* escala fluida: em telas maiores que ~1480px tudo cresce junto (letras, espaços, cartões), até 1,4x */
 function scale(){var z=on()&&!document.body.classList.contains('insim')?Math.max(1,Math.min(1.4,window.innerWidth/1480)):1;
  z=Math.round(z*100)/100;de.style.zoom=z===1?'':String(z);de.style.setProperty('--pcz',z)}
