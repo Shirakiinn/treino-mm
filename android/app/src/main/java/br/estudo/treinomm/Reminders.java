@@ -33,7 +33,8 @@ public class Reminders extends BroadcastReceiver {
     static PendingIntent pi(Context c, String kind) {
         Intent i = new Intent(c, Reminders.class).setAction(ACTION).putExtra("kind", kind);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
-        return PendingIntent.getBroadcast(c, "risco".equals(kind) ? 2 : 1, i, flags);
+        int code = "risco".equals(kind) ? 2 : "virada".equals(kind) ? 3 : "tick".equals(kind) ? 4 : 1;
+        return PendingIntent.getBroadcast(c, code, i, flags);
     }
 
     static long nextAt(int h, int m) {
@@ -43,9 +44,23 @@ public class Reminders extends BroadcastReceiver {
         return k.getTimeInMillis();
     }
 
+    /** Widgets se atualizam sozinhos: logo depois da meia-noite (ofensiva/semana/missões viram)
+     *  e a cada ~hora ao longo do dia (sem acordar o celular). Não depende de abrir o app. */
+    static void scheduleRefresh(Context c) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        alarm(am, nextAt(0, 1), pi(c, "virada"));
+        long hour = AlarmManager.INTERVAL_HOUR;
+        Intent t = new Intent(c, Reminders.class).setAction(ACTION).putExtra("kind", "tick");
+        int nf = PendingIntent.FLAG_NO_CREATE | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+        if (PendingIntent.getBroadcast(c, 4, t, nf) != null) return; // a repetição já está agendada
+        am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + hour, hour, pi(c, "tick"));
+    }
+
     static void schedule(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
+        scheduleRefresh(c);
         am.cancel(pi(c, "diario"));
         am.cancel(pi(c, "risco"));
         if (!on(c)) return;
@@ -65,6 +80,11 @@ public class Reminders extends BroadcastReceiver {
         if (ACTION.equals(a)) {
             Stats s = Stats.load(c);
             String kind = i.getStringExtra("kind");
+            if ("virada".equals(kind) || "tick".equals(kind)) {
+                if ("virada".equals(kind)) scheduleRefresh(c); // agenda a próxima virada
+                Widget.updateAll(c);
+                return;
+            }
             boolean risco = "risco".equals(kind);
             if (!s.studiedToday() && (!risco || s.streak > 0)) notify(c, s, risco);
         }
@@ -82,6 +102,9 @@ public class Reminders extends BroadcastReceiver {
 
     static String[] message(Stats s, boolean risco) {
         Random r = new Random();
+        if (s.savedYesterday && s.freezes == 0) {
+            return new String[]{"🧊 Ontem a proteção salvou sua ofensiva", "Hoje você está sem proteção: se não estudar, os " + s.streak + (s.streak == 1 ? " dia" : " dias") + " de ofensiva zeram."};
+        }
         if (risco || s.streak > 0) {
             String[][] o = {
                 {"🔥 Sua ofensiva de " + s.streak + (s.streak == 1 ? " dia" : " dias") + " está em risco!", "Cinco cartões de revisão já salvam o dia. Bora?"},
