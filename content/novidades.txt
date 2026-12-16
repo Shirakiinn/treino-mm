@@ -1,3 +1,6 @@
+Fundamentos update
+Nos Fundamentos, o Revisar e o Perfil agora mostram o Inglês de ticket e o Caderno de erros (com os erros do quiz das aulas e dos cartões desse módulo).
+
 Inglês em todos os módulos
 O baralho de inglês de chamado agora aparece também nos Fundamentos (frases de suporte que valem para qualquer módulo); os termos de MM continuam no MM. Por dentro, o progresso de cada módulo passa a ficar separado, pronto para os próximos módulos.
 
