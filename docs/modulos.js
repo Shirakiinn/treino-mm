@@ -116,7 +116,7 @@ window.SyncMerge[KEY]=function(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(
 window.Modulos={
  list:LIST,get:function(id){return BY[id]||null},
  ativo:ativo,
- setAtivo:function(id){if(!BY[id]||!BY[id].on)return false;var s=st();var mudou=s.ativo!==id;s.ativo=id;if(s.meus.indexOf(id)<0)s.meus.push(id);put(s);try{window.dispatchEvent(new CustomEvent('tmm-mod',{detail:{id:id}}))}catch(e){}if(mudou){location.hash='#/curso';location.reload()}return true},
+ setAtivo:function(id){if(!BY[id]||!BY[id].on)return false;var s=st();var mudou=s.ativo!==id;s.ativo=id;if(s.meus.indexOf(id)<0)s.meus.push(id);put(s);try{window.dispatchEvent(new CustomEvent('tmm-mod',{detail:{id:id}}))}catch(e){}if(mudou||location.hash!=='#/curso')location.hash='#/curso';else try{window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){}return true},
  meus:function(){return st().meus.slice()},
  setMeus:function(ids){var s=st();s.meus=ids.filter(function(id){return BY[id]});if(!s.meus.length)s.meus=['mm'];if(s.meus.indexOf(s.ativo)<0)s.ativo=s.meus.filter(function(id){return BY[id].on})[0]||'mm';put(s)},
  key:key,isModKey:isModKey,
