@@ -1,2 +1,2 @@
-Perfil fix
-Lista de módulos de interesse enxuta (FI/CO juntos, GRC)
+Visual fix
+Ícones que viravam quadradinho no Windows, módulo da aula junto do título no PC

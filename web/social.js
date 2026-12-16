@@ -56,7 +56,7 @@ var MODS=['MM · Compras e estoque','SD · Vendas','FI/CO · Financeiro e Contro
 function sel(id,label,opts,cur){return '<label class="muted so-lb" for="'+id+'">'+label+'</label><select class="acc-in so-sel" id="'+id+'"><option value="">Escolha…</option>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+(cur&&opts.indexOf(cur)<0?'<option selected>'+esc(cur)+'</option>':'')+'</select>'}
 function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0]:''].filter(Boolean).map(esc).join(' · ')}
 var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','#5b6b7b','#c25bd6','#1d1d1b'];
-var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦖','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
+var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦁','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
 /* moldura: liberada pelo nível (1, 3, 6, 10, 14) */
 var MOL=[['Nenhuma',1,''],['Bronze',3,'#c77d4a'],['Prata',6,'#9aa7b3'],['Ouro',10,'#e0a800'],['Diamante',14,'linear-gradient(135deg,#5ee7ff,#1f9cf0,#8e5cf7)']];
 
