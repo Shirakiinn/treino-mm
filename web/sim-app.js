@@ -60,6 +60,21 @@
  }
  new MutationObserver(function(){label()}).observe(win,{childList:true,subtree:true});
  label();
+ /* mensagem da barra de status: botão × e some sozinha (erro fica mais tempo) */
+ (function(){
+  var m=document.getElementById('msg'), x=document.createElement('button'), t=null;
+  x.id='msgx'; x.type='button'; x.textContent='×'; x.title='Fechar mensagem'; x.hidden=true;
+  x.addEventListener('mousedown',function(e){e.preventDefault()});
+  m.parentNode.insertBefore(x,m.nextSibling);
+  function clear(){clearTimeout(t);m.className='';m.innerHTML='';x.hidden=true;try{window.__ev('curMsg=null')}catch(e){}}
+  x.addEventListener('click',function(e){e.stopPropagation();clear()});
+  new MutationObserver(function(){
+   var on=!!m.textContent.trim(); x.hidden=!on; clearTimeout(t);
+   if(on) t=setTimeout(clear, m.classList.contains('E')?15000:7000);
+  }).observe(m,{childList:true,subtree:true,characterData:true});
+ })();
+ kb.querySelector('[data-k=S]').title='Gravar (Ctrl+S): salva o documento da transação aberta, como o disquete do SAP. No menu inicial não há nada para gravar.';
+ kb.querySelector('[data-k=G]').title='Mostra ou esconde o roteiro de exercícios';
  /* no celular um toque na mensagem abre o texto explicativo (no GUI é duplo clique) */
  /* menus do cabeçalho no celular (ver sim-app.css): posição logo abaixo da barra e submenus por toque */
  var mb=document.getElementById('mb');

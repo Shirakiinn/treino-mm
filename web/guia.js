@@ -24,7 +24,7 @@ var css=document.createElement('style');css.id='gu-css';css.textContent=[
 '#gu .pr{height:3px;background:#2a3b4c;border-radius:2px;margin:6px 0 8px;overflow:hidden}#gu .pr i{display:block;height:100%;background:#5fe08f;transition:width .3s}',
 '#gu .tx{margin:0}#gu .tx code,#gu .ht code{white-space:nowrap;background:#22384d;color:#ffd479;border-radius:4px;padding:0 4px;font-size:14px}',
 '#gu .ht{margin:6px 0 0;font-size:13.5px;color:#ffd479}#gu .ht:empty{display:none}#gu .ht.bad{color:#ff9a9d}#gu .ht.ok{color:#5fe08f}',
-'#gu .bt{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}',
+'#gu .bt,#gu .bt:hover{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;align-items:center;height:auto;border:0;background:none;padding:0;border-radius:0;white-space:normal;cursor:auto}',
 '#gu .bt button{border:0;border-radius:18px;padding:7px 13px;font-size:13.5px;cursor:pointer;background:#22384d;color:#fff}',
 '#gu .bt button.go{background:#1db954;color:#06210f;font-weight:700}',
 '#gu .bt button:disabled{opacity:.4}',
