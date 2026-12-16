@@ -370,3 +370,5 @@ html.dark .cq-md.m-mm{color:#4fd1b5}html.dark .cq-md.m-fico{color:#f2c94c}html.d
 .cq-ms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}.cq-ms::-webkit-scrollbar{display:none}
 .cq-ms button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--soft);border-radius:99px;padding:5px 12px;font:800 13px var(--fun);cursor:pointer}
 .cq-ms button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.cq-g{display:flex;align-items:center;gap:8px;margin:18px 4px 8px}.cq-g .cq-md{margin:0;font-size:12px;padding:3px 10px}.cq-g span{color:var(--soft);font:800 12px var(--fun)}
+.cq-mais{display:block;width:100%;margin:-2px 0 6px;padding:10px;border:2px dashed var(--line);border-radius:12px;background:none;color:var(--acc);font:800 14px var(--fun);cursor:pointer}

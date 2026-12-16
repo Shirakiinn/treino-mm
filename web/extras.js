@@ -36,10 +36,17 @@ function results(q){
  var L=IDX.filter(function(r){return (filt==='tudo'||r.t===filt)&&(fmod==='tudo'||r.m===fmod)});
  if(q){var ws=q.split(/\s+/);L=L.filter(function(r){return ws.every(function(w){return r.s.indexOf(w)>=0})});
   L.sort(function(a,b){var ea=a.k===q?0:a.k.indexOf(q)===0?1:2,eb=b.k===q?0:b.k.indexOf(q)===0?1:2;return ea-eb||modRank(a.m)-modRank(b.m)||b.w-a.w})}
- else L=L.filter(function(r){return r.w||fmod!=='tudo'}).sort(function(a,b){return modRank(a.m)-modRank(b.m)||b.w-a.w});
- var n=L.length;L=L.slice(0,60);
+ else L=L.sort(function(a,b){return modRank(a.m)-modRank(b.m)||b.w-a.w});
+ var n=L.length;
  if(!n)return '<div class="card cq-0"><b>Nada encontrado.</b><p class="muted">Tente o código (ME21N, EKBE, M7 021) ou uma palavra (estoque, fatura, período).</p></div>';
- return '<p class="muted cq-n">'+(q||fmod!=='tudo'?n+' resultado'+(n>1?'s':''):'Os mais usados no suporte')+'</p>'+L.map(item).join('');
+ if(fmod!=='tudo')return '<p class="muted cq-n">'+n+' resultado'+(n>1?'s':'')+'</p>'+L.slice(0,80).map(item).join('');
+ /* Todos: um bloco por módulo (o ativo primeiro, depois o Geral); o bloco com o código exato vai para o topo */
+ var G={},ord=[];L.forEach(function(r){if(!G[r.m]){G[r.m]=[];ord.push(r.m)}G[r.m].push(r)});
+ if(q){var ex=L[0]&&L[0].k===q?L[0].m:null;if(ex)ord.sort(function(x,y){return (y===ex)-(x===ex)})}
+ var cap=q?12:3;
+ return '<p class="muted cq-n">'+(q?n+' resultado'+(n>1?'s':''):'Os mais usados de cada módulo')+'</p>'+ord.map(function(m){var g=G[m];
+  return '<h3 class="cq-g"><i class="cq-md m-'+esc(m)+'">'+esc(modNome(m))+'</i><span>'+g.length+'</span></h3>'+g.slice(0,cap).map(item).join('')+
+   (g.length>cap?'<button class="cq-mais" data-m="'+esc(m)+'">Ver todos de '+esc(modNome(m))+' ('+g.length+')</button>':'')}).join('');
 }
 function consulta(){
  ctx.header('Consulta rápida','Transações, tabelas e erros',true);ctx.nav('');
@@ -51,6 +58,7 @@ function consulta(){
  var i=document.getElementById('cq'),r=document.getElementById('cqr'),t=null;
  i.oninput=function(){clearTimeout(t);t=setTimeout(function(){lastQ=i.value;r.innerHTML=results(lastQ)},120)};
  document.getElementById('cqf').onclick=function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});r.innerHTML=results(i.value)};
+ r.onclick=function(e){var b=e.target.closest('.cq-mais');if(!b)return;fmod=b.dataset.m;document.querySelectorAll('#cqm button').forEach(function(x){x.classList.toggle('on',x.dataset.v===fmod)});r.innerHTML=results(i.value);window.scrollTo(0,0)};
  document.getElementById('cqm').onclick=function(e){var b=e.target.closest('button');if(!b)return;fmod=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});r.innerHTML=results(i.value)};
  if(!lastQ)setTimeout(function(){i.focus()},250);
 }
