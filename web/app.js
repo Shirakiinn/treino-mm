@@ -382,7 +382,7 @@ function more(){
   ['#/raiox','📊','Raio-X da prova','Preparo por área','t6'],
   ['#/revisar/en','💬','Inglês de ticket','Termos dos chamados','t1'],
   ['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
- ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta)$/.test(t[0])}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta|erros|revisar\/en)$/.test(t[0])}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
