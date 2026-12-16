@@ -1839,7 +1839,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 **Pratique:**
 
-1. `SPRO`: Gestão de materiais > Compras > Pedido > Definir tipos de documento. Veja NB. O simulador deixa editar parte do customizing (OMR6, OMJJ, OBYC, OX10, OME4, OMSF, FTXP e visões no SM30), grava cada mudança numa request, mostra o log no SCU3 e tem reset: faça as tarefas T13 a T17 da aba Simulados.
+1. `SPRO`: Gestão de materiais > Compras > Pedido > Definir tipos de documento. Veja NB. O simulador deixa editar parte do customizing (tolerâncias, liberação, lista de fontes, tipos de movimento, estrutura de compras, esquema de cálculo, determinação de contas, seleção de campos, avaliação separada e MRP), grava cada mudança numa request, mostra o log no SCU3 e tem reset: faça as tarefas de customizing da aba Simulados (T13 a T20 e T36 a T43).
 2. `SE09`/`SE10`: uma ordem de transporte, suas tarefas e objetos. `STMS`: fila de importação DEV > QAS > PRD.
 3. `SCC4`: por que o mandante de produção não aceita customizing.
 4. `SNOTE`: o que é uma nota SAP, como se verifica se está implementada e por que a Rimini muitas vezes entrega a correção por conta própria.
@@ -1952,11 +1952,11 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 
 ## Depois do curso: certificação
 
-O curso cobre os oito temas da prova C\_TS452 (veja a tabela de pesos na aula P6). A prova agora é prática: tarefas num sistema, 3 horas, consulta permitida, corte de 76%. Para chegar pronto: (1) termine as aulas; (2) na aba Simulados do app, faça o simulado cronometrado até passar de 76% com folga e refaça o treino dos temas fracos; (3) faça as 12 tarefas práticas no simulador sem abrir a aula; (4) faça a jornada oficial [Implementing SAP S/4HANA Cloud Private Edition, Sourcing and Procurement](https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition-sourcing-and-procurement) com o sistema de prática da SAP e assista à [sessão de preparação da SAP](https://learning.sap.com/live-sessions/get-certified-sap-certified-associate-sap-s-4hana-cloud-private-edition-sourcing-and-procurement). As questões do app são originais, escritas a partir do conteúdo oficial; não são questões da prova real.
+O curso cobre os oito temas da prova C\_TS452 (veja a tabela de pesos na aula P6). A prova agora é prática: tarefas num sistema, 3 horas, consulta permitida, corte de 76%. Para chegar pronto: (1) termine as aulas; (2) na aba Simulados do app, faça o simulado cronometrado até passar de 76% com folga e refaça o treino dos temas fracos; (3) faça as 43 tarefas práticas no simulador sem abrir a aula; (4) faça a jornada oficial [Implementing SAP S/4HANA Cloud Private Edition, Sourcing and Procurement](https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition-sourcing-and-procurement) com o sistema de prática da SAP e assista à [sessão de preparação da SAP](https://learning.sap.com/live-sessions/get-certified-sap-certified-associate-sap-s-4hana-cloud-private-edition-sourcing-and-procurement). As questões do app são originais, escritas a partir do conteúdo oficial; não são questões da prova real.
 
 ## O que o simulador ainda não faz
 
-O simulador (97 transações em dezembro de 2026) cobre todos os exercícios deste curso, inclusive pagamento (`F110`), lotes, números de série e o estorno dos movimentos novos na `MIGO` A03. No `SE16N` há cerca de 35 tabelas, incluindo `MKPF`, `MSEG`, `BSEG`, `EORD`, `RESB`, `CDHDR`, `CDPOS`, `T030` e `MARV`, além das listadas na aula 25. O customizing já é editável em parte (veja a aula 28); o resto do `SPRO` ainda é só leitura.
+O simulador (mais de 140 transações, de S/4HANA e de ECC, em dezembro de 2026) cobre todos os exercícios deste curso, inclusive pagamento (`F110`), lotes, números de série e o estorno dos movimentos novos na `MIGO` A03. No `SE16N` há cerca de 35 tabelas, incluindo `MKPF`, `MSEG`, `BSEG`, `EORD`, `RESB`, `CDHDR`, `CDPOS`, `T030` e `MARV`, além das listadas na aula 25. O customizing já é editável em parte (veja a aula 28); o resto do `SPRO` ainda é só leitura.
 
 ## Quanto do conteúdo oficial está aqui
 
