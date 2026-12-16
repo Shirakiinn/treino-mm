@@ -181,8 +181,12 @@ function tarefas(){
   var t=Q.tarefas.filter(function(x){return x.id===id})[0];box.closest('details').classList.toggle('ok',d.length===t.criterios.length)}});
 }
 
+function semProva(){var M=Modulos.get(Modulos.ativo());ctx.header('Simulados','');ctx.nav('provas');
+ ctx.view.innerHTML='<div class="card" style="text-align:center"><div style="font-size:42px">'+M.ic+'</div><h2 style="margin:6px 0">'+esc(M.nome)+' não tem prova</h2><p class="muted">Simulados, caderno de erros e Raio-X são da certificação de cada módulo. Os Fundamentos são a base para todos e não têm prova própria.</p><button class="btn3d w" id="spmm">Ir para os simulados do MM</button></div>';
+ document.getElementById('spmm').onclick=function(){Modulos.setAtivo('mm');location.hash='#/provas'}}
 function route(h,c){
  ctx=c;var p=h[1];
+ if(window.Modulos&&!Modulos.temProva()){stop();return semProva()}
  if(p!=='prova')stop();
  if(p==='nova')return st().exam?location.replace('#/provas/prova'):novo();
  if(p==='prova')return prova();

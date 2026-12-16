@@ -1,6 +1,6 @@
 {
- "version": 67,
- "notes": "Correção de módulos",
+ "version": 68,
+ "notes": "Módulos separados",
  "built": "2026-12-16",
  "zip": "bundle.zip",
  "minShell": 3,
