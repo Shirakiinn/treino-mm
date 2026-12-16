@@ -64,6 +64,38 @@ function maestria(id){
 /* para o perfil público: {mm:62} só dos módulos da pessoa */
 function resumo(){var o={};st().meus.forEach(function(id){if(BY[id].on)o[id]=maestria(id).pct});return o}
 
+
+/* ---------- telas (fase 2): seletor no topo da Trilha, #/modulos e cartão no Perfil ---------- */
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bar(p,cor){return '<div class="mq-bar"><i style="width:'+p+'%;background:'+cor+'"></i></div>'}
+/* botão no topo da Trilha: módulo ativo + maestria */
+function pick(){var m=BY[ativo()],q=maestria(m.id);
+ return '<a class="mq-pick" href="#/modulos" style="--mc:'+m.cor+'"><span class="mq-ic">'+m.ic+'</span><span class="mq-t"><b>'+esc(m.nome)+'</b><small>Maestria '+q.pct+'% · '+esc(q.faixa)+'</small>'+bar(q.pct,m.cor)+'</span><span class="mq-ch">Trocar ›</span></a>'}
+function linha(m,q,act){
+ return '<div class="mq-row'+(act?' on':'')+'" style="--mc:'+m.cor+'"><span class="mq-ic">'+m.ic+'</span><span class="mq-t"><b>'+esc(m.nome)+' <small>'+esc(m.titulo)+'</small></b>'+
+  (m.on?bar(q.pct,m.cor)+'<small>'+q.pct+'% · '+esc(q.faixa)+' · '+q.aulas+' de '+q.totAulas+' aulas · '+q.dom+' cartões dominados'+(q.simu?' · simulado '+q.simu+'%':'')+'</small>':'<small>Em breve</small>')+'</span></div>'}
+/* cartão "Meus módulos" no Perfil */
+function perfilCard(){var s=st();
+ return '<div class="card"><b>Meus módulos</b><p class="muted" style="margin:4px 0 8px">O nível e a ofensiva valem para tudo. Cada módulo tem a sua maestria: o quanto você já sabe dele (aulas, cartões dominados e simulados).</p>'+
+  s.meus.map(function(id){var m=BY[id];return linha(m,maestria(id),id===s.ativo&&s.meus.length>1)}).join('')+'<a class="btn3d ghost w" href="#/modulos">Ver todos os módulos</a></div>'}
+function tela(ctx,inicio){
+ var s=st(),v=ctx.view;
+ ctx.header(inicio?'Bem-vindo!':'Módulos','',!inicio);ctx.nav('curso');
+ var h=(inicio?'<div class="card mq-hello"><div>'+(window.Mascote&&Mascote.svg?Mascote.svg('oi',84):'')+'</div><div><b>O que você quer estudar?</b><p class="muted" style="margin:4px 0 0">Marque os módulos que te interessam. Hoje o curso aberto é o de MM; os outros chegam aos poucos e aparecem aqui.</p></div></div>':
+  '<p class="muted" style="margin:0 2px 10px">Toque num módulo aberto para estudar. Nos que ainda não abriram, marque interesse para ele já aparecer no seu perfil.</p>');
+ h+='<div class="card mq-list">'+LIST.map(function(m){var q=maestria(m.id),mine=s.meus.indexOf(m.id)>=0,act=m.id===s.ativo;
+  return '<div class="mq-it'+(act?' act':'')+'" style="--mc:'+m.cor+'">'+linha(m,q,act)+
+   (m.on?(act?'<span class="mq-tag">Estudando</span>':'<button class="btn3d sm" data-go="'+m.id+'">Estudar</button>'):
+    '<button class="btn3d sm'+(mine?'':' ghost')+'" data-int="'+m.id+'">'+(mine?'✓ Quero':'☆ Quero')+'</button>')+'</div>'}).join('')+'</div>';
+ if(inicio)h+='<a class="btn3d w" href="#/curso" id="mqok">Começar pelo MM</a>';
+ v.innerHTML=h;
+ if(!get(KEY,null))put(st()); /* já viu a escolha: não mostra de novo */
+ v.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){Modulos.setAtivo(b.dataset.go);location.hash='#/curso'}});
+ v.querySelectorAll('[data-int]').forEach(function(b){b.onclick=function(){var x=st(),id=b.dataset.int,i=x.meus.indexOf(id);if(i>=0)x.meus.splice(i,1);else x.meus.push(id);Modulos.setMeus(x.meus);tela(ctx,inicio)}});
+}
+/* primeiro acesso: quem nunca escolheu, não tem aula nem XP, vê a escolha uma vez */
+function primeiro(){if(get(KEY,null))return false;var g=gami(),t=0;for(var k in (g.xp||{}))t+=g.xp[k];var d=get('tmm-done',{})||{};return !t&&!Object.keys(d).length}
+
 /* sincronização: vale a escolha mais recente */
 window.SyncMerge=window.SyncMerge||{};
 window.SyncMerge[KEY]=function(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(e){}try{y=JSON.parse(b)||{}}catch(e){}return JSON.stringify((y.t||0)>(x.t||0)?y:x)};
@@ -75,6 +107,8 @@ window.Modulos={
  meus:function(){return st().meus.slice()},
  setMeus:function(ids){var s=st();s.meus=ids.filter(function(id){return BY[id]});if(!s.meus.length)s.meus=['mm'];if(s.meus.indexOf(s.ativo)<0)s.ativo=s.meus.filter(function(id){return BY[id].on})[0]||'mm';put(s)},
  key:key,isModKey:isModKey,
- xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo
+ xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo,
+ pick:pick,perfilCard:perfilCard,primeiro:primeiro,
+ route:function(h,ctx){tela(ctx,h[1]==='inicio')}
 };
 })();

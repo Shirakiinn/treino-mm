@@ -268,8 +268,10 @@ function profilePage(ctx,id){
   (self?'<a class="btn3d ghost w" href="#/social/editar">Editar perfil</a>':'<button class="btn3d w'+(fo?' ghost':'')+'" id="sofo">'+(fo?'Seguindo ✓':'Seguir')+'</button>')+'</div>';
  h+='<h3 class="mod">Estatísticas</h3><div class="so-stats"><div><span style="font-size:24px">🔥</span><span><b>'+(p.streak||0)+'</b><small>dias de ofensiva</small></span></div><div><span style="font-size:24px">⚡</span><span><b>'+(p.xp||0)+'</b><small>XP total</small></span></div>'+
   '<div><span style="font-size:24px">🎓</span><span><b>'+(p.aulas||0)+'</b><small>aulas concluídas</small></span></div><div><span style="font-size:24px">🪜</span><span><b>'+(p.level||1)+'</b><small>'+esc(nm)+'</small></span></div></div>';
+ var mq=self&&window.Modulos?Modulos.resumo():(p.mods||{});
+ if(Object.keys(mq).length&&window.Modulos)h+='<h3 class="mod">Módulos</h3><div class="card">'+Object.keys(mq).map(function(id){var m=Modulos.get(id);if(!m)return '';return '<div class="mq-row" style="--mc:'+m.cor+'"><span class="mq-ic">'+m.ic+'</span><span class="mq-t"><b>'+esc(m.nome)+'</b><div class="mq-bar"><i style="width:'+mq[id]+'%;background:'+m.cor+'"></i></div><small>Maestria '+mq[id]+'% · '+esc(Modulos.faixa(mq[id]))+'</small></span></div>'}).join('')+'</div>';
  var all=(window.Gami?Gami.ach:[]).concat(MED),got=(p.ach||[]).concat(p.soc||[]);
- h+='<h3 class="mod">Medalhas · '+all.filter(function(a){return got.indexOf(a.id)>=0}).length+' de '+all.length+'</h3><div class="card"><div class="so-med">'+all.map(function(a){return '<div class="'+(got.indexOf(a.id)>=0?'':'off')+'" title="'+esc(a.d)+'"><i>'+a.ic+'</i>'+esc(a.t)+'</div>'}).join('')+'</div></div>';
+ h+='<h3 class="mod">Medalhas · '+all.filter(function(a){return got.indexOf(a.id)>=0}).length+' de '+all.length+'</h3><div class="card"><div class="so-med">'+all.map(function(a){return '<div class="'+(got.indexOf(a.id)>=0?'':'off')+'" title="'+esc(a.d)+'"><i>'+a.ic+'</i>'+(a.mod?a.mod.toUpperCase()+' · ':'')+esc(a.t)+'</div>'}).join('')+'</div></div>';
  ctx.view.innerHTML=h;
  var b=$('#sofo');if(b)b.onclick=function(){b.disabled=true;follow(p.uid,!fo).then(function(){profilePage(ctx,id)},function(){b.disabled=false;ctx.toast('Não consegui agora.')})};
 }
@@ -286,7 +288,7 @@ function editPage(ctx,isNew){
    '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'🔒')+'</button>'}).join('')+'</div><p class="muted" style="font-size:12px">Molduras liberam nos níveis 3, 6, 10 e 14.</p></div>'+
    '<div class="card"><label class="muted so-lb" for="son">Nome</label><input class="acc-in" id="son" maxlength="40" value="'+esc(st.name)+'">'+
    '<label class="muted so-lb" for="soh">Nome de usuário</label><div class="so-at"><span>@</span><input class="acc-in" id="soh" maxlength="20" value="'+esc(st.handle)+'" autocapitalize="off" spellcheck="false"></div>'+
-   sel('sot','Time',TIMES,st.team)+sel('sop','Projeto',PROJS,st.proj)+sel('som','Módulo de interesse',MODS,st.mod)+
+   sel('sot','Time',TIMES,st.team)+sel('sop','Projeto',PROJS,st.proj)+sel('som','Módulo principal',MODS,st.mod)+
    '<label class="muted so-lb" for="sob">Bio (opcional)</label><input class="acc-in" id="sob" maxlength="120" placeholder="Uma frase sobre você" value="'+esc(st.bio)+'">'+
    '<label class="so-sw"><span><b>Perfil privado</b><small>Fica fora da liga e da busca. Quem você segue continua vendo você.</small></span><input type="checkbox" id="sohid"'+(st.hidden?' checked':'')+'><i></i></label>'+
    '<div class="acc-err" id="soerr"></div><button class="btn3d w" id="sosave">'+(isNew?'Criar perfil':'Salvar')+'</button></div>';
@@ -310,7 +312,8 @@ function save(st){
  return claim.then(function(){
   if(old&&old!==st.handle)C.fs('DELETE','handles/'+encodeURIComponent(old)).catch(function(){});
   var s=myStats();
-  var p={name:st.name.trim(),handle:st.handle,team:st.team,proj:st.proj,mod:st.mod,bio:st.bio.trim(),av:st.av,hidden:st.hidden,
+  if(window.Modulos&&st.mod){var mid={MM:'mm',SD:'sd','FI/CO':'fico',PP:'pp',HCM:'hcm',ABAP:'abap',Basis:'basis',GRC:'grc'}[st.mod.split(' · ')[0]];if(mid){var mm=Modulos.meus();if(mm.indexOf(mid)<0){mm.push(mid);Modulos.setMeus(mm)}}}
+ var p={name:st.name.trim(),handle:st.handle,team:st.team,proj:st.proj,mod:st.mod,bio:st.bio.trim(),av:st.av,hidden:st.hidden,
    xp:s.xp,wk:s.wk,wxp:s.wxp,streak:s.streak,best:s.best,level:s.level,aulas:s.aulas,lastDay:s.lastDay,ach:s.ach,soc:Object.keys(soc.ach),
    league:m?m.league||0:0,following:m?m.following||[]:[],since:m&&m.since||Date.now(),up:Date.now()};
   if(m&&m.pwk){p.pwk=m.pwk;p.pwxp=m.pwxp||0;p.pleague=m.pleague||0}

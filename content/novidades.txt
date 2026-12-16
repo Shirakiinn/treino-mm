@@ -1,2 +1,2 @@
-Base de módulos
-Preparação para outros módulos SAP além do MM. Nada muda na tela e todo o seu progresso continua igual.
+Módulos update
+O app agora se chama Treino SAP. No topo da Trilha aparece o módulo que você estuda e a sua maestria nele; toque em Trocar para ver os outros módulos e marcar os que te interessam. O Perfil ganhou o cartão Meus módulos. Seu progresso continua igual.

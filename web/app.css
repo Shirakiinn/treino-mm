@@ -617,3 +617,16 @@ html.dark .gubtn{background:#1db954;color:#06210f}
 .cel.note-frz .cel-in h2{color:#1c9be6}.cel.note-lost .cel-in h2{color:#e0521b}
 .shist>div{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.shist>div:first-child{border-top:0}
 .shist span{font-size:22px;width:30px;text-align:center}.shist b{display:block;font-weight:800;font-size:14px}.shist small{color:var(--soft);font-weight:700;font-size:12px;text-transform:none}
+/* módulos: seletor da Trilha, lista e maestria */
+.mq-pick{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--card,#fff);border:2px solid var(--line);border-bottom-width:4px;color:inherit;text-decoration:none}
+.mq-ic{font-size:26px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--mc) 16%,transparent);flex:none}
+.mq-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mq-t b small{font-weight:600;opacity:.6;font-size:12px}.mq-t>small{opacity:.7;font-size:12px}
+.mq-ch{font-weight:800;font-size:13px;color:var(--mc);white-space:nowrap}
+.mq-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:3px 0}.mq-bar i{display:block;height:100%;border-radius:4px}
+.mq-row{display:flex;align-items:center;gap:12px;padding:8px 0}
+.mq-it{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.mq-it:last-child{border-bottom:0}.mq-it .mq-row{flex:1;min-width:0}
+.mq-it.act .mq-ic{box-shadow:0 0 0 2px var(--mc)}
+.mq-tag{font-size:12px;font-weight:800;color:var(--mc);white-space:nowrap}
+.mq-hello{display:flex;gap:12px;align-items:center}
+.mq-it .btn3d{flex:none;padding:7px 12px;font-size:12px;min-height:0;width:auto}
+.mq-t b{line-height:1.25}

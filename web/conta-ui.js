@@ -38,7 +38,7 @@ function after(ctx,a){
 
 function signedOut(ctx,welcome){
  var mode=ctx.mode||'entrar';
- var h='<div class="acc-hd">'+mila(welcome?'oi':'feliz',96)+'<h2>'+(welcome?'Bem-vindo ao Treino MM!':'Sua conta')+'</h2><p class="muted">Entre para salvar seu progresso e continuar de onde parou no celular e no computador.</p></div>';
+ var h='<div class="acc-hd">'+mila(welcome?'oi':'feliz',96)+'<h2>'+(welcome?'Bem-vindo ao Treino SAP!':'Sua conta')+'</h2><p class="muted">Entre para salvar seu progresso e continuar de onde parou no celular e no computador.</p></div>';
  if(mode==='reset'||mode==='enviado'){
   var em=esc(ctx.resetEmail||'');
   if(mode==='enviado')return '<div class="acc-hd">'+mila('feliz',96)+'<h2>Confira seu e-mail</h2><p class="muted">Se existir uma conta com <b>'+em+'</b>, mandamos um link para criar uma senha nova. Olhe também a caixa de spam.</p></div>'+
@@ -113,7 +113,7 @@ function bind(ctx,welcome,rerender){
 }
 function page(h,ctx){
  var welcome=h[1]==='bemvindo';
- ctx.header(welcome?'Treino MM':'Conta','',!welcome);ctx.nav('mais');
+ ctx.header(welcome?'Treino SAP':'Conta','',!welcome);ctx.nav('mais');
  var render=function(){
   ctx.view.innerHTML=(C.signedIn()?signedIn():signedOut(ctx,welcome))+
    (!C.signedIn()&&ctx.legacy&&(S.viaGist()||!C.configured())?'<h3 class="mod">Pelo GitHub (jeito antigo)</h3>'+ctx.legacy.html():'');
@@ -126,14 +126,14 @@ function page(h,ctx){
 function appLogin(ctx){
  ctx.header('Entrar no app','',false);
  var v=ctx.view;
- v.innerHTML='<div class="acc-hd">'+mila('oi',96)+'<h2>Entrar no app com Google</h2><p class="muted">Escolha a sua conta Google. Depois volte para o app Treino MM.</p></div>'+
+ v.innerHTML='<div class="acc-hd">'+mila('oi',96)+'<h2>Entrar no app com Google</h2><p class="muted">Escolha a sua conta Google. Depois volte para o app Treino SAP.</p></div>'+
   '<div class="card" id="aab"><button class="acc-g" id="accg">'+GLOGO+'Continuar com Google</button></div>';
  var nv=document.getElementById('nav');if(nv)nv.hidden=true;
  $('#accg').onclick=function(){
   var b=this;b.disabled=true;
   C.googlePopup().then(function(r){
    var url='intent://login?rt='+encodeURIComponent(r.refreshToken)+'#Intent;scheme=treinomm;package=br.estudo.treinomm;end';
-   $('#aab').innerHTML='<p style="margin-top:0">Tudo certo, <b>'+esc(r.name||r.email)+'</b>.</p><a class="btn3d w" id="aback" href="'+url+'">Voltar para o app</a><p class="muted" style="font-size:13px">Se nada acontecer, abra o app Treino MM e tente de novo.</p>';
+   $('#aab').innerHTML='<p style="margin-top:0">Tudo certo, <b>'+esc(r.name||r.email)+'</b>.</p><a class="btn3d w" id="aback" href="'+url+'">Voltar para o app</a><p class="muted" style="font-size:13px">Se nada acontecer, abra o app Treino SAP e tente de novo.</p>';
    setTimeout(function(){location.href=url},300);
   }).catch(function(e){b.disabled=false;if(/popup-closed|cancelled-popup/.test(e.code||e.message))return;ctx.toast(C.msg(e),null,null,6000)});
  };
