@@ -3068,6 +3068,54 @@
    ],
    "e": "O documento só fica liberado quando todos os códigos da estratégia liberam, na ordem dos pré-requisitos.",
    "a": "11"
+  },
+  {
+   "id": "s2p40",
+   "t": "s2p",
+   "q": "A ME9F mostra a mensagem NEU do pedido como processada, mas o fornecedor não recebeu o e-mail. Onde você confere se o e-mail saiu do SAP?",
+   "o": [
+    "SOST",
+    "MN04",
+    "ME23N",
+    "NACE"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A SOST lista os envios do SAPconnect com status. Processada na ME9F quer dizer só que a mensagem foi gerada.",
+   "a": "8C"
+  },
+  {
+   "id": "s2p41",
+   "t": "s2p",
+   "q": "Os pedidos de um fornecedor nunca geram mensagem, mas os dos outros saem normalmente. Causa mais provável?",
+   "o": [
+    "Falta registro de condição NEU para esse fornecedor (MN04)",
+    "Nó SMTP inativo na SCOT",
+    "Esquema RMBEF1 errado na NACE",
+    "Período fechado na OB52"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A determinação de mensagens procura o registro de condição pela chave fornecedor/org. de compras. Problema de SCOT ou de esquema afetaria todos os fornecedores.",
+   "a": "8C"
+  },
+  {
+   "id": "s2p42",
+   "t": "s2p",
+   "q": "A MIRO dá 'Período de lançamento 011 2026 não está aberto', mas a MMRV mostra novembro aberto. Onde está o bloqueio?",
+   "o": [
+    "OB52, período do FI para o tipo de conta K",
+    "MMPV, que não foi rodada",
+    "OMR6, tolerâncias da fatura",
+    "FTXP, código de imposto"
+   ],
+   "c": [
+    0
+   ],
+   "e": "MMRV/MMPV são o período do MM. O do FI fica na OB52, por tipo de conta; a MIRO precisa de K e S abertos.",
+   "a": "18"
   }
  ],
  "tarefas": [
@@ -3833,6 +3881,25 @@
     "Usou a simulação do SPRO para conferir qual estratégia o documento recebe"
    ],
    "aula": "11B"
+  },
+  {
+   "id": "T44",
+   "t": "s2p",
+   "titulo": "Pedido que não chega ao fornecedor",
+   "tx": [
+    "MN04",
+    "ME9F",
+    "SCOT",
+    "SOST"
+   ],
+   "contexto": "A Ferragens Modelo (200170) diz que nunca recebe os pedidos, e um e-mail da Metalúrgica Sul está parado desde o dia 14.",
+   "criterios": [
+    "Criou na MN04 o registro NEU do 200170 com meio 5",
+    "Processou o pedido 4500000894 na ME9F",
+    "Ativou o nó SMTP na SCOT",
+    "Enviou pela SOST o e-mail do pedido 4500000893 e ele ficou verde"
+   ],
+   "aula": "8C"
   }
  ]
 }

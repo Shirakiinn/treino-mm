@@ -462,6 +462,19 @@ A['8B']={title:'Configurar o pedido',end:'Agora, sozinho: deixe o Depósito obri
  {tx:'MEK1',say:'Por fim, `MEK1`: registros de condição (descontos e fretes do fornecedor).'},
  {info:1,say:'Um RA01 de 3% para 200150 / PAR-M8 entra sozinho no próximo pedido: o preço líquido cai e a aba **Condições** do item mostra os dois passos.'}
 ]};
+A['8C']={title:'Saída do pedido',end:'Agora, sozinho: crie o registro NEU do 200170 na MN04, processe o pedido 4500000894 na ME9F, destrave a fila na SCOT e envie pela SOST; depois troque a data de remessa dos pedidos do 200170 na MEMASSPO.',steps:[
+ {info:1,say:'O pedido só chega ao fornecedor se passar por três portas: **registro de condição** (MN04), **mensagem processada** (ME9F) e **e-mail enviado** (SOST).'},
+ {tx:'NACE',say:'Abra a `NACE` (customizing das mensagens).'},
+ {info:1,say:'Na aplicação **EF** (pedido) o tipo `NEU` usa o esquema `RMBEF1`. O requisito 101 faz pedido bloqueado pela liberação não gerar mensagem.'},
+ {tx:'MN05',say:'Abra a `MN05` (registros de condição, exibir).'},
+ {sel:'#f-kschl',val:'NEU',say:'Tipo de mensagem `NEU` e Enter.'},
+ {info:1,say:'O 200150 sai por e-mail (meio 5), o 200160 por impressão (1). O **200170 não tem registro**: os pedidos dele nunca geram mensagem.'},
+ {tx:'ME9F',say:'Abra a `ME9F` (processar mensagens).'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'O 4500000894 aparece **sem mensagem**, e o 4500000893 aparece **processado**. Processado quer dizer gerado, não entregue.'},
+ {tx:'SOST',say:'Abra a `SOST` (fila de envio).'},
+ {info:1,say:'O e-mail do 4500000893 está **amarelo**: parado na fila. A causa fica na `SCOT`, onde o nó SMTP está inativo.'}
+]};
 A['11B']={title:'Configurar a liberação',end:'Agora, sozinho: crie um pedido acima de R$ 200.000 e libere C1 e C2 na ME29N; depois faça as tarefas T41 a T43.',steps:[
  {info:1,say:'A ordem do customizing é: **características > classe > grupo > códigos > estratégias > valores (CL24N)**. Vamos olhar cada peça.'},
  {tx:'CT04',say:'Abra a `CT04` (características).'},

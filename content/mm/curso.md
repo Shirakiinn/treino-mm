@@ -24,9 +24,9 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 0. A base de SAP (Fundamentos) | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Processos ponta a ponta · P5 Fiscal brasileiro | SMEN, FB03, MM03, J1B3N | Apostila dos Fundamentos |
 | 1. Fundamentos de MM | P6 A prova C\_TS452 · 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
-| 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4, 10 |
+| 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 8C Saída do pedido e modificação em massa · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, MN04, ME9F, SOST, MEMASSPO, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4, 10 |
 | 4. Planejamento | 13 MRP baseado em consumo · 13B Configurar o MRP | MD01N, MD03, MD04, MD05, MD14, OMDQ, OMI4, OPPR | Cap. 11 |
-| 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV | Cap. 5 |
+| 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV, OB52 | Cap. 5 |
 | 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas · 21B Avaliação separada | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC, OMWC, OMS2, OMSK | Cap. 5, 6 |
 | 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, SE09, STMS | Cap. 7 |
 | 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9, 12, 13 |
@@ -47,7 +47,7 @@ Comece aqui se SAP, contabilidade, processos ou fiscal ainda são novidade. São
 
 - **ERP** é um sistema único onde todas as áreas da empresa gravam seus dados: compras, estoque, vendas, produção, contabilidade, pessoas. A vantagem é a **integração**: quando uma área registra algo que mexe com dinheiro, a contabilidade recebe o lançamento na mesma hora, sem digitação dupla.
 - O SAP é dividido em **módulos**: FI (contabilidade financeira), CO (custos), MM (materiais e compras), SD (vendas), PP (produção), WM/EWM (armazém), QM (qualidade), HCM (pessoas). Os módulos não são sistemas separados: o documento de uma área vira lançamento de outra.
-- **SAP ECC 6.0** é a geração anterior. **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `ACDOCA` reúne as linhas contábeis), obriga o parceiro de negócios (`BP`) para clientes e fornecedores e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até o fim de 2027 (com extensão paga até 2030), por isso tantos clientes estão migrando ou mantendo o ECC com suporte de terceiros.
+- **SAP ECC 6.0** é a geração anterior. **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `ACDOCA` reúne as linhas contábeis), obriga o parceiro de negócios (`BP`) para clientes e fornecedores e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até o fim de 2027 (com extensão paga até 2030), por isso tantos clientes estão migrando ou mantendo o ECC com suporte de terceiros. A Rimini Street, por exemplo, anunciou suporte a ECC 6.0 e S/4HANA até 2040 ([The Register, jun/2025](https://tollbit.theregister.com/2025/06/20/rimini_street_sap_ecc)).
 - O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada).
 - Duas interfaces: **SAP GUI** (o programa instalado, com **transações** como `FB03`, que o simulador imita) e **SAP Fiori** (apps no navegador). Quase todo app Fiori tem uma transação equivalente.
 - No SAP GUI tudo começa pelo **campo de comando**: `/n` + código abre a transação na mesma janela, `/o` + código numa janela nova. **F1** mostra a ajuda e o nome técnico do campo, **F4** a lista de valores, e **Sistema > Status** diz em que transação e tela você está.
@@ -808,6 +808,61 @@ Fontes: [Configurar a seleção de campos nos documentos de compras](https://lea
 
     Por quê: PB00 é o tipo de condição do preço bruto. O esquema é determinado pelo grupo de esquema do fornecedor (e o da org. de compras).
 
+### Aula 8C. Saída do pedido e modificação em massa
+
+**Chamado INC0050246 · Prioridade 2 · Compras:** "Três fornecedores ligaram hoje dizendo que não receberam pedidos da semana passada. E a área fiscal pediu para trocar o código de imposto de todos os pedidos em aberto da Ferragens Modelo. Dá para fazer isso sem abrir pedido por pedido?"
+
+**Objetivo:** seguir o pedido do momento em que é gravado até o e-mail sair do SAP, achar onde ele parou e fazer uma mudança em vários pedidos de uma vez, com log.
+
+**Entenda:**
+
+- **Determinação de mensagens.** Ao gravar o pedido, o SAP procura um **registro de condição** do tipo de mensagem `NEU` para o fornecedor e a org. de compras (`MN04`). O registro diz o **meio** (1 impressão, 5 envio externo/e-mail) e o **momento** (4 = enviar ao gravar). Sem registro, o pedido simplesmente não gera mensagem, e ninguém percebe até o fornecedor reclamar. O customizing (tipos de mensagem, esquema `RMBEF1`, requisito "só pedido liberado") fica na `NACE`.
+- **Processar a mensagem.** A `ME9F` lista os pedidos com mensagem e processa as pendentes. "Processada com sucesso" quer dizer que a mensagem foi gerada, não que o e-mail chegou.
+- **A fila de envio.** O e-mail vai para o SAPconnect. A `SOST` mostra cada envio com status: amarelo (na fila), verde (entregue ao servidor de e-mail), vermelho (erro). Fila parada quase sempre é o nó SMTP inativo ou o job de envio parado, na `SCOT`, que em produção é do time Basis.
+- **Modificação em massa.** A `MEMASSPO` troca um campo (código de imposto, data de remessa, grupo de compradores) em vários pedidos e devolve um log item a item. Item já faturado não aceita troca de código de imposto. Antes de rodar, levante o impacto na `ME80FN`, que filtra pedidos por qualquer combinação de critérios. Na reforma tributária é assim que se atualiza o código de imposto dos pedidos abertos depois de uma entrega fiscal.
+- **Onde fica.** Mensagens geradas: tabela `NAST`. Registro de condição: `B025`/`NACH`. Envios: `SOOD`/`SOES`. Modificações: `CDHDR`/`CDPOS`.
+- **ECC e S/4HANA.** A determinação clássica (tabela `NAST`) é o padrão no S/4HANA on-premise; o Output Management novo é o padrão na nuvem e fica inativo on-premise. A ativação é por objeto, então os dois podem conviver, e na conversão de um ECC a recomendação é manter o NAST.
+
+Fonte: [Controlling the Output of Messages in Purchasing](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/controlling-the-output-of-messages-in-purchasing), SAP Learning (sem versão em português). A `SOST`/`SCOT` vem da documentação do SAPconnect.
+
+**Leia:** Apostila, cap. 12.7.
+
+**Pratique:**
+
+1. `NACE`: veja na aplicação EF o tipo `NEU`, o esquema `RMBEF1` e o requisito de pedido liberado.
+2. `MN05`: veja quais fornecedores têm registro `NEU`. Repare que o 200170 não tem.
+3. `ME9F`: o pedido 4500000894 aparece "sem mensagem". Crie o registro do 200170 na `MN04` (meio 5, momento 4) e processe o pedido de novo.
+4. `SOST`: o pedido 4500000893 está amarelo. Tente enviar e leia o erro. Ative o nó na `SCOT` e envie de novo pela `SOST`.
+5. `ME80FN`: liste os pedidos do fornecedor 200170 e anote o código de imposto (coluna IVA).
+6. `MEMASSPO`: troque a data de remessa (ou o código de imposto) dos pedidos do 200170 e leia o log. Confira a mudança na `ME23N` (Ambiente > Modificações).
+
+**Confira:** a `ME9F` diz "processada com sucesso" e o fornecedor jura que não recebeu. Qual é a próxima transação? E se o pedido nem aparece com mensagem?
+
+**Resolução do chamado:** Os pedidos que "não chegaram" se dividem em dois casos. Fornecedor sem registro `NEU` na `MN04` nunca gera mensagem: crie o registro e processe na `ME9F`. Mensagem gerada mas parada na `SOST` em amarelo é o SAPconnect: nó SMTP inativo na `SCOT` (Basis), depois de ativo envie pela `SOST`. Para o código de imposto, levante os pedidos na `ME80FN` e troque na `MEMASSPO`, lendo o log, porque item já faturado não muda. O chamado fecha quando você tiver criado um registro na `MN04`, enviado um e-mail pela `SOST` e gravado uma modificação em massa.
+
+**Quiz:**
+
+1. O pedido do fornecedor 200170 não aparece com mensagem na ME9F. Causa mais provável?
+    - [x] Falta registro de condição NEU para o fornecedor na MN04
+    - [ ] O nó SMTP está inativo
+    - [ ] O fornecedor está bloqueado
+
+    Por quê: Sem registro de condição a determinação não acha mensagem nenhuma. Nó SMTP inativo deixa o e-mail amarelo na SOST, mas a mensagem existe.
+
+2. Na SOST o e-mail do pedido está amarelo. O que isso quer dizer?
+    - [ ] O fornecedor recebeu e não abriu
+    - [x] O e-mail está na fila do SAP e ainda não saiu
+    - [ ] O e-mail voltou com erro
+
+    Por quê: Amarelo = aguardando envio. Verde = entregue ao servidor de e-mail; vermelho = erro.
+
+3. Por que a MEMASSPO recusou trocar o código de imposto de um item?
+    - [ ] Falta autorização na SU53
+    - [x] O item já foi faturado
+    - [ ] O pedido não foi liberado
+
+    Por quê: Depois da fatura, o código de imposto do item fica travado; o log da modificação em massa mostra item a item o que não mudou.
+
 ### Aula 9. Contratos e programas de remessa
 
 **Chamado INC0050209 · Prioridade 3 · Compras:** "Temos contrato com o 200150 para o PAR-M8, mas os pedidos não estão abatendo do contrato. Como sei quanto já foi consumido?"
@@ -1396,6 +1451,8 @@ Fonte: [Realização de inventário físico](https://learning.sap.com/courses/in
 | O que está com o subcontratado? | `MBLB` |
 | Disponibilidade e necessidades | `MD04`, `MB53`, `CO09` |
 
+**Dois períodos, duas transações.** O período do MM (`MMRV`/`MMPV`) decide se a MIGO e a MIRO aceitam a data no lado do estoque. O período do FI (`OB52`) decide no lado contábil, por tipo de conta: `+` vale para todos, `K` fornecedores, `M` materiais, `S` contas do Razão. Um lançamento precisa de tudo aberto. A mensagem do FI é "Período de lançamento 011 2026 não está aberto" (F5 201), e quem abre ou fecha é a contabilidade, não o suporte MM.
+
 Fontes: [Listas de estoques e de documentos clássicas](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/utilizacao-de-listas-de-estoques-e-listas-de-documentos-classicas_b0667890-c299-4b36-b73d-b7000931f8b0_pt-BR) e [Processamento periódico](https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana-br/aplicacao-de-processamento-periodico_c11a5029-6217-41a9-8f6c-58d4b88d58b9_pt-BR), SAP Learning. O fechamento de período (`MMPV`/`MMRV`) não está nessas lições; o conteúdo vem da apostila, cap. 5.6.
 
 **Leia:** Apostila, cap. 5.6. SAP: unidade 9 do S4510 ("Analyses").
@@ -1407,6 +1464,7 @@ Fontes: [Listas de estoques e de documentos clássicas](https://learning.sap.com
 3. `MB51`: todos os movimentos do PAR-M8 neste mês; clique duas vezes num documento.
 4. `MB5B`: estoque em data passada.
 5. `MMRV`/`MMPV`: veja e avance o período do MM.
+6. `OB52`: veja o período do FI por tipo de conta. O tipo K (fornecedores) está fechado para novembro e o M (materiais) não: a MIGO de novembro passa, a MIRO de novembro não. É o chamado INC0041090 da fila.
 
 **Confira:** um ticket diz "não consigo lançar MIGO com data do mês passado". Que transação você olha primeiro?
 
@@ -1750,7 +1808,7 @@ As notas técnicas da NF-e (NT 2025.001 e 2025.002) são públicas no Portal Nac
 
 **Entenda (fontes oficiais):**
 
-- **O calendário que manda no sistema.** Em 2026 é o ano-teste: CBS de 0,9% e IBS de 0,1% (só a parcela estadual; a municipal é zero) são destacados nos documentos fiscais eletrônicos. Quem cumpre as obrigações acessórias está dispensado de recolher. Para o regime regular, preencher o grupo IBS/CBS na NF-e é obrigatório desde 3/8/2026 (Ato Conjunto RFB/CGIBS 4/2026); a rejeição 1115 de nota sem o grupo vale em homologação e, em produção, ainda não tem data (NT 2025.002, "implementação futura"). Em 2027 a CBS entra de verdade, o PIS e a COFINS deixam de existir, o Imposto Seletivo começa e o IPI vai a zero (exceto Zona Franca de Manaus). Em 2027 e 2028 o IBS continua simbólico (0,05% estadual e 0,05% municipal). De 2029 a 2032 o ICMS e o ISS caem aos poucos enquanto o IBS sobe, e em 2033 o sistema novo está completo. Fontes: [LC 214/2025](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) e o [comunicado da Receita Federal e do Comitê Gestor do IBS sobre o ambiente beta de 2026](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/comunicado-sobre-o-ambiente-de-producao-beta-versao-1-dezembro25).
+- **O calendário que manda no sistema.** Em 2026 é o ano-teste: CBS de 0,9% e IBS de 0,1% (só a parcela estadual; a municipal é zero) são destacados nos documentos fiscais eletrônicos. Quem cumpre as obrigações acessórias está dispensado de recolher. Para o regime regular, preencher o grupo IBS/CBS na NF-e é obrigatório desde 3/8/2026 (Ato Conjunto RFB/CGIBS 4/2026); a rejeição 1115 de nota sem o grupo vale em homologação e, em produção, ainda não tem data (NT 2025.002, "implementação futura"). A NT 2025.002 já passou da v1.61 (dez/2026), então confira sempre a versão mais nova no Portal Nacional da NF-e. Para Simples Nacional e MEI (CRT 1, 2 e 4), IBS e CBS só valem a partir de 2027 (art. 348 da LC 214/2025), com as regras da nota ainda por sair em NT futura. Em 2027 a CBS entra de verdade, o PIS e a COFINS deixam de existir, o Imposto Seletivo começa e o IPI vai a zero (exceto Zona Franca de Manaus). Em 2027 e 2028 o IBS continua simbólico (0,05% estadual e 0,05% municipal). De 2029 a 2032 o ICMS e o ISS caem aos poucos enquanto o IBS sobe, e em 2033 o sistema novo está completo. Fontes: [LC 214/2025](https://planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) e o [comunicado da Receita Federal e do Comitê Gestor do IBS sobre o ambiente beta de 2026](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/reforma-tributaria-do-consumo/comunicado-sobre-o-ambiente-de-producao-beta-versao-1-dezembro25).
 - **No pedido (ME21N/ME23N).** Nada muda no jeito de comprar: o código de imposto do item continua decidindo o cálculo. O que muda é que ele também tem que levar a CBS e o IBS e a classificação tributária. Em 2026 os dois são calculados à parte e não mexem no valor líquido do pedido nem no custo do material. Pedido aberto em 2026 e faturado em 2027 com código de imposto antigo é um chamado previsível na virada.
 - **Na NF-e.** A NT 2025.002 (Portal Nacional da NF-e) criou, por item, o grupo `IBSCBS`: **CST** do IBS/CBS (3 dígitos), **cClassTrib** (classificação tributária, 6 dígitos), base de cálculo e os subgrupos `gIBSUF`, `gIBSMun` e `gCBS`, com alíquota e valor de cada um; os totais vão em `IBSCBSTot`. Desde janeiro de 2026 a apuração assistida da Receita processa documentos com CST 000 (tributação integral) e 200 (alíquota reduzida); os outros CST entram ao longo do ano. No SAP, esses dados aparecem nos impostos da NF (`J1B3N`, tabela `J_1BNFSTX`) e no XML (monitor `J1BNFE`).
 - **Na contabilização (MIRO).** A SAP trata os novos impostos como **estatísticos em 2026**: saem na nota, mas não precisam de chave contábil, e o conteúdo contábil está previsto para 2027 (KBA pública [3679926](https://userapps.support.sap.com/sap/support/knowledge/en/3679926)). A partir de 2027 a CBS paga na compra vira **crédito** (conta de imposto a recuperar, como o PIS/COFINS de hoje), num modelo de não cumulatividade ampla. Por isso a determinação de contas e o código de imposto vão mudar no customizing, e é aí que nascem chamados de "conta não definida" ou "imposto indo para custo".

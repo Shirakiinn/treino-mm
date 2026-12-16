@@ -421,7 +421,7 @@ Calendário de transição:
 | Ano | O que acontece |
 | --- | --- |
 | 2026 | Fase de teste: CBS 0,9% e IBS 0,1% destacados na nota, compensáveis com PIS/COFINS; grupo IBS/CBS obrigatório na NF-e do regime regular desde 3/8/2026 |
-| 2027 | CBS em alíquota cheia; PIS e COFINS extintos; IS começa; IPI zerado, exceto Zona Franca de Manaus |
+| 2027 | CBS em alíquota cheia; PIS e COFINS extintos; IS começa; IPI zerado, exceto Zona Franca de Manaus; Simples Nacional e MEI passam a ter IBS/CBS (art. 348 da LC 214/2025, regras da NF-e em NT futura) |
 | 2027 e 2028 | IBS simbólico: 0,05% estadual e 0,05% municipal |
 | 2029 a 2032 | ICMS e ISS caem gradualmente enquanto o IBS sobe |
 | 2033 | Sistema novo completo; ICMS e ISS extintos |
@@ -684,6 +684,12 @@ O debug (`/h` no campo de comando antes da ação) para o programa linha a linha
 - Documentos de compras: **Ambiente > Modificações** no pedido mostra cada alteração com usuário e data.
 - Material: `MM04`; fornecedor: `XK04` (ECC) ou o log da BP.
 - Por baixo, tudo fica em `CDHDR` (cabeçalho da modificação) e `CDPOS` (campo antigo e novo), que se lêem na `SE16N`.
+
+### 12.7 Período do FI e saída do pedido
+
+- **Dois períodos.** `MMRV`/`MMPV` controlam o período do MM; `OB52` controla o do FI, por tipo de conta (`+` todos, `K` fornecedores, `M` materiais, `S` Razão). A MIRO precisa de K e S abertos; a MIGO, de M e S. Erro do FI: "Período de lançamento 011 2026 não está aberto" (F5 201). Quem abre é a contabilidade; o normal é lançar no período aberto mantendo a data do documento.
+- **Pedido que não chega ao fornecedor.** Siga as três portas: registro de condição `NEU` para o fornecedor (`MN04`/`MN05`; customizing na `NACE`, esquema `RMBEF1`), mensagem processada (`ME9F`, tabela `NAST`) e e-mail enviado (`SOST`). E-mail amarelo na SOST = parado na fila; a causa costuma ser o nó SMTP ou o job de envio na `SCOT` (time Basis).
+- **Correção em vários pedidos.** Levante com a `ME80FN` e corrija com a `MEMASSPO` (código de imposto, data de remessa, grupo de compradores), lendo o log: item já faturado não aceita troca de código de imposto.
 
 ## 13. Casos clássicos de chamado
 

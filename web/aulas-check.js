@@ -30,6 +30,7 @@ var CHECK={
  7:function(){return D('me51n')&&D('me52n')},
  8:function(){return D('me21n')&&D('me22n')},
  '8B':function(){return D('cfg_V_T162')&&D('pricing')},
+ '8C':function(){return D('mn04s')&&D('sostok')&&D('memasspo')},
  9:function(){return D('me33k')&&D('me21n')},
  10:function(){return D('me59n')},
  11:function(){return D('me29n')},

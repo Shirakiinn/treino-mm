@@ -1647,6 +1647,49 @@
 "aula": 30,
 "modulo": 8,
 "id": "ce7dfd6"
+},
+{
+"tipo": "tx",
+"frente": "MN04",
+"verso": "Registro de condição da mensagem NEU por fornecedor: meio 1 impressão, 5 e-mail; momento 4 ao gravar. Sem registro, o pedido não gera mensagem.",
+"aula": "8C",
+"tx": "MN04",
+"modulo": 3,
+"id": "c9c6f43"
+},
+{
+"tipo": "tx",
+"frente": "SOST",
+"verso": "Fila de envio do SAPconnect: amarelo = parado na fila, verde = saiu do SAP, vermelho = erro.",
+"aula": "8C",
+"tx": "SOST",
+"modulo": 3,
+"id": "ce9cc4d"
+},
+{
+"tipo": "tx",
+"frente": "MEMASSPO",
+"verso": "Modificação em massa de pedidos (código de imposto, data de remessa, grupo) com log item a item.",
+"aula": "8C",
+"tx": "MEMASSPO",
+"modulo": 3,
+"id": "c15fb80"
+},
+{
+"tipo": "erro",
+"frente": "\"Período de lançamento 011 2026 não está aberto\" com a MMRV aberta",
+"verso": "É o período do FI, não o do MM: OB52, por tipo de conta (K fornecedores, M materiais, S Razão). Lance no período aberto; reabrir é da contabilidade.",
+"aula": 18,
+"modulo": 5,
+"id": "c7f4ab6"
+},
+{
+"tipo": "erro",
+"frente": "ME9F diz \"processada\", fornecedor não recebeu o pedido",
+"verso": "Veja a SOST: e-mail amarelo = parado na fila (nó SMTP/job na SCOT, time Basis).",
+"aula": "8C",
+"modulo": 3,
+"id": "c1301d0"
 }
 ]
 }

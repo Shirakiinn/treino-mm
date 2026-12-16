@@ -1,3 +1,6 @@
+Pedido e fechamento update
+Na aula 8C você aprende a resolver pedido que não chega ao fornecedor (MN04, ME9F, SOST e SCOT) e a fazer modificação em massa de pedidos (MEMASSPO e ME80FN). A aula 18 ganhou a OB52, que separa o período do FI do período do MM, e entraram 3 chamados novos na fila. Também foram atualizados os prazos da reforma (Simples e MEI em 2027, NT na v1.61) e o prazo do ECC.
+
 Revisão geral
 Reforma tributária atualizada (grupo IBS/CBS obrigatório na NF-e desde 3/8/2026, rejeição 1115 ainda só em homologação), mapa do curso com a P6 no lugar certo, conquista "Aprovado" na nota de corte de 76%, links da apostila certos em qualquer módulo e um travamento de pop-up no simulador corrigido.
 
