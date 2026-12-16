@@ -716,10 +716,10 @@ const TREE=[
     ['Planejamento de necessidades',[['MD01N','Planejamento total (centro)'],['MD02','Material individual'],['MD03','Material individual, um nível'],['MD04','Síntese estoque/necessidades'],['MD05','Lista MRP'],['MD14','Converter ordem planejada']]],
     ['Material mestre',[['MM01','Criar material'],['MM02','Modificar material'],['MM03','Exibir material'],['MM60','Lista de materiais'],['Outras funções',[['MMPV','Encerrar período'],['MMRV','Períodos permitidos']]]]],
     ['Avaliação',[['MR21','Modificação de preço'],['CKM3','Análise de preço do material']]]]],
-   ['Parceiro de negócios',[['BP','Manter parceiro de negócios'],['XK03','Exibir fornecedor (antiga)']]]]],
+   ['Parceiro de negócios',[['BP','Manter parceiro de negócios'],['XK03','Exibir fornecedor (antiga)']]],['SAP Fiori',[['/UI2/FLP','Fiori Launchpad (S/4HANA)']]]]],
   ['Ferramentas',[['Customizing',[['SPRO','Executar projeto (IMG)'],['SM30','Atualizar visões de tabela'],['SCU3','Logs de modificação de tabelas'],['Atalhos de customizing',[['OX10','Centros'],['OX09','Depósitos'],['OME4','Grupos de compradores'],['OMSF','Grupos de mercadorias'],['OMR6','Tolerâncias da fatura'],['OBYC','Determinação de contas'],['OMJJ','Tipos de movimento'],['FTXP','Códigos de IVA'],['OMS2','Tipos de material'],['OMSK','Classes de avaliação'],['M/06','Tipos de condição'],['M/08','Esquema de cálculo'],['OMFJ','Determinação do esquema'],['MEK1','Registros de condição'],['SNRO','Intervalos de numeração'],['OMF4','Seleção de campos do pedido'],['OMW0','Ativar avaliação separada'],['OMWC','Configurar avaliação separada'],['OMDU','Ativar MRP no centro'],['OPPQ','Parâmetros MRP do centro'],['OPPR','Grupos MRP'],['OMDQ','Tipos de MRP'],['OMI4','Procedimentos de tamanho de lote'],['CL02','Classes de liberação'],['CL24N','Classificação das estratégias de liberação'],['CT04','Características'],['CL20N','Classificação de objetos'],['OB52','Períodos de lançamento (FI)'],['NACE','Determinação de mensagens']]]]]]],
-  ['Contabilidade',[['Contabilidade financeira',[['FB03','Exibir documento'],['FBL1N','Partidas de fornecedores'],['Contas a pagar',[['F110','Programa de pagamento automático'],['F-53','Lançar saída de pagamentos'],['F-44','Compensar fornecedor'],['FBRA','Anular compensação']]],['FB08','Estornar documento'],['FBL3N','Partidas de contas do Razão']]],['Localização Brasil',[['J1B3N','Exibir nota fiscal'],['J1BNFE','Monitor NF-e'],['J1BTAX','Manutenção de impostos']]]]],
-  ['Ferramentas de suporte',[['Dados',[['SE16N','Navegador de dados'],['SE11','Dicionário ABAP']]],['Erros e logs',[['ST22','Dumps ABAP'],['SM21','Log do sistema'],['SLG1','Log de aplicação'],['SM13','Registros de atualização'],['SU53','Última falha de autorização'],['SE91','Mensagens']]],['Jobs',[['SM37','Síntese de jobs']]],['Comunicação',[['SOST','Pedidos de envio (e-mail)'],['SCOT','Administração SAPconnect']]],['Transporte e notas',[['SE09','Transport Organizer'],['STMS','Gestão de transportes'],['SCC4','Clientes'],['SNOTE','Note Assistant']]]]]],1]
+  ['Contabilidade',[['Contabilidade financeira',[['FB03','Exibir documento'],['FBL1N','Partidas de fornecedores'],['Contas a pagar',[['F110','Programa de pagamento automático'],['F-53','Lançar saída de pagamentos'],['F-44','Compensar fornecedor'],['FBRA','Anular compensação']]],['FB08','Estornar documento'],['FBL3N','Partidas de contas do Razão']]],['Localização Brasil',[['J1B3N','Exibir nota fiscal'],['J1BNFE','Monitor NF-e'],['J1BTAX','Manutenção de impostos'],['EDOC_COCKPIT','NF-e de entrada (eDocument Cockpit)']]]]],
+  ['Ferramentas de suporte',[['Dados',[['SE16N','Navegador de dados'],['SE11','Dicionário ABAP']]],['Erros e logs',[['ST22','Dumps ABAP'],['SM21','Log do sistema'],['SLG1','Log de aplicação'],['SM13','Registros de atualização'],['SU53','Última falha de autorização'],['SE91','Mensagens']]],['Jobs',[['SM37','Síntese de jobs']]],['Comunicação',[['SOST','Pedidos de envio (e-mail)'],['SCOT','Administração SAPconnect'],['WE02','Exibir IDoc'],['BD87','Reprocessar IDocs']]],['Transporte e notas',[['SE09','Transport Organizer'],['STMS','Gestão de transportes'],['SCC4','Clientes'],['SNOTE','Note Assistant']]]]]],1]
 ];
 TX.SMEN={t:()=> 'Menu de acesso fácil',prog:['SAPLSMTR_NAVIGATION','0100'],menu:['Processar','Favoritos','Suplementos','Sistema','Ajuda'],
  init:()=>({open:T.open||{'0':1,'1':1,'1.0':1,'1.0.0':1,'1.0.0.0':1,'1.0.0.0.0':1,'1.0.0.0.1':1}}),
@@ -3716,6 +3716,143 @@ TICKETS.push(
   hint:'Na ME9F o pedido aparece "sem mensagem". A determinação de mensagens não achou registro de condição NEU para o 200170. Crie na MN04 (meio 5, momento 4), processe o pedido na ME9F e confira na SOST.',
   ok:()=>!!(S.out||{})['4500000894'],g:['ME9F',{}]});
 
+/* ===== Lote MM dez/2026 (2): NF-e de entrada por XML (EDOC_COCKPIT), IDoc (WE02/BD87), Fiori Launchpad (/UI2/FLP) ===== */
+const NFEV={'210210':'Ciência da operação','210200':'Confirmação da operação','210220':'Desconhecimento da operação','210240':'Operação não realizada'};
+const NFIST={rec:'Recebida',ok:'Validada: pronta para entrada',div:'Divergência com o pedido',nopo:'Sem pedido de referência',gr:'Entrada lançada',iv:'Fatura lançada',rej:'Recusada (operação não realizada)'};
+function lote2(z){if(z.lt2)return;z.lt2=1;
+ const it=(mat,qty,price,dt)=>({mat,t:MD.mat[mat].t,qty,um:MD.mat[mat].um,dt,price,per:1,cur:'BRL',gm:MD.mat[mat].gm,pl:'1100',sl:'0001',iva:'I1',pr:'',pri:0,gr:true,hist:[]});
+ if(!z.po['4500000895'])z.po['4500000895']={bsart:'NB',lifnr:'200160',bedat:'15.12.2026',ekorg:'1000',ekgrp:'001',bukrs:'1000',by:'MSILVA',items:[it('CHP-AC2',800,8.90,'21.12.2026')]};
+ const N=(nf,lifnr,po,mat,qty,pr,dt)=>({nf,serie:'1',lifnr,po,poi:po?10:0,mat,qty,pr,dt,key:'35'+'2612'+MD.ven[lifnr].cnpj.replace(/\D/g,'')+'55001'+nf+'1'+String(nf).slice(-8).padStart(8,'0')+'7',ev:[],st:'rec'});
+ z.nfin={'000007781':N('000007781','200150','4500000893','PAR-M8',500,0.45,'16.12.2026'),'000007790':N('000007790','200170','4500000894','PAR-M8',300,0.52,'16.12.2026'),'000004533':N('000004533','200160','','CHP-AC2',800,8.90,'15.12.2026')};
+ z.idoc={
+  '0000000000412001':{mt:'ORDERS',tp:'ORDERS05',dir:'1',prt:'200150',dt:'14.12.2026',hr:'10:42:20',st:'03',segs:[['E1EDK01',{BSART:'NB',CURCY:'BRL'}],['E1EDK02',{QUALF:'001',BELNR:'4500000893'}],['E1EDP01',{POSEX:'00010',MENGE:'500',MENEE:'PCE'}]],log:[['01','IDoc gerado','14.12.2026'],['30','IDoc pronto para envio (ALE)','14.12.2026'],['03','Dados passados à porta OK','14.12.2026']]},
+  '0000000000412002':{mt:'ORDRSP',tp:'ORDERS05',dir:'2',prt:'200150',dt:'15.12.2026',hr:'08:10:02',st:'53',segs:[['E1EDK01',{BSART:'BAL',CURCY:'BRL'}],['E1EDK02',{QUALF:'001',BELNR:'4500000893'}],['E1EDP01',{POSEX:'00010',MENGE:'500',MENEE:'PCE'}],['E1EDP20',{WMENG:'500',EDATU:'20261222'}]],log:[['50','IDoc adicionado','15.12.2026'],['64','IDoc pronto para transferência à aplicação','15.12.2026'],['53','Documento de aplicação gravado: confirmação no pedido 4500000893','15.12.2026']]},
+  '0000000000412003':{mt:'ORDRSP',tp:'ORDERS05',dir:'2',prt:'200160',dt:'16.12.2026',hr:'07:55:41',st:'51',segs:[['E1EDK01',{BSART:'BAL',CURCY:'BRL'}],['E1EDK02',{QUALF:'001',BELNR:'4500000859'}],['E1EDP01',{POSEX:'00010',MENGE:'800',MENEE:'KGM'}],['E1EDP20',{WMENG:'800',EDATU:'20261221'}]],log:[['50','IDoc adicionado','16.12.2026'],['64','IDoc pronto para transferência à aplicação','16.12.2026'],['51','Documento de compras 4500000859 não existe','16.12.2026']]},
+  '0000000000412004':{mt:'ORDRSP',tp:'ORDERS05',dir:'2',prt:'200150',dt:'16.12.2026',hr:'09:20:13',st:'64',segs:[['E1EDK01',{BSART:'BAL',CURCY:'BRL'}],['E1EDK02',{QUALF:'001',BELNR:'4500000891'}],['E1EDP01',{POSEX:'00010',MENGE:'1000',MENEE:'PCE'}],['E1EDP20',{WMENG:'1000',EDATU:'20261214'}]],log:[['50','IDoc adicionado','16.12.2026'],['64','IDoc pronto para transferência à aplicação (job de entrada não rodou)','16.12.2026']]}};
+ z.nidoc=412005}
+lote2(S);persist();
+{const _sd=seed;seed=function(){const z=_sd.apply(this,arguments);lote2(z);return z}}
+
+/* ---- NF-e de entrada ---- */
+function nfiPo(n){return n.po&&S.po[n.po]?S.po[n.po]:null}
+function nfiChk(n){const R=[],d=nfiPo(n),v=MD.ven[n.lifnr]||{};
+ if(!n.po){R.push(['xPed','(vazio)','Pedido não informado no XML',false]);return R}
+ if(!d){R.push(['xPed',n.po,'Pedido não existe',false]);return R}
+ R.push(['xPed',n.po,'Pedido existe',true]);
+ const dv=MD.ven[d.lifnr]||{};R.push(['emit/CNPJ',v.cnpj,`${dv.cnpj||'-'} (fornecedor ${d.lifnr} do pedido)`,v.cnpj===dv.cnpj]);
+ const x=d.items[(n.poi||10)/10-1];if(!x){R.push(['nItemPed',n.poi,'Item não existe no pedido',false]);return R}
+ const m=MD.mat[x.mat]||{};R.push(['NCM',(MD.mat[n.mat]||{}).ncm,m.ncm||'-',(MD.mat[n.mat]||{}).ncm===m.ncm]);
+ const open=x.qty-grQ(x);R.push(['qCom',nf(n.qty,0),`${nf(open,0)} em aberto no item ${n.poi}`,n.qty<=open||['gr','iv'].includes(n.st)]);
+ const pp=r2(x.price/(x.per||1));R.push(['vUnCom',nf(n.pr,4),`${nf(pp,4)} no pedido`,Math.abs(n.pr-pp)<0.00005]);
+ R.push(['IBSCBS','CST 000 / cClassTrib 000001','Grupo presente (2026: informativo)',true]);return R}
+function nfiSt(n){if(['gr','iv','rej'].includes(n.st))return n.st;if(!n.po)return 'nopo';return nfiChk(n).every(r=>r[3])?'ok':'div'}
+function nfiXml(n,bad){const v=MD.ven[n.lifnr]||{},m=MD.mat[n.mat]||{},vp=r2(n.qty*n.pr),cbs=r2(vp*0.009),ibs=r2(vp*0.001);
+ const E=(tag,val,key)=>{const t=esc(String(val));return `&lt;${tag}&gt;${bad.includes(key||tag)?`<b style="background:#ffd5d5;color:#b00">${t}</b>`:t}&lt;/${tag}&gt;`},O=t=>`&lt;${t}&gt;`;
+ const L=[[O('nfeProc versao="4.00"'),0],[O(`infNFe Id="NFe${n.key}"`),1],[O('ide'),2],[E('nNF',+n.nf)+E('serie',n.serie)+E('dhEmi',n.dt.split('.').reverse().join('-')+'T08:00:00-03:00'),3],[O('/ide'),2],
+  [O('emit'),2],[E('CNPJ',(v.cnpj||'').replace(/\D/g,''),'emit/CNPJ')+E('xNome',v.n)+E('UF',v.uf),3],[O('/emit'),2],[O('dest'),2],[E('CNPJ','00000000000100','-')+E('xNome','Alfa Indústria Ltda')+E('UF','SP'),3],[O('/dest'),2],
+  [O('det nItem="1"'),2],[O('prod'),3],[E('cProd',n.mat)+E('xProd',m.t||'')+E('NCM',(m.ncm||'').replace(/\D/g,''))+E('CFOP',v.uf==='SP'?'5101':'6101'),4],
+  [E('uCom',m.um)+E('qCom',n.qty.toFixed(4))+E('vUnCom',n.pr.toFixed(4))+E('vProd',vp.toFixed(2)),4],[E('xPed',(n.poOrig??n.po)||'')+E('nItemPed',n.poi&&!(n.poOrig==='')?String(n.poi).padStart(6,'0'):''),4],[O('/prod'),3],
+  [O('imposto'),3],[O('ICMS')+O('ICMS00')+E('CST','00')+E('pICMS','18.00')+O('/ICMS00')+O('/ICMS'),4],[O('IBSCBS')+E('CST','000')+E('cClassTrib','000001'),4],
+  [O('gIBSCBS')+E('vBC',vp.toFixed(2))+O('gIBSUF')+E('pIBSUF','0.1000')+E('vIBSUF',ibs.toFixed(2))+O('/gIBSUF')+O('gCBS')+E('pCBS','0.9000')+E('vCBS',cbs.toFixed(2))+O('/gCBS')+O('/gIBSCBS'),5],[O('/IBSCBS'),4],[O('/imposto'),3],[O('/det'),2],[O('/infNFe'),1],
+  [O('protNFe')+E('chNFe',n.key)+E('cStat','100')+E('xMotivo','Autorizado o uso da NF-e')+O('/protNFe'),1],[O('/nfeProc'),0]];
+ return `<pre class="xml" style="background:#fff;border:1px solid #ccc;padding:6px;font:11px Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:340px;overflow:auto">${L.map(([t,i])=>' '.repeat(i*2)+t).join('\n')}</pre>`}
+TX.EDOC_COCKPIT={t:()=>T.nf?`NF-e de entrada ${+T.nf}: detalhe`:'eDocument Cockpit: NF-e de entrada',prog:()=>['EDOC_COCKPIT',T.nf?'0200':'0100'],menu:['eDocumento','Processar','Ir para','Sistema','Ajuda'],
+ init:o=>{done('nfi');return {nf:o.nf||'',tab:'v',po:''}},
+ tb:()=>T.nf?btn('ev','oth','Manifestar','Registrar evento do destinatário')+btn('migo','exe','Lançar entrada','Ir para a MIGO com o pedido do XML')+btn('miro','txi','Lançar fatura','Ir para a MIRO com os dados do XML'):btn('rfr','oth','Atualizar'),
+ view(){if(!T.nf){const L=Object.values(S.nfin||{});return gbox('Seleção',row('Processo',out('Recebimento de NF-e (BR)',22))+row('Empresa',out('1000',5)))+
+   `<div class="gw"><table class="g alv"><thead><tr><th></th><th>NF-e</th><th>Emitente</th><th>Emissão</th><th>Pedido</th><th>Valor</th><th>Status</th><th>Último evento</th></tr></thead><tbody>${L.map(n=>{const s=nfiSt(n);return `<tr><td>${{ok:'🟢',gr:'🟢',iv:'🟢',div:'🔴',nopo:'🟡',rej:'⚪',rec:'🟡'}[s]}</td><td><a href="#" data-act="open" data-nf="${n.nf}">${+n.nf}</a></td><td>${n.lifnr} ${esc((MD.ven[n.lifnr]||{}).n||'')}</td><td>${n.dt}</td><td>${n.po||''}</td><td class="nr">${nf(r2(n.qty*n.pr))}</td><td>${NFIST[s]}</td><td>${n.ev.length?esc(NFEV[n.ev[n.ev.length-1][0]]):''}</td></tr>`}).join('')}</tbody></table></div>`}
+  const n=S.nfin[T.nf],s=nfiSt(n),R=nfiChk(n),bad=R.filter(r=>!r[3]).map(r=>r[0]);
+  const hd=gbox('',row('NF-e',out(`${+n.nf} série ${n.serie}`,14))+row('Emitente',out(n.lifnr,8)+`<span class="dsc">${esc((MD.ven[n.lifnr]||{}).n||'')}</span>`)+row('Chave de acesso',out(n.key,48))+row('Status',out(NFIST[s],30))+(s==='nopo'||(s==='div'&&!nfiPo(n))?row('Atribuir pedido',inp('po',{w:10,ro:false,h:'EKKO-EBELN'})+btn('setpo','ok','Atribuir')):''));
+  const tb=tabs('tab',[['v','Conferência com o pedido'],['x','XML'],['e','Eventos'],['d','Documentos SAP']]);let b='';
+  if(T.tab==='v')b=`<div class="gw"><table class="g alv"><thead><tr><th></th><th>Campo do XML</th><th>Valor no XML</th><th>No SAP</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[3]?'🟢':'🔴'}</td><td>${r[0]}</td><td>${esc(String(r[1]))}</td><td>${esc(String(r[2]))}</td></tr>`).join('')}</tbody></table></div>`;
+  else if(T.tab==='x'){b=nfiXml(n,bad);done('nfixml')}
+  else if(T.tab==='e')b=n.ev.length?`<div class="gw"><table class="g alv"><thead><tr><th>Evento</th><th>Descrição</th><th>Data</th><th>Protocolo</th></tr></thead><tbody>${n.ev.map(e=>`<tr><td>${e[0]}</td><td>${esc(NFEV[e[0]])}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('')}</tbody></table></div>`:'<div class="lt"><p>Nenhum evento registrado.</p></div>';
+  else b=`<div class="gw"><table class="g alv"><thead><tr><th>Tipo</th><th>Documento</th></tr></thead><tbody><tr><td>Pedido</td><td>${n.po||'-'}</td></tr><tr><td>Documento de material</td><td>${n.md||'-'}</td></tr><tr><td>Documento de faturamento</td><td>${n.iv||'-'}</td></tr></tbody></table></div>`;
+  return hd+tb+`<div class="tp">${b}</div>`},
+ enter(){render()},back(){if(T.nf){T.nf='';T.tab='v';render();return true}},
+ act:{rfr(){render();msg('S','Lista atualizada')},open(el){T.nf=el.dataset.nf;T.tab='v';T.po='';render();msg('S','')},
+  setpo(){const n=S.nfin[T.nf],p=String(T.po||'').trim();const d=S.po[p];if(!d)return err(`Pedido ${p||'(vazio)'} não existe`,'f-po');
+   if(d.lifnr!==n.lifnr)return err(`O pedido ${p} é do fornecedor ${d.lifnr}, não do emitente ${n.lifnr}`,'f-po');if(!d.items.some(x=>x.mat===n.mat))return err(`O pedido ${p} não tem o material ${n.mat}`,'f-po');
+   n.poOrig=n.poOrig??n.po;n.po=p;n.poi=(d.items.findIndex(x=>x.mat===n.mat)+1)*10;persist();done('nfipo');render();msg('S',`Pedido ${p} atribuído à NF-e ${+n.nf}`)},
+  ev(){const n=S.nfin[T.nf];popup('Manifestação do destinatário',`<div class="lt"><p>Escolha o evento a enviar à SEFAZ para a NF-e ${+n.nf}:</p></div>`+row('Evento',`<select id="ev-c">${Object.entries(NFEV).map(([k,v])=>`<option value="${k}">${k} ${v}</option>`).join('')}</select>`),[{l:'Enviar',ic:'ok',f(){const c=$('#ev-c').value;closePop();
+   if(['gr','iv'].includes(n.st)&&(c==='210240'||c==='210220'))return msg('E','A NF-e já tem entrada lançada: estorne a entrada antes de recusar a operação');
+   n.ev.push([c,today(),'1352600'+String(Math.floor(Math.random()*9e7)).padStart(8,'0')]);if(c==='210240'||c==='210220')n.st='rej';done('nfiev');persist();render();msg('S',`Evento ${c} (${NFEV[c]}) registrado na SEFAZ`)}},{l:'',ic:'canc',f:closePop}])},
+  migo(){const n=S.nfin[T.nf],s=nfiSt(n);if(s==='rej')return msg('E','NF-e recusada: não pode ter entrada');if(s==='nopo')return err('Atribua um pedido antes de lançar a entrada');
+   if(s==='div')return err('A NF-e tem divergência com o pedido: resolva antes de lançar',null,'Compare na aba Conferência. Se o XML está certo, o comprador corrige o pedido (ME22N); se está errado, registre o evento Operação não realizada e peça ao fornecedor uma NF nova. Lançar com divergência leva a fatura a bloqueio na MIRO.');
+   if(s==='gr'||s==='iv')return msg('W',`Entrada já lançada (documento ${n.md})`);const nf0=n.nf;go('MIGO',{no:n.po});T.lfsnr=String(+nf0);T.nfi=nf0;render();msg('S',`Pedido ${n.po} carregado a partir da NF-e ${+nf0}; confira e lance`)},
+  miro(){const n=S.nfin[T.nf];if(n.st!=='gr')return msg('E','Lance a entrada de mercadorias antes da fatura');const nf0=n.nf;go('MIRO',{po:n.po});T.nfenum=String(+nf0);T.xblnr=String(+nf0)+'-1';T.acckey=n.key;T.nfi=nf0;{const vp=r2(n.qty*n.pr),x=(S.po[n.po].items[(n.poi||10)/10-1]||{});T.amt=nf(r2(vp+tax(vp,x.iva||'I1').ipi))}render();msg('S',`Dados da NF-e ${+nf0} copiados (valor total com IPI); tecle Enter para carregar o pedido e lance`)}}};
+{const _p=TX.MIGO.act.post;TX.MIGO.act.post=function(){const n0=S.nr.md,k=T.nfi,po=T.no;const r=_p.apply(this,arguments);
+ if(S.nr.md!==n0){const no=String(n0),md=S.md[no];const n=k?S.nfin[k]:Object.values(S.nfin||{}).find(x=>x.po===po&&nfiSt(x)==='ok'&&md&&md.lfsnr===String(+x.nf));
+  if(n&&md&&md.items.some(x=>x.mov==='101'&&x.po===n.po)){n.st='gr';n.md=no;done('nfigr');persist()}}return r}}
+{const _s=TX.MIRO.save;TX.MIRO.save=function(){const n0=S.nr.iv,k=T.nfi;const r=_s.apply(this,arguments);if(S.nr.iv!==n0&&k&&S.nfin[k]){S.nfin[k].st='iv';S.nfin[k].iv=String(n0);done('nfiiv');persist()}return r}}
+
+/* ---- IDoc ---- */
+const IDST={'03':'Dados passados à porta OK','30':'IDoc pronto para envio','51':'Aplicação não lançada','53':'Documento de aplicação lançado','64':'IDoc pronto para transferência à aplicação','69':'IDoc foi editado','70':'IDoc original de um IDoc editado'};
+const idCol=s=>['03','53'].includes(s)?'🟢':['51'].includes(s)?'🔴':'🟡';
+function idProc(no){const d=S.idoc[no];if(d.dir!=='2'||!['51','64','69'].includes(d.st))return null;const po=(d.segs.find(x=>x[0]==='E1EDK02')||[,{}])[1].BELNR,p=S.po[po];
+ if(!p){d.st='51';d.log.push(['51',`Documento de compras ${po} não existe`,today()]);return false}
+ const e=(d.segs.find(x=>x[0]==='E1EDP20')||[,{}])[1];p.conf={qty:+e.WMENG,dt:String(e.EDATU).replace(/(\d{4})(\d\d)(\d\d)/,'$3.$2.$1'),idoc:no};d.st='53';d.log.push(['53',`Documento de aplicação gravado: confirmação no pedido ${po}`,today()]);if(no==='0000000000412003')done('idoc51');return true}
+TX.WE02={t:()=>T.no?`Exibição de IDoc: ${T.no}`:T.scr?'Lista de IDocs':'Exibição de IDoc: seleção',prog:()=>['RSEIDOC2',T.no?'0200':T.scr?'0120':'1000'],menu:['IDoc','Processar','Ir para','Sistema','Ajuda'],
+ init:o=>{done('we02');return {scr:o.no?1:0,no:o.no||'',dir:'',mt:'',st:'',ed:null}},
+ tb:()=>T.no?(S.idoc[T.no].dir==='2'&&['51','64'].includes(S.idoc[T.no].st)?btn('edit','edt',T.ed?'Cancelar modificação':'Modificar segmento'):'')+btn('bd87','exe','Processar (BD87)'):T.scr?'':btn('exec','exe','','Executar (F8)'),
+ view(){if(!T.scr)return gbox('Seleção',row('Direção',sel('dir',[['','Todas'],['1','1 Saída'],['2','2 Entrada']],{ro:false}))+row('Tipo de mensagem',inp('mt',{w:10,h:'EDIDC-MESTYP'}))+row('Status',inp('st',{w:3,h:'EDIDC-STATUS'})));
+  if(!T.no){const L=Object.entries(S.idoc||{}).filter(([k,d])=>(!T.dir||d.dir===T.dir)&&(!T.mt||d.mt===String(T.mt).toUpperCase())&&(!T.st||d.st===String(T.st).padStart(2,'0')));
+   return `<div class="gw"><table class="g alv"><thead><tr><th></th><th>IDoc</th><th>Direção</th><th>Tipo de mensagem</th><th>Tipo básico</th><th>Parceiro</th><th>Data</th><th>Status</th><th>Texto do status</th></tr></thead><tbody>${L.map(([k,d])=>`<tr><td>${idCol(d.st)}</td><td><a href="#" data-act="open" data-no="${k}">${k}</a></td><td>${d.dir==='1'?'Saída':'Entrada'}</td><td>${d.mt}</td><td>${d.tp}</td><td>LI ${d.prt}</td><td>${d.dt}</td><td>${d.st}</td><td>${esc(d.log[d.log.length-1][1])}</td></tr>`).join('')}</tbody></table></div>`}
+  const d=S.idoc[T.no];return gbox('Registro de controle',row('IDoc',out(T.no,18))+row('Direção',out(d.dir==='1'?'1 Saída':'2 Entrada',10))+row('Mensagem',out(`${d.mt} / ${d.tp}`,20))+row('Parceiro',out(`LI ${d.prt}`,12)+`<span class="dsc">${esc((MD.ven[d.prt]||{}).n||'')}</span>`)+row('Status',out(`${d.st} ${IDST[d.st]||''}`,40)))+
+   `<div class="gw"><table class="g alv"><thead><tr><th>Segmento</th><th>Campo</th><th>Valor</th></tr></thead><tbody>${d.segs.map((s,si)=>Object.entries(s[1]).map(([f,v])=>`<tr><td>${s[0]}</td><td>${f}</td><td>${T.ed&&s[0]==='E1EDK02'&&f==='BELNR'?`<input id="f-belnr" value="${esc(v)}" style="width:110px">`:esc(v)}</td></tr>`).join('')).join('')}</tbody></table></div>`+
+   `<div class="gw" style="margin-top:6px"><table class="g alv"><thead><tr><th>Status</th><th>Texto</th><th>Data</th></tr></thead><tbody>${d.log.slice().reverse().map(l=>`<tr><td>${idCol(l[0])} ${l[0]}</td><td>${esc(l[1])}</td><td>${l[2]}</td></tr>`).join('')}</tbody></table></div>`},
+ enter(){if(!T.scr)return TX.WE02.act.exec();render()},exec(){TX.WE02.act.exec()},
+ back(){if(T.no){T.no='';T.ed=null;render();return true}if(T.scr){T.scr=0;render();return true}},
+ save(){if(!T.ed)return msg('W','Nada a gravar');const d=S.idoc[T.no],v=String($('#f-belnr').value||'').trim(),s=d.segs.find(x=>x[0]==='E1EDK02')[1];if(v===s.BELNR){T.ed=null;render();return msg('W','Nenhuma modificação')}
+  d.log.push(['70','IDoc original salvo antes da modificação',today()]);logChg('IDOC',T.no,'E1EDK02-BELNR',s.BELNR,v);s.BELNR=v;d.st='69';d.log.push(['69',`IDoc foi editado (E1EDK02-BELNR = ${v})`,today()]);T.ed=null;done('we02ed');persist();render();msg('S',`IDoc ${T.no} gravado com status 69; reprocesse na BD87`)},
+ act:{exec(){T.scr=1;render();msg('S','')},open(el){T.no=el.dataset.no;render();msg('S','')},
+  edit(){T.ed=T.ed?null:1;render();if(T.ed)msg('S','Modifique o campo e grave (Ctrl+S)')},bd87(){go('BD87',{no:T.no})}}};
+TX.BD87={t:()=>'Monitoramento de status para IDocs ALE',prog:['RBDMON00','1000'],menu:['Programa','Processar','Ir para','Sistema','Ajuda'],guard:1,
+ init:o=>{done('bd87');return {sel:o.no||''}},
+ tb:()=>btn('proc','exe','Processar','Reprocessar o IDoc selecionado'),
+ view(){const L=Object.entries(S.idoc||{}).filter(([k,d])=>d.dir==='2');return `<div class="gw"><table class="g alv"><thead><tr><th></th><th></th><th>IDoc</th><th>Mensagem</th><th>Parceiro</th><th>Status</th><th>Texto</th></tr></thead><tbody>${L.map(([k,d])=>`<tr class="${T.sel===k?'sel':''}"><td><input type="radio" name="bd" data-act="pick" data-no="${k}" ${T.sel===k?'checked':''}></td><td>${idCol(d.st)}</td><td><a href="#" data-act="we" data-no="${k}">${k}</a></td><td>${d.mt}</td><td>${d.prt}</td><td>${d.st}</td><td>${esc(d.log[d.log.length-1][1])}</td></tr>`).join('')}</tbody></table></div>`},
+ enter(){render()},
+ act:{pick(el){T.sel=el.dataset.no;render()},we(el){go('WE02',{no:el.dataset.no})},
+  proc(){if(!T.sel)return msg('W','Selecione um IDoc');const r=idProc(T.sel);persist();render();if(r===null)return msg('W','O IDoc não está num status que permite processamento (51, 64 ou 69)');
+   if(r)msg('S',`IDoc ${T.sel} processado: status 53`);else err(`IDoc ${T.sel} continua com erro (status 51)`,null,'Leia o texto do status. Se o dado do IDoc está errado (ex.: número do pedido digitado errado pelo fornecedor), corrija o segmento na WE02 (Modificar segmento), grave (status 69) e processe de novo. Se o problema é no SAP (pedido bloqueado, dado mestre), corrija no SAP e só então reprocesse.')}}};
+tdef('EDIDC','Registro de controle do IDoc',fx('DOCNUM:IDoc,DIRECT:Direção,MESTYP:Tipo mensagem,IDOCTP:Tipo básico,SNDPRN:Parceiro,STATUS:Status,CREDAT:Data'),()=>Object.entries(S.idoc||{}).map(([k,d])=>[k,d.dir,d.mt,d.tp,d.prt,d.st,d.dt]));
+tdef('EDIDS','Registros de status do IDoc',fx('DOCNUM:IDoc,STATUS:Status,STATXT:Texto,LOGDAT:Data'),()=>Object.entries(S.idoc||{}).flatMap(([k,d])=>d.log.map(l=>[k,l[0],l[1],l[2]])));
+
+/* ---- Fiori Launchpad ---- */
+const FAPPS=[['po','Gerenciar pedidos de compra','F0842A','ME2N / ME23N'],['stk','Estoque: material individual','F1076','MMBE'],['iv','Lista de faturas de fornecedor','F1060A','MIR4 / FBL1N'],['nfi','NF-e de entrada','EDOC_COCKPIT','EDOC_COCKPIT (GUI)']];
+const fcard=(h)=>`<div style="background:#fff;border-radius:12px;box-shadow:0 0 0 1px #d9d9d9;padding:12px 14px;margin:8px 0">${h}</div>`;
+TX['/UI2/FLP']={t:()=>T.app?FAPPS.find(a=>a[0]===T.app)[1]:'SAP Fiori Launchpad',prog:()=>['/UI2/FLP',T.app?FAPPS.find(a=>a[0]===T.app)[2]:'HOME'],menu:['Launchpad','Processar','Sistema','Ajuda'],
+ init:o=>{done('flp');return {app:'',po:'',mat:'PAR-M8',q:''}},
+ view(){const wrap=h=>`<div style="background:#f5f6f7;padding:10px 12px;min-height:360px;font-family:Arial,sans-serif">${h}</div>`;
+  if(!T.app)return wrap(`<div style="font-size:15px;font-weight:bold;margin:4px 0 10px">Compras e estoque</div><div style="display:flex;flex-wrap:wrap;gap:12px">${FAPPS.map(a=>`<a href="#" data-act="app" data-a="${a[0]}" style="display:block;width:176px;height:148px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #d9d9d9;padding:14px;color:#1d2d3e;text-decoration:none;box-sizing:border-box"><div style="font-size:14px;font-weight:bold">${a[1]}</div><div style="font-size:11px;color:#556b82;margin-top:6px">App ${a[2]}</div><div style="font-size:11px;color:#556b82;margin-top:34px">No GUI: ${a[3]}</div></a>`).join('')}</div>`);
+  const back='<a href="#" data-act="home" style="font-size:12px">‹ Página inicial</a>';
+  if(T.app==='po'){if(T.po){const d=S.po[T.po];const v=poVal(d);return wrap(back+fcard(`<div style="font-size:18px;font-weight:bold">Pedido ${T.po}</div><div style="color:#556b82">${d.lifnr?d.lifnr+' '+esc(MD.ven[d.lifnr].n):'Centro '+d.reswk}</div><div style="margin-top:8px">Valor líquido <b>${nf(v)} BRL</b> · Status <b>${relTxt(d.rel)}</b>${(S.out||{})[T.po]?' · Enviado ao fornecedor':''}</div>`)+fcard(`<table class="g alv"><thead><tr><th>Item</th><th>Material</th><th>Quantidade</th><th>Entregue</th><th>Preço</th><th>Remessa</th></tr></thead><tbody>${d.items.map((x,i)=>`<tr><td>${(i+1)*10}</td><td>${esc(x.mat)} ${esc(x.t)}</td><td class="nr">${nf(x.qty,0)} ${x.um}</td><td class="nr">${nf(grQ(x),0)}</td><td class="nr">${nf(x.price)}</td><td>${x.dt}</td></tr>`).join('')}</tbody></table><div style="margin-top:8px"><button class="bt" data-act="gui" data-tx="ME23N">Abrir no SAP GUI (ME23N)</button></div>`))}
+   const L=Object.entries(S.po).filter(([k,d])=>!T.q||k.includes(T.q)||(d.lifnr||'').includes(T.q)||(MD.ven[d.lifnr]||{n:''}).n.toLowerCase().includes(String(T.q).toLowerCase())).slice(-40).reverse();done('flppo');
+   return wrap(back+fcard(row('Pesquisar',inp('q',{w:20,ro:false}))+`<table class="g alv"><thead><tr><th>Pedido</th><th>Fornecedor</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead><tbody>${L.map(([k,d])=>`<tr><td><a href="#" data-act="opo" data-no="${k}">${k}</a></td><td>${d.lifnr?esc(MD.ven[d.lifnr].n):'Centro '+d.reswk}</td><td>${d.bedat}</td><td class="nr">${nf(poVal(d))}</td><td>${d.rel==='B'?'Aguardando aprovação':(S.out||{})[k]?'Enviado':'Não enviado'}</td></tr>`).join('')}</tbody></table>`))}
+  if(T.app==='stk'){const m=MD.mat[String(T.mat).toUpperCase()];done('flpstk');const R=m?Object.entries(S.stock).filter(([k])=>k.startsWith(String(T.mat).toUpperCase()+'|')).map(([k,v])=>{const[,pl,sl]=k.split('|');return [pl,sl,v.f,v.q,v.b]}):[];
+   return wrap(back+fcard(row('Material',inp('mat',{w:18,ro:false,f4:'mat'}))+(m?`<div style="font-size:16px;font-weight:bold;margin-top:6px">${esc(m.t)}</div><div style="color:#556b82">${m.um} · ${esc(m.gm)}</div>`:'<div class="lt"><p>Material não encontrado.</p></div>'))+(m?fcard(`<table class="g alv"><thead><tr><th>Centro</th><th>Depósito</th><th>Utilização livre</th><th>Controle de qualidade</th><th>Bloqueado</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="nr">${nf(r[2],0)}</td><td class="nr">${nf(r[3],0)}</td><td class="nr">${nf(r[4],0)}</td></tr>`).join('')}</tbody></table>`):''))}
+  if(T.app==='iv'){done('flpiv');const L=Object.entries(S.iv).slice(-40).reverse();return wrap(back+fcard(`<table class="g alv"><thead><tr><th>Fatura</th><th>Fornecedor</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead><tbody>${L.map(([k,d])=>`<tr><td>${k}</td><td>${esc((MD.ven[d.lifnr]||{}).n||d.lifnr)}</td><td>${d.dt}</td><td class="nr">${nf(d.amt)}</td><td>${d.rev?'Estornada':d.clr?'Paga':d.blk==='R'?'Bloqueada para pagamento':'Lançada'}</td></tr>`).join('')}</tbody></table>`))}
+  return wrap(back)},
+ enter(){render()},back(){if(T.app==='po'&&T.po){T.po='';render();return true}if(T.app){T.app='';render();return true}},
+ act:{app(el){const a=el.dataset.a;if(a==='nfi')return go('EDOC_COCKPIT',{});T.app=a;T.po='';render()},home(){T.app='';T.po='';render()},opo(el){T.po=el.dataset.no;render()},gui(el){go(el.dataset.tx,{no:T.po})}}};
+{const _g=go;go=function(tc,o){if(String(tc).toUpperCase()==='/UI2/FLP'&&ECC())return msg('E','A transação /UI2/FLP não existe','O SAP Fiori Launchpad é do S/4HANA (e de alguns ECC com front-end server, raro nos clientes). No modo ECC use as transações do SAP GUI.');return _g.apply(this,arguments)}}
+
+Object.assign(GH,{
+ EDOC_COCKPIT:{what:'Monitor das NF-e de entrada (XML do fornecedor): confere o XML com o pedido, registra a manifestação do destinatário e leva para a MIGO e a MIRO. No GRC ou em mensageria de terceiros a tela muda, o fluxo é o mesmo.',tb:'EDOCUMENT, J_1BNFE_ACTIVE (no GRC: /XNFE/NFEHD)'},
+ WE02:{what:'Exibe IDocs: registro de controle, segmentos de dados e histórico de status. Entrada com erro = status 51; o texto do status diz a causa.',tb:'EDIDC (controle), EDID4 (dados), EDIDS (status)'},
+ BD87:{what:'Reprocessa IDocs de entrada (status 51, 64 ou 69). Corrija a causa antes: dado no SAP ou segmento na WE02.',tb:'EDIDC, EDIDS'},
+ '/UI2/FLP':{what:'SAP Fiori Launchpad: apps no navegador, cada um com transação equivalente no SAP GUI. Só S/4HANA.',tb:'(apps leem as mesmas tabelas: EKKO, MATDOC, RBKP)'}});
+TICKETS.push(
+ {id:'INC0041096',p:'2 Alta',who:'Recebimento fiscal',tit:'NF-e 7790 da Ferragens Modelo travada',txt:'O caminhão da Ferragens Modelo chegou com a NF-e 7790 e o monitor de entrada mostra vermelho. Não conseguimos dar entrada. O motorista está esperando.',
+  hint:'No EDOC_COCKPIT abra a NF-e 7790 e veja a aba Conferência: o preço do XML (0,52) não bate com o do pedido 4500000894 (0,47). Pergunte ao comprador qual vale. Se o pedido está errado, ele corrige na ME22N e a NF-e fica verde; se o XML está errado, registre o evento 210240 (Operação não realizada) e o fornecedor emite outra nota.',
+  ok:()=>{const n=(S.nfin||{})['000007790'];return !!n&&['rej','gr','iv'].includes(n.st)},g:['EDOC_COCKPIT',{nf:'000007790'}]},
+ {id:'INC0041098',p:'3 Média',who:'Recebimento fiscal',tit:'XML 4533 sem número de pedido',txt:'A Distribuidora Exemplo mandou a NF-e 4533 de chapa sem o número do pedido no XML. O monitor fica amarelo e não deixa lançar.',
+  hint:'Ache o pedido em aberto do fornecedor 200160 para CHP-AC2 (ME2L ou ME80FN), atribua na tela da NF-e (Atribuir pedido) e lance a entrada pelo botão Lançar entrada. Peça ao fornecedor para mandar o xPed nas próximas notas.',
+  ok:()=>{const n=(S.nfin||{})['000004533'];return !!n&&['gr','iv'].includes(n.st)},g:['EDOC_COCKPIT',{nf:'000004533'}]},
+ {id:'INC0041100',p:'3 Média',who:'Compras',tit:'Confirmação EDI do fornecedor 200160 com erro',txt:'A Distribuidora Exemplo diz que mandou por EDI hoje a confirmação do pedido de 800 KG de chapa, mas no pedido não aparece nada. TI disse que tem um IDoc em vermelho.',
+  hint:'Na WE02 filtre entrada com status 51 e leia o texto: o pedido 4500000859 não existe. O pedido certo do fornecedor para 800 KG é o 4500000895 (dígitos trocados). Corrija o segmento E1EDK02 (Modificar segmento), grave (status 69) e reprocesse na BD87 até o status 53.',
+  ok:()=>((S.idoc||{})['0000000000412003']||{}).st==='53',g:['WE02',{no:'0000000000412003'}]});
+
 T=TX.SMEN.init({});render();msg('S','');$('#cmd').focus();
 window.__ev=c=>eval(c);
 }
@@ -4760,6 +4897,13 @@ A['8C']={title:'Saída do pedido',end:'Agora, sozinho: crie o registro NEU do 20
  {tx:'SOST',say:'Abra a `SOST` (fila de envio).'},
  {info:1,say:'O e-mail do 4500000893 está **amarelo**: parado na fila. A causa fica na `SCOT`, onde o nó SMTP está inativo.'}
 ]};
+A['22B']={title:'NF-e de entrada',end:'Agora, sozinho: resolva a NF-e 7790 (vermelha) e a 4533 (amarela), lançando a entrada da 4533 pelo monitor.',steps:[
+ {tx:'EDOC_COCKPIT',say:'Abra o `EDOC_COCKPIT` (monitor das NF-e de entrada).'},
+ {info:1,say:'Verde = conferida com o pedido; vermelho = divergência; amarelo = sem pedido. Clique na NF-e **7781** para abrir.'},
+ {info:1,say:'A aba **Conferência** compara cada campo do XML com o pedido. Na aba **XML** ache `xPed`, `qCom`, `vUnCom` e o grupo `IBSCBS`.'},
+ {info:1,say:'Use **Manifestar** e registre **210210 Ciência da operação**. Depois **Lançar entrada**: a MIGO abre com o pedido e o número da NF na nota de remessa.'},
+ {info:1,say:'Na MIGO marque o item OK e lance. Volte ao monitor: a nota fica com **Entrada lançada** e **Lançar fatura** leva os dados do XML para a MIRO.'}
+]};
 A['11B']={title:'Configurar a liberação',end:'Agora, sozinho: crie um pedido acima de R$ 200.000 e libere C1 e C2 na ME29N; depois faça as tarefas T41 a T43.',steps:[
  {info:1,say:'A ordem do customizing é: **características > classe > grupo > códigos > estratégias > valores (CL24N)**. Vamos olhar cada peça.'},
  {tx:'CT04',say:'Abra a `CT04` (características).'},
@@ -4856,6 +5000,7 @@ var CHECK={
  21:function(){return D('mr21')&&D('ckm3')},
  '21B':function(){return Object.keys(St().done).some(function(k){return /^sv_|^miro_sv$/.test(k)})},
  22:function(){return D('j1b3n')&&D('j1btax')},
+ '22B':function(){return D('nfigr')&&D('nfiev')},
  23:function(){return D('j1b3n')},
  '23B':function(){return D('j1btax')&&D('slg1')},
  '23C':function(){return ev('tlrOK()')&&Object.keys(St().nf).some(function(k){var n=St().nf[k];return k!=='4520'&&k!=='4521'&&!n.cbs0&&(n.items||[]).some(function(x){return x.mat==='CHP-AC2'})})},
