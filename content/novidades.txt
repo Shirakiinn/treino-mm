@@ -1,2 +1,2 @@
-Atualização mais rápida
-O app agora acha as atualizações novas na hora, também quando você volta para ele, sem esperar alguns minutos.
+Perfil e carrossel
+O cartão do perfil ganhou o visual do app (liga e amigos em blocos) e o carrossel "Hoje" não puxa mais a página para o topo. As missões de aula agora abrem direto a próxima aula.

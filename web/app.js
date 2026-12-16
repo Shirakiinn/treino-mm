@@ -205,7 +205,10 @@ function home(){
  view.innerHTML=h;
  view.querySelectorAll('.nd[data-n]').forEach(function(b){b.onclick=function(e){e.stopPropagation();pop(b)}});
  var va=view.querySelector('[data-va]');if(va)va.onclick=function(){playAula(va.dataset.va)};
- var hs=$('#hs'),hd=$('#hsd');if(hs&&hd)hs.addEventListener('scroll',function(){var w=hs.firstChild?hs.firstChild.offsetWidth+10:1,i=Math.round(hs.scrollLeft/w);[].forEach.call(hd.children,function(d,k){d.classList.toggle('on',k===i)})},{passive:true});
+ var hs=$('#hs'),hd=$('#hsd');
+ /* arrastar o carrossel não vale como toque num cartão */
+ if(hs){var sx=0,sy=0,mv=false;hs.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false},{passive:true});hs.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)mv=true},{passive:true});hs.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true)}
+ if(hs&&hd)hs.addEventListener('scroll',function(){var w=hs.firstChild?hs.firstChild.offsetWidth+10:1,i=Math.round(hs.scrollLeft/w);[].forEach.call(hd.children,function(d,k){d.classList.toggle('on',k===i)})},{passive:true});
  var cur=view.querySelector('.nd.cur');if(cur&&!home.scrolled){home.scrolled=1;setTimeout(function(){cur.scrollIntoView({block:'center'})},50)}
 }
 function pop(b){
@@ -506,7 +509,8 @@ function route(){
  var h=location.hash.replace(/^#\/?/,'').split('/');
  var insim=h[0]==='sim';showSim(insim);if(insim)return;
  var nd=$('#navdue');if(nd&&window.Flash){var dc=Flash.dueCount();nd.hidden=!dc;nd.textContent=dc>99?'99+':dc}
- window.scrollTo(0,0);
+ /* voltar para a Trilha estando nela (ex.: missão "Ganhe XP" no carrossel do Hoje) não joga a página para o topo */
+ var rk=h[0]||'curso';if(!(rk==='curso'&&route.last==='curso'))window.scrollTo(0,0);route.last=rk;
  if(h[0]!=='provas'&&window.Provas)Provas.stop();
  var o=document.querySelector('.ndp');if(o)o.remove();
  var rb=$('#rdbar');if(rb)rb.hidden=true;
