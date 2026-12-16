@@ -32,7 +32,7 @@ function todays(){var d=day(),h=hash(d),M=window.Modulos,ex=[];
  return POOL.map(function(g,i){var gg=g.filter(function(m){return ex.indexOf(m.id)<0});return gg[(h>>>(i*5))%gg.length]})}
 function mst(){var s=load('tmm-mis',null),d=day();if(!s||s.day!==d)s={day:d,c:{},done:{},all:false};s.c=s.c||{};s.done=s.done||{};return s}
 function txt(m){return m.t.replace('{n}',m.n)}
-function list(){var s=mst();return todays().map(function(m){var c=Math.min(m.n,s.c[m.id]||0);return {id:m.id,ic:m.ic,t:txt(m),c:c,n:m.n,ok:!!s.done[m.id],go:m.go}})}
+function list(){var s=mst();return todays().map(function(m){var c=Math.min(m.n,s.c[m.id]||0);var go=m.go;if(go==='#/curso'&&/^(aula|quiz|chm)$/.test(m.id)&&window.__nextLesson){var nx=window.__nextLesson();if(nx)go='#/aula/'+nx.n}return {id:m.id,ic:m.ic,t:txt(m),c:c,n:m.n,ok:!!s.done[m.id],go:go}})}
 var busy=false;
 window.addEventListener('tmm-xp',function(e){var d=e.detail||{};bump(d.motivo,d.xp)});
 function bump(motivo,xp,fake){
