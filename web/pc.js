@@ -29,7 +29,7 @@ function meCard(){
  var G=window.Gami;if(!G)return;var st=G.stats(),lv=st.level,nm=window.MilaX&&MilaX.lvName?MilaX.lvName(lv.n):'';
  me.innerHTML='<img src="icon.png" alt=""><span><b>Nível '+lv.n+(nm?' · '+esc(nm):'')+'</b><i><em style="width:'+Math.max(2,Math.min(100,lv.pct))+'%"></em></i><small>'+st.total.toLocaleString('pt-BR')+' XP · '+(lv.to-st.total).toLocaleString('pt-BR')+' para o próximo</small></span>';
  var mm=!window.Modulos||Modulos.ativo()==='mm';
- [].forEach.call(sec.querySelectorAll('.pc-s'),function(a){a.classList.toggle('on',location.hash.indexOf('#/'+a.dataset.s)===0);a.hidden=!mm&&a.dataset.s!=='consulta'});
+ [].forEach.call(sec.querySelectorAll('.pc-s'),function(a){a.classList.toggle('on',location.hash.indexOf('#/'+a.dataset.s)===0);a.hidden=!mm&&a.dataset.s!=='consulta'&&!(a.dataset.s==='apostila'&&window.CONTEUDO&&CONTEUDO.books&&CONTEUDO.books[Modulos.ativo()])});
 }
 function hint(){
  var h=location.hash;
@@ -124,13 +124,13 @@ function mobAula(){
 function mobPerfil(){
  if(on()||!/^#\/mais\/?$/.test(location.hash)||$('.m-mat',view))return;var g=$(':scope>.pf-g',view)||$(':scope>.pf',view);if(!g)return;
  var m=document.createElement('div');m.className='m-mat';
- m.innerHTML=[['apostila','Apostila'],['mapa','Ciclo de compras'],['erros','Caderno de erros'],['consulta','Consulta rápida']].filter(function(x){return !window.Modulos||Modulos.ativo()==='mm'||x[0]==='consulta'}).map(function(x){return '<a href="#/'+x[0]+'"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+ICS[x[0]]+'</svg>'+x[1]+'</a>'}).join('');
+ m.innerHTML=[['apostila','Apostila'],['mapa','Ciclo de compras'],['erros','Caderno de erros'],['consulta','Consulta rápida']].filter(function(x){return !window.Modulos||Modulos.ativo()==='mm'||x[0]==='consulta'||(x[0]==='apostila'&&window.CONTEUDO&&CONTEUDO.books&&CONTEUDO.books[Modulos.ativo()])}).map(function(x){return '<a href="#/'+x[0]+'"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+ICS[x[0]]+'</svg>'+x[1]+'</a>'}).join('');
  g.after(m);
 }
 
 /* ---------- painéis em grade (Perfil e Simulados) ---------- */
 /* Revisar: "Tipos de cartão" sobe para perto do topo e ganha explicação */
-var TIPOS={'Inglês de ticket':'Termos em inglês que aparecem nos chamados','Transação':'Para que serve cada código de transação','Tabela':'O que cada tabela do SAP guarda','Erro / ticket':'Mensagens de erro e o que fazer','Conceito':'As ideias por trás do MM'};
+var TIPOS={'Inglês de ticket':'Termos em inglês que aparecem nos chamados','Transação':'Para que serve cada código de transação','Tabela':'O que cada tabela do SAP guarda','Erro / ticket':'Mensagens de erro e o que fazer','Conceito':'As ideias por trás das telas'};
 function revisar(){
  if(location.hash!=='#/revisar')return;var lg=$(':scope>.fl-leg',view);if(!lg||lg.dataset.pc)return;lg.dataset.pc=1;
  var h3=lg.previousElementSibling,st=$(':scope>.fl-stats',view);

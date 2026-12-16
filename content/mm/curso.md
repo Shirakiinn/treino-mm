@@ -33,7 +33,7 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 
 Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
 
-## Módulo 0. Antes do MM: a base
+## Módulo 0. A base de SAP
 
 Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aulas curtas, sem pré-requisito, que dão o vocabulário que o resto do curso e a prova assumem que você já tem.
 
@@ -51,12 +51,12 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo; é o que a prova C\_TS452 usa) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada). **RISE with SAP** é o pacote comercial que leva o cliente para a nuvem.
 - Duas interfaces: **SAP GUI** (transações como `ME21N`, a que o simulador imita) e **SAP Fiori** (apps no navegador). A prova e a documentação nova falam muito em apps Fiori; quase todo app tem uma transação equivalente.
 
-**Leia:** Apostila, cap. 1. SAP: curso gratuito [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (4h17, iniciante), unidades 1 e 2.
+**Leia:** Apostila dos Fundamentos, cap. 1 e 2. SAP: curso gratuito [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (4h17, iniciante), unidades 1 e 2.
 
 **Pratique:**
 
 1. No simulador, abra o `SMEN` e percorra o menu Logística > Gestão de materiais. Note como Compras, Gestão de estoques e Revisão de faturas ficam lado a lado.
-2. Faça a aula 3 do Módulo 1 só lendo: identifique em cada etapa qual módulo trabalha (MM, MM, MM, MM/FI, FI).
+2. Releia o processo de compra na Apostila dos Fundamentos, cap. 6 e identifique em cada etapa qual módulo trabalha (MM, MM, MM, MM/FI, FI).
 
 **Confira:** por que uma entrada de mercadoria no MM gera um documento no FI? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
 
@@ -108,7 +108,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - A conta **EM/EF** é uma conta de passagem: fica com saldo entre a entrada e a fatura. Saldo velho nela é sintoma de entrada sem fatura ou fatura sem entrada.
 - **Exercício** é o ano contábil; **período** é o mês. O FI e o MM controlam separadamente que períodos estão abertos.
 
-**Leia:** Apostila, cap. 4 (etapas 3 a 5) e cap. 6.
+**Leia:** Apostila dos Fundamentos, cap. 4.
 
 **Pratique:**
 
@@ -156,7 +156,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - **Comprar para estoque:** o valor vai para o estoque e só vira custo quando o material sai (consumo). **Comprar para consumo** (com classificação contábil, como centro de custo): o valor vira despesa na hora da entrada ou da fatura.
 - **Centro de custo** é um departamento que acumula despesas (ex.: manutenção). **Ordem** junta custos de um trabalho específico. Ambos são do CO, mas aparecem no pedido de compra.
 
-**Leia:** Apostila, cap. 5.3 a 5.5.
+**Leia:** Apostila dos Fundamentos, cap. 5.
 
 **Pratique:**
 
@@ -205,9 +205,9 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - Termos de logística: **lead time** (prazo do pedido à entrega), **estoque de segurança** (colchão contra atraso), **ponto de reabastecimento** (nível que dispara nova compra), **Incoterms** (quem paga frete e seguro, ex.: CIF e FOB), **lote** (grupo de unidades fabricadas juntas).
 - **Estoque especial:** material no seu armazém que é do fornecedor (consignação) ou material seu no fornecedor (subcontratação).
 
-**Leia:** Apostila, cap. 4. SAP: unidade 2 do [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (Procure-to-Pay).
+**Leia:** Apostila dos Fundamentos, cap. 6. SAP: unidade 2 do [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (Procure-to-Pay).
 
-**Pratique:** desenhe no papel o P2P da Alfa para o PAR-M8, com quem faz cada passo (departamento, compras, almoxarifado, contas a pagar, tesouraria). Depois compare com a aula 2.
+**Pratique:** desenhe no papel o P2P da Alfa para o PAR-M8, com quem faz cada passo (departamento, compras, almoxarifado, contas a pagar, tesouraria). Depois compare com a Apostila dos Fundamentos, cap. 6.
 
 **Confira:** qual a diferença entre requisição e pedido? O que a conferência de três vias compara?
 
@@ -251,7 +251,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - **Reforma tributária** (EC 132/2023, LC 214/2025): **CBS** (federal) e **IBS** (estados e municípios) substituem PIS, COFINS, IPI, ICMS e ISS aos poucos. Em 2026 é ano de teste: CBS 0,9% e IBS 0,1%, destacados na nota mas compensáveis. Em 2027 a CBS entra de vez e PIS/COFINS acabam. De 2029 a 2032 o ICMS e o ISS caem gradualmente, e em 2033 o sistema novo vale sozinho.
 - No SAP, tudo isso nasce do **código de imposto** do item do pedido e das regras da localização Brasil (`J1BTAX`), e vira a NF (`J1B3N`).
 
-**Leia:** Apostila, cap. 7.
+**Leia:** Apostila dos Fundamentos, cap. 7.
 
 **Pratique:**
 

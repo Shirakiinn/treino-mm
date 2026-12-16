@@ -28,7 +28,7 @@ var POOL=[
 var BONUS=15,BONUS_ALL=30;
 /* missões que dependem de prova (treino, prova prática) ou da apostila só são sorteadas no módulo que tem isso */
 function todays(){var d=day(),h=hash(d),M=window.Modulos,ex=[];
- if(M&&!M.temProva())ex=ex.concat(['tre','ppt']);if(M&&M.ativo()!=='mm')ex.push('cap');
+ if(M&&!M.temProva())ex=ex.concat(['tre','ppt']);if(M&&M.ativo()!=='mm'&&!(window.CONTEUDO&&CONTEUDO.books&&CONTEUDO.books[M.ativo()]))ex.push('cap');
  return POOL.map(function(g,i){var gg=g.filter(function(m){return ex.indexOf(m.id)<0});return gg[(h>>>(i*5))%gg.length]})}
 function mst(){var s=load('tmm-mis',null),d=day();if(!s||s.day!==d)s={day:d,c:{},done:{},all:false};s.c=s.c||{};s.done=s.done||{};return s}
 function txt(m){return m.t.replace('{n}',m.n)}
