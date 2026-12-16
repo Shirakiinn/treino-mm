@@ -1,2 +1,2 @@
-Ajustes da foto
-O menu da foto abre com animação e o voltar do Android fecha o menu e o editor.
+On-Call
+On-Call nos projetos do perfil e molduras bloqueadas com cadeado e nível.
