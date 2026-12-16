@@ -53,3 +53,6 @@ Cada pessoa entra com Google ou com e-mail e senha, e o progresso fica no Firest
 - `web/vendor/fb-google.js`: só `firebase/auth` (signInWithPopup), gerado com esbuild; carregado ao tocar em "Continuar com Google".
 - No console do Firebase: Authentication com E-mail/senha e Google ligados, `shirakiinn.github.io` em domínios autorizados, Firestore com as regras acima.
 - Testes locais: Firebase Emulator (auth 9099, firestore 8080) e `localStorage['tmm-fb-emu']` (ver `conta-config.js`).
+
+### Lado social
+`web/social.js`: perfil público (`profiles/{uid}`), @usuário único (`handles/{nome}`), seguir, recados 🙌/👉 (`profiles/{uid}/kudos`), liga semanal (Bronze → Diamante: 3 primeiros com XP sobem, semana sem XP desce, calculado por cada um na virada da semana) e medalhas sociais. Rotas `#/social`, `#/social/amigos`, `#/social/editar`, `#/u/<uid>`.
