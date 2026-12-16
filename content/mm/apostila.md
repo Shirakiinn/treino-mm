@@ -569,8 +569,201 @@ Responda sem consultar; as respostas estão no fim.
 
 **Respostas.** 1: GR/IR (WRX). 2: falta a visão do centro 1200 no material, ou o centro não está atribuído à org. de compras. 3: 102. 4: R$ 10,00, chave PRD. 5: `ME23N`, aba Histórico do pedido. 6: não, vai direto para despesa no centro de custo. 7: PIS e COFINS, substituídos pela CBS. 8: chave de operação (GBB), modificação (VBR) e classe de avaliação do material, além do plano de contas.
 
+## 10. Compras avançadas: contratos, fontes e liberação
+
+O capítulo 4 seguiu uma compra simples: requisição, pedido, entrada, fatura. Na vida real boa parte das compras se apoia em acordos de longo prazo, o sistema escolhe o fornecedor sozinho e documentos acima de certo valor esperam aprovação. É aqui que nascem muitos chamados do tipo "por que o sistema escolheu esse fornecedor?" e "por que o pedido não sai?".
+
+### 10.1 Contratos e programas de remessa
+
+Os dois são **acordos de longo prazo** (outline agreements) com o fornecedor. Nenhum deles, sozinho, gera entrada ou fatura.
+
+- **Contrato** (`ME31K` cria, `ME33K` exibe): fixa preço e condições por um período. Pode ser de **quantidade** (tipo MK, ex.: 100.000 parafusos no ano) ou de **valor** (tipo WK, ex.: R$ 50.000 em ferragens). Cada compra contra o contrato é um **pedido de liberação** (release order): um pedido normal (`ME21N`) com o número do contrato no item. O contrato acompanha quanto já foi consumido.
+- **Programa de remessa** (`ME31L` cria, `ME38` mantém as divisões, `ME33L` exibe): além de preço, traz as **divisões de remessa** (datas e quantidades). Não há pedido no meio: o fornecedor entrega contra as divisões e a entrada é feita com referência ao programa. É comum em fornecimento contínuo para produção.
+- Tabelas: os dois ficam em `EKKO`/`EKPO`, como o pedido (categoria do documento K para contrato, L para programa). As divisões do programa ficam em `EKET`.
+
+Exemplo do simulador: contrato **4600000010** de PAR-M8 a R$ 0,43 e programa **5500000010**.
+
+### 10.2 Determinação da fonte de suprimento
+
+"Fonte" é de onde vem o material: um fornecedor com info record, um contrato, um programa de remessa ou outro centro. Quando a requisição é criada (manual ou pelo MRP), o sistema tenta achar a fonte nesta ordem:
+
+1. **Regra de cotas** (quota arrangement, `MEQ1`): divide o volume entre fornecedores por percentuais.
+2. **Lista de fontes** (`ME01`): quais fornecedores podem fornecer o material num centro e num período. Uma linha pode ser **fixa** (preferida) ou **bloqueada** (proibida). Se o centro exige lista de fontes, só se compra de quem está nela.
+3. **Contratos** e **info records** válidos.
+
+Se o sistema acha uma única fonte, ela vai para a requisição como **fornecedor fixo**. Com fornecedor fixo e liberação feita, a `ME59N` converte a requisição em pedido sem ninguém digitar. Sem fonte única, a requisição fica para o comprador atribuir na `ME57`.
+
+Tabelas: lista de fontes em `EORD`, regra de cotas em `EQUK`/`EQUP`, info record em `EINA`/`EINE`.
+
+### 10.3 Estratégia de liberação
+
+A liberação é a aprovação dentro do SAP. Documento bloqueado não segue: requisição bloqueada não vira pedido; pedido bloqueado não é impresso nem enviado e não aceita entrada.
+
+- **Requisição**: libera-se na `ME54N` (uma) ou na `ME55` (várias). Pode ser por item ou geral.
+- **Pedido**: `ME29N` (um) ou `ME28` (vários). Sempre o documento inteiro.
+- **Como o sistema escolhe a estratégia**: por **classificação**. Cada campo que decide (valor total, tipo de documento, grupo de compradores, centro) é uma **característica**; as características ficam numa **classe** (tipo 032); cada **estratégia** tem valores para essas características (ex.: valor acima de 50.000) e uma lista de **códigos de liberação** em ordem, com **pré-requisitos** (o segundo aprovador só libera depois do primeiro).
+- Transações de configuração: `CT04` (características), `CL02` (classes), SPRO (grupos, códigos, estratégias) e `CL24N` (valores de cada estratégia).
+- Tabelas: status de liberação no cabeçalho do pedido (`EKKO-FRGKE`, `EKKO-FRGZU`) e da requisição (`EBAN-FRGKZ`, `EBAN-FRGZU`); estratégias em `T16FS`.
+
+&#91;Suposição\] No S/4HANA existe também o **workflow flexível** para aprovação de compras, configurado à parte e mais usado com Fiori. Clientes que vieram do ECC costumam manter a liberação clássica.
+
+O que olhar num chamado de liberação: o documento caiu na estratégia esperada? (aba Estratégia de liberação no documento.) Quem tem o código? (autorização do usuário, objeto `M_EINK_FRG`.) O valor mudou depois da liberação? (alteração de valor pode reiniciar a liberação.)
+
+## 11. Planejamento de necessidades (MRP)
+
+O MRP olha estoque, entradas previstas (pedidos, requisições) e saídas previstas (reservas, necessidades) de cada material e, se faltar, cria **propostas de suprimento**. Para materiais comprados, a proposta é uma requisição de compra (ou uma ordem planejada, que depois vira requisição).
+
+### 11.1 Os parâmetros que ficam no material
+
+Nas visões MRP 1 a 4 do mestre de material (`MM02`/`MM03`):
+
+- **Tipo de MRP**: o procedimento. **PD** = MRP com base nas necessidades; **VB** = ponto de reabastecimento manual; **V1** = ponto de reabastecimento com necessidades externas; **ND** = sem planejamento.
+- **Ponto de reabastecimento** (para VB/V1): quando o estoque disponível fica abaixo dele, o MRP pede.
+- **Estoque de segurança**: reserva que o MRP tenta manter.
+- **Tamanho de lote**: quanto pedir. **EX** = exatamente a falta; **FX** = sempre uma quantidade fixa; **HB** = completar até o estoque máximo; **WB**/**MB** = juntar a necessidade da semana ou do mês. Depois do lote entram mínimo, máximo e arredondamento.
+- **Grupo MRP**: junta parâmetros de controle. Um deles é o **indicador de criação**: gerar requisição de compra ou ordem planejada.
+
+### 11.2 Rodar e ler o MRP
+
+- `MD01N` \[S/4\] (MRP Live) ou `MD01` (ECC): planejamento do centro inteiro, normalmente em job noturno (`SM37`).
+- `MD03`: um material só. Bom para reproduzir um chamado.
+- `MD04`: **lista de necessidades/estoque**, a foto atual: estoque, pedidos, requisições, reservas e o saldo no tempo. É a primeira tela em qualquer chamado de MRP.
+- `MD05`: lista MRP, a foto da última execução (com mensagens de exceção).
+- `MD14`: converte ordem planejada em requisição.
+
+### 11.3 Configuração
+
+Tipos de MRP (`OMDQ`), procedimentos de tamanho de lote (`OMI4`), grupos MRP (`OPPZ`/`OPPR`) e a ativação do planejamento no centro (`OMDU`). Uma mudança aqui afeta todos os materiais que usam o tipo, o lote ou o grupo.
+
+### 11.4 Chamados típicos de MRP
+
+| Sintoma | Onde olhar |
+| --- | --- |
+| "O MRP não gerou nada" | `MD04` (o disponível ficou mesmo abaixo do ponto?), tipo de MRP ND, job que não rodou (`SM37`), planejamento inativo no centro |
+| "Gerou quantidade errada" | Tamanho de lote, mínimo/máximo, arredondamento e estoque de segurança na visão MRP |
+| "Gerou ordem planejada e compras não vê" | Indicador de criação do grupo MRP; converter na `MD14` |
+| "Requisição do MRP foi para o fornecedor errado" | Fonte: lista de fontes, regra de cotas, contrato (capítulo 10.2) |
+
+## 12. Ferramentas do suporte: tabelas, logs, autorizações, debug e transportes
+
+O suporte trabalha mais com evidência do que com opinião. Estas transações respondem às perguntas de quase todo chamado: o que está gravado, o que deu erro, quem não tem acesso e o que mudou.
+
+### 12.1 Ver o dado gravado
+
+- `SE16N`: lê uma tabela com filtros. É a ferramenta número 1: confirma se o dado do chamado existe e como está (ex.: `EKPO` do pedido, `MARD` do estoque por depósito, `EORD` da lista de fontes). Em produção, só leitura.
+- `SE11`: o dicionário de dados. Mostra os campos de uma tabela e os elementos de dados. Use para descobrir em que tabela um campo mora.
+- **F1 > Informação técnica** em qualquer campo de tela mostra tabela e campo. **Sistema > Status** mostra transação, programa e número da tela.
+
+### 12.2 Erros e logs
+
+- **Mensagem na barra de status**: anote sempre a **classe e o número** (ex.: M7 021). Clicando na mensagem aparece o texto longo. A `SE91` mostra a mensagem e onde ela é usada.
+- `ST22`: **dumps**, erros de programa (o sistema "caiu" naquela tela). Mostra tipo de erro, programa, linha e "o que aconteceu". Anexe ao chamado.
+- `SM21`: log do sistema (erros técnicos do servidor no horário).
+- `SLG1`: log de aplicação. Muitas rotinas, como a NF-e, gravam aqui o passo a passo e os erros.
+- `SM13`: atualizações que falharam depois da gravação. Sintoma clássico: "o número saiu, mas o documento não existe".
+- `SM37`: jobs. Para tudo que roda em lote (MRP noturno, ERS, pagamento).
+
+### 12.3 Autorização
+
+Quando aparece "Sem autorização", peça ao usuário para rodar a `SU53` logo depois do erro. Ela mostra o **objeto de autorização** que faltou e os campos (ex.: `M_MSEG_BWA` com o tipo de movimento, `M_MSEG_WWA` com o centro). O suporte MM não concede acesso: encaminha ao time de segurança com o print da SU53.
+
+### 12.4 Debug
+
+O debug (`/h` no campo de comando antes da ação) para o programa linha a linha e mostra variáveis e tabelas internas. Em suporte serve para entender **por que** uma regra decidiu algo (ex.: por que o imposto veio zerado). Em produção, normalmente só com autorização especial e **sem alterar valores**. \[Suposição\] Na Rimini o debug em produção segue o processo do cliente; confirme com o L4 antes de usar.
+
+### 12.5 Customizing, transportes e notas
+
+- Configuração é feita no ambiente de desenvolvimento (DEV), gravada numa **request** e levada para QAS e PRD por **transporte**. `SE09`/`SE10` mostram as requests; `STMS` mostra as filas de importação. "Funciona em QAS e não em PRD" quase sempre é request não importada ou importada fora de ordem.
+- `SCC4` define se um mandante aceita mudança direta (produção não aceita).
+- `SCU3` mostra o **log de alterações** de tabelas de customizing: quem mudou o quê e quando.
+- `SNOTE` aplica **notas SAP** (correções oficiais). \[Suposição\] Como a Rimini substitui o suporte da SAP, parte das correções vem como entrega própria (programa, tabela ou configuração), com documentação e request.
+
+### 12.6 Quem mudou o dado mestre ou o documento
+
+- Documentos de compras: **Ambiente > Modificações** no pedido mostra cada alteração com usuário e data.
+- Material: `MM04`; fornecedor: `XK04` (ECC) ou o log da BP.
+- Por baixo, tudo fica em `CDHDR` (cabeçalho da modificação) e `CDPOS` (campo antigo e novo), que se lêem na `SE16N`.
+
+## 13. Casos clássicos de chamado
+
+Uma parte grande da fila de MM é sempre a mesma meia dúzia de casos. Reconhecer o padrão encurta o diagnóstico de horas para minutos. Todos estes estão na Fila de chamados do simulador.
+
+**"O sistema mostra zero, mas o material está na prateleira"**
+
+- Onde olhar: `MMBE` (tipo de estoque).
+- Causa mais comum: entrada foi para controle de qualidade ou bloqueado.
+- Solução: com o ok da qualidade, transferir para livre (`MIGO` 321 ou 343).
+
+**"A MIGO diz déficit, mas eu vi o estoque"**
+
+- Onde olhar: `MMBE` por depósito e lote.
+- Causa mais comum: estoque em outro depósito, lote vencido ou estoque especial.
+- Solução: retirar do depósito certo ou transferir (311).
+
+**"O fornecedor não aparece no pedido"**
+
+- Onde olhar: mensagem do `ME21N`, BP/`XK03`.
+- Causa mais comum: fornecedor sem dados de compras na org. de compras, ou bloqueado para compras.
+- Solução: ampliar o fornecedor (BP papel FLVN01 ou `MK01`) ou tirar o bloqueio, com o dono do cadastro.
+
+**"O item sumiu da MIGO"**
+
+- Onde olhar: `ME23N`: histórico e aba Remessa.
+- Causa mais comum: remessa final marcada, item já todo entregue ou pedido não liberado.
+- Solução: desmarcar a remessa final (`ME22N`) se ainda vai chegar mercadoria; liberar o pedido.
+
+**"A requisição não vira pedido"**
+
+- Onde olhar: `ME53N`: liberação e fonte.
+- Causa mais comum: requisição bloqueada pela estratégia ou sem fornecedor fixo.
+- Solução: liberar (`ME54N`) ou atribuir fonte (`ME57`).
+
+**"Lançaram a entrada com a quantidade errada"**
+
+- Onde olhar: `MB51`, histórico do pedido.
+- Causa mais comum: erro de digitação.
+- Solução: estornar o documento (`MIGO` A03, 102) e lançar de novo; nunca "ajustar" com saída ou inventário.
+
+**"A fatura bloqueou"**
+
+- Onde olhar: `MIRO`/`MRBR`.
+- Causa mais comum: preço ou quantidade fora da tolerância.
+- Solução: confirmar com o comprador e liberar na `MRBR` (ou corrigir pedido/fatura).
+
+**"A MIGO dá erro de conta"**
+
+- Onde olhar: mensagem (chave e classe), `OBYC`.
+- Causa mais comum: falta a linha da determinação de contas.
+- Solução: criar a entrada na `OBYC` em DEV e transportar.
+
+**"Não consigo lançar com data do mês passado"**
+
+- Onde olhar: `MMRV`.
+- Causa mais comum: período do MM fechado.
+- Solução: abrir o período anterior (`MMPV`/`MMRV`) se a contabilidade autorizar.
+
+**"MMBE e MB52 não batem"**
+
+- Onde olhar: as duas, lado a lado.
+- Causa mais comum: A MMBE mostra EM bloqueado, trânsito e estoque especial.
+- Solução: explicar: as duas estão certas.
+
+**"Imposto veio zerado na nota"**
+
+- Onde olhar: `J1B3N`, `SLG1`, `J1BTAX`.
+- Causa mais comum: falta regra fiscal para a combinação.
+- Solução: configuração fiscal com aprovação do fiscal.
+
+**"Sem autorização"**
+
+- Onde olhar: `SU53`.
+- Causa mais comum: falta objeto de autorização.
+- Solução: encaminhar à segurança com o print.
+
+&#91;Suposição\] A ordem de frequência varia por cliente. Em projeto de reforma tributária, chamados de imposto e de NF-e sobem bastante.
+
 ### Fontes
 
 - [Reforma Tributária Brasileira e SAP: impactos, adaptações e notas](https://www.reformatributaria.com/wp-content/uploads/2025/08/Reforma-Tributaria-Brasileira-e-SAP-Impactos-Adaptacoes-e-Detalhamento-das-SAP-Notes.pdf) (reformatributaria.com, ago/2025)
 - [Rimini Street: Reforma Tributária para clientes SAP](https://www.riministreet.com/br/?p=276735)
-- Os capítulos 1 a 6 e 8 descrevem o SAP padrão de memória, sem consulta a um sistema; os pontos que variam por cliente estão marcados com \[Suposição\].
+- Os capítulos 1 a 6, 8 e 10 a 13 descrevem o SAP padrão, conferido com o conteúdo do curso e do SAP Learning quando possível; os pontos que variam por cliente estão marcados com \[Suposição\].
