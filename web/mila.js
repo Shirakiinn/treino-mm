@@ -101,7 +101,7 @@ var TIPS=[
  ['suporte','Responda ao usuário em linguagem de negócio, sem código de tabela. Ele quer saber o que fazer, não como o SAP guarda.','g'],
  ['suporte','SU53 logo depois do erro mostra qual autorização faltou. Sem ela, \"não tenho acesso\" vira adivinhação.','g'],
  ['suporte','ST22 lista os dumps (erros de programa). Se o usuário viu \"Erro de tempo de execução\", comece por ela.','g'],
- ['suporte','Mensagem de erro tem classe e número (ex.: M7 021). Com eles você acha a nota da SAP ou o ponto do código.','g'],
+ ['suporte','Mensagem de erro tem classe e número (ex.: M7 021, uma mensagem do MM). Com eles você acha a nota da SAP ou o ponto do código.','g'],
  ['suporte','Antes de mudar qualquer coisa em produção, confirme com o cliente e registre no ticket o que vai fazer.','g'],
  ['suporte','SE16N mostra o conteúdo de uma tabela. É a lupa do suporte: confirma o que o sistema gravou de verdade.','g'],
  ['suporte','Notas SAP (SAP Notes) são correções e explicações oficiais. Procure pelo número da mensagem de erro antes de inventar solução.','g'],

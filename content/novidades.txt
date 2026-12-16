@@ -1,3 +1,6 @@
+Revisão geral
+Reforma tributária atualizada (grupo IBS/CBS obrigatório na NF-e desde 3/8/2026, rejeição 1115 ainda só em homologação), mapa do curso com a P6 no lugar certo, conquista "Aprovado" na nota de corte de 76%, links da apostila certos em qualquer módulo e um travamento de pop-up no simulador corrigido.
+
 Fundamentos update
 Nos Fundamentos, o Revisar e o Perfil agora mostram o Inglês de ticket e o Caderno de erros (com os erros do quiz das aulas e dos cartões desse módulo).
 

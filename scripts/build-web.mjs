@@ -133,7 +133,17 @@ const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/mm/curso.md'
 const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/mm/apostila.md'), 'utf8'));
 /* apostila de cada módulo: ids com prefixo para não misturar o "lido" (fund: f1, f2...) */
 const books = {};
-if (fs.existsSync(path.join(ROOT, 'content/fundamentos/apostila.md'))) books.fund = parseBook(fs.readFileSync(path.join(ROOT, 'content/fundamentos/apostila.md'), 'utf8'), 'f');
+/* módulos além do MM: cada pasta content/<pasta>/ é um módulo (fundamentos = fund; as outras, o próprio nome = id em web/modulos.js).
+   Arquivos opcionais: apostila.md, curso.md (módulos com número e aulas com id únicos), questoes.json, flashcards.json */
+const MODDIRS = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true })
+  .filter(d => d.isDirectory() && !['mm', 'nucleo'].includes(d.name))
+  .map(d => ({ dir: path.join(ROOT, 'content', d.name), id: d.name === 'fundamentos' ? 'fund' : d.name }));
+const modFile = (m, f) => { const p = path.join(m.dir, f); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null; };
+for (const m of MODDIRS) {
+  const a = modFile(m, 'apostila.md'); if (a) books[m.id] = parseBook(a, m.id === 'fund' ? 'f' : m.id + '-');
+  const c = modFile(m, 'curso.md');
+  if (c) parseCourse(c).modules.forEach(x => { if (course.modules.some(y => y.n === x.n)) throw new Error('módulo ' + x.n + ' repetido em ' + m.dir); course.modules.push(x); });
+}
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
 const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
@@ -157,16 +167,14 @@ const qz = path.join(ROOT, 'content/mm/questoes.json');
 if (fs.existsSync(qz)) {
   const Q = JSON.parse(fs.readFileSync(qz, 'utf8'));
   Q.mods = {};
-  const qf = path.join(ROOT, 'content/fundamentos/questoes.json');
-  if (fs.existsSync(qf)) Q.mods.fund = JSON.parse(fs.readFileSync(qf, 'utf8'));
+  for (const m of MODDIRS) { const q = modFile(m, 'questoes.json'); if (q) Q.mods[m.id] = JSON.parse(q); }
   fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + jsData(Q) + ';');
 }
 const fc = path.join(ROOT, 'content/mm/flashcards.json');
 if (fs.existsSync(fc)) {
   const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
   /* cartões dos Fundamentos (aulas P1..P5) entram no mesmo baralho; o app filtra pelo módulo ativo */
-  const ff = path.join(ROOT, 'content/fundamentos/flashcards.json');
-  if (fs.existsSync(ff)) F.cartoes = JSON.parse(fs.readFileSync(ff, 'utf8')).cartoes.concat(F.cartoes);
+  for (const m of MODDIRS) { const f = modFile(m, 'flashcards.json'); if (f) F.cartoes = JSON.parse(f).cartoes.concat(F.cartoes); }
   /* inglês de chamado é do núcleo: m = 'g' aparece em todo módulo; m = id do módulo, só nele */
   const fi = path.join(ROOT, 'content/nucleo/ingles.json');
   if (fs.existsSync(fi)) F.cartoes = F.cartoes.concat(JSON.parse(fs.readFileSync(fi, 'utf8')).cartoes);

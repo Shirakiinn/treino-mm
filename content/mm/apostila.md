@@ -420,8 +420,9 @@ Calendário de transição:
 
 | Ano | O que acontece |
 | --- | --- |
-| 2026 | Fase de teste: CBS 0,9% e IBS 0,1% destacados na nota, compensáveis com PIS/COFINS |
+| 2026 | Fase de teste: CBS 0,9% e IBS 0,1% destacados na nota, compensáveis com PIS/COFINS; grupo IBS/CBS obrigatório na NF-e do regime regular desde 3/8/2026 |
 | 2027 | CBS em alíquota cheia; PIS e COFINS extintos; IS começa; IPI zerado, exceto Zona Franca de Manaus |
+| 2027 e 2028 | IBS simbólico: 0,05% estadual e 0,05% municipal |
 | 2029 a 2032 | ICMS e ISS caem gradualmente enquanto o IBS sobe |
 | 2033 | Sistema novo completo; ICMS e ISS extintos |
 
