@@ -1,2 +1,2 @@
 Consulta update
-A Consulta rápida agora mostra de qual módulo é cada item (Geral, MM, FI/CO). O módulo em que você está aparece primeiro, e dá para filtrar por módulo.
+Na Consulta rápida, com "Todos", cada módulo aparece no seu bloco (MM, Geral, FI/CO), com "Ver todos" em cada um.
