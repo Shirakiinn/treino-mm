@@ -52,7 +52,7 @@ var MED=[
 ];
 /* opções do perfil (Arthur aprova/ajusta a lista) */
 var TIMES=['SAP','EBS','TMS','Outro'];
-var PROJS=['Reforma tributária','Automação','GPD','Nenhum no momento','Outro'];
+var PROJS=['Reforma tributária','Automação','GPD','On-Call','Nenhum no momento','Outro'];
 var MODS=['MM · Compras e estoque','SD · Vendas','FI/CO · Financeiro e Controladoria','PP · Produção','HCM · RH e folha','ABAP · Programação','Basis · Administração','GRC/DRC · Mensageria NF-e','Ainda não sei'];
 function sel(id,label,opts,cur){return '<label class="muted so-lb" for="'+id+'">'+label+'</label><select class="acc-in so-sel" id="'+id+'"><option value="">Escolha…</option>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+(cur&&opts.indexOf(cur)<0?'<option selected>'+esc(cur)+'</option>':'')+'</select>'}
 function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0].replace(/^GRC$/,'GRC/DRC'):''].filter(Boolean).map(esc).join(' · ')}
@@ -60,6 +60,7 @@ var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','
 var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦁','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
 /* moldura: liberada pelo nível (1, 3, 6, 10, 14) */
 var SVG_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+var SVG_LOCK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 var SVG_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 var MOL=[['Nenhuma',1,''],['Bronze',3,'#c77d4a'],['Prata',6,'#9aa7b3'],['Ouro',10,'#e0a800'],['Diamante',14,'linear-gradient(135deg,#5ee7ff,#1f9cf0,#8e5cf7)']];
 
@@ -192,7 +193,7 @@ var css=document.createElement('style');css.textContent=
  '.so-pick{display:flex;flex-wrap:wrap;gap:8px}.so-pick button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;font-size:22px;cursor:pointer;background:var(--card);box-shadow:0 0 0 1px var(--line)}.so-pick button.on{border-color:var(--pri,#1f9cf0)}.so-pick button:disabled{opacity:.35}'+
  '.so-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.so-stats div{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}.so-stats b{display:block;font-size:18px}.so-stats small{color:var(--mut,#888)}'+
  '.so-med{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.so-med div{text-align:center;font-size:11px;line-height:1.2}.so-med div i{display:block;font-style:normal;font-size:28px;margin-bottom:2px}.so-med div.off{opacity:.3;filter:grayscale(1)}'+
- '.so-pick .so-lk{font:900 13px var(--fun);color:var(--ink)}'+
+ '.so-pick button.lk{opacity:1;cursor:default}.so-pick .so-lk{display:inline-flex;align-items:center;gap:1px;padding:2px 4px 2px 3px;border-radius:99px;background:rgba(20,24,30,.72);color:#fff;font:900 10.5px/1 var(--fun)}.so-lk svg{width:9px;height:9px}.so-pick button.lk{padding:0;overflow:hidden}.so-pick button{background-origin:border-box!important;background-repeat:no-repeat!important}'+
  '.so-ave{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block;line-height:0}.so-ave .so-av{display:block}.so-hov{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transition:opacity .15s}.so-ave:hover .so-hov,.so-ave:focus-visible .so-hov{opacity:1}.so-hov svg{width:34px;height:34px}.so-pen{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--pri,#14a38b);display:grid;place-items:center;border:3px solid var(--card);box-shadow:0 2px 0 rgba(0,0,0,.18)}.so-pen svg{width:16px;height:16px}.so-ftv{border:0;background:none;padding:0;cursor:zoom-in;border-radius:50%}'+
  '.so-big{text-align:center}.so-big h2{margin:8px 0 0}.so-big .h{color:var(--mut,#888)}.so-big p{margin:6px 0}'+
  '.so-lb{display:block;font-size:13px;margin:0 0 4px}.so-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}'+
@@ -292,7 +293,7 @@ function editPage(ctx,isNew){
    '<div class="card so-big" id="soprev"><button class="so-ave" id="soft" aria-label="Alterar foto"><span id="soavp">'+av({name:st.name,av:st.av,ft:st.ft},96)+'</span><span class="so-hov">'+SVG_CAM+'</span><i class="so-pen">'+SVG_PEN+'</i></button></div>'+
    '<div class="card"><b>Cor</b><div class="so-pick" id="soc" style="margin-top:8px">'+COR.map(function(c,i){return '<button data-v="'+i+'" style="background:'+c+'"'+(st.av.c===i?' class="on"':'')+' aria-label="cor '+(i+1)+'"></button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Ícone</b><div class="so-pick" id="soi" style="margin-top:8px"><button data-v="-1"'+(st.av.i==null?' class="on"':'')+' style="font:800 18px inherit">Aa</button>'+ICO.map(function(c,i){return '<button data-v="'+i+'"'+(st.av.i===i?' class="on"':'')+'>'+c+'</button>'}).join('')+'</div>'+
-   '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'<small class="so-lk">'+f[1]+'</small>')+'</button>'}).join('')+'</div></div>'+
+   '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled class="lk"')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'<span class="so-lk">'+SVG_LOCK+f[1]+'</span>')+'</button>'}).join('')+'</div></div>'+
    '<div class="card"><label class="muted so-lb" for="son">Nome</label><input class="acc-in" id="son" maxlength="40" value="'+esc(st.name)+'">'+
    '<label class="muted so-lb" for="soh">Nome de usuário</label><div class="so-at"><span>@</span><input class="acc-in" id="soh" maxlength="20" value="'+esc(st.handle)+'" autocapitalize="off" spellcheck="false"></div>'+
    sel('sot','Time',TIMES,st.team)+sel('sop','Projeto',PROJS,st.proj)+sel('som','Módulo principal',MODS,st.mod)+
