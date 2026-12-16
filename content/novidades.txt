@@ -1,2 +1,2 @@
-Fundamentos novos
-As aulas dos Fundamentos foram reescritas com exemplos gerais: navegação, documento contábil, valorização, processos de ponta a ponta e nota fiscal.
+Ajuste no PC
+No computador, os atalhos do MM (Ciclo de compras, Caderno de erros) não aparecem mais na barra lateral dos Fundamentos.
