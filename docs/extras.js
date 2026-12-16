@@ -67,19 +67,20 @@ function consulta(){
 function lessonsBy(){var o={},C=window.CONTEUDO;if(C)C.course.modules.forEach(function(m){m.lessons.forEach(function(l){o[l.n]=l})});return o}
 function errosData(){
  var Q=window.QUESTOES,qs=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(qs&&qs.stats)||{},sim=[],aul=[],cards=[];
- if(Q)Q.questoes.forEach(function(q){var r=st[q.id];if(r&&!r[2])sim.push(q)});
+ var md=window.Modulos?Modulos.ativo():'mm',meu=function(n){return !window.Modulos||Modulos.deAula(n)===md};
+ if(Q&&(!window.Modulos||Modulos.temProva()))Q.questoes.forEach(function(q){var r=st[q.id];if(r&&!r[2])sim.push(q)});
  var aq=load((window.Modulos?Modulos.key('aquiz'):'tmm-aquiz'),{}),L=lessonsBy();
- Object.keys(aq).forEach(function(n){var w=aq[n].wrong,l=L[n];if(l&&l.quiz&&w)w.forEach(function(i){if(l.quiz[i])aul.push({l:l,q:l.quiz[i]})})});
+ Object.keys(aq).forEach(function(n){var w=aq[n].wrong,l=L[n];if(l&&l.quiz&&w&&meu(n))w.forEach(function(i){if(l.quiz[i])aul.push({l:l,q:l.quiz[i]})})});
  if(window.Flash&&Flash.weak)cards=Flash.weak();
  return {sim:sim,aul:aul,cards:cards};
 }
 function erros(sub){
  var d=errosData(),tab=sub||(d.sim.length?'simulados':d.aul.length?'aulas':'cartoes');
  ctx.header('Caderno de erros','O que você errou e ainda não acertou',true);ctx.nav('');
- var T=[['simulados','🎯 Simulados',d.sim.length],['aulas','🎓 Quiz das aulas',d.aul.length],['cartoes','🧠 Cartões',d.cards.length]];
+ var T=[['simulados','🎯 Simulados',d.sim.length],['aulas','🎓 Quiz das aulas',d.aul.length],['cartoes','🧠 Cartões',d.cards.length]];if(window.Modulos&&!Modulos.temProva()){T.shift();if(tab==='simulados')tab='aulas'}
  var h='<div class="ce-tabs">'+T.map(function(t){return '<a href="#/erros/'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'<b>'+t[2]+'</b></a>'}).join('')+'</div>';
  var tot=d.sim.length+d.aul.length+d.cards.length;
- if(!tot)h+='<div class="card ce-0">'+(window.Mascote?Mascote.svg('festa',90):'')+'<b>Caderno limpo!</b><p class="muted">Quando você errar uma questão de simulado, do quiz de uma aula ou um cartão, ela aparece aqui até você acertar.</p></div>';
+ if(!tot)h+='<div class="card ce-0">'+(window.Mascote?Mascote.svg('festa',90):'')+'<b>Caderno limpo!</b><p class="muted">Quando você errar '+(window.Modulos&&!Modulos.temProva()?'':'uma questão de simulado, ')+'uma pergunta do quiz de uma aula ou um cartão, ela aparece aqui até você acertar.</p></div>';
  else if(tab==='simulados'){
   if(!d.sim.length)h+='<p class="muted ce-e">Nenhuma questão de simulado pendente.</p>';
   else{var tm={};window.QUESTOES.temas.forEach(function(t){tm[t.id]=t.nome});
@@ -120,7 +121,7 @@ function raiox(){
  ctx.view.innerHTML=h;
 }
 
-function route(h,c){ctx=c;if(h[0]==='consulta')return consulta();if(window.Modulos&&!Modulos.temProva()&&window.Provas&&Provas.route)return Provas.route(['provas'],c);if(h[0]==='erros')return erros(h[1]);if(h[0]==='raiox')return raiox()}
+function route(h,c){ctx=c;if(h[0]==='consulta')return consulta();if(h[0]==='erros')return erros(h[1]);if(window.Modulos&&!Modulos.temProva()&&window.Provas&&Provas.route)return Provas.route(['provas'],c);if(h[0]==='raiox')return raiox()}
 window.Extras={route:route,errosCount:function(){var d=errosData();return d.sim.length+d.aul.length+d.cards.length}};
 if(/^#\/(consulta|erros|raiox)/.test(location.hash))window.dispatchEvent(new HashChangeEvent('hashchange'));
 })();
