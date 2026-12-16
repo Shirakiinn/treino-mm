@@ -44,13 +44,15 @@ import java.util.zip.ZipInputStream;
  * baixa bundle.zip, descompacta em files/ e passa a usá-la (offline).
  */
 public class MainActivity extends Activity {
-    static final int SHELL_VERSION = 3;
+    static final int SHELL_VERSION = 4;
     static final String HOST = "app.treinomm.local";
     static final String ORIGIN = "https://" + HOST + "/";
     static final String DEFAULT_UPDATE_BASE =
             "https://raw.githubusercontent.com/Shirakiinn/treino-mm/main/dist/";
 
     WebView web;
+    /* login do Google feito no navegador: volta por treinomm://login?rt=... (refresh token do Firebase) */
+    volatile String pendingLogin = null;
     TextToSpeech tts;
     volatile boolean ttsReady = false;
     SharedPreferences prefs;
@@ -107,6 +109,7 @@ public class MainActivity extends Activity {
             }
         });
 
+        pendingLogin = loginOf(getIntent());
         String start = ORIGIN + "index.html" + routeOf(getIntent());
         if (b != null) web.restoreState(b);
         else web.loadUrl(start);
@@ -136,9 +139,18 @@ public class MainActivity extends Activity {
         return r != null && r.matches("#/[A-Za-z0-9/_-]*") ? r : "";
     }
 
+    static String loginOf(Intent i) {
+        Uri d = i != null ? i.getData() : null;
+        if (d == null || !"treinomm".equals(d.getScheme()) || !"login".equals(d.getHost())) return null;
+        String rt = d.getQueryParameter("rt");
+        return rt != null && rt.length() > 20 && rt.length() < 4000 ? rt : null;
+    }
+
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        final String lg = loginOf(i);
+        if (lg != null) { web.evaluateJavascript("window.onAppLogin&&window.onAppLogin(" + JSONObject.quote(lg) + ")", null); return; }
         final String r = routeOf(i);
         if (!r.isEmpty()) web.evaluateJavascript("location.hash=" + JSONObject.quote(r), null);
     }
@@ -435,6 +447,9 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void open(String url) { openExternal(url); }
+
+        @JavascriptInterface
+        public String takeLogin() { String r = pendingLogin; pendingLogin = null; return r; }
 
         @JavascriptInterface
         public boolean speak(String text, double rate, String id) {
