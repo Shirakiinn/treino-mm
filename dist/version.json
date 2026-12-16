@@ -1,7 +1,7 @@
 {
- "version": 51,
- "notes": "Me guie em todas",
- "built": "2026-12-15",
+ "version": 52,
+ "notes": "Simulador livre",
+ "built": "2026-12-16",
  "zip": "bundle.zip",
  "minShell": 3,
  "apk": "https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk"

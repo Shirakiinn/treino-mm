@@ -17,7 +17,7 @@ var PRIO={1:'Muito alta',2:'Alta',3:'Média',4:'Baixa'};
 function frame(){return $('#simv iframe')}
 function sendTicket(){
  var f=frame();if(!f||!f.contentWindow)return;
- var n=load(LK.last,null),l=n!=null&&byN[n];
+ var n=localStorage.getItem('tmm-sim-livre')?null:load(LK.last,null),l=n!=null&&byN[n];
  var t=l&&l.ticket,done=load(LK.tk,{});
  f.contentWindow.postMessage(t?{cmd:'aulatk',n:l.n,id:t.id,prio:t.prio,who:t.who,txt:t.txt,ok:!!done[l.n]}:{cmd:'aulatk',n:null},'*');
 }
