@@ -1,2 +1,2 @@
-Fundamentos update
-O antigo Módulo 0 virou o curso Fundamentos SAP, a base para qualquer módulo. No MM aparece a recomendação de fazer os Fundamentos antes. As aulas que você já fez continuam concluídas.
+Perfil fix 2
+Módulo de interesse GRC agora é GRC/DRC (mensageria NF-e)
