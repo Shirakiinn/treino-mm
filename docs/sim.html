@@ -529,7 +529,20 @@ function batchSeed(){if(S.bmeta)return;S.bmeta={'OLE-15W|0000000101':{vfdat:'30.
  Object.entries(S.stock).forEach(([k,s])=>{const[m,p,l]=k.split('|');if(m!=='OLE-15W'||!(s.f>0))return;let r=s.f;const put=(c,q)=>{q=Math.min(q,r);if(q>0){S.batch[`${m}|${p}|${l}|${c}`]={f:q};r-=q}};if(p==='1200'&&l==='0002'){put('0000000099',10);put('0000000102',80)}put('0000000101',r)})}
 function paySeed(){if(S.seedPay)return;S.seedPay=1;const d=S.iv['5105600700'];if(!d||d.rev||d.clr)return;S.fiX=S.fiX||[];S.fiX.push({belnr:'1500000000',blart:'ZP',budat:'05.12.2026',xblnr:'ALFA1',awtyp:'BKPF',awkey:'1500000000',usnam:'FCOSTA',lines:[{bschl:'25',hkont:'211000',txt:'Compensação fatura 5100600700',key:'',amt:d.amt,lifnr:d.lifnr},{bschl:'50',hkont:'111200',txt:'Banco conta movimento (saída)',key:'',amt:-d.amt}],pay:{lifnr:d.lifnr,docs:['5105600700'],tot:d.amt}});d.clr='1500000000';d.clrdt='05.12.2026'}
 function serSeed(){if(S.ser)return;S.ser={};['FUR0001','FUR0002','FUR0003'].forEach(sn=>S.ser['FUR-18V|'+sn]={st:'ESTO',pl:'1100',sl:'0002',h:[['5000001100','Entrada em estoque (carga inicial)','01.11.2026']]});const k='FUR-18V|1100|0002';if(!S.stock[k]){S.stock[k]={f:3,q:0,b:0};S.val['FUR-18V|1100']={q:3,v:1350}}}
-const BASEINFO={...MD.info};mig();batchSeed();paySeed();serSeed();
+/* chamados clássicos (fila): fornecedor sem org. de compras, entrada em CQ, remessa final, RC bloqueada, EM com quantidade errada */
+MD.ven['200190']=MD.ven['200190']||{n:'Embalagens Teste Ltda',c:'Sorocaba',uf:'SP',rua:'Av. das Caixas, 300',cnpj:'44.444.444/0001-44',zt:'Z030',ztt:'30 dias líquido',noek:1};
+const venNoEk=l=>!!(MD.ven[l]&&MD.ven[l].noek&&!(S.vek||{})[l]);
+function venExt(l){S.vek=S.vek||{};S.vek[l]=1;logChg('FORNECEDOR',l,'Dados de compras (org. compras 1000)','','Criados');done('venext');persist()}
+function tk2Seed(){if(S.tk2)return;S.tk2=1;const P=(mat,qty,price,dt,hist,x)=>({mat,t:MD.mat[mat].t,qty,um:MD.mat[mat].um,dt,price,per:1,cur:'BRL',gm:MD.mat[mat].gm,pl:'1100',sl:'0001',iva:mat==='CHP-AC2'?'I2':'I1',pr:'',pri:0,gr:true,hist,...(x||{})});
+ const add=(k,f,q,v)=>{const st=S.stock[k]=S.stock[k]||{f:0,q:0,b:0};st.f+=f;st.q+=q;const vk=k.split('|').slice(0,2).join('|'),w=S.val[vk]=S.val[vk]||{q:0,v:0};w.q+=f+q;w.v=Math.round((w.v+v)*100)/100};
+ if(!S.po['4500000891']){S.po['4500000891']={bsart:'NB',lifnr:'200150',bedat:'08.12.2026',ekorg:'1000',ekgrp:'001',bukrs:'1000',by:'MSILVA',items:[P('PAR-M8',1000,0.45,'14.12.2026',[{tp:'EM',mov:'101',doc:'5000000951',dt:'14.12.2026',qty:1000,val:450}])]};
+  S.md['5000000951']={dt:'14.12.2026',bldat:'14.12.2026',lfsnr:'000091377',by:'JSOUZA',items:[{mat:'PAR-M8',qty:1000,um:'PC',pl:'1100',sl:'0001',mov:'101',po:'4500000891',poi:10,val:450,base:450}]};add('PAR-M8|1100|0001',1000,0,450)}
+ if(!S.po['4500000892']){S.po['4500000892']={bsart:'NB',lifnr:'200160',bedat:'01.12.2026',ekorg:'1000',ekgrp:'001',bukrs:'1000',by:'MSILVA',items:[P('CHP-AC2',2000,8.90,'10.12.2026',[{tp:'EM',mov:'101',doc:'5000000952',dt:'10.12.2026',qty:1200,val:7800}],{elikz:true})]};
+  S.md['5000000952']={dt:'10.12.2026',bldat:'10.12.2026',lfsnr:'000004455',by:'JSOUZA',items:[{mat:'CHP-AC2',qty:1200,um:'KG',pl:'1100',sl:'0001',mov:'101',po:'4500000892',poi:10,val:7800,base:10680}]};add('CHP-AC2|1100|0001',1200,0,7800)}
+ if(!S.md['5000000953']){S.md['5000000953']={dt:'15.12.2026',bldat:'15.12.2026',lfsnr:'000000781',by:'JSOUZA',items:[{mat:'SUP-01',qty:150,um:'PC',pl:'1100',sl:'0001',mov:'501',st:'q',val:2700,base:2700}]};add('SUP-01|1100|0001',0,150,2700)}
+}
+
+const BASEINFO={...MD.info};mig();batchSeed();paySeed();serSeed();tk2Seed();
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const done=k=>{if(!S.done[k]){S.done[k]=1;persist()}};
 const grQ=it=>(it.hist||[]).reduce((a,h)=>a+(h.tp==='EM'?({'101':1,'105':1,'102':-1,'122':-1,'106':-1,'123':1}[h.mov]??0)*h.qty:0),0);
@@ -797,7 +810,7 @@ function poView0(){
  let itp='';const q=pn(it.qty)||0,pr=pn(it.price)||0,pe=pn(it.per)||1,base=r2(q*pr/pe);
  if(T.itab==='mat')itp=`<div class="cols"><div>${row('Material',inp(ip+'.mat',{w:12,f4:'mat',h:'EKPO-MATNR'}))}${row('Grupo de mercadorias',inp(ip+'.gm',{w:9,h:'EKPO-MATKL'}))}${row('Tipo de material',out(m?m.tp+' '+m.tpt:'',20,'MARA-MTART'))}</div><div>${row('Cód.controle (NCM)',out(m?m.ncm:'',11,'EKPO-J_1BNBM'),'w')}${row('Origem do material',out(m?m.org+' Nacional':'',14,'EKPO-J_1BMATORG'),'w')}${row('Utilização do material',out(m?m.use:'',16,'EKPO-J_1BMATUSE'),'w')}</div></div>`;
  else if(T.itab==='qp')itp=row('Qtd.pedido',inp(ip+'.qty',{w:10,num:1,h:'EKPO-MENGE'})+' '+esc(it.um))+row('Peso bruto',out(m&&q?nf(q*m.peso,3):'',10,'MARA-BRGEW',1)+' KG');
- else if(T.itab==='rem')itp=row('Data de remessa',inp(ip+'.dt',{w:10,h:'EKET-EINDT'}))+row('Tolerância excesso',out('10,0',5,'',1)+' %')+row('Entrada mercadorias','<input type="checkbox" checked disabled data-h="EKPO-WEPOS">')+row('Depósito',inp(ip+'.sl',{w:5,f4:'sl',h:'EKPO-LGORT'})+`<span class="dsc">${esc(MD.sl[it.sl]||'')}</span>`);
+ else if(T.itab==='rem')itp=row('Data de remessa',inp(ip+'.dt',{w:10,h:'EKET-EINDT'}))+row('Tolerância excesso',out('10,0',5,'',1)+' %')+row('Entrada mercadorias','<input type="checkbox" checked disabled data-h="EKPO-WEPOS">')+row('Remessa final',chk(ip+'.elikz',{h:'EKPO-ELIKZ'}))+row('Depósito',inp(ip+'.sl',{w:5,f4:'sl',h:'EKPO-LGORT'})+`<span class="dsc">${esc(MD.sl[it.sl]||'')}</span>`);
  else if(T.itab==='fat')itp=`<div class="cols"><div>${row('Entrada de fatura','<input type="checkbox" checked disabled data-h="EKPO-REPOS">')}${row('Rev.fat.baseada EM',chk(ip+'.gr',{h:'EKPO-WEBRE'}))}</div><div>${row('Código do IVA',inp(ip+'.iva',{w:3,f4:'iva',h:'EKPO-MWSKZ'})+`<span class="dsc">${esc((MD.iva[it.iva]||{}).t||'')}</span>`)}</div></div>`;
  else if(T.itab==='cnd'&&it.cond&&it.cond.length)itp=`<div class="gw" style="max-height:none"><table class="g alv"><thead><tr><th>TpCd.</th><th>Denominação</th><th class="nr">Montante</th><th>Unidade</th><th class="nr">Valor condição</th></tr></thead><tbody>${it.cond.map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td class="nr">${nf(c[2])}</td><td>${c[3]}</td><td class="nr">${nf(c[4])}</td></tr>`).join('')}<tr class="tot"><td></td><td>Valor líquido</td><td></td><td></td><td class="nr">${nf(it.cond.reduce((a,c)=>a+c[4],0))}</td></tr></tbody></table></div><div class="hint" style="margin-top:6px">Esquema de cálculo ${esc(it.kalsm||'')} (determinado pelo grupo de esquema do fornecedor, OMFJ). Condições da MEK1; preço bruto do registro info.</div>`;
  else if(T.itab==='cnd')itp=`<div class="gw" style="max-height:none"><table class="g alv"><thead><tr><th>TpCd.</th><th>Denominação</th><th class="nr">Montante</th><th>Moeda</th><th>por</th><th>UM</th><th class="nr">Valor condição</th></tr></thead><tbody><tr><td>PB00</td><td>Preço bruto</td><td class="nr">${nf(pr)}</td><td>BRL</td><td>${esc(pe)}</td><td>${esc(it.um)}</td><td class="nr">${nf(base)}</td></tr><tr class="tot"><td></td><td>Valor líquido</td><td></td><td></td><td></td><td></td><td class="nr">${nf(base)}</td></tr></tbody></table></div><div class="hint" style="margin-top:6px">Preço sugerido do registro info do fornecedor e material, quando existe.</div>`;
@@ -840,6 +853,7 @@ function poCheck(strict){
  const filled=T.items.filter(x=>x.mat||x.qty);
  const UB=H.bsart==='UB';if(UB){H.lifnr='';H.reswk=String(H.reswk||'').trim();if((strict||filled.length)&&!MD.pl[H.reswk])return err('Introduzir centro fornecedor válido (pedido de transferência)','f-h-reswk')}
  if(!UB&&H.lifnr&&!MD.ven[H.lifnr])return err(`Fornecedor ${H.lifnr} não existe`,'f-h-lifnr','Confira o código do fornecedor. Use F4 no campo Fornecedor para pesquisar.');
+ if(!UB&&H.lifnr&&venNoEk(H.lifnr))return err(`Fornecedor ${H.lifnr} não criado para a organização de compras ${H.ekorg||'1000'}`,'f-h-lifnr','O fornecedor existe (dados gerais e de contabilidade), mas não tem dados de compras nesta organização de compras. No S/4HANA: BP, papel FLVN01 Fornecedor, org. compras 1000. No ECC: MK01 com o mesmo número.');
  if(!UB&&!H.lifnr&&(strict||filled.length))return err('Introduzir um fornecedor','f-h-lifnr');
  if(!MD.ekorg[H.ekorg])return err('Introduzir organização de compras válida (aba Dados organizacionais)','f-h-ekorg');
  if(!MD.ekgrp[H.ekgrp])return err('Introduzir grupo de compradores válido (aba Dados organizacionais)','f-h-ekgrp');
@@ -940,7 +954,8 @@ function migoLoad(){
  if(d.rel==='B')return err(`Documento de compras ${T.no} ainda não liberado`,'f-no','O pedido está sujeito a estratégia de liberação e não foi liberado. Sem liberação não há entrada de mercadorias. Libere na ME29N ou ME28.');
  if(!['101','103'].includes(T.bwart))return err('Com referência a pedido use 101 (entrada em estoque) ou 103 (entrada em estoque EM bloqueado)','f-bwart');
  if(d.bsart==='UB'&&T.bwart!=='101')return err('No pedido de transferência a entrada é 101','f-bwart');
- const L=[];d.items.forEach((x,i)=>{const open=x.qty-grQ(x)-g103(x);if(open>0)L.push({poi:(i+1)*10,mat:x.mat,t:x.t,qty:qf(open,x.um),open,um:x.um,pl:x.pl,sl:x.sl,ok:false,st:'f',mov:T.bwart,pstyp:x.pstyp||'',bwtar:x.bwtar||''})});
+ const L=[];d.items.forEach((x,i)=>{const open=x.qty-grQ(x)-g103(x);if(open>0&&!x.elikz)L.push({poi:(i+1)*10,mat:x.mat,t:x.t,qty:qf(open,x.um),open,um:x.um,pl:x.pl,sl:x.sl,ok:false,st:'f',mov:T.bwart,pstyp:x.pstyp||'',bwtar:x.bwtar||''})});
+ if(!L.length&&d.items.some(x=>x.elikz&&x.qty-grQ(x)-g103(x)>0))return err(`Documento ${T.no} não contém itens selecionáveis`,'f-no','O item ainda tem quantidade em aberto, mas está marcado como Remessa final (EKPO-ELIKZ): para o sistema a entrega acabou. Se ainda vai chegar mercadoria, o comprador desmarca a Remessa final no item (ME22N, aba Remessa).');
  if(!L.length)return err(`O pedido ${T.no} não tem itens em aberto para entrada de mercadorias`,'f-no','Todos os itens já foram totalmente fornecidos. Veja o Histórico do pedido na ME23N.');
  T.items=L;T.loaded=true;T.sel=0;T.lifnr=d.lifnr;render();msg('S','');
 }
@@ -1232,7 +1247,7 @@ TX.ME22N={t:()=>T.no?`Pedido normal ${T.no} Criado por ${T.h.by||''}`:'Modificar
  enter(){TX.ME21N.enter()},check(){TX.ME21N.check()},
  save(){if(!T.no)return msg('E','Selecione um pedido com Outro pedido (Shift+F5)');const r=poCheck(true);if(!r)return;
   for(let i=0;i<T.items.length;i++){const x=T.items[i];if(!x.mat)continue;const g=grQ({hist:x.hist||[]});if(pn(x.qty)<g){T.sel=i;return err(`A quantidade não pode ficar abaixo da já fornecida (${qf(g,x.um)} ${x.um})`,fid(`items.${i}.qty`))}}
-  const d=S.po[T.no];const oldIt=d.items,oldV=poVal(d);T.items.filter(x=>x.mat).forEach((x,i)=>{const o=oldIt[i];if(!o)return logChg('PEDIDO',T.no,`Item ${(i+1)*10} criado`,'',x.mat);[['qty','Quantidade'],['price','Preço líquido'],['dt','Data de remessa'],['iva','Código do IVA']].forEach(([k,l])=>{const a=k==='qty'||k==='price'?pn(o[k]):o[k],n=k==='qty'||k==='price'?pn(x[k]):x[k];if(String(a)!==String(n))logChg('PEDIDO',T.no,`Item ${(i+1)*10} ${l}`,k==='price'?nf(a):a,k==='price'?nf(n):n)})});d.items=T.items.filter(x=>x.mat).map(x=>({...x,qty:pn(x.qty),price:pn(x.price),per:pn(x.per)||1,pri:Number(x.pri)||0,hist:x.hist||[]}));d.ekgrp=T.h.ekgrp;
+  const d=S.po[T.no];const oldIt=d.items,oldV=poVal(d);T.items.filter(x=>x.mat).forEach((x,i)=>{const o=oldIt[i];if(!o)return logChg('PEDIDO',T.no,`Item ${(i+1)*10} criado`,'',x.mat);if(!!o.elikz!==!!x.elikz){logChg('PEDIDO',T.no,`Item ${(i+1)*10} Remessa final`,o.elikz?'X':'',x.elikz?'X':'');if(!x.elikz)done('elikz0')}[['qty','Quantidade'],['price','Preço líquido'],['dt','Data de remessa'],['iva','Código do IVA']].forEach(([k,l])=>{const a=k==='qty'||k==='price'?pn(o[k]):o[k],n=k==='qty'||k==='price'?pn(x[k]):x[k];if(String(a)!==String(n))logChg('PEDIDO',T.no,`Item ${(i+1)*10} ${l}`,k==='price'?nf(a):a,k==='price'?nf(n):n)})});d.items=T.items.filter(x=>x.mat).map(x=>({...x,qty:pn(x.qty),price:pn(x.price),per:pn(x.per)||1,pri:Number(x.pri)||0,hist:x.hist||[]}));d.ekgrp=T.h.ekgrp;
   relRe(d,oldV,T.no,'P');
   done('me22n');persist();const no=T.no;T=TX.ME22N.init({no});clean();render();msg('S',`Pedido normal ${no} modificado`)},
  act:{other(){askDoc('Selecionar documento','Pedido','po',S.lastPO,'EKKO-EBELN',no=>{if(!S.po[no])return msg('E',`Documento de compras ${no} não existe`);S.lastPO=no;T=TX.ME22N.init({no});clean();render();msg('S','')})},
@@ -1949,10 +1964,12 @@ TX.BP={t:()=>T.scr?`Exibir organização: ${T.no}, papel ${T.role==='FLVN00'?'Fo
   const v=MD.ven[T.no];let tp='';
   if(T.role==='000000')tp=T.tab==='end'?row('Nome',out(v.n,40,'BUT000-NAME_ORG1'))+row('Rua',out(v.rua,34))+row('Cidade / UF',out(v.c+' / '+v.uf,24))+row('País',out('BR',3)):row('CNPJ',out(v.cnpj,20,'DFKKBPTAXNUM-TAXNUM')+'<span class="dsc">BR1</span>')+row('Inscrição estadual',out('ISENTO (fictício)',20));
   else if(T.role==='FLVN00')tp=row('Empresa',out('1000',5))+row('Conta de reconciliação',out('211000',8,'LFB1-AKONT')+'<span class="dsc">Fornecedores nacionais</span>')+row('Condições de pagamento',out(v.zt,5,'LFB1-ZTERM')+`<span class="dsc">${esc(v.ztt)}</span>`);
+  else if(venNoEk(T.no))tp=`<div class="hint">O parceiro ${esc(T.no)} tem o papel Fornecedor só na contabilidade (FLVN00). Ainda não há dados de compras para a org. de compras 1000.</div>`+btn('ampl','ok','Ampliar para org. compras 1000');
   else tp=row('Org. compras',out('1000',5))+row('Moeda do pedido',out('BRL',4,'LFM1-WAERS'))+row('Rev.fat.baseada EM','<input type="checkbox" checked disabled data-h="LFM1-WEBRE">')+row('Liquidação automática (ERS)',`<input type="checkbox" ${v.ers?'checked':''} disabled data-h="LFM1-XERSY">`);
   return gbox('',row('Parceiro de negócios',out(T.no,10)+`<span class="dsc">${esc(v.n)}</span>`)+row('Exibir no papel BP',sel('role',[['000000','000000 Parceiro de negócios (gen.)'],['FLVN00','FLVN00 Fornecedor (contab. financeira)'],['FLVN01','FLVN01 Fornecedor']],{w:40,ro:false})))+(T.role==='000000'?tabs('tab',[['end','Endereço'],['id','Identificação']]):'')+`<div class="tp">${tp}</div>`},
  enter(){if(!T.scr)TX.BP.act.open()},back(){if(T.scr){T.scr=0;render();return true}},
- act:{open(){T.no=String(T.no).trim();if(!MD.ven[T.no])return err(`Parceiro de negócios ${T.no||'(vazio)'} não existe`,'f-no');T.scr=1;done('bp');render();msg('S','')}}};
+ act:{open(){T.no=String(T.no).trim();if(!MD.ven[T.no])return err(`Parceiro de negócios ${T.no||'(vazio)'} não existe`,'f-no');T.scr=1;done('bp');render();msg('S','')},
+  ampl(){if(!venNoEk(T.no))return msg('W','O fornecedor já tem dados de compras');venExt(T.no);render();msg('S',`Parceiro de negócios ${T.no} ampliado: papel FLVN01, org. de compras 1000`)}}};
 TX.MD03={...mrpTx(true),t:()=>T.scr?'Resultado do planejamento':'Planejamento de necessidades: material individual, um nível'};
 TX.MD05={t:()=>T.scr?'Lista MRP: síntese':'Lista MRP: tela inicial',prog:()=>['SAPMM61R',T.scr?'0300':'0110'],menu:['Lista','Processar','Ir para','Sistema','Ajuda'],
  init:o=>({scr:0,mat:o.mat||'PAR-M8',pl:'1100'}),
@@ -1962,7 +1979,7 @@ TX.MD05={t:()=>T.scr?'Lista MRP: síntese':'Lista MRP: tela inicial',prog:()=>['
  enter(){if(!T.scr){T.mat=String(T.mat).trim().toUpperCase();if(!MD.mat[T.mat])return err(`Material ${T.mat} não existe`,'f-mat');T.scr=1;done('md05');render();msg('S','')}},back(){if(T.scr){T.scr=0;render();return true}}};
 const MVSIGN={'101':1,'102':-1,'122':-1,'201':-1,'202':1,'261':-1,'501':1,'551':-1,'701':1,'702':-1,'301':0,'303':0,'305':0,'311':0,'312':0,'321':0,'344':0,'343':0,'103':0,'105':1,'541':-1,'543':-1,'411':1,'201K':-1,'101K':0,'102K':0,'351':-1,'104':0,'106':-1,'123':1,'302':0,'304':0,'306':0,'322':0,'352':1,'412':-1,'502':-1,'542':1,'544':1,'552':1};
 function mvQ(x,pl){const s=MVSIGN[x.mov+(x.sobkz||'')]??MVSIGN[x.mov]??0;if(x.mov==='301')return x.pl===pl?-x.qty:(x.pl2===pl?x.qty:0);if(x.mov==='302')return x.pl===pl?x.qty:(x.pl2===pl?-x.qty:0);if(x.mov==='303')return x.pl===pl?-x.qty:0;if(x.mov==='304')return x.pl===pl?x.qty:0;if(x.mov==='305')return x.pl===pl?x.qty:0;if(x.mov==='306')return x.pl===pl?-x.qty:0;if(x.pl!==pl)return 0;if(x.sobkz==='K'&&(x.mov==='101'||x.mov==='102'))return 0;return s*x.qty}
-TX.MB5B=rpt({st:'Estoque na data de lançamento',lt:'Estoque na data de lançamento',prog:'RM07MLBD',init:()=>({mat:'PAR-M8',pl:'1100',d1:'01.11.2026',d2:today()}),
+TX.MB5B=rpt({st:'Estoque na data de lançamento',done:'mb5b',lt:'Estoque na data de lançamento',prog:'RM07MLBD',init:()=>({mat:'PAR-M8',pl:'1100',d1:'01.11.2026',d2:today()}),
  sel:()=>gbox('Seleção',row('Material',inp('mat',{w:18,f4:'mat'}))+row('Centro',inp('pl',{w:5,f4:'pl'}))+row('Período de',inp('d1',{w:10})+' até '+inp('d2',{w:10})))+gbox('Tipo de estoque',row('Estoque de centro','<input type="radio" checked disabled>')),
  check:()=>{T.mat=String(T.mat).trim().toUpperCase();if(!MD.mat[T.mat])return [`Material ${T.mat} não existe`,'f-mat'];if(!okDate(T.d1)||!okDate(T.d2))return ['Data inválida','f-d1']},done:'mb5b',
  data:()=>{const cur=Object.keys(S.stock).filter(k=>k.startsWith(T.mat+'|'+T.pl+'|')).reduce((a,k)=>{const s=S.stock[k];return a+s.f+s.q+s.b},0);const mv=itMDs().filter(([n,d,x])=>x.mat===T.mat).map(([n,d,x])=>({n,d,x,q:mvQ(x,T.pl)})).filter(m=>m.q);
@@ -2801,7 +2818,7 @@ const F4={
  disls:()=>['Tamanhos de lote',['Tamanho','Denominação','Cálculo'],Object.entries(MD.lotp).map(([k,v])=>[k,v.t,v.lsk])],
  disgr:()=>['Grupos MRP',['Grupo','Centro','Denominação','Ind.criação'],Object.entries(MD.mrpg).map(([k,v])=>{const[a,b]=k.split('|');return [b,a,v.t,v.banpr]})],
  mat:()=>['Material (1)',['Material','Texto breve','UMB','Tipo'],Object.entries(MD.mat).map(([k,m])=>[k,m.t,m.um,m.tp])],
- ven:()=>['Fornecedor',['Fornecedor','Nome','Cidade','UF'],Object.entries(MD.ven).map(([k,v])=>[k,v.n,v.c,v.uf])],
+ ven:()=>['Fornecedor',['Fornecedor','Nome','Cidade','UF'],Object.entries(MD.ven).filter(([k])=>!(/^ME2[12]N$|^ME3[12][KL]$/.test(cur)&&venNoEk(k))).map(([k,v])=>[k,v.n,v.c,v.uf])],
  pl:()=>['Centro',['Centro','Nome'],Object.entries(MD.pl)],
  sl:()=>['Depósito',['Depósito','Denominação'],Object.entries(MD.sl)],
  iva:()=>['Código do IVA',['IVA','Descrição'],Object.entries(MD.iva).map(([k,v])=>[k,v.t])],
@@ -3388,7 +3405,17 @@ const TICKETS=[
  {id:'INC0041075',p:'4 Baixa',who:'Planejamento',tit:'MMBE e MB52 não batem',txt:'Para o PAR-M8, a MMBE mostra uma quantidade maior que a MB52. Qual está certa?',
   hint:'Faça uma entrada 103 (EM bloqueado) e compare: a MMBE mostra EM bloqueado, em trânsito e estoques especiais; a MB52 só o estoque do depósito (livre, CQ, bloqueado). As duas estão certas, mostram coisas diferentes.',manual:'Resposta: as duas estão certas. A diferença é estoque que a MB52 não mostra: EM bloqueado (103), em trânsito (303/351) e estoques especiais (consignação K, subcontratação O).',g:['MMBE',{mat:'PAR-M8'}]},
  {id:'INC0041078',p:'2 Alta',who:'Contas a pagar',tit:'Fatura bloqueada não entrou no pagamento',txt:'A fatura do fornecedor ficou de fora da rodada de pagamento de hoje. No log da F110 aparece "bloqueado para pagamento". O fornecedor está cobrando.',
-  hint:'Bloqueio R vem da revisão de faturas (diferença de preço ou quantidade acima da tolerância). Para reproduzir, lance uma MIRO com preço acima da tolerância. Libere na MRBR (depois de confirmar a diferença com o comprador) e rode a F110 de novo.',ok:()=>S.done.mrbr,g:['MRBR',{}]}
+  hint:'Bloqueio R vem da revisão de faturas (diferença de preço ou quantidade acima da tolerância). Para reproduzir, lance uma MIRO com preço acima da tolerância. Libere na MRBR (depois de confirmar a diferença com o comprador) e rode a F110 de novo.',ok:()=>S.done.mrbr,g:['MRBR',{}]},
+ {id:'INC0041080',p:'2 Alta',who:'Produção (centro 1100)',tit:'Sistema mostra zero, mas o SUP-01 está na prateleira',txt:'Chegaram ontem 150 suportes SUP-01 e estão no depósito 0001, eu vi. Mas a MIGO dá déficit de estoque de utilização livre e a linha está parada. O sistema perdeu a entrada?',
+  hint:'Na MMBE veja em que tipo de estoque os 150 estão (livre, controle de qualidade, bloqueado). A entrada não se perdeu: foi para o estoque em controle de qualidade. Com o ok da qualidade, transfira para livre utilização (MIGO A08, movimento 321) e a produção consegue retirar.',ok:()=>mdHas(x=>x.mov==='321'&&x.mat==='SUP-01'),g:['MMBE',{mat:'SUP-01'}]},
+ {id:'INC0041082',p:'3 Média',who:'Compras',tit:'Fornecedor 200190 não aparece no pedido',txt:'O fornecedor novo 200190 (Embalagens Teste) foi cadastrado semana passada, mas no ME21N ele não aparece na pesquisa e, digitando o número, dá erro. A contabilidade diz que ele existe.',
+  hint:'Reproduza na ME21N e leia a mensagem com atenção: o fornecedor existe, mas falta a visão de compras da org. de compras 1000. No S/4HANA, amplie na BP (papel FLVN01 Fornecedor); no ECC, MK01 com o mesmo número. Depois crie o pedido.',ok:()=>!venNoEk('200190')&&Object.values(S.po).some(d=>d.lifnr==='200190'),g:['ME21N',{}]},
+ {id:'INC0041084',p:'3 Média',who:'Almoxarifado (centro 1100)',tit:'Item sumiu da MIGO no pedido 4500000892',txt:'O pedido 4500000892 é de 2.000 KG de chapa. Recebemos 1.200 KG no dia 10 e agora chegaram os 800 que faltavam, mas a MIGO diz que o documento não tem itens selecionáveis.',
+  hint:'Na ME23N confira o histórico do item (1.200 de 2.000 entregues) e a aba Remessa: o item está com Remessa final marcada. Confirme com o comprador que o restante vai mesmo chegar, desmarque na ME22N e lance a entrada dos 800 na MIGO.',ok:()=>Object.entries(S.md).some(([k,d])=>k!=='5000000952'&&d.items.some(x=>x.mov==='101'&&x.po==='4500000892')),g:['ME23N',{no:'4500000892'}]},
+ {id:'INC0041086',p:'3 Média',who:'Planejamento',tit:'Requisição 10001290 não vira pedido',txt:'A requisição 10001290 de chapa (2.000 KG, fornecedor fixo 200160) foi criada no dia 11 e até agora não virou pedido. A ME59N roda todo dia e não pega ela.',
+  hint:'Na ME53N veja a aba Estratégia de liberação: a requisição passa de 10.000 e está bloqueada esperando o código G1. A ME59N só converte requisição liberada. Libere na ME54N (quem tem o código G1) e rode a ME59N de novo, ou crie o pedido com referência.',ok:()=>!!(S.pr['10001290']&&S.pr['10001290'].items.some(x=>x.po)),g:['ME53N',{no:'10001290'}]},
+ {id:'INC0041088',p:'2 Alta',who:'Almoxarifado (centro 1100)',tit:'Entrada lançada com 1.000 em vez de 100',txt:'Na entrada do pedido 4500000891 (documento 5000000951) digitaram 1.000 PC de PAR-M8, mas chegaram só 100. O estoque está inflado e o inventário é semana que vem.',
+  hint:'Não ajuste com saída nem com inventário. Estorne o documento de material na MIGO (A03 Estorno, documento 5000000951: movimento 102) e lance de novo a entrada com 100. Confira na ME23N o histórico do pedido e na MMBE o estoque.',ok:()=>mdHas(x=>x.mov==='102'&&x.po==='4500000891')&&mdHas(x=>x.mov==='101'&&x.po==='4500000891'&&Number(x.qty)===100),g:['MIGO',{act:'A03',no:'5000000951'}]}
 ];
 const TKO=new Set();
 function tkHtml(){const n=TICKETS.filter(t=>t.ok?t.ok():S.done['tk'+t.id]).length;
@@ -3406,7 +3433,7 @@ function guide(){
 }
 $('#guide').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.tkid){d.open?TKO.add(d.dataset.tkid):TKO.delete(d.dataset.tkid)}},true);
 $('#guide').addEventListener('click',e=>{const k=e.target.closest('[data-tk]');if(k){S.done['tk'+k.dataset.tk]=1;persist();guide();return}const b=e.target.closest('[data-g]');if(b){let o={};try{o=JSON.parse(b.dataset.o||'{}')}catch(x){}go(b.dataset.g,o);return}
- if(e.target.id==='rst')popup('Restaurar dados',`<div class="lt"><p>Apagar os documentos e materiais criados e o progresso dos exercícios e voltar aos dados iniciais?</p></div>`,[{l:'Sim',ic:'ok',f(){S=seed();batchSeed();paySeed();serSeed();applyCfg();for(const k in MD.mat)if(!BASEMAT.includes(k))delete MD.mat[k];MD.info={...BASEINFO};persist();closePop();clean();go('SMEN');msg('S','Dados iniciais restaurados')}},{l:'Não',ic:'canc',f:closePop}])});
+ if(e.target.id==='rst')popup('Restaurar dados',`<div class="lt"><p>Apagar os documentos e materiais criados e o progresso dos exercícios e voltar aos dados iniciais?</p></div>`,[{l:'Sim',ic:'ok',f(){S=seed();batchSeed();paySeed();serSeed();tk2Seed();applyCfg();tk2Pr();for(const k in MD.mat)if(!BASEMAT.includes(k))delete MD.mat[k];MD.info={...BASEINFO};persist();closePop();clean();go('SMEN');msg('S','Dados iniciais restaurados')}},{l:'Não',ic:'canc',f:closePop}])});
 
 /* ===== Release do sistema: S/4HANA ou ECC 6.0 =====
    ECC 6.0 é o que a maior parte dos clientes de suporte de terceiros usa. No ECC: fornecedor na XK01/XK02 (MK0x compras, FK0x contabilidade),
@@ -3541,6 +3568,13 @@ function nfRuleLog(dn,lifnr,its){if(!its.some(x=>(MD.mat[x.mat]||{}).ncm==='7208
 if(!S.tlr){S.tr=S.tr||[];if(!S.tr.some(r=>r.id===TLR_ID))S.tr.push(TLR());S.tlr=1;persist()}
 {const _sd=seed;seed=function(){const z=_sd.apply(this,arguments);z.tr=(z.tr||[]).concat([TLR()]);z.tlr=1;return z}}
 {const _v=TX.J1BTAX.view;TX.J1BTAX.view=function(){let h=_v.apply(this,arguments);if(T.tab==='ref'&&tlrOK()){h=h.replace('</tbody>','<tr class="rsl"><td>7208.39.90</td><td>2101</td><td>000</td><td>000001</td><td>0,90 %</td><td>0,10 %</td><td>0,00 %</td><td>01.01.2026</td></tr></tbody>').replace(/Não há regra para NCM 7208\.39\.90 com CFOP 2101: por isso a NF 4520 saiu com CBS e IBS zerados \(veja SLG1\)\./,`Regra de NCM 7208.39.90 com CFOP 2101 criada pela request ${TLR_ID} (pacote BR-2026.12). Vale para documentos novos: a NF 4520 e as outras já lançadas não mudam.`)}return h}}
+
+/* ----- chamados clássicos: requisição bloqueada (precisa da estratégia já configurada), extensão de fornecedor ----- */
+function tk2Pr(){if(S.tk2pr)return;S.tk2pr=1;if(S.pr['10001290'])return;const m=MD.mat['CHP-AC2'];const d={bsart:'NB',dt:'11.12.2026',by:'RLIMA',items:[{mat:'CHP-AC2',t:m.t,qty:2000,um:'KG',dt:'28.12.2026',gm:m.gm,pl:'1100',sl:'0001',grp:'001',ekorg:'1000',req:'PCP',fix:'200160',po:'',poi:0}]};relInit(d,'R');S.pr['10001290']=d;persist()}
+tk2Pr();
+{const E0=TX.MK01.enter,S0=TX.MK01.save;
+ TX.MK01.enter=function(){if(!T.scr){const l=String(T.lifnr||'').trim();if(l&&MD.ven[l]&&venNoEk(l)){const v=MD.ven[l];Object.assign(T,{lifnr:l,ext:1,n:v.n,rua:v.rua||'',c:v.c,uf:v.uf,cnpj:v.cnpj,zt:v.zt,ers:''});T.scr=1;T.tab='end';render();return msg('S',`Fornecedor ${l} existe; crie os dados da organização de compras ${T.ekorg}`)}}return E0.apply(this,arguments)};
+ TX.MK01.save=function(){if(T.ext&&T.scr){const l=T.lifnr;venExt(l);T=TX.MK01.init({});render();return msg('S',`Fornecedor ${l} criado para a organização de compras 1000`)}return S0.apply(this,arguments)}}
 
 T=TX.SMEN.init({});render();msg('S','');$('#cmd').focus();
 window.__ev=c=>eval(c);
@@ -4662,6 +4696,7 @@ var CHECK={
  15:function(){return D('mb21')&&D('m201')},
  16:function(){return D('m303')&&D('m305')},
  17:function(){return D('mi07')},
+ 18:function(){return D('mb5b')},
  19:function(){return D('mrbr')},
  20:function(){return D('mrrl')},
  21:function(){return D('mr21')&&D('ckm3')},
