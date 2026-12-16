@@ -1,2 +1,5 @@
+Aulas de customizing
+Quatro aulas novas no MM: configurar o pedido (seleção de campos e esquema de cálculo), a estratégia de liberação, o MRP e a avaliação separada, cada uma com chamado, quiz e Me guie.
+
 Consulta update
 Na Consulta rápida, com "Todos", cada módulo aparece no seu bloco (MM, Geral, FI/CO), com "Ver todos" em cada um.

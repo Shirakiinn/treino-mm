@@ -3313,7 +3313,7 @@
     "Liberado no ME29N",
     "Limite voltou a 50.000 BRL"
    ],
-   "aula": "11"
+   "aula": "11B"
   },
   {
    "id": "T15",
@@ -3382,7 +3382,7 @@
     "Na M/08 identificou o passo do RA01 e o subtotal do preço líquido",
     "No pedido, aba Condições do item mostra PB00, RA01 e o preço líquido menor"
    ],
-   "aula": "6"
+   "aula": "8B"
   },
   {
    "id": "T19",
@@ -3401,7 +3401,7 @@
     "O pedido mostra o passo de frete FRA1 nas condições",
     "Fornecedor voltou ao grupo original"
    ],
-   "aula": "6"
+   "aula": "8B"
   },
   {
    "id": "T20",
@@ -3419,7 +3419,7 @@
     "O MM01 recusou a classe de outra referência",
     "Material criado com a classe permitida"
    ],
-   "aula": "21"
+   "aula": "21B"
   },
   {
    "id": "T21",
@@ -3696,7 +3696,7 @@
     "O ME21N recusou o pedido sem depósito e mostrou o grupo de mercadorias bloqueado",
     "Chave voltou ao padrão"
    ],
-   "aula": "8"
+   "aula": "8B"
   },
   {
    "id": "T37",
@@ -3717,7 +3717,7 @@
     "Fatura lançada",
     "MMBE ou MM03 mostram estoque e preço diferentes por tipo"
    ],
-   "aula": "21"
+   "aula": "21B"
   },
   {
    "id": "T38",
@@ -3738,7 +3738,7 @@
     "MRP rodou e a proposta nova aparece no MD04",
     "Proposta convertida (MD14 para ordem planejada)"
    ],
-   "aula": "13"
+   "aula": "13B"
   },
   {
    "id": "T39",
@@ -3756,7 +3756,7 @@
     "Na ME22N do pedido 4500000456 o campo aparece cinza",
     "Na ME21N o campo continua editável"
    ],
-   "aula": "28"
+   "aula": "8B"
   },
   {
    "id": "T40",
@@ -3775,7 +3775,7 @@
     "MB51 mostra o documento com o tipo IMPORTADO",
     "O estoque IMPORTADO caiu para 350 KG e o NACIONAL não mudou"
    ],
-   "aula": "21"
+   "aula": "21B"
   },
   {
    "id": "T41",
@@ -3795,7 +3795,7 @@
     "Tentou liberar C2 antes de C1 e leu o erro",
     "Liberou C1 e C2 na ME29N e o pedido ficou liberado"
    ],
-   "aula": "11"
+   "aula": "11B"
   },
   {
    "id": "T42",
@@ -3814,7 +3814,7 @@
     "Pedido de 60.000 do grupo 002 saiu sem bloqueio",
     "Pedido de 60.000 do grupo 001 ficou bloqueado para C1"
    ],
-   "aula": "11"
+   "aula": "11B"
   },
   {
    "id": "T43",
@@ -3832,7 +3832,7 @@
     "Liberou com G1 na ME54N",
     "Usou a simulação do SPRO para conferir qual estratégia o documento recebe"
    ],
-   "aula": "11"
+   "aula": "11B"
   }
  ]
 }

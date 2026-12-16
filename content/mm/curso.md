@@ -2,7 +2,7 @@
 
 Dec 12, 2026 · @Arthur
 
-Este é o seu curso de SAP MM: 38 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
+Este é o seu curso de SAP MM: 42 aulas em 9 módulos. O Módulo 0 dá a base para quem começa do zero (ERP, contabilidade, compras, fiscal e a prova); as aulas 1 a 23 ensinam MM na ordem em que um consultor aprende, e as últimas ensinam o ofício de engenheiro de suporte SAP, com MM como centro. A ementa segue a trilha oficial da SAP que leva à certificação C\_TS452 (cursos S4500, S4520, S4525, S4510 e S4515), completada com o que os cursos de MM mais avaliados da Udemy e de escolas brasileiras ensinam, e com o que o suporte terceirizado na Rimini Street pede: localização Brasil, IBS/CBS, análise de tickets, tabelas, logs, debug e integração com FI.
 
 Cada aula tem quatro partes:
 
@@ -24,10 +24,10 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | 0. Antes do MM | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Processos ponta a ponta · P5 Fiscal brasileiro · P6 A prova C\_TS452 | SMEN, FB03, MM03, J1B3N | Cap. 1, 4, 5, 7 |
 | 1. Fundamentos | 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
-| 3. Compras | 7 Requisição · 8 Pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, ME31K, ME31L, ME57, ME59N, ME29N | Cap. 4 |
-| 4. Planejamento | 13 MRP baseado em consumo | MD01N, MD03, MD04, MD05 | — |
+| 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4 |
+| 4. Planejamento | 13 MRP baseado em consumo · 13B Configurar o MRP | MD01N, MD03, MD04, MD05, MD14, OMDQ, OMI4, OPPR | — |
 | 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV | Cap. 5 |
-| 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC | Cap. 5, 6 |
+| 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas · 21B Avaliação separada | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC, OMWC, OMS2, OMSK | Cap. 5, 6 |
 | 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, SE09, STMS | Cap. 7 |
 | 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9 |
 
@@ -308,10 +308,10 @@ Comece aqui se SAP, contabilidade, processos ou fiscal ainda são novidade. São
 | Special Procurement Process | 11-20% | Aulas 12, 16 |
 | Master Data | 11-20% | Aulas 4, 5, 6 |
 | Source Determination | 11-20% | Aulas 6, 10 |
-| Configuration | 11-20% | Aulas 11, 21, 28 e as tarefas de customizing do simulador |
+| Configuration | 11-20% | Aulas 8B, 11B, 13B, 21B e 28, e as tarefas de customizing do simulador |
 | Contract Management | até 10% | Aula 9 |
 | Inventory Management | até 10% | Aulas 14 a 18 |
-| Materials Requirement Planning | até 10% | Aula 13 |
+| Materials Requirement Planning | até 10% | Aulas 13 e 13B |
 
 - **Como treinar:** (1) faça as aulas em ordem; (2) use a aba **Simulados** do app: o simulado no formato e pesos da prova, o treino por tema e as tarefas práticas no simulador; (3) antes da prova, faça a jornada oficial [Implementing SAP S/4HANA Cloud Private Edition, Sourcing and Procurement](https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition-sourcing-and-procurement), que tem sistema de prática da SAP.
 - A prova é em inglês. Este glossário liga os termos do curso aos da prova:
@@ -755,6 +755,59 @@ Fontes: [Trabalhar com registros info para compras](https://learning.sap.com/cou
 
     Por quê: Datas e quantidades de entrega ficam nas divisões, tabela EKET.
 
+### Aula 8B. Configurar o pedido: seleção de campos e esquema de cálculo
+
+**Chamado INC0050242 · Prioridade 3 · Compras:** "Desde a mudança de ontem, o pedido NB não grava sem depósito e o grupo de mercadorias ficou cinza na alteração. Além disso, o fornecedor 200150 começou a cobrar frete de 2% e o pedido não mostra. Quem mexeu e onde?"
+
+**Objetivo:** saber de onde vem o status de cada campo do pedido (obrigatório, opcional, exibir, oculto) e de onde vem o preço líquido, para responder chamados de "campo sumiu" e "preço errado" sem chutar.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Seleção de campos**: cada campo do documento de compras tem um de quatro status: oculto, só exibição, entrada obrigatória ou entrada opcional. Várias **chaves de seleção** valem ao mesmo tempo: a do **tipo de documento** (ex.: `NBF` para o NB, `UBF` para o UB, que esconde preço e unidade de preço), a da **transação** (`ME21N`, `ME22N`), a da atividade (`AKTH` criar, `AKTV` modificar, `AKTA` exibir), a da categoria de item (ex.: `PT3F` subcontratação em pedido) e a da autorização de preço do comprador (parâmetro `EFB`).
+- **A mais restritiva vence**: oculto > exibir > obrigatório > opcional. Exemplo oficial: o grupo de mercadorias é opcional em `ME21N`, `AKTV` e `NBF`, mas obrigatório em `PT0F`; no pedido, fica obrigatório.
+- O lugar no customizing é "Definir layout de tela no nível do documento" (`OMF4` no pedido). O tipo de documento aponta para a sua chave (tabela `T161`).
+- **Esquema de cálculo** agrupa os tipos de condição que formam o preço, na ordem e com subtotais. O padrão de compras é **RM0000**; **PB00** é o preço bruto. O esquema usado vem do **grupo de esquema do fornecedor** (dados de compras do BP) combinado com o da organização de compras.
+- **Registros de condição** (descontos, fretes) gerais do fornecedor se mantêm na `MEKE`/`MEK1`. No info record e no contrato as condições têm validade; no pedido, não.
+
+Fontes: [Configurar a seleção de campos nos documentos de compras](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/setting-up-field-selection-in-purchasing-documents) e [Análise dos fundamentos da determinação do preço](https://learning.sap.com/courses/purchasing-in-sap-s-4hana-br/analyzing-price-determination-basics), SAP Learning.
+
+**Leia:** Apostila, cap. 4. SAP: unidade "Customizing selecionado" e "Determinação de preço" do S4520 | BR.
+
+**Pratique:**
+
+1. `OMF4`: veja as chaves `NBF`, `UBF`, `ME21N` e `ME22N`. No simulador, a visão `V_T161F` (SPRO, Compras > Pedido) mostra qual chave cada tipo de documento usa.
+2. Na chave `NBF`, deixe o **Depósito** como obrigatório e grave. Crie na `ME21N` um pedido NB sem depósito e leia a mensagem: ela diz qual chave obrigou o campo.
+3. Na chave `ME22N`, deixe o **Grupo de mercadorias** como "Exibir". Abra o pedido 4500000456 na `ME22N` (campo cinza) e confira que na `ME21N` ele continua editável. Volte as duas chaves ao padrão.
+4. `M/08`: abra o esquema RM0000 e anote em que passo entram PB00, RA01 e FRB1. `OMFJ`: veja qual grupo de esquema do fornecedor leva ao ZM0001 (o que tem frete FRA1).
+5. `MEK1`: crie um desconto RA01 de 3% para 200150 / PAR-M8. Crie um pedido sem preço: o preço vem do info record e a aba **Condições** do item mostra PB00, RA01 e o líquido menor.
+
+**Confira:** um campo está "obrigatório" na chave do tipo de documento e "exibir" na chave da transação. Como ele aparece na tela? E se o usuário disser que o preço do pedido "veio errado", o que você abre primeiro?
+
+**Resolução do chamado:** Os dois sintomas são customizing, não erro do usuário. O depósito obrigatório e o grupo cinza vêm da seleção de campos (`OMF4`): a chave `NBF` do tipo NB e a chave da transação `ME22N`; vale sempre o status mais restritivo. O frete de 2% depende do esquema: o fornecedor precisa do grupo de esquema que leva ao ZM0001 (`OMFJ`) e de um registro de condição. Quem mexeu aparece no log de customizing (`SCU3`) e na request. O chamado fecha quando você tiver gravado uma mudança na `OMF4` e criado um pedido com mais de uma condição no preço.
+
+**Quiz:**
+
+1. A chave do tipo de documento deixa um campo obrigatório e a da transação deixa o mesmo campo oculto. O que aparece?
+    - [ ] Obrigatório
+    - [x] Oculto
+    - [ ] Opcional
+
+    Por quê: Vale o mais restritivo: oculto > exibir > obrigatório > opcional.
+
+2. Por que no pedido UB (transferência) não aparecem preço e unidade de preço?
+    - [x] A chave de seleção UBF do tipo UB esconde esses campos
+    - [ ] Falta registro info
+    - [ ] O usuário não tem autorização
+
+    Por quê: Cada tipo de documento aponta para uma chave de seleção; a UBF oculta preço.
+
+3. Qual é o esquema de cálculo padrão de compras e de onde vem o esquema de um fornecedor?
+    - [x] RM0000; do grupo de esquema nos dados de compras do fornecedor
+    - [ ] PB00; do info record
+    - [ ] RM0000; do tipo de material
+
+    Por quê: PB00 é o tipo de condição do preço bruto. O esquema é determinado pelo grupo de esquema do fornecedor (e o da org. de compras).
+
 ### Aula 9. Contratos e programas de remessa
 
 **Chamado INC0050209 · Prioridade 3 · Compras:** "Temos contrato com o 200150 para o PAR-M8, mas os pedidos não estão abatendo do contrato. Como sei quanto já foi consumido?"
@@ -874,9 +927,9 @@ Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purch
 
 **Pratique:**
 
-1. `ME21N`: pedido acima de R$ 50.000 (código de liberação G1). Veja na aba Estratégia de liberação o código e o status.
+1. `ME21N`: pedido acima de R$ 50.000 (código de liberação C1). Veja na aba Estratégia de liberação o código e o status.
 2. `ME29N`: libere o pedido individualmente. `ME28`: liberação coletiva.
-3. `ME54N`/`ME55`: o mesmo para requisições, que travam acima de R$ 10.000 (código C1).
+3. `ME54N`/`ME55`: o mesmo para requisições, que travam acima de R$ 10.000 (código G1).
 
 **Confira:** um pedido bloqueado pode ter entrada de mercadoria? E saída de mensagem?
 
@@ -904,6 +957,59 @@ Fontes: [Liberar requisições de compra](https://learning.sap.com/courses/purch
     - [ ] A data de remessa
 
     Por quê: A estratégia usa classificação com características como valor total.
+
+### Aula 11B. Configurar a estratégia de liberação
+
+**Chamado INC0050243 · Prioridade 2 · Diretoria de compras:** "A partir de hoje, pedidos NB acima de R$ 200.000 precisam do diretor de compras e depois do gerente geral. Ontem um pedido de R$ 250.000 saiu só com uma aprovação. Pode conferir a configuração?"
+
+**Objetivo:** ler e ajustar uma estratégia de liberação com classificação: características, classe, grupo, códigos, estratégia com pré-requisitos e os valores que escolhem a estratégia.
+
+**Entenda (resumo da fonte oficial):**
+
+- A configuração segue uma ordem: **características** (um campo do documento cada, ligado à estrutura `CEBAN` da requisição ou `CEKKO` do pedido, ex.: `CEKKO-GNETW` valor total) > **classe** do tipo 032 que junta as características > **grupo de liberação** que liga a classe ao objeto (requisição ou pedido) > **códigos de liberação** (quem libera) > **estratégias**.
+- Requisição aceita até duas classes (liberação geral ou por item); pedido usa uma classe só, e a SAP recomenda ter o tipo de documento como característica.
+- Cada **estratégia** define os códigos envolvidos, os **pré-requisitos** (ex.: C1 antes de C2), o status depois de cada passo (o primeiro costuma ser "bloqueado") e os **valores de classificação** que a escolhem.
+- Valores de classificação: característica sem valor na estratégia tem de estar vazia no documento; fornecedor e centro de custo vão com zeros à esquerda. Para ignorar uma característica, tire-a da classe.
+- O botão **Simulação de liberação** mostra o status que cada código produz. Requisição tem ainda indicadores de liberação (o que já é permitido em cada status); pedido bloqueado não sai como mensagem.
+
+Fonte: [Configuring Release Procedures in Customizing](https://learning.sap.com/courses/purchasing-in-sap-s-4hana/configuring-release-procedures-in-customizing), SAP Learning.
+
+**Leia:** Aula 11 (o uso da liberação). SAP: unidade 5 do S4520 | BR, lição de customizing do procedimento de liberação.
+
+**Pratique:** (no `SPRO`, pasta "Customizing: estratégia de liberação")
+
+1. `CT04` e `CL02`: veja as características GNETW, BSART, EKGRP e WERKS e quais estão atribuídas às classes `FRG_EBAN` (requisição) e `FRG_EKKO` (pedido).
+2. Veja os grupos de liberação (01 requisição, 02 pedido), os códigos (G1, G2, C1, C2) e as estratégias S1, S2, P1 e P2 com os pré-requisitos.
+3. `CL24N`: anote a faixa de valor de cada estratégia. Confira que a P2 vale para NB acima de 200.000 e tem C1 antes de C2.
+4. `ME21N`: crie um pedido acima de 200.000. Na `ME29N`, tente liberar C2 primeiro e leia o erro; libere C1 e depois C2.
+5. `ME51N`: crie uma requisição de uns R$ 1.500 e veja na simulação do SPRO que estratégia ela recebe (nenhuma: a S1 começa em 10.000). Depois faça as tarefas T41 a T43 da aba Simulados.
+
+**Confira:** um pedido de 60.000 do grupo de compradores 002 deveria bloquear e não bloqueou. Quais três lugares você confere?
+
+**Resolução do chamado:** A estratégia é escolhida pelos valores de classificação (`CL24N`) e a ordem de aprovação vem dos pré-requisitos da estratégia. Se a P2 não tiver "acima de 200.000" e o tipo NB, ou não tiver C1 como pré-requisito de C2, o pedido sai com uma aprovação. Corrija no customizing (DEV, com request) e prove com um pedido novo. O chamado fecha quando você liberar na `ME29N` um pedido que precisou de dois códigos.
+
+**Quiz:**
+
+1. Qual a ordem da configuração com classificação?
+    - [x] Características > classe > grupo de liberação > códigos > estratégias
+    - [ ] Estratégias > códigos > classe > características
+    - [ ] Códigos > características > grupo > classe
+
+    Por quê: Primeiro os campos (características) e a classe; o grupo liga a classe ao objeto; depois códigos e estratégias.
+
+2. O que garante que o gerente geral só libera depois do diretor?
+    - [ ] A ordem alfabética dos códigos
+    - [x] O pré-requisito na estratégia (C1 antes de C2)
+    - [ ] O grupo de compradores
+
+    Por quê: Os pré-requisitos definem a sequência obrigatória dos códigos.
+
+3. Um pedido não entra em nenhuma estratégia. O que acontece com ele?
+    - [x] Não fica bloqueado: pode ser enviado e recebido
+    - [ ] Fica bloqueado para sempre
+    - [ ] Vai para o primeiro código do grupo
+
+    Por quê: Sem estratégia não há liberação. Por isso uma faixa de valor errada na CL24N deixa pedido passar sem aprovação.
 
 ### Aula 12. Processos especiais de suprimento
 
@@ -1006,6 +1112,60 @@ Fontes: [Introdução ao MRP baseado no consumo](https://learning.sap.com/course
     - [ ] Sem planejamento
 
     Por quê: VB = ponto de reabastecimento manual; PD = MRP; ND = sem planejamento.
+
+### Aula 13B. Configurar o MRP: tipo de MRP, tamanho de lote e grupo MRP
+
+**Chamado INC0050244 · Prioridade 3 · Planejamento:** "O MRP de ontem criou ordens planejadas do PAR-M8 em vez de requisições, e a quantidade veio redonda em 5.000. Compras não enxerga nada para converter em pedido."
+
+**Objetivo:** saber quais configurações decidem se o MRP roda, o que ele cria (requisição ou ordem planejada) e quanto ele pede, e como transformar a proposta em requisição.
+
+**Entenda (resumo da fonte oficial):**
+
+- O **tipo de MRP** (visão MRP 1) diz o procedimento: MRP com necessidades (ex.: PD), ponto de reabastecimento (VB, V1) ou sem planejamento (ND). O **tamanho de lote** diz quanto pedir: exato (EX), fixo (FX), até o estoque máximo (HB) ou por período (semana, mês). O cálculo do lote vem **depois** das necessidades líquidas; depois dele entram mínimo, máximo e arredondamento.
+- O **grupo MRP** junta parâmetros de controle para um grupo de materiais; material sem grupo usa os parâmetros do centro. Um desses parâmetros é o **indicador de criação**: só ordens planejadas, só requisições, ou requisições dentro do horizonte de abertura e ordens planejadas fora dele.
+- O indicador de criação também pode ser informado na tela inicial da execução (`MD01`/`MD03`); o do grupo MRP, quando existe, vale para o material.
+- A execução tem tipo de processamento (NETCH só o que mudou; NEUPL tudo) e modo de planejamento (1 ajusta, 3 apaga e recria propostas).
+- Ordem planejada é uma proposta interna: para compras, precisa virar requisição (`MD14`, ou pela `MD04`).
+
+Fontes: [Planning with Classic MRP](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp/scheduling-planning-runs) e [Cálculo do tamanho do lote](https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp-br/compreensao-do-calculo-do-tamanho-do-lote_f775f979-2481-411f-989b-11c6a0c94ef5_pt-BR), SAP Learning.
+
+**Leia:** Aula 13 (o uso do MRP). SAP: unidades de configuração do S4525.
+
+**Pratique:** (no `SPRO`, pasta "Planejamento de necessidades (MRP)")
+
+1. `OMDU` (ou `OPPQ`): confira que o planejamento está ativo no centro 1100.
+2. `OMDQ`: veja os tipos PD, VB, V1 e ND e o procedimento de cada um. `OMI4`: veja os tamanhos de lote EX, FX, HB, WB e MB.
+3. `OPPR`: anote o indicador de criação dos grupos 0010 e 0020 no centro 1100. (No sistema real, a manutenção completa dos grupos MRP também fica na `OPPZ`.)
+4. `MM02` do PAR-M8, visão MRP 1: grupo MRP `0020`, tamanho de lote `FX` e lote fixo `5000`. Grave.
+5. `MD03` para o PAR-M8 no centro 1100 e depois `MD04`: a proposta nova é uma **ordem planejada** de 5.000.
+6. `MD14`: converta a ordem planejada em requisição. Volte o PAR-M8 ao grupo 0010 e ao lote EX. Depois faça a tarefa T38 da aba Simulados.
+
+**Confira:** o MRP gerou a quantidade "errada". Em que ordem você olha tipo de MRP, tamanho de lote, arredondamento e estoque de segurança?
+
+**Resolução do chamado:** Quem decide requisição ou ordem planejada é o indicador de criação: do grupo MRP do material (`OPPR`/`OPPZ`) ou da tela de execução. Os 5.000 redondos vêm do tamanho de lote fixo (FX) na visão MRP 1 (procedimentos na `OMI4`). Corrija o material (ou o grupo) e converta as ordens já criadas na `MD14`. O chamado fecha quando você alterar a visão MRP de um material, rodar o MRP e converter uma ordem planejada.
+
+**Quiz:**
+
+1. O que decide se o MRP cria requisição de compra ou ordem planejada?
+    - [x] O indicador de criação (grupo MRP ou tela da execução)
+    - [ ] O tipo de material
+    - [ ] O fornecedor fixo da lista de fontes
+
+    Por quê: O grupo MRP (ou a tela inicial da MD01/MD03) traz o indicador de criação.
+
+2. Material com tamanho de lote FX de 5.000 e falta de 1.200. Quanto o MRP propõe?
+    - [ ] 1.200
+    - [x] 5.000
+    - [ ] 6.200
+
+    Por quê: Lote fixo pede sempre a quantidade fixa (ou múltiplos dela, se uma não bastar).
+
+3. Ordem planejada de material comprado: como vira compra?
+    - [x] Convertendo em requisição (MD14 ou MD04) e depois em pedido
+    - [ ] Vira pedido sozinha no dia da remessa
+    - [ ] Pela MIGO
+
+    Por quê: Ordem planejada é proposta interna; compras trabalha a partir da requisição.
 
 ## Módulo 5. Gestão de estoque
 
@@ -1431,6 +1591,60 @@ Fontes: [Analyzing Material Valuation](https://learning.sap.com/courses/describi
     - [ ] ME23N
 
     Por quê: OBYC (tabela T030).
+
+### Aula 21B. Avaliação separada e classes de avaliação no customizing
+
+**Chamado INC0050245 · Prioridade 2 · Custos:** "O aço ACO-1020 importado custa bem mais que o nacional, mas a produção diz que só existe 'um estoque' e a baixa de 50 KG saiu com o preço do nacional. Dá para separar? E por que o MM01 recusou a classe 3050 num ROH novo?"
+
+**Objetivo:** configurar e usar avaliação separada (mesmo material, estoques com preço próprio) e entender a amarração tipo de material > referência de categoria de conta > classe de avaliação.
+
+**Entenda (resumo da fonte oficial):**
+
+- **Avaliação separada** permite avaliar de forma diferente estoques do mesmo material numa área de avaliação, e até usar contas diferentes, por exemplo por **origem** (nacional ou importado) ou por **tipo de suprimento** (produção própria ou compra).
+- Passos: **ativar** a avaliação separada (não liga para todos os materiais, só habilita); criar as **categorias de avaliação** (o critério, ex.: origem) e os **tipos de avaliação** (os valores, ex.: NACIONAL, IMPORTADO) no nível global e ligar uns aos outros; depois, nas **definições locais**, dizer quais categorias valem em cada área de avaliação (o centro).
+- No material, a **categoria de avaliação** vai na visão de contabilidade; ela diz quais tipos podem ser usados. No simulador, o cabeçalho de um material com avaliação separada tem de ter preço médio móvel (V).
+- No **pedido** o tipo de avaliação é opcional; se ficar vazio, tem de ser informado na **entrada de mercadorias**. Se vier no pedido, a entrada usa esse tipo e não muda. Toda **saída** precisa dizer de qual estoque parcial sai.
+- Só se ativa avaliação separada num material **sem estoque e sem documentos abertos**.
+- A **classe de avaliação** (visão de contabilidade) liga o material às contas da `OBYC`. Ela só é aceita se pertencer à **referência de categoria de conta** do tipo de material (`OMS2` no tipo, `OMSK` na classe).
+
+Fontes: [Ajustar as configurações para avaliação separada](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management-br/adjusting-settings-for-split-valuation) e [Creating Valuation Classes](https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/creating-valuation-classes-and-account-category-references), SAP Learning.
+
+**Leia:** Apostila, cap. 5 e 6. SAP: lição "Configuring Split Valuation" do S4510.
+
+**Pratique:**
+
+1. `OMS2`: anote a referência de categoria de conta do tipo ROH. `OMSK`: veja quais classes pertencem a ela. No `MM01`, tente criar um ROH com a classe 3050, leia o erro e crie com a 3000.
+2. `OMW0`: confira que a avaliação separada está ativa. `OMWC`: veja os tipos globais (NACIONAL, IMPORTADO...), a categoria H (origem) com os seus tipos e as definições locais do centro 1100.
+3. `MM03` do ACO-1020 (visão Contabilidade 1): categoria de avaliação H. `MMBE`: os dois estoques, 600 KG NACIONAL e 400 KG IMPORTADO, com preços diferentes.
+4. `ME21N`: pedido de 100 KG de ACO-1020 do fornecedor 200160 com tipo de avaliação IMPORTADO. `MIGO` 101 e `MIRO`. Confira na `MMBE` que só o IMPORTADO mudou.
+5. `MIGO` 201: tire 50 KG do IMPORTADO para o centro de custo 4300 e veja na `MB51` o tipo no documento. Depois faça as tarefas T20, T37 e T40 da aba Simulados.
+
+**Confira:** um usuário diz que a MIGO "pede um campo a mais" para o ACO-1020 e não para o PAR-M8. O que é e por quê?
+
+**Resolução do chamado:** O ACO-1020 já tem avaliação separada por origem (categoria H): cada tipo, NACIONAL e IMPORTADO, é um estoque parcial com quantidade e preço próprios. A baixa saiu pelo preço do nacional porque foi lançada com o tipo NACIONAL; a correção é estornar e lançar de novo com o tipo IMPORTADO. Já o MM01 recusou a 3050 porque ela é de outra referência de categoria de conta, diferente da do ROH (`OMS2`/`OMSK`). O chamado fecha quando você lançar um movimento com tipo de avaliação.
+
+**Quiz:**
+
+1. Na avaliação separada, o que é NACIONAL e IMPORTADO?
+    - [ ] Categorias de avaliação
+    - [x] Tipos de avaliação da categoria "origem"
+    - [ ] Classes de avaliação
+
+    Por quê: A categoria é o critério (origem); os tipos são os valores. Classe de avaliação é outra coisa (liga o material às contas).
+
+2. O pedido de um material com avaliação separada saiu sem tipo de avaliação. O que acontece?
+    - [x] O tipo tem de ser informado na entrada de mercadorias
+    - [ ] O sistema usa sempre o primeiro tipo
+    - [ ] O pedido não grava
+
+    Por quê: No pedido o tipo é opcional; vazio, a MIGO exige.
+
+3. Por que o MM01 recusa uma classe de avaliação num tipo de material?
+    - [x] A classe não pertence à referência de categoria de conta do tipo de material
+    - [ ] Falta info record
+    - [ ] A classe só vale no ECC
+
+    Por quê: Tipo de material (OMS2) e classe (OMSK) se ligam pela referência de categoria de conta.
 
 ## Módulo 7. Brasil
 
