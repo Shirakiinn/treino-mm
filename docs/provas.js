@@ -114,7 +114,7 @@ function resultado(k){
  var h='<div class="card hero"><h2>'+r.pct+'% · '+(pass?'aprovado':'abaixo do corte')+'</h2><p>'+r.ok+' de '+r.n+' certas em '+r.min+' min'+(r.tempo?' (tempo esgotado)':'')+'. Corte: '+Q.prova.corte+'%.</p></div><div class="card"><b>Por tema</b>';
  Q.temas.forEach(function(t){var b=r.byT[t.id];if(!b)return;var p=Math.round(b[0]*100/b[1]);
   h+='<div class="qz-bar"><span>'+esc(t.nome)+'</span><b>'+b[0]+'/'+b[1]+'</b><div class="prog"><i style="width:'+p+'%;background:'+(p>=Q.prova.corte?'var(--ok)':'#e9730c')+'"></i></div></div>'});
- h+='<p class="muted">Tema abaixo do corte? Abra o treino desse tema e releia as aulas indicadas nas explicações.</p></div><h3 class="mod">Correção</h3>';
+ h+='</div><h3 class="mod">Correção</h3>';
  (r.det||[]).forEach(function(d,i){var q=byId[d.id];if(!q)return;h+=corr(q,d.a,i+1)});
  h+='<div class="actions"><a class="btn" href="#/provas/nova">Novo simulado</a><a class="btn sec" href="#/provas">Voltar</a></div>';
  ctx.view.innerHTML=h;
