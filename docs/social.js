@@ -52,9 +52,9 @@ var MED=[
 /* opções do perfil (Arthur aprova/ajusta a lista) */
 var TIMES=['SAP','EBS','TMS','Outro'];
 var PROJS=['Reforma tributária','Automação','GPD','Nenhum no momento','Outro'];
-var MODS=['MM · Compras e estoque','SD · Vendas','FI/CO · Financeiro e Controladoria','PP · Produção','HCM · RH e folha','ABAP · Programação','Basis · Administração','GRC · Acessos e riscos','Ainda não sei'];
+var MODS=['MM · Compras e estoque','SD · Vendas','FI/CO · Financeiro e Controladoria','PP · Produção','HCM · RH e folha','ABAP · Programação','Basis · Administração','GRC/DRC · Mensageria NF-e','Ainda não sei'];
 function sel(id,label,opts,cur){return '<label class="muted so-lb" for="'+id+'">'+label+'</label><select class="acc-in so-sel" id="'+id+'"><option value="">Escolha…</option>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+(cur&&opts.indexOf(cur)<0?'<option selected>'+esc(cur)+'</option>':'')+'</select>'}
-function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0]:''].filter(Boolean).map(esc).join(' · ')}
+function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0].replace(/^GRC$/,'GRC/DRC'):''].filter(Boolean).map(esc).join(' · ')}
 var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','#5b6b7b','#c25bd6','#1d1d1b'];
 var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦁','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
 /* moldura: liberada pelo nível (1, 3, 6, 10, 14) */
@@ -279,7 +279,7 @@ function handleOk(h){return /^[a-z0-9_.]{3,20}$/.test(h)}
 function suggest(name){var b=(name||'aluno').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'').slice(0,14)||'aluno';return b+(Math.floor(Math.random()*90)+10)}
 function editPage(ctx,isNew){
  var m=me()||{},a=C.user()||{},lvl=myStats().level;
- var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:m.mod||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden};
+ var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:(m.mod==='GRC · Acessos e riscos'?'GRC/DRC · Mensageria NF-e':m.mod)||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden};
  function draw(){
   var h=(isNew?'<div class="card so-big"><b style="font-size:18px">Crie seu perfil</b><p class="muted">É assim que a turma vai te ver na liga e nos amigos. Dá para mudar depois.</p></div>':'')+
    '<div class="card so-big" id="soprev">'+av({name:st.name,av:st.av},96)+'</div>'+
