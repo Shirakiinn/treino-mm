@@ -128,6 +128,7 @@ function appLogin(ctx){
 /* linha no topo do Perfil */
 function perfilRow(){
  if(!C.configured())return '';
+ var sc=window.Social&&Social.perfilCard();if(sc)return sc;
  if(!C.signedIn())return '<a class="card acc-row" href="#/conta"><span class="acc-av">?</span><span style="flex:1"><b>Entre na sua conta</b><br><small class="muted">Para salvar o progresso e usar no PC e no celular</small></span><span class="ch">›</span></a>';
  var a=C.user();
  return '<a class="card acc-row" href="#/conta"><span class="acc-av">'+initial(a)+'</span><span style="flex:1;min-width:0"><b>'+esc(a.name||a.email)+'</b><br><small class="muted">Progresso salvo na conta</small></span><span class="ch">›</span></a>';

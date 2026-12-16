@@ -510,6 +510,7 @@ function route(){
  else if(/^(tabelas|missoes|pratica|exame|qdia|lendario|campos)$/.test(h[0])&&window.Plus)Plus.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(consulta|erros|raiox)$/.test(h[0])&&window.Extras)Extras.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(niveis|loja)$/.test(h[0])&&window.MilaX)MilaX.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
+ else if(/^(social|u)$/.test(h[0])&&window.Social)Social.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(conta|entrar-app)$/.test(h[0])&&window.ContaUI)ContaUI.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,legacy:{html:syncCard,bind:bindSync}});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
