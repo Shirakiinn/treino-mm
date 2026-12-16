@@ -1,3 +1,6 @@
+Chamados clássicos
+Cinco casos novos na fila de chamados do simulador: estoque que aparece zerado, fornecedor que não aparece no pedido, item que some da MIGO, requisição que não vira pedido e entrada com quantidade errada. O chamado da aula 18 agora fecha sozinho.
+
 Aulas de customizing
 Quatro aulas novas no MM: configurar o pedido (seleção de campos e esquema de cálculo), a estratégia de liberação, o MRP e a avaliação separada, cada uma com chamado, quiz e Me guie.
 
