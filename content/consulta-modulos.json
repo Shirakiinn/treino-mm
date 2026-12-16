@@ -1,0 +1,7 @@
+{
+  "_": "Módulo de cada item da Consulta rápida. g = Geral (serve para qualquer módulo). Item que não está aqui fica no módulo da pasta (mm). '~texto' casa pelo texto da mensagem.",
+  "g": ["BP", "FB03", "FBL3N", "J1B3N", "J1BNFE", "J1BTAX", "FTXP", "CL02", "CT04", "SCC4", "SCU3", "SE09", "SE10", "SE11", "SE16N", "SE91", "SLG1", "SM13", "SM21", "SM30", "SM37", "SNOTE", "SNRO", "SPRO", "ST22", "STMS", "SU53",
+        "BKPF", "ACDOCA", "J_1BNFDOC", "J_1BNFLIN", "J_1BNFSTX", "CDHDR", "CDPOS", "T001W", "AUSP",
+        "Classe 8B", "~not authorized", "~Update was terminated"],
+  "fico": ["F-44", "F-53", "F110", "FB08", "FBL1N", "FBRA", "FK01", "FK02", "FK03", "BSIK", "BSAK", "KI 235"]
+}

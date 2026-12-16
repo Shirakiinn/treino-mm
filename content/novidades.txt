@@ -1,2 +1,2 @@
-Ajuste no PC
-No computador, os atalhos do MM (Ciclo de compras, Caderno de erros) não aparecem mais na barra lateral dos Fundamentos.
+Consulta update
+A Consulta rápida agora mostra de qual módulo é cada item (Geral, MM, FI/CO). O módulo em que você está aparece primeiro, e dá para filtrar por módulo.

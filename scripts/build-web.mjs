@@ -184,6 +184,10 @@ if (fs.existsSync(fc)) {
   const MS = mi >= 0 ? JSON.parse(sim.slice(mi + 11, sim.indexOf(';', sim.indexOf(']]', mi))).replace(/'/g, '"')) : [];
   const msg = MS.map(m => { const id = m[1] === '*' ? m[0] + ' ' : m[0] + ' ' + m[1]; const x = N.msg[id] || {}; return { k: m[1] === '*' ? 'Classe ' + m[0] : m[0] + ' ' + m[1], n: m[2].replace(/&\d/g, '…').replace(/(…\s*){2,}/g, '… ').trim(), tx: m[3], c: x.c || '', v: x.v || '' }; });
   (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.en = e.k; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
+  /* módulo de cada item: content/consulta-modulos.json lista o que é Geral (g) ou de outro módulo; o resto vem da pasta (mm) */
+  const MOD = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/consulta-modulos.json'), 'utf8'));
+  const modOf = (k, n) => { for (const id of Object.keys(MOD)) { if (id[0] === '_') continue; const L = MOD[id]; if (L.includes(k) || (n && L.some(x => x.startsWith('~') && n.includes(x.slice(1))))) return id; } return 'mm'; };
+  tx.forEach(x => { x.m = modOf(x.k); }); tab.forEach(x => { x.m = modOf(x.k); }); msg.forEach(x => { x.m = modOf(x.k, x.n); });
   fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
 }
 for (const f of ['index.html', 'app.css', 'app.js', 'modulos.js', 'conta-config.js', 'conta.js', 'conta-ui.js', 'social.js', 'foto.js', 'sync.js', 'provas.js', 'icon.png', 'gami.js', 'flash.js', 'mascote.js', 'mila.js', 'nunito.woff2', 'aulas-extra.js', 'aulas-extra.css', 'extras.js', 'ico.js', 'plus.js', 'ux2.js', 'ux2.css', 'pc.js', 'pc.css', 'favicon.png', 'icon-512.png', 'manifest.json']) {
