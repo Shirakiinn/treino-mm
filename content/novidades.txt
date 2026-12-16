@@ -1,2 +1,2 @@
-Escolhas no estilo do app
-Os campos de escolha (como Time, Projeto e Módulo no perfil) agora abrem uma folha no visual do app, em vez da lista padrão do Android.
+Atualização mais rápida
+O app agora acha as atualizações novas na hora, também quando você volta para ele, sem esperar alguns minutos.
