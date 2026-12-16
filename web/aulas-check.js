@@ -69,8 +69,10 @@ function draw(){
  chip.textContent=(tk.ok?'✓ ':'🎫 ')+tk.id;
  box.innerHTML='<div class="h"><b>Chamado '+esc(tk.id)+'</b><span>'+(tk.ok?'resolvido':'aberto')+'</span><button type="button" aria-label="Fechar">✕</button></div>'+
   '<p class="w">Prioridade '+tk.prio+' · '+esc(tk.who)+'</p><p class="t">"'+esc(tk.txt)+'"</p>'+
-  '<p class="w">'+(tk.ok?'Caso resolvido. Volte à aula para ver a resolução e fazer o quiz.':auto?'Resolva aqui no simulador: o chamado fecha sozinho quando o sistema mostrar o caso resolvido. Os passos estão em "Passos".':'Este chamado se resolve com a sua resposta: veja a resolução e marque como resolvido na aula.')+'</p>';
+  '<p class="w">'+(tk.ok?'Caso resolvido. Volte à aula para ver a resolução e fazer o quiz.':auto?'Resolva aqui no simulador: o chamado fecha sozinho quando o sistema mostrar o caso resolvido. Os passos estão em "Passos".':'Este chamado se resolve com a sua resposta: veja a resolução e marque como resolvido na aula.')+'</p>'+
+  (parent!==window?'<button type="button" class="lv">🚪 Sair da missão e usar o simulador livre</button>':'');
  box.querySelector('button').onclick=function(){box.hidden=true};
+ var lv=box.querySelector('.lv');if(lv)lv.onclick=function(){box.hidden=true;parent.postMessage({app:'livre'},'*')};
 }
 function test(){
  if(!tk||tk.ok||!CHECK[tk.n])return;
@@ -91,6 +93,7 @@ var css=document.createElement('style');css.textContent=
  '#aulatk.ok{background:#2b7c2b}'+
  '#aulatkb{position:fixed;right:8px;bottom:124px;z-index:61;width:min(340px,calc(100vw - 16px));background:#fff;color:#222;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:10px 12px;font:14px/1.4 system-ui,sans-serif}'+
  '#aulatkb .h{display:flex;gap:8px;align-items:center}#aulatkb .h span{font-size:12px;color:#666;flex:1}#aulatkb .h button{border:0;background:none;font-size:16px}'+
+ '#aulatkb .lv{display:block;width:100%;margin-top:4px;border:1px solid #c9d3dd;background:#f3f6f9;color:#1d2d3e;border-radius:10px;padding:8px;font:600 13px system-ui,sans-serif}'+
  '#aulatkb .w{color:#555;font-size:12.5px;margin:6px 0}#aulatkb .t{margin:6px 0;font-style:italic}';
 document.head.appendChild(css);
 })();

@@ -61,6 +61,16 @@
  new MutationObserver(function(){label()}).observe(win,{childList:true,subtree:true});
  label();
  /* no celular um toque na mensagem abre o texto explicativo (no GUI é duplo clique) */
+ /* menus do cabeçalho no celular (ver sim-app.css): posição logo abaixo da barra e submenus por toque */
+ var mb=document.getElementById('mb');
+ if(mb)mb.addEventListener('click',function(e){
+  if(mode!=='mob')return;
+  var smb=e.target.closest('.smb');
+  if(smb){var sm=smb.parentElement,o=sm.classList.contains('op');[].forEach.call(sm.parentElement.children,function(x){x.classList&&x.classList.remove('op')});if(!o)sm.classList.add('op');return}
+  var zm=parseFloat(ws.style.zoom)||1;
+  win.style.setProperty('--mbb',(mb.getBoundingClientRect().bottom/zm)+'px');
+  mb.querySelectorAll('.sm.op').forEach(function(x){x.classList.remove('op')});
+ });
  document.getElementById('msg').addEventListener('click',function(){if(mode==='mob'&&this.ondblclick)this.ondblclick()});
  guide.addEventListener('click',function(e){if(e.target.closest('[data-g]')){guide.classList.remove('open');kb.querySelector('[data-k=G]').classList.remove('on')}});
  window.addEventListener('message',function(e){
