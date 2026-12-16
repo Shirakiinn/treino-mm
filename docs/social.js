@@ -49,6 +49,12 @@ var MED=[
  {id:'top1',ic:'🏅',t:'Campeão da semana',d:'Terminar a semana em 1º lugar na liga'},
  {id:'diamante',ic:'👑',t:'Diamante',d:'Chegar à liga Diamante'}
 ];
+/* opções do perfil (Arthur aprova/ajusta a lista) */
+var TIMES=['SAP','EBS','TMS','Outro'];
+var PROJS=['Reforma tributária','Automação','GPD','Nenhum no momento','Outro'];
+var MODS=['MM · Compras e estoque','SD · Vendas','FI · Financeiro','CO · Controladoria','PP · Produção','QM · Qualidade','PM · Manutenção','WM/EWM · Armazém','PS · Projetos','HCM · RH e folha','Impostos Brasil (NF-e, SPED)','ABAP · Programação','Basis · Administração','Fiori/UI5','BW/BI · Relatórios','PI/PO/CPI · Integrações','Segurança e GRC','Ariba','SuccessFactors','Ainda não sei'];
+function sel(id,label,opts,cur){return '<label class="muted so-lb" for="'+id+'">'+label+'</label><select class="acc-in so-sel" id="'+id+'"><option value="">Escolha…</option>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+(cur&&opts.indexOf(cur)<0?'<option selected>'+esc(cur)+'</option>':'')+'</select>'}
+function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0]:''].filter(Boolean).map(esc).join(' · ')}
 var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','#5b6b7b','#c25bd6','#1d1d1b'];
 var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦖','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
 /* moldura: liberada pelo nível (1, 3, 6, 10, 14) */
@@ -183,6 +189,11 @@ var css=document.createElement('style');css.textContent=
  '.so-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.so-stats div{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}.so-stats b{display:block;font-size:18px}.so-stats small{color:var(--mut,#888)}'+
  '.so-med{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.so-med div{text-align:center;font-size:11px;line-height:1.2}.so-med div i{display:block;font-style:normal;font-size:28px;margin-bottom:2px}.so-med div.off{opacity:.3;filter:grayscale(1)}'+
  '.so-big{text-align:center}.so-big h2{margin:8px 0 0}.so-big .h{color:var(--mut,#888)}.so-big p{margin:6px 0}'+
+ '.so-lb{display:block;font-size:13px;margin:0 0 4px}.so-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}'+
+ '.so-at{position:relative}.so-at span{position:absolute;left:14px;top:calc(50% - 5px);transform:translateY(-50%);font-size:16px;line-height:1;font-weight:800;color:var(--mut,#888);pointer-events:none}.so-at input{padding-left:30px}'+
+ '.so-sw{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}.so-sw>span{flex:1}.so-sw b{display:block}.so-sw small{color:var(--mut,#888);font-size:12px}.so-sw input{position:absolute;opacity:0;pointer-events:none}'+
+ '.so-sw i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:.2s}.so-sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}.so-sw input:checked+i{background:var(--pri,#1f9cf0)}.so-sw input:checked+i:after{left:21px}'+
+ '.so-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri,#1f9cf0) 10%,transparent);color:var(--pri,#1f9cf0);font-weight:700;font-size:13px}'+
  '.so-pc{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.so-acts{display:flex;gap:8px;margin-top:10px}.so-acts a{flex:1}';
 document.head.appendChild(css);
 
@@ -235,7 +246,7 @@ function friendsPage(ctx){
  function res(){
   var t=($('#soq').value||'').trim().toLowerCase().replace(/^@/,'');
   var r=people.filter(function(p){return p.uid!==m.uid&&!p.hidden&&f.indexOf(p.uid)<0&&(!t||(p.name||'').toLowerCase().indexOf(t)>=0||(p.handle||'').indexOf(t)>=0)}).slice(0,30);
-  $('#sores').innerHTML=r.length?r.map(function(p){return '<li>'+av(p,40)+'<a class="who" href="#/u/'+p.uid+'"><b>'+esc(p.name||'Sem nome')+'</b><small>'+(p.handle?'@'+esc(p.handle):'')+(p.team?' · '+esc(p.team):'')+'</small></a><button class="so-btn pri" data-fo="'+p.uid+'">Seguir</button></li>'}).join(''):'<li style="display:block;border:0"><p class="muted" style="margin:0">'+(t?'Ninguém com esse nome.':'Você já segue todo mundo!')+'</p></li>';
+  $('#sores').innerHTML=r.length?r.map(function(p){return '<li>'+av(p,40)+'<a class="who" href="#/u/'+p.uid+'"><b>'+esc(p.name||'Sem nome')+'</b><small>'+(p.handle?'@'+esc(p.handle):'')+(tags(p)?' · '+tags(p):'')+'</small></a><button class="so-btn pri" data-fo="'+p.uid+'">Seguir</button></li>'}).join(''):'<li style="display:block;border:0"><p class="muted" style="margin:0">'+(t?'Ninguém com esse nome.':'Você já segue todo mundo!')+'</p></li>';
  }
  res();$('#soq').oninput=function(){ctx.q=this.value;res()};
  ctx.view.onclick=function(e){
@@ -251,7 +262,7 @@ function profilePage(ctx,id){
  if(self){var s=myStats();p=Object.assign({},p,{xp:s.xp,streak:s.streak,level:s.level,aulas:s.aulas,ach:s.ach,soc:Object.keys(soc.ach),wxp:s.wxp,wk:s.wk})}
  var nm=window.MilaX&&MilaX.lvName?MilaX.lvName(p.level||1):'Nível '+(p.level||1);
  var since=p.since?new Date(p.since).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'';
- var h=tabs(self?'eu':'')+'<div class="card so-big">'+av(p,96)+'<h2>'+esc(p.name||'Sem nome')+'</h2><div class="h">'+(p.handle?'@'+esc(p.handle):'')+(p.team?' · '+esc(p.team):'')+'</div>'+
+ var h=tabs(self?'eu':'')+'<div class="card so-big">'+av(p,96)+'<h2>'+esc(p.name||'Sem nome')+'</h2><div class="h">'+(p.handle?'@'+esc(p.handle):'')+'</div>'+(tags(p)?'<p style="margin:6px 0 0"><span class="so-tag">'+tags(p)+'</span></p>':'')+
   (p.bio?'<p>'+esc(p.bio)+'</p>':'')+'<p>'+liga(p.league)+' <small class="muted">'+(since?' · desde '+since:'')+'</small></p>'+
   '<p class="muted" style="font-size:13px">'+(p.following||[]).length+' seguindo · '+followers(p.uid).length+' seguidores</p>'+
   (self?'<a class="btn3d ghost w" href="#/social/editar">Editar perfil</a>':'<button class="btn3d w'+(fo?' ghost':'')+'" id="sofo">'+(fo?'Seguindo ✓':'Seguir')+'</button>')+'</div>';
@@ -266,21 +277,21 @@ function handleOk(h){return /^[a-z0-9_.]{3,20}$/.test(h)}
 function suggest(name){var b=(name||'aluno').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'').slice(0,14)||'aluno';return b+(Math.floor(Math.random()*90)+10)}
 function editPage(ctx,isNew){
  var m=me()||{},a=C.user()||{},lvl=myStats().level;
- var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden};
+ var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:m.mod||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden};
  function draw(){
   var h=(isNew?'<div class="card so-big"><b style="font-size:18px">Crie seu perfil</b><p class="muted">É assim que a turma vai te ver na liga e nos amigos. Dá para mudar depois.</p></div>':'')+
    '<div class="card so-big" id="soprev">'+av({name:st.name,av:st.av},96)+'</div>'+
    '<div class="card"><b>Cor</b><div class="so-pick" id="soc" style="margin-top:8px">'+COR.map(function(c,i){return '<button data-v="'+i+'" style="background:'+c+'"'+(st.av.c===i?' class="on"':'')+' aria-label="cor '+(i+1)+'"></button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Ícone</b><div class="so-pick" id="soi" style="margin-top:8px"><button data-v="-1"'+(st.av.i==null?' class="on"':'')+' style="font:800 18px inherit">Aa</button>'+ICO.map(function(c,i){return '<button data-v="'+i+'"'+(st.av.i===i?' class="on"':'')+'>'+c+'</button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'🔒')+'</button>'}).join('')+'</div><p class="muted" style="font-size:12px">Molduras liberam nos níveis 3, 6, 10 e 14.</p></div>'+
-   '<div class="card"><label class="muted" style="font-size:13px">Nome</label><input class="acc-in" id="son" maxlength="40" value="'+esc(st.name)+'">'+
-   '<label class="muted" style="font-size:13px">Nome de usuário</label><input class="acc-in" id="soh" maxlength="20" value="'+esc(st.handle)+'" autocapitalize="off" spellcheck="false">'+
-   '<label class="muted" style="font-size:13px">Cargo ou time (opcional)</label><input class="acc-in" id="sot" maxlength="40" placeholder="Ex.: Suporte L4 · MM" value="'+esc(st.team)+'">'+
-   '<label class="muted" style="font-size:13px">Bio (opcional)</label><input class="acc-in" id="sob" maxlength="120" placeholder="Uma frase sobre você" value="'+esc(st.bio)+'">'+
-   '<label style="display:flex;gap:10px;align-items:center;margin:4px 0 10px"><input type="checkbox" id="sohid"'+(st.hidden?' checked':'')+'> <span>Ficar fora da liga e da busca<br><small class="muted">Quem você segue continua vendo você.</small></span></label>'+
+   '<div class="card"><label class="muted so-lb" for="son">Nome</label><input class="acc-in" id="son" maxlength="40" value="'+esc(st.name)+'">'+
+   '<label class="muted so-lb" for="soh">Nome de usuário</label><div class="so-at"><span>@</span><input class="acc-in" id="soh" maxlength="20" value="'+esc(st.handle)+'" autocapitalize="off" spellcheck="false"></div>'+
+   sel('sot','Time',TIMES,st.team)+sel('sop','Projeto',PROJS,st.proj)+sel('som','Módulo de interesse',MODS,st.mod)+
+   '<label class="muted so-lb" for="sob">Bio (opcional)</label><input class="acc-in" id="sob" maxlength="120" placeholder="Uma frase sobre você" value="'+esc(st.bio)+'">'+
+   '<label class="so-sw"><span><b>Perfil privado</b><small>Fica fora da liga e da busca. Quem você segue continua vendo você.</small></span><input type="checkbox" id="sohid"'+(st.hidden?' checked':'')+'><i></i></label>'+
    '<div class="acc-err" id="soerr"></div><button class="btn3d w" id="sosave">'+(isNew?'Criar perfil':'Salvar')+'</button></div>';
   ctx.view.innerHTML=h;
-  function rd(){st.name=$('#son').value;st.handle=$('#soh').value.trim().toLowerCase().replace(/^@/,'');st.team=$('#sot').value;st.bio=$('#sob').value;st.hidden=$('#sohid').checked}
+  function rd(){st.name=$('#son').value;st.handle=$('#soh').value.trim().toLowerCase().replace(/^@/,'');st.team=$('#sot').value;st.proj=$('#sop').value;st.mod=$('#som').value;st.bio=$('#sob').value;st.hidden=$('#sohid').checked}
   [['soc','c'],['soi','i'],['sof','f']].forEach(function(x){$('#'+x[0]).onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;rd();var v=+b.dataset.v;st.av[x[1]]=x[1]==='i'&&v<0?null:v;draw()}});
   $('#son').oninput=function(){st.name=this.value;$('#soprev').innerHTML=av({name:st.name,av:st.av},96)};
   $('#sosave').onclick=function(){
@@ -299,7 +310,7 @@ function save(st){
  return claim.then(function(){
   if(old&&old!==st.handle)C.fs('DELETE','handles/'+encodeURIComponent(old)).catch(function(){});
   var s=myStats();
-  var p={name:st.name.trim(),handle:st.handle,team:st.team.trim(),bio:st.bio.trim(),av:st.av,hidden:st.hidden,
+  var p={name:st.name.trim(),handle:st.handle,team:st.team,proj:st.proj,mod:st.mod,bio:st.bio.trim(),av:st.av,hidden:st.hidden,
    xp:s.xp,wk:s.wk,wxp:s.wxp,streak:s.streak,best:s.best,level:s.level,aulas:s.aulas,lastDay:s.lastDay,ach:s.ach,soc:Object.keys(soc.ach),
    league:m?m.league||0:0,following:m?m.following||[]:[],since:m&&m.since||Date.now(),up:Date.now()};
   if(m&&m.pwk){p.pwk=m.pwk;p.pwxp=m.pwxp||0;p.pleague=m.pleague||0}
