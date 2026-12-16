@@ -12,7 +12,7 @@ PREV=$(node -e "try{console.log(require('./dist/version.json').version)}catch(e)
 V=${VERSION:-$((PREV+1))}
 node scripts/build-web.mjs "$V" "$NOTES"
 mkdir -p dist && rm -f dist/bundle.zip
-(cd www && zip -q -r -X ../dist/bundle.zip .)
+(cd www && zip -q -r -X ../dist/bundle.zip . -x 'nsfw/*')
 node -e "
 const v=require('./www/version.json');
 v.zip='bundle.zip'; v.minShell=3;

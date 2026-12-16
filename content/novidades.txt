@@ -1,2 +1,2 @@
-Perfil e carrossel
-O cartão do perfil ganhou o visual do app (liga e amigos em blocos) e o carrossel "Hoje" não puxa mais a página para o topo. As missões de aula agora abrem direto a próxima aula.
+Foto de perfil
+Agora dá para usar uma foto sua no perfil: escolha, ajuste com zoom, arraste e gire. O app confere o conteúdo e deixa a foto leve. No perfil dos outros, toque na foto para ver grande.
