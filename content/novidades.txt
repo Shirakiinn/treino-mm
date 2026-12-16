@@ -1,2 +1,2 @@
-Perfil fix 2
-Módulo de interesse GRC agora é GRC/DRC (mensageria NF-e)
+Correção de módulos
+Trocar de módulo não deixa mais a Trilha em branco no celular.
