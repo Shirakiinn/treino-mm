@@ -42,3 +42,14 @@ git add dist && git commit -m "Publicar conteúdo" && git push
 ## Gerar o APK
 
 `android/build-apk.sh` usa `aapt2`, `javac`, `d8`/`dx`, `zipalign` e `apksigner`. Antes, copie `www/` para `android/app/src/main/assets/www`. A chave de assinatura não fica no repositório: o APK novo precisa ser assinado com a mesma chave do instalado, senão o Android pede para desinstalar (e o progresso se perde).
+
+## Login e progresso na nuvem (Firebase)
+
+Cada pessoa entra com Google ou com e-mail e senha, e o progresso fica no Firestore em `users/{uid}` (só o dono lê e grava; regras em `firebase/firestore.rules`).
+
+- `web/conta-config.js`: configuração pública do projeto Firebase (`apiKey`, `projectId`, `authDomain`). Vazia = login desligado.
+- `web/conta.js`: login e Firestore por REST (sem SDK), sessão em `tmm-acc`. `web/sync.js` usa a conta quando há login (senão, o gist antigo).
+- `web/conta-ui.js`: telas `#/conta` e `#/entrar-app`. No app Android o Google abre no navegador (GitHub Pages `#/entrar-app`) e volta por `treinomm://login?rt=…` (casca 4, APK 1.9).
+- `web/vendor/fb-google.js`: só `firebase/auth` (signInWithPopup), gerado com esbuild; carregado ao tocar em "Continuar com Google".
+- No console do Firebase: Authentication com E-mail/senha e Google ligados, `shirakiinn.github.io` em domínios autorizados, Firestore com as regras acima.
+- Testes locais: Firebase Emulator (auth 9099, firestore 8080) e `localStorage['tmm-fb-emu']` (ver `conta-config.js`).

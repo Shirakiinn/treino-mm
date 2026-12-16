@@ -353,7 +353,7 @@ function more(){
  header('Perfil','');nav('mais');
  $('#stats').innerHTML='<a href="#/config" class="gear" aria-label="Configurações">⚙️</a>';
  var ec=window.Extras?Extras.errosCount():0;
- view.innerHTML=perfil()+(window.Plus?Plus.heat():'')+'<h3 class="mod">Ferramentas de estudo</h3><div class="tiles">'+[
+ view.innerHTML=(window.ContaUI?ContaUI.perfilRow():'')+perfil()+(window.Plus?Plus.heat():'')+'<h3 class="mod">Ferramentas de estudo</h3><div class="tiles">'+[
   ['#/loja','🛍️','Loja da Mila','Roupinhas e upgrades','t3'],
   ['#/niveis','🪜','Níveis','Do estágio à lenda','t4'],
   ['#/campos','🧩','Qual é este campo?','Campos nas telas do SAP','t1'],
@@ -371,7 +371,7 @@ var CFG=[
  ['aparencia','🎨','Aparência','Tema, cores, animações e vibração'],
  ['estudo','🎯','Meta e lembrete','Meta diária de XP, notificação e widget'],
  ['simulador','🖥️','Simulador','Layout, tema da janela e rotação'],
- ['sync','🔄','Sincronização','Celular e computador com o mesmo progresso'],
+ ['sync','👤','Conta e sincronização','Login e progresso salvo na nuvem'],
  ['app','⬇️','Atualizações','Versão instalada e procurar atualização'],
  ['dados','🗂️','Progresso','Zerar ou restaurar dados'],
  ['sobre','ℹ️','Sobre','Créditos e referências oficiais']
@@ -405,7 +405,8 @@ function config(sub){
    '<div class="card"><b>Tema da janela</b>'+seg('thm',th,sets.theme)+'</div>'+
    '<div class="card"><b>No modo clássico, ao abrir</b>'+seg('rot',[['1','Girar para horizontal'],['0','Seguir o celular']],sets.rot?'1':'0')+
    '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>';
- }else if(sub==='sync'){h=syncCard()||'<p class="muted">Sincronização indisponível.</p>'}
+ }else if(sub==='sync'&&window.ContaUI){location.replace('#/conta');return}
+ else if(sub==='sync'){h=syncCard()||'<p class="muted">Sincronização indisponível.</p>'}
  else if(sub==='app'){
   h='<div class="card"><div class="kv"><span>Conteúdo</span><b>versão '+verLabel(C.version)+(C.notes?' · '+esc(C.notes):'')+'</b></div><div class="kv"><span>Publicado em</span><b>'+C.built.split('-').reverse().join('/')+'</b></div>'+
    (info?'<div class="kv"><span>App instalado</span><b>'+esc(info.name||('casca '+info.shell))+'</b></div>':'')+
@@ -474,6 +475,7 @@ function bindSync(){
  var o=$('#soff');if(o)o.onclick=function(){toast('Desligar a sincronização neste aparelho? Os dados daqui ficam.','Desligar',function(){S.disconnect();route()},6000)};
 }
 if(S)S.on(function(ev,x){
+ if(ev==='error'&&x==='auth'&&window.Conta&&Conta.signedIn())toast('Não consegui salvar na sua conta. Entre de novo.','Abrir',function(){location.hash='#/conta'},0);
  if(ev==='error'&&x==='token')toast('O token do GitHub não vale mais. Conecte de novo em Mais.','Abrir',function(){location.hash='#/mais'},0);
  if(ev!=='done')return;
  var el=$('#slast');if(el)el.textContent=hhmm(x.at);
@@ -508,6 +510,7 @@ function route(){
  else if(/^(tabelas|missoes|pratica|exame|qdia|lendario|campos)$/.test(h[0])&&window.Plus)Plus.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(consulta|erros|raiox)$/.test(h[0])&&window.Extras)Extras.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
  else if(/^(niveis|loja)$/.test(h[0])&&window.MilaX)MilaX.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast});
+ else if(/^(conta|entrar-app)$/.test(h[0])&&window.ContaUI)ContaUI.route(h,{view:view,header:header,nav:nav,esc:esc,toast:toast,legacy:{html:syncCard,bind:bindSync}});
  else if(h[0]==='modulo')modGuide(h[1]);
  else if(h[0]==='intro')intro();
  else if(h[0]==='extra')extra(h[1]);
@@ -541,6 +544,10 @@ window.addEventListener('tmm-xp',function(e){
 /* deixa o simulador pronto em segundo plano, para abrir na hora */
 setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(function(){if(!frame)ensureSim()},{timeout:4000})},2500);
 window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;setTimeout(streakNote,400);if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
+window.__toast=toast;
+
+if(window.ContaUI&&ContaUI.welcome())location.replace('#/conta/bemvindo');
+if(A&&A.takeLogin)try{var plg=A.takeLogin();if(plg)setTimeout(function(){window.onAppLogin(plg)},300)}catch(e){}
 route();
 setTimeout(streakNote,900);
 
