@@ -33,7 +33,7 @@ function conferir(canvas){
 
 var css=document.createElement('style');css.textContent=
  '.ft-ov{position:fixed;inset:0;z-index:9000;background:rgba(10,14,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;font-family:var(--fun,inherit);color:#fff;touch-action:none}'+
- '.ft-ov h3{margin:0;font-weight:900;font-size:18px}'+
+ '.ft-ov{opacity:0;transition:opacity .2s}.ft-ov.in{opacity:1}.ft-ov>*{transform:scale(.96);transition:transform .22s cubic-bezier(.2,.9,.3,1)}.ft-ov.in>*{transform:none}html.noanim .ft-ov,html.noanim .ft-ov>*{transition:none}.ft-ov h3{margin:0;font-weight:900;font-size:18px}'+
  '.ft-vp{position:relative;width:min(78vw,320px);aspect-ratio:1;border-radius:18px;overflow:hidden;background:#000;cursor:grab;touch-action:none}'+
  '.ft-vp canvas{width:100%;height:100%;display:block}'+
  '.ft-vp i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.55);pointer-events:none;outline:2px solid rgba(255,255,255,.8);outline-offset:-2px}'+
@@ -41,7 +41,7 @@ var css=document.createElement('style');css.textContent=
  '.ft-bt{display:flex;gap:10px;width:min(86vw,340px)}.ft-bt button{flex:1;border:0;border-radius:14px;padding:12px 8px;font:800 15px var(--fun,inherit);cursor:pointer;background:#2a323d;color:#fff;box-shadow:0 4px 0 #161b22}'+
  '.ft-bt button.ok{background:#14a38b;box-shadow:0 4px 0 #0b6d5c}.ft-bt button:disabled{opacity:.55}.ft-bt button:active{transform:translateY(3px);box-shadow:0 1px 0 #161b22}'+
  '.ft-msg{min-height:20px;font-size:14px;font-weight:700;text-align:center;max-width:340px}.ft-msg.err{color:#ff8a8a}'+
- '.ft-mn{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}.ft-sh{width:min(100%,460px);background:var(--card);border-radius:22px 22px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;font-family:var(--fun)}.ft-sh button{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--ink);font:800 16px var(--fun);padding:14px 12px;border-radius:14px;cursor:pointer;text-align:left}.ft-sh button:hover{background:var(--line)}.ft-sh button span{font-size:20px}.ft-sh .x{justify-content:center;color:var(--soft)}'+
+ '.ft-pk .pk-o{font-family:var(--fun);font-weight:800}.ft-pk .pk-o span{display:flex;align-items:center;gap:12px}.ft-pk .ft-ic{font-size:20px;font-weight:400}'+
  '.ft-ver img{width:min(92vw,560px);aspect-ratio:1;object-fit:cover;border-radius:20px;background:#222;box-shadow:0 10px 40px rgba(0,0,0,.5)}.ft-ver button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}';
 document.head.appendChild(css);
 
@@ -118,7 +118,8 @@ function montar(img,cb){
  $('#ftl',ov).onclick=function(){S.q=(S.q+3)%4;S.x=S.y=0;draw()};
  $('#ftrr',ov).onclick=function(){S.q=(S.q+1)%4;S.x=S.y=0;draw()};
  $('#ftx',ov).onclick=function(){S.x=S.y=0;S.z=1;S.a=0;$('#ftz',ov).value=1;$('#ftr',ov).value=0;draw()};
- function fechar(){ov.remove();window.removeEventListener('resize',draw);window.removeEventListener('hashchange',fechar)}
+ function fechar(){window.removeEventListener('resize',draw);window.removeEventListener('hashchange',fechar);ov.classList.remove('in');setTimeout(function(){ov.remove()},200)}
+ ov.__close=fechar;anim(ov);
  $('#ftc',ov).onclick=fechar;
  window.addEventListener('resize',draw);window.addEventListener('hashchange',fechar);
  function comprime(size,max){
@@ -146,15 +147,29 @@ function ver(pequena,grande){
  var ov=document.createElement('div');ov.className='ft-ov ft-ver';
  ov.innerHTML='<img alt="Foto de perfil" src="'+pequena+'"><button aria-label="Fechar">✕</button>';
  document.body.appendChild(ov);
- function fechar(){ov.remove();window.removeEventListener('hashchange',fechar)}
+ function fechar(){window.removeEventListener('hashchange',fechar);ov.classList.remove('in');setTimeout(function(){ov.remove()},200)}
+ ov.__close=fechar;anim(ov);
  ov.onclick=fechar;window.addEventListener('hashchange',fechar);
  if(grande)Promise.resolve(grande).then(function(u){if(u&&valida(u,1)&&ov.isConnected)$('img',ov).src=u}).catch(function(){});
 }
 function menu(items){
- var ov=document.createElement('div');ov.className='ft-mn';
- ov.innerHTML='<div class="ft-sh">'+items.map(function(it,i){return '<button data-i="'+i+'"><span>'+it[0]+'</span>'+it[1]+'</button>'}).join('')+'<button data-i="-1" class="x">Cancelar</button></div>';
- document.body.appendChild(ov);
- ov.onclick=function(e){var b=e.target.closest('button');if(!b&&e.target!==ov)return;ov.remove();if(b&&+b.dataset.i>=0)items[+b.dataset.i][2]()};
+ var old=document.querySelector('.pk');if(old)old.remove();
+ var o=document.createElement('div');o.className='pk ft-pk';
+ o.innerHTML='<div class="pk-bg"></div><div class="pk-s"><div class="pk-h"><i></i></div><div class="pk-l">'+items.map(function(it,i){return '<button class="pk-o" data-i="'+i+'"><span><b class="ft-ic">'+it[0]+'</b>'+it[1]+'</span><em></em></button>'}).join('')+'</div></div>';
+ document.body.appendChild(o);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('in')})});
+ function close(){if(!o.isConnected)return;o.classList.remove('in');setTimeout(function(){o.remove()},230)}
+ o.__close=close;
+ o.querySelector('.pk-bg').onclick=close;
+ o.querySelectorAll('.pk-o').forEach(function(b){b.onclick=function(){close();items[+b.dataset.i][2]()}});
 }
+/* gesto/botão voltar do Android fecha o que estiver aberto por cima */
+function hookBack(){var prev=window.appBack;window.appBack=function(){
+ var pk=document.querySelector('.pk');if(pk){if(pk.__close)pk.__close();else{var bg=pk.querySelector('.pk-bg');if(bg)bg.click();else pk.remove()}return true}
+ var ov=document.querySelector('.ft-ov');if(ov){if(ov.__close)ov.__close();else ov.remove();return true}
+ return prev?prev():false;
+}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hookBack);else setTimeout(hookBack,0);
+function anim(ov){requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in')})})}
 window.Foto={editar:editar,menu:menu,ver:ver,valida:valida,conferir:conferir,_abrir:abrir};
 })();
