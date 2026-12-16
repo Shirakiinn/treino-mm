@@ -224,3 +224,4 @@ html:not(.pc) #nav .pc-logo,html:not(.pc) #nav .pc-me,html:not(.pc) #nav .pc-sec
 /* subtítulo do topo (ex.: módulo da aula) junto do título, não colado na lupa */
 html.pc #bar #sub{flex:1 1 auto;text-align:left;font-size:14px;font-weight:700;opacity:1;color:var(--soft);margin-left:14px;padding-left:14px;border-left:2px solid var(--line);line-height:1.6}
 html.pc #bar #sub:empty{border:0}
+.pc-s[hidden]{display:none!important}
