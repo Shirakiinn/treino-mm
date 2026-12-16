@@ -361,3 +361,12 @@ html.dark .pk-o.on{color:#5fd8c1}
 .pk-o em{font-style:normal;font-weight:900;color:#14a38b}
 html.pc .pk-s{left:50%;right:auto;bottom:50%;width:420px;border-radius:20px;transform:translate(-50%,60%);opacity:0;transition:transform .2s,opacity .2s}html.pc .pk.in .pk-s{transform:translate(-50%,50%);opacity:1}
 html.noanim .pk-s,html.noanim .pk-bg{transition:none}
+/* Consulta: módulo de cada item e filtro por módulo */
+.cq-md{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:99px;font:800 10px var(--fun);letter-spacing:.04em;font-style:normal;background:var(--chip);color:var(--soft);vertical-align:1px}
+.cq-md.m-mm{background:color-mix(in srgb,#14a38b 16%,transparent);color:#0f8a75}
+.cq-md.m-fico{background:color-mix(in srgb,#e0a800 18%,transparent);color:#9a7400}
+.cq-md.m-sd{background:color-mix(in srgb,#1f9cf0 16%,transparent);color:#1477bb}
+html.dark .cq-md.m-mm{color:#4fd1b5}html.dark .cq-md.m-fico{color:#f2c94c}html.dark .cq-md.m-sd{color:#6cc0ff}
+.cq-ms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}.cq-ms::-webkit-scrollbar{display:none}
+.cq-ms button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--soft);border-radius:99px;padding:5px 12px;font:800 13px var(--fun);cursor:pointer}
+.cq-ms button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
