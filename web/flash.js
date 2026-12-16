@@ -1,5 +1,5 @@
 /* Revisão espaçada (flashcards): transações, tabelas, mensagens de erro e conceitos.
-   Dados: window.FLASH (content/flashcards.json). Progresso: localStorage 'tmm-srs' (sincronizado, junta por cartão).
+   Dados: window.FLASH (content/mm/flashcards.json). Progresso: localStorage 'tmm-srs' (sincronizado, junta por cartão).
    Agendamento FSRS (estabilidade e dificuldade por cartão; volta com 90% de chance de lembrar). "Errei" repete na sessão. */
 (function(){
 'use strict';

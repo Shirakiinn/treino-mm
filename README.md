@@ -21,7 +21,7 @@ O simulador é uma simulação não oficial para estudo, sem vínculo com a SAP 
 
 ## Publicar conteúdo novo
 
-Edite os arquivos em `content/` (simulador, curso, apostila) ou `web/` (telas do app) e faça push na `main`. O workflow "Publicar conteúdo" roda `scripts/publicar.sh`, que gera `dist/bundle.zip`, sobe a versão e faz commit. Para publicar à mão:
+Edite os arquivos em `content/mm/` (simulador, curso, apostila) ou `web/` (telas do app) e faça push na `main`. O workflow "Publicar conteúdo" roda `scripts/publicar.sh`, que gera `dist/bundle.zip`, sobe a versão e faz commit. Para publicar à mão:
 
 ```bash
 npm ci
@@ -33,7 +33,8 @@ git add dist && git commit -m "Publicar conteúdo" && git push
 
 | Pasta | O que tem |
 | --- | --- |
-| `content/` | Fontes: `simulador.html`, `curso.md`, `apostila.md` |
+| `content/<módulo>/` | Fontes de cada módulo. Hoje só `content/mm/`: `simulador.html`, `curso.md`, `apostila.md`, `flashcards.json`, `questoes.json`, `consulta.json`. O Módulo 0 do `curso.md` é o curso Fundamentos SAP (ver `web/modulos.js`) |
+| `content/novidades.txt` | Nome e texto da próxima atualização |
 | `web/` | Telas do app (curso, apostila, menu) e a camada que adapta o simulador ao celular |
 | `scripts/` | `build-web.mjs` monta `www/`; `publicar.sh` gera o pacote de atualização |
 | `dist/` | O que o app baixa: `version.json`, `bundle.zip` e o APK mais recente |

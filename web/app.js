@@ -6,8 +6,10 @@ var C = window.CONTEUDO, A = window.AndroidApp || null;
 var $ = function(s){return document.querySelector(s)};
 var view=$('#view'), ttl=$('#ttl'), sub=$('#sub'), bk=$('#bk');
 var LS={done:'tmm-done',last:'tmm-last',set:'tmm-set'};
-var lessons=[]; C.course.modules.forEach(function(m){m.lessons.forEach(function(l){l.mod=m;lessons.push(l)})});
-var byN={}; lessons.forEach(function(l){byN[l.n]=l});
+/* a Trilha mostra só o curso do módulo ativo (web/modulos.js); byN conhece todas as aulas para links */
+var CUR=(window.Modulos&&Modulos.curso())||C.course;
+var byN={},ALL=[]; C.course.modules.forEach(function(m){m.lessons.forEach(function(l){l.mod=m;byN[l.n]=l;ALL.push(l)})});
+var lessons=[]; CUR.modules.forEach(function(m){m.lessons.forEach(function(l){lessons.push(l)})});
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var done=load(LS.done,{}), sets=load(LS.set,{rot:true,theme:'q'});
@@ -156,6 +158,7 @@ var OFF=[0,44,66,44,0,-44,-66,-44];
 /* cartão "Continuar de onde parou": a ação principal da tela inicial fica no topo */
 function contCard(nx,nd){
  var tot=lessons.length,pc=Math.round(nd*100/tot);
+ if(!nx&&window.Modulos&&Modulos.get(Modulos.ativo()).base)return '<div class="cont u2"><div class="cont-t"><small>FUNDAMENTOS CONCLUÍDOS</small><b>Base de SAP pronta!</b><span>Agora escolha o módulo para seguir. O MM já está aberto.</span></div><a class="btn3d inv" href="#/modulos">Escolher módulo</a><span class="cont-ic">🧭</span></div>';
  if(!nx)return '<div class="cont u2"><div class="cont-t"><small>CURSO CONCLUÍDO</small><b>Você terminou as '+tot+' aulas!</b><span>Agora é revisar e treinar simulados.</span></div><a class="btn3d inv" href="#/provas">🎯 Ir para os simulados</a><span class="cont-ic">🏆</span></div>';
  var m=nx.mod,vid=VIDEOS.indexOf(nx.n)>=0;
  return '<div class="cont u'+(m.n%6)+'"><div class="cont-t"><small>'+(nd?'CONTINUAR':'COMEÇAR')+' · MÓDULO '+m.n+'</small><b>Aula '+nx.n+'. '+esc(nx.title)+'</b>'+(nx.tx&&nx.tx.length?'<span class="cont-tx">'+nx.tx.slice(0,4).map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>':'')+
@@ -174,7 +177,7 @@ function home(){
   if(window.Plus)[Plus.missoesCard(),Plus.qdiaCard(),Plus.provaCard()].forEach(function(c){if(c)cards.push(c)});
   h+='<section class="today"><h3 class="mod">Hoje</h3><div class="hs" id="hs">'+cards.map(function(c){return '<div class="hs-i">'+c+'</div>'}).join('')+'</div><div class="hs-dots" id="hsd">'+cards.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></section><h3 class="mod">Trilha</h3>';
  }
- C.course.modules.forEach(function(m){
+ CUR.modules.forEach(function(m){
   var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
   h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+m.n+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div>'+(all?'<a class="ub-g ub-cr'+(window.Plus&&Plus.crowns()[m.n]?' won':'')+'" href="#/lendario/'+m.n+'" aria-label="Modo lendário">👑</a>':'')+'<a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
   m.lessons.forEach(function(l,i){
@@ -247,9 +250,9 @@ if(G)G.on(function(ev){
  (ev.news||[]).forEach(function(a,i){setTimeout(function(){toast(a.ic+' Conquista: '+a.t)},1500+i*1800)});
 });
 function lessonDone(n){
- var l=byN[n],i=lessons.indexOf(l),nx=lessons[i+1],m=l.mod;
+ var l=byN[n],i=ALL.indexOf(l),nx=ALL[i+1],m=l.mod;
  var modAll=m.lessons.every(function(x){return done[x.n]}),all=nDone()===lessons.length;
- var ev=G?G.addXP(50,'aula',{modulo:modAll,curso:all}):null;
+ var dm=window.Modulos?Modulos.deAula(l.n):'mm';if(window.Modulos&&dm!==Modulos.ativo())all=false;var ev=G?G.addXP(50,'aula',{modulo:modAll&&dm==='mm',curso:all&&dm==='mm',mod:dm}):null;
  var lines=['Aula '+l.n+'. '+l.title];if(modAll)lines.push('Módulo '+m.n+' concluído! 🎉');
  if(ev&&ev.streakUp)lines.push(ev.stats.streak>1?'Ofensiva subiu para '+ev.stats.streak+' dias!':'Você começou uma ofensiva!');
  if(ev&&ev.goalHit)lines.push('Meta diária batida!');
@@ -260,7 +263,7 @@ function lesson(n){
  var l=byN[n];if(!l)return home();
  activeLesson=n;save(LS.last,n);missao(true);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
- var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
+ var i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
  var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+modos(l)+'<div class="prose">'+l.html+'</div>'+
   '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';

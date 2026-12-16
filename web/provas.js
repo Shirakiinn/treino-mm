@@ -1,5 +1,5 @@
 /* Simulados da C_TS452: prova cronometrada, treino por tema, tarefas práticas e revisão de erros.
-   Dados: window.QUESTOES (content/questoes.json). Progresso: localStorage 'tmm-quiz' (sincronizado). */
+   Dados: window.QUESTOES (content/mm/questoes.json). Progresso: localStorage 'tmm-quiz' (sincronizado). */
 (function(){
 'use strict';
 var Q=window.QUESTOES; if(!Q)return;
