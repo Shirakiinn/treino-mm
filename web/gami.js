@@ -57,7 +57,7 @@ var ACH=[
  {id:'rev300',ic:'🧠',t:'Memória de elefante',d:'Revisar 300 cartões'},
  {id:'quiz100',ic:'💯',t:'Gabaritou',d:'Acertar tudo no quiz de uma aula'},
  {id:'simu',ic:'🎯',t:'Primeiro simulado',d:'Entregar um simulado da C_TS452',mod:'mm'},
- {id:'simu70',ic:'🥇',t:'Aprovado',d:'Tirar 70% ou mais num simulado',mod:'mm'},
+ {id:'simu70',ic:'🥇',t:'Aprovado',d:'Passar da nota de corte (76%) num simulado',mod:'mm'},
  {id:'meta7',ic:'✅',t:'Meta firme',d:'Bater a meta diária 7 vezes'}
 ];
 var listeners=[];
@@ -96,7 +96,7 @@ function addXP(n,motivo,extra){
  chk(after.total>=500,'xp500');chk(after.total>=2000,'xp2000');
  chk((S.cnt.cartao||0)>=50,'rev50');chk((S.cnt.cartao||0)>=300,'rev300');
  chk((S.cnt.meta||0)>=7,'meta7');
- chk(motivo==='simulado','simu');chk(motivo==='simulado'&&extra&&extra.pct>=70,'simu70');
+ chk(motivo==='simulado','simu');chk(motivo==='simulado'&&extra&&extra.pct>=((window.QUESTOES&&QUESTOES.prova&&QUESTOES.prova.corte)||76),'simu70');
  chk(after.lessons>=1,'aula1');chk(after.lessons>=10,'aula10');
  if(extra&&extra.modulo)chk(true,'mod');if(extra&&extra.curso)chk(true,'curso');
  save();
