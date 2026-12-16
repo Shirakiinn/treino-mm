@@ -22,14 +22,14 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 | Módulo | Aulas | Transações principais | Apostila |
 | --- | --- | --- | --- |
 | 0. A base de SAP (Fundamentos) | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Processos ponta a ponta · P5 Fiscal brasileiro | SMEN, FB03, MM03, J1B3N | Apostila dos Fundamentos |
-| 1. Fundamentos de MM | P6 A prova C\_TS452 · 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
+| 1. Fundamentos de MM | P6 A prova C\_TS452 · 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, /UI2/FLP, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
 | 3. Compras | 7 Requisição · 8 Pedido · 8B Configurar o pedido · 8C Saída do pedido e modificação em massa · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 11B Configurar a liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, OMF4, M/08, MEK1, MN04, ME9F, SOST, MEMASSPO, ME31K, ME31L, ME57, ME59N, ME29N, CL24N | Cap. 4, 10 |
 | 4. Planejamento | 13 MRP baseado em consumo · 13B Configurar o MRP | MD01N, MD03, MD04, MD05, MD14, OMDQ, OMI4, OPPR | Cap. 11 |
 | 5. Estoque | 14 Entradas · 15 Saídas e reservas · 16 Transferências · 17 Inventário · 18 Relatórios e fechamento | MIGO, MB21, MB25, MI01–MI07, MMBE, MB51, MB52, MB5B, MMPV, OB52 | Cap. 5 |
 | 6. Faturas e contabilidade | 19 MIRO e bloqueios · 20 Débitos posteriores, frete, ERS · 21 Avaliação e determinação de contas · 21B Avaliação separada | MIRO, MIR7, MRBR, MR8M, MRRL, MR11, MR21, CKM3, OBYC, OMWC, OMS2, OMSK | Cap. 5, 6 |
-| 7. Brasil | 22 Impostos e NF no MM · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, SE09, STMS | Cap. 7 |
-| 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9, 12, 13 |
+| 7. Brasil | 22 Impostos e NF no MM · 22B NF-e de entrada por XML · 23 IBS/CBS no MM · 23B Reforma na prática: pedido, NF-e e contabilização · 23C Aplicar uma entrega fiscal | J1BTAX, FTXP, J1B3N, J1BNFE, EDOC_COCKPIT, SE09, STMS | Cap. 7 |
+| 8. Engenheiro de suporte | 24 Anatomia de um ticket · 25 Tabelas · 26 Logs e erros · 27 Debug básico · 28 Customizing, transportes e notas · 29 Integração MM-FI · 30 Projeto final | SE16N, SE11, SU53, ST22, SM21, SM37, SLG1, WE02, BD87, /h, SE91, SE09, STMS, SNOTE, FB03, FBL1N | Cap. 8, 9, 12, 13 |
 
 Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do Módulo 0 são curtas). Faça sempre a prática no simulador antes de passar para a próxima aula.
 
@@ -388,6 +388,7 @@ Comece aqui se SAP, contabilidade, processos ou fiscal ainda são novidade. São
 2. Exiba o pedido 4500000456. Clique no campo Fornecedor e aperte F1: anote tabela e campo (EKKO-LIFNR).
 3. Vá em Sistema > Status e anote o nome do programa e da tela.
 4. Abra `/oMMBE` para ter duas janelas ao mesmo tempo.
+5. No S/4HANA o usuário de negócio quase sempre trabalha no **Fiori**. Abra `/n/UI2/FLP` (ou Logística > SAP Fiori) e use os apps Gerenciar pedidos de compra (F0842A), Estoque: material individual (F1076) e Lista de faturas de fornecedor (F1060A). Cada um mostra a transação de SAP GUI equivalente: quando o usuário mandar print de um app Fiori, é nela que você reproduz. No modo ECC o launchpad não existe.
 
 **Confira:** qual a diferença entre `/n` e `/o`? Por que um consultor pede o F1 técnico num ticket?
 
@@ -1751,6 +1752,59 @@ Fontes: [Ajustar as configurações para avaliação separada](https://learning.
 
     Por quê: Mudar um código usado distorceria documentos antigos.
 
+### Aula 22B. NF-e de entrada: do XML à MIGO e à MIRO
+
+**Chamado INC0050247 · Prioridade 2 · Recebimento fiscal:** "Chegaram três notas hoje e o monitor de entrada está colorido: uma verde, uma vermelha e uma amarela. O almoxarifado quer dar entrada e a gente não sabe o que pode e o que não pode."
+
+**Objetivo:** ler o XML da NF-e do fornecedor, conferir com o pedido, registrar a manifestação do destinatário e lançar entrada e fatura a partir do XML.
+
+**Entenda:**
+
+- **O caminho do XML.** O fornecedor emite a NF-e, a SEFAZ autoriza e o XML chega à empresa (e-mail, portal ou download da SEFAZ). A **mensageria** (GRC NF-e, DRC ou um produto de terceiros) recebe, valida a assinatura e a autorização e mostra num monitor. O SAP não confere sozinho o comercial: é o monitor que compara o XML com o pedido.
+- **A conferência.** Os campos que mais travam: `xPed`/`nItemPed` (pedido e item que o fornecedor informou), CNPJ do emitente x fornecedor do pedido, NCM, quantidade (`qCom`) x quantidade em aberto, preço (`vUnCom`) x preço do pedido. Divergência de preço ou quantidade não se resolve no recebimento: o comprador corrige o pedido, ou a nota é recusada.
+- **Manifestação do destinatário.** Eventos que a empresa envia à SEFAZ sobre a nota: 210210 Ciência da operação, 210200 Confirmação da operação, 210220 Desconhecimento da operação e 210240 Operação não realizada. Recusar mercadoria com nota errada é 210240.
+- **Entrada e fatura a partir do XML.** Validada a nota, a MIGO é lançada com o pedido do XML e o número da NF na nota de remessa; a MIRO recebe número, série, chave de acesso e valor da nota. Na reforma, o grupo `IBSCBS` do XML (CST e cClassTrib) também é conferido, e em 2026 é informativo.
+- **No dia a dia.** No GRC o monitor de entrada fica no próprio GRC; no DRC é o eDocument Cockpit (`EDOC_COCKPIT`); nas mensagerias de terceiros cada uma tem o seu. A tela muda, os passos não. O GRC NF-e teve fim de manutenção em 31/12/2025, e o sucessor é o DRC ([blog SAP](https://blogs.sap.com/2023/04/13/sap-electronic-invoicing-for-brazil-sap-nfe-end-of-maintenance/)).
+
+Fonte: [Discovering SAP Document and Reporting Compliance](https://learning.sap.com/courses/sap-btp-fundamentals-level-3-advanced-services-integration-enterprise-architecture/managing-sap-document-and-reporting-compliance), SAP Learning, e o Manual de Orientação do Contribuinte da NF-e (eventos do destinatário) no Portal Nacional da NF-e.
+
+**Leia:** Apostila, cap. 7.6.
+
+**Pratique:**
+
+1. `EDOC_COCKPIT`: veja as três notas e o status de cada uma.
+2. NF-e 7781 (verde): abra a aba XML e ache `xPed`, `qCom`, `vUnCom` e o grupo `IBSCBS`. Registre a Ciência da operação (Manifestar) e use Lançar entrada: confira na MIGO o pedido e a nota de remessa e lance. Volte e use Lançar fatura.
+3. NF-e 7790 (vermelha): na Conferência, ache o campo divergente. Decida com o "comprador": corrigir o pedido na `ME22N` ou registrar 210240. É o chamado INC0041096.
+4. NF-e 4533 (amarela): sem `xPed`. Ache o pedido do 200160 para CHP-AC2 (`ME2L`), atribua e lance a entrada. É o chamado INC0041098.
+5. Aba Documentos SAP: veja o documento de material e a fatura ligados à nota.
+
+**Confira:** o almoxarifado quer dar entrada numa nota vermelha "porque o material está certo". O que você responde? Que evento a empresa manda quando recusa a mercadoria?
+
+**Resolução do chamado:** Verde é nota conferida com o pedido: pode dar entrada (MIGO) e depois lançar a fatura (MIRO) a partir do XML. Vermelha é divergência (na 7790, o preço): não se dá entrada; o comprador corrige o pedido ou a empresa registra 210240 e pede nota nova. Amarela é nota sem pedido: alguém precisa atribuir o pedido certo antes. O chamado fecha quando uma NF-e tiver entrada lançada pelo monitor e você tiver registrado uma manifestação.
+
+**Quiz:**
+
+1. A NF-e chegou com preço unitário maior que o do pedido. O que o recebimento faz?
+    - [ ] Dá entrada e deixa a MIRO resolver
+    - [x] Não dá entrada: o comprador confirma e corrige o pedido, ou a nota é recusada
+    - [ ] Muda o preço no XML
+
+    Por quê: O XML é assinado e não pode ser alterado. Entrar com divergência joga o problema para a MIRO (bloqueio R) e para o pagamento.
+
+2. Qual evento a empresa registra quando recusa a mercadoria de uma NF-e?
+    - [ ] 210210 Ciência da operação
+    - [ ] 210200 Confirmação da operação
+    - [x] 210240 Operação não realizada
+
+    Por quê: 210240 informa à SEFAZ que a operação não aconteceu; 210220 é para nota que a empresa nem reconhece.
+
+3. O XML veio sem `xPed`. Qual é a ação certa?
+    - [x] Achar o pedido em aberto do fornecedor e atribuir no monitor
+    - [ ] Criar um pedido novo igual à nota
+    - [ ] Lançar a entrada sem pedido (movimento 501)
+
+    Por quê: O pedido já existe; falta só a referência. Criar pedido ou entrada sem pedido duplica compromisso e perde o controle de compras.
+
 ### Aula 23. IBS e CBS no MM
 
 **Chamado INC0050223 · Prioridade 3 · Fornecedor 200150:** "Na fatura de dezembro apareceu CBS de 0,9% e IBS de 0,1%, mas o total a pagar não mudou. Vocês calcularam errado?"
@@ -2035,6 +2089,7 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 5. `SLG1`: log de aplicação (muito usado por interfaces e NF-e).
 6. `SM13`: atualização que falhou depois de gravar (documento "sumiu").
 7. Mensagem: clique duas vezes na mensagem de erro e leia o texto longo; anote classe e número (ex.: M7 021, ME 083).
+8. `WE02`: filtre IDocs de entrada com status 51 e leia o texto do status. Um IDoc é a mensagem de uma interface (EDI com fornecedor, outro sistema): o registro de controle diz quem mandou e o tipo (`ORDRSP` = confirmação de pedido, `INVOIC` = fatura, `DESADV` = aviso de remessa), os segmentos trazem os dados e os status contam a história (53 = gravado, 51 = erro, 64 = esperando processamento, 69 = editado). Corrija a causa e reprocesse na `BD87`. É o chamado INC0041100 da fila.
 
 **Confira:** usuário diz "gravei o pedido mas ele não existe". Qual transação primeiro?
 

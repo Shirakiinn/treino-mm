@@ -48,6 +48,7 @@ var CHECK={
  21:function(){return D('mr21')&&D('ckm3')},
  '21B':function(){return Object.keys(St().done).some(function(k){return /^sv_|^miro_sv$/.test(k)})},
  22:function(){return D('j1b3n')&&D('j1btax')},
+ '22B':function(){return D('nfigr')&&D('nfiev')},
  23:function(){return D('j1b3n')},
  '23B':function(){return D('j1btax')&&D('slg1')},
  '23C':function(){return ev('tlrOK()')&&Object.keys(St().nf).some(function(k){var n=St().nf[k];return k!=='4520'&&k!=='4521'&&!n.cbs0&&(n.items||[]).some(function(x){return x.mat==='CHP-AC2'})})},

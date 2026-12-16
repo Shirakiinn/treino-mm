@@ -287,6 +287,22 @@
   "NACE": {
    "n": "Customizing de mensagens",
    "d": "Tipos de mensagem, esquema RMBEF1 e requisitos da aplicação EF (pedido)."
+  },
+  "EDOC_COCKPIT": {
+   "n": "NF-e de entrada (eDocument Cockpit)",
+   "d": "Nota vermelha = divergência com o pedido; amarela = sem pedido no XML. Confira campo a campo antes de dar entrada."
+  },
+  "WE02": {
+   "n": "Exibir IDoc",
+   "d": "Interface \"não chegou\": filtre status 51 e leia o texto do status. Corrija o segmento se o dado veio errado."
+  },
+  "BD87": {
+   "n": "Reprocessar IDocs",
+   "d": "Depois de corrigir a causa (no SAP ou no segmento), reprocessa 51, 64 e 69."
+  },
+  "/UI2/FLP": {
+   "n": "Fiori Launchpad",
+   "d": "Print de app Fiori no chamado: ache a transação equivalente e reproduza no GUI."
   }
  },
  "tab": {

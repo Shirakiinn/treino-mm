@@ -1,3 +1,6 @@
+NF-e de entrada update
+Aula nova 22B: NF-e de entrada do XML à MIGO e à MIRO, com monitor (EDOC_COCKPIT), conferência com o pedido e manifestação do destinatário. IDocs com erro na WE02 e BD87 (aula 26) e o Fiori Launchpad com 3 apps (aula 1). Mais 3 chamados na fila do simulador.
+
 Pedido e fechamento update
 Na aula 8C você aprende a resolver pedido que não chega ao fornecedor (MN04, ME9F, SOST e SCOT) e a fazer modificação em massa de pedidos (MEMASSPO e ME80FN). A aula 18 ganhou a OB52, que separa o período do FI do período do MM, e entraram 3 chamados novos na fila. Também foram atualizados os prazos da reforma (Simples e MEI em 2027, NT na v1.61) e o prazo do ECC.
 
