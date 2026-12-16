@@ -101,7 +101,7 @@ function dirtyPub(){clearTimeout(pubT);pubT=setTimeout(publish,4000)}
 function publish(){
  var m=me();if(!m||pubBusy||!navigator.onLine)return Promise.resolve(null);
  pubBusy=true;
- var s=myStats(),upd={xp:s.xp,streak:s.streak,best:s.best,level:s.level,aulas:s.aulas,lastDay:s.lastDay,ach:s.ach,soc:Object.keys(soc.ach),up:Date.now()};
+ var s=myStats(),upd={xp:s.xp,streak:s.streak,best:s.best,level:s.level,aulas:s.aulas,lastDay:s.lastDay,ach:s.ach,soc:Object.keys(soc.ach),mods:window.Modulos?Modulos.resumo():{},up:Date.now()};
  var roll=null;
  if(m.wk&&m.wk!==s.wk)roll=rollover(m,s);
  upd.wk=s.wk;upd.wxp=s.wxp;

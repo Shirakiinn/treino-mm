@@ -8,7 +8,7 @@ var KEY='tmm-gami', A=window.AndroidApp||null;
 function day(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]+n);return day(d)}
 function load(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=s||{};
- s.xp=s.xp||{};s.frz=s.frz||[];s.ach=s.ach||{};s.cnt=s.cnt||{};if(s.goal==null)s.goal=50;if(s.freezes==null)s.freezes=1;if(s.best==null)s.best=0;
+ s.xp=s.xp||{};s.xpm=s.xpm||{};s.frz=s.frz||[];s.ach=s.ach||{};s.cnt=s.cnt||{};if(s.goal==null)s.goal=50;if(s.freezes==null)s.freezes=1;if(s.best==null)s.best=0;
  if(!s.log){s.log=s.frz.map(function(d){return {t:'frz',d:d}})} /* histórico começa com as proteções já usadas */
  return s}
 var S=load();
@@ -46,8 +46,8 @@ function week(){var o=[],k=day();for(var i=6;i>=0;i--){var d=addDays(k,-i);o.pus
 var ACH=[
  {id:'aula1',ic:'🎓',t:'Primeira aula',d:'Concluir uma aula'},
  {id:'aula10',ic:'📚',t:'Dez aulas',d:'Concluir 10 aulas'},
- {id:'curso',ic:'🏆',t:'Curso completo',d:'Concluir todas as aulas'},
- {id:'mod',ic:'🧩',t:'Módulo fechado',d:'Concluir um módulo inteiro'},
+ {id:'curso',ic:'🏆',t:'Curso completo',d:'Concluir todas as aulas',mod:'mm'},
+ {id:'mod',ic:'🧩',t:'Módulo fechado',d:'Concluir um módulo inteiro',mod:'mm'},
  {id:'of3',ic:'🔥',t:'Esquentando',d:'Ofensiva de 3 dias'},
  {id:'of7',ic:'🔥',t:'Uma semana',d:'Ofensiva de 7 dias'},
  {id:'of30',ic:'🌋',t:'Imparável',d:'Ofensiva de 30 dias'},
@@ -56,8 +56,8 @@ var ACH=[
  {id:'rev50',ic:'🧠',t:'Memória afiada',d:'Revisar 50 cartões'},
  {id:'rev300',ic:'🧠',t:'Memória de elefante',d:'Revisar 300 cartões'},
  {id:'quiz100',ic:'💯',t:'Gabaritou',d:'Acertar tudo no quiz de uma aula'},
- {id:'simu',ic:'🎯',t:'Primeiro simulado',d:'Entregar um simulado da C_TS452'},
- {id:'simu70',ic:'🥇',t:'Aprovado',d:'Tirar 70% ou mais num simulado'},
+ {id:'simu',ic:'🎯',t:'Primeiro simulado',d:'Entregar um simulado da C_TS452',mod:'mm'},
+ {id:'simu70',ic:'🥇',t:'Aprovado',d:'Tirar 70% ou mais num simulado',mod:'mm'},
  {id:'meta7',ic:'✅',t:'Meta firme',d:'Bater a meta diária 7 vezes'}
 ];
 var listeners=[];
@@ -81,6 +81,9 @@ function addXP(n,motivo,extra){
  n=Math.round(+n||0);if(n<=0&&motivo!=='check')return stats();
  var k=day(),before=stats();
  S.xp[k]=(S.xp[k]||0)+n;
+ /* XP de módulo que não é MM fica marcado em xpm (o de MM é o resto; ver web/modulos.js) */
+ var md=(extra&&extra.mod)||(window.Modulos?Modulos.ativo():'mm');
+ if(md&&md!=='mm'){S.xpm[md]=S.xpm[md]||{};S.xpm[md][k]=(S.xpm[md][k]||0)+n}
  var after=stats(),news=[];
  if(after.streak>S.best)S.best=after.streak;
  if(!before.studiedToday&&after.studiedToday&&after.streak===1)logEv({t:'ini',d:k,n:1});
@@ -111,6 +114,7 @@ window.SyncMerge=window.SyncMerge||{};
 window.SyncMerge[KEY]=function(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(e){}try{y=JSON.parse(b)||{}}catch(e){}
  x.xp=x.xp||{};x.ach=x.ach||{};x.frz=x.frz||[];x.cnt=x.cnt||{};
  for(var k in (y.xp||{}))x.xp[k]=Math.max(x.xp[k]||0,y.xp[k]);
+ x.xpm=x.xpm||{};for(var m in (y.xpm||{})){x.xpm[m]=x.xpm[m]||{};for(k in y.xpm[m])x.xpm[m][k]=Math.max(x.xpm[m][k]||0,y.xpm[m][k])}
  for(k in (y.ach||{}))if(!x.ach[k])x.ach[k]=y.ach[k];
  for(k in (y.cnt||{}))x.cnt[k]=Math.max(x.cnt[k]||0,y.cnt[k]);
  (y.frz||[]).forEach(function(d){if(x.frz.indexOf(d)<0)x.frz.push(d)});

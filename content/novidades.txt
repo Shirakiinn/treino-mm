@@ -1,2 +1,2 @@
-Visual fix
-Ícones que viravam quadradinho no Windows, módulo da aula junto do título no PC
+Base de módulos
+Preparação para outros módulos SAP além do MM. Nada muda na tela e todo o seu progresso continua igual.
