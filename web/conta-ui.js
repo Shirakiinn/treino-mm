@@ -39,6 +39,15 @@ function after(ctx,a){
 function signedOut(ctx,welcome){
  var mode=ctx.mode||'entrar';
  var h='<div class="acc-hd">'+mila(welcome?'oi':'feliz',96)+'<h2>'+(welcome?'Bem-vindo ao Treino MM!':'Sua conta')+'</h2><p class="muted">Entre para salvar seu progresso e continuar de onde parou no celular e no computador.</p></div>';
+ if(mode==='reset'||mode==='enviado'){
+  var em=esc(ctx.resetEmail||'');
+  if(mode==='enviado')return '<div class="acc-hd">'+mila('feliz',96)+'<h2>Confira seu e-mail</h2><p class="muted">Se existir uma conta com <b>'+em+'</b>, mandamos um link para criar uma senha nova. Olhe também a caixa de spam.</p></div>'+
+   '<div class="card"><button class="btn3d w" id="accback">Voltar para entrar</button><button class="acc-link" id="accagain" style="display:block;margin:8px auto 0">Não chegou? Enviar de novo</button></div>';
+  return '<div class="acc-hd">'+mila('pensando',96)+'<h2>Esqueceu a senha?</h2><p class="muted">Digite o e-mail da sua conta. Vamos mandar um link para você criar uma senha nova.</p></div>'+
+   '<div class="card"><form id="accrf"><input class="acc-in" id="accre" type="email" placeholder="E-mail" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+em+'" required>'+
+   '<div class="acc-err" id="accx"></div><button class="btn3d w" id="accrs" type="submit">Enviar link</button></form>'+
+   '<button class="acc-link" id="accback" style="display:block;margin:8px auto 0">‹ Voltar para entrar</button></div>';
+ }
  if(!C.configured())return h+'<div class="card"><b>Login em configuração</b><p class="muted">O login com Google e e-mail ainda está sendo ligado. Por enquanto o progresso fica salvo neste aparelho.</p></div>';
  h+='<div class="card"><button class="acc-g" id="accg">'+GLOGO+'Continuar com Google</button>'+
   '<div class="acc-or">ou com e-mail</div>'+
@@ -81,10 +90,14 @@ function bind(ctx,welcome,rerender){
   b.disabled=true;b.textContent=ctx.mode==='criar'?'Criando…':'Entrando…';
   (ctx.mode==='criar'?C.signUp(n,e,p):C.signIn(e,p)).then(function(a){after(ctx,a)},function(e2){b.disabled=false;b.textContent=ctx.mode==='criar'?'Criar conta':'Entrar';err(C.msg(e2))});
  };
- var r=$('#accr');if(r)r.onclick=function(){
-  var e=$('#acce').value.trim();if(!e){err('Digite seu e-mail acima e toque de novo em "Esqueci a senha".');$('#acce').focus();return}
-  C.reset(e).then(function(){ctx.toast('Se existir conta com '+e+', chegou um e-mail para criar uma senha nova. Olhe também o spam.',null,null,8000)},function(e2){err(C.msg(e2))});
- };
+ var r=$('#accr');if(r)r.onclick=function(){ctx.resetEmail=$('#acce').value.trim();ctx.mode='reset';rerender();var i=$('#accre');if(i)i.focus()};
+ var bk=$('#accback');if(bk)bk.onclick=function(){ctx.mode='entrar';rerender();var i=$('#acce');if(i&&ctx.resetEmail)i.value=ctx.resetEmail};
+ var ag=$('#accagain');if(ag)ag.onclick=function(){ctx.mode='reset';rerender()};
+ var rf=$('#accrf');if(rf){var ri=$('#accre');if(ri&&!ri.value)setTimeout(function(){ri.focus()},50);rf.onsubmit=function(ev){
+  ev.preventDefault();err('');var e=$('#accre').value.trim(),b=$('#accrs');if(!e)return err('Digite seu e-mail.');
+  b.disabled=true;b.textContent='Enviando…';
+  C.reset(e).then(function(){ctx.resetEmail=e;ctx.mode='enviado';rerender()},function(e2){b.disabled=false;b.textContent='Enviar link';err(/EMAIL_NOT_FOUND/.test(e2.message)?'Não achei conta com esse e-mail. Confira ou crie uma conta.':C.msg(e2))});
+ }}
  var sk=$('#accskip');if(sk)sk.onclick=function(){localStorage.setItem('tmm-acc-skip','1');location.hash='#/curso'};
  var n2=$('#snow');if(n2)n2.onclick=function(){n2.textContent='Sincronizando…';S.now().then(function(r){n2.textContent='Sincronizar agora';ctx.toast(r?'Sincronizado.':'Não consegui sincronizar agora. Tento de novo sozinho.')})};
  var o=$('#accout');if(o)o.onclick=function(){

@@ -1,2 +1,2 @@
-Sobre update
-Sobre: Mila inspirada na Lu Vieira e só as referências (SAP Learning e SAP Help Portal)
+Login fix
+"Esqueci a senha" abre uma tela só com o campo de e-mail
