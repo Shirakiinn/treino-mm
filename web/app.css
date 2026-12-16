@@ -611,3 +611,9 @@ body.insim #pptimer{display:block}
 .modos .vabtn{margin:0}
 .gubtn{background:#1db954;color:#06210f}
 html.dark .gubtn{background:#1db954;color:#06210f}
+
+/* aviso de proteção usada / ofensiva perdida e histórico */
+.big-fire.ice,.big-fire.lost{animation:jump .7s ease-out}
+.cel.note-frz .cel-in h2{color:#1c9be6}.cel.note-lost .cel-in h2{color:#e0521b}
+.shist>div{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.shist>div:first-child{border-top:0}
+.shist span{font-size:22px;width:30px;text-align:center}.shist b{display:block;font-weight:800;font-size:14px}.shist small{color:var(--soft);font-weight:700;font-size:12px;text-transform:none}

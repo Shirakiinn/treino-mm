@@ -21,7 +21,11 @@ public class Widget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) update(c, m, id);
+        Reminders.scheduleRefresh(c); // garante a atualização sozinha (virada do dia e ao longo do dia)
     }
+
+    @Override
+    public void onEnabled(Context c) { Reminders.scheduleRefresh(c); }
 
     @Override
     public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) {
@@ -92,13 +96,15 @@ public class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.w_streak, "🔥 " + s.streak);
         v.setTextColor(R.id.w_streak, studied ? Color.parseColor("#ff8a00") : soft);
         String sub;
-        if (small) sub = s.goalDone() ? "Meta batida!" : studied ? s.today + "/" + s.goal + " XP" : s.streak > 0 ? "Em risco!" : "Bora começar";
+        if (small) sub = s.goalDone() ? "Meta batida!" : studied ? s.today + "/" + s.goal + " XP" : s.savedYesterday ? "🧊 Protegido" : s.streak > 0 ? "Em risco!" : s.lostStreak > 0 ? "Perdida 💔" : "Bora começar";
         else if (s.goalDone()) sub = "Meta de hoje batida!";
         else if (studied) sub = "Faltam " + (s.goal - s.today) + " XP para a meta";
+        else if (s.savedYesterday) sub = s.freezes > 0 ? "🧊 Proteção salvou ontem. Estude hoje!" : "🧊 Proteção usada. Hoje sem proteção!";
         else if (s.streak > 0) sub = "Ofensiva em risco: estude hoje!";
+        else if (s.lostStreak > 0) sub = "Ofensiva de " + s.lostStreak + (s.lostStreak == 1 ? " dia" : " dias") + " perdida. Recomece hoje!";
         else sub = "Comece uma ofensiva hoje";
         v.setTextViewText(R.id.w_sub, sub);
-        v.setTextColor(R.id.w_sub, !studied && s.streak > 0 ? Color.parseColor("#e0521b") : small ? soft : ink);
+        v.setTextColor(R.id.w_sub, !studied && s.savedYesterday ? Color.parseColor("#1c9be6") : !studied && (s.streak > 0 || s.lostStreak > 0) ? Color.parseColor("#e0521b") : small ? soft : ink);
         v.setProgressBar(R.id.w_prog, 100, Math.min(100, s.today * 100 / Math.max(1, s.goal)), false);
         v.setTextViewText(R.id.w_goal, s.today + "/" + s.goal + " XP");
         v.setTextViewText(R.id.w_lvl, "Nv " + Math.max(1, s.level));

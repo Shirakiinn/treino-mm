@@ -15,6 +15,8 @@ class Stats {
     int today, goal = 50, streak, freezes, total, level, due;
     String lastDay = "", day = "", next = "", nextN = "";
     int best;
+    int lostStreak = 0;               // ofensiva que acabou de zerar (para avisar no widget)
+    boolean savedYesterday = false;   // ontem foi coberto por uma proteção
     int[] week = new int[0];          // XP dos últimos 7 dias (-1 = protegido)
     String[] misT = new String[0];    // missões do dia
     int[] misC = new int[0], misN = new int[0];
@@ -95,9 +97,16 @@ class Stats {
             int sh = Math.min(7, Math.max(0, daysSince(s.day)));
             if (sh > 0 && s.week.length == 7) { int[] w2 = new int[7]; for (int i = 0; i < 7; i++) w2[i] = i + sh < 7 ? s.week[i + sh] : 0; s.week = w2; }
         }
-        // ofensiva continua se estudou hoje ou ontem (ou se as proteções cobrem os dias perdidos)
-        int missed = daysSince(s.lastDay) - 1; // dias sem estudo entre o último dia ativo e hoje
-        if (s.lastDay.isEmpty() || missed > s.freezes) s.streak = 0;
+        // ofensiva continua se estudou hoje ou ontem (ou se as proteções cobrem os dias perdidos).
+        // Faz aqui a mesma conta que o app faz ao abrir, para o widget já mostrar certo sem abrir o app.
+        int missed = s.lastDay.isEmpty() ? 0 : daysSince(s.lastDay) - 1; // dias sem estudo entre o último dia ativo e hoje
+        if (s.lastDay.isEmpty()) s.streak = 0;
+        else if (missed > s.freezes) { if (s.streak > 0) s.lostStreak = s.streak; s.streak = 0; }
+        else if (missed > 0) {
+            s.freezes -= missed;
+            if (s.week.length == 7) for (int i = 0; i < missed && i < 6; i++) if (s.week[5 - i] == 0) s.week[5 - i] = -1;
+        }
+        if (s.week.length == 7 && s.week[5] < 0 && s.streak > 0) s.savedYesterday = true;
         return s;
     }
 
