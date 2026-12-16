@@ -631,3 +631,4 @@ html.dark .gubtn{background:#1db954;color:#06210f}
 .mq-it .btn3d{flex:none;padding:7px 12px;font-size:12px;min-height:0;width:auto}
 .mq-t b{line-height:1.25}
 .mq-rec{display:flex;align-items:center;gap:12px;margin:-4px 0 12px;padding:8px 14px;border-radius:14px;border:2px dashed var(--line);color:inherit;text-decoration:none}
+.card>b+.seg{margin-top:10px}

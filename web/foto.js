@@ -41,6 +41,7 @@ var css=document.createElement('style');css.textContent=
  '.ft-bt{display:flex;gap:10px;width:min(86vw,340px)}.ft-bt button{flex:1;border:0;border-radius:14px;padding:12px 8px;font:800 15px var(--fun,inherit);cursor:pointer;background:#2a323d;color:#fff;box-shadow:0 4px 0 #161b22}'+
  '.ft-bt button.ok{background:#14a38b;box-shadow:0 4px 0 #0b6d5c}.ft-bt button:disabled{opacity:.55}.ft-bt button:active{transform:translateY(3px);box-shadow:0 1px 0 #161b22}'+
  '.ft-msg{min-height:20px;font-size:14px;font-weight:700;text-align:center;max-width:340px}.ft-msg.err{color:#ff8a8a}'+
+ '.ft-mn{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}.ft-sh{width:min(100%,460px);background:var(--card);border-radius:22px 22px 0 0;padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;font-family:var(--fun)}.ft-sh button{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--ink);font:800 16px var(--fun);padding:14px 12px;border-radius:14px;cursor:pointer;text-align:left}.ft-sh button:hover{background:var(--line)}.ft-sh button span{font-size:20px}.ft-sh .x{justify-content:center;color:var(--soft)}'+
  '.ft-ver img{width:min(92vw,560px);aspect-ratio:1;object-fit:cover;border-radius:20px;background:#222;box-shadow:0 10px 40px rgba(0,0,0,.5)}.ft-ver button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}';
 document.head.appendChild(css);
 
@@ -142,5 +143,11 @@ function ver(pequena,grande){
  ov.onclick=fechar;window.addEventListener('hashchange',fechar);
  if(grande)Promise.resolve(grande).then(function(u){if(u&&valida(u,1)&&ov.isConnected)$('img',ov).src=u}).catch(function(){});
 }
-window.Foto={editar:editar,ver:ver,valida:valida,conferir:conferir,_abrir:abrir};
+function menu(items){
+ var ov=document.createElement('div');ov.className='ft-mn';
+ ov.innerHTML='<div class="ft-sh">'+items.map(function(it,i){return '<button data-i="'+i+'"><span>'+it[0]+'</span>'+it[1]+'</button>'}).join('')+'<button data-i="-1" class="x">Cancelar</button></div>';
+ document.body.appendChild(ov);
+ ov.onclick=function(e){var b=e.target.closest('button');if(!b&&e.target!==ov)return;ov.remove();if(b&&+b.dataset.i>=0)items[+b.dataset.i][2]()};
+}
+window.Foto={editar:editar,menu:menu,ver:ver,valida:valida,conferir:conferir,_abrir:abrir};
 })();

@@ -401,29 +401,29 @@ function config(sub){
  header(it[2],'',true);nav('mais');
  var info=A?JSON.parse(A.info()):null,h='';
  if(sub==='aparencia'){
-  h='<div class="card"><b>Tema</b><p class="muted" style="margin:6px 0">O simulador continua com as cores do SAP.</p>'+seg('ctema',[['auto','📱 Auto'],['light','☀️ Claro'],['dark','🌙 Escuro'],['amoled','⚫ AMOLED']],localStorage.getItem('tmm-theme')||'auto')+'<p class="muted" style="margin:8px 0 0">AMOLED é o escuro com preto puro: em tela OLED gasta menos bateria.</p></div>'+
-   '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Colorido',['#14a38b','#1f9cf0','#8e5cf7','#ff8a00']],['oceano','Oceano',['#1f78de','#16b3c9','#5ea9ff']],['uva','Uva',['#7a4bd9','#c25bd6','#ab8dff']],['laranja','Pôr do sol',['#ee7410','#f2b705','#e84a7f']],['menta','Menta',['#16a06b','#7fcf3a','#13a6a6']],['rimini','Rimini',['#1d1d1b','#ffe000','#ffffff']]].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';var g=c[2].length>3?'conic-gradient('+c[2].map(function(x,i){return x+' '+(i*25)+'% '+((i+1)*25)+'%'}).join(',')+')':'linear-gradient(135deg,'+c[2][0]+' 0 50%,'+c[2][1]+' 50% 80%,'+c[2][2]+' 80%)';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+g+'"></i>'+c[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0">Colorido: cada aba e cada unidade da trilha com a sua cor, e um tracinho amarelo da Rimini no título. Rimini: preto, branco e amarelo do logo.</p></div>'+
-   '<div class="card"><b>Animações</b><p class="muted" style="margin:6px 0">Transições, confete e a Mila se mexendo.</p>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>'+
-   '<div class="card"><b>Vibração ao tocar</b><p class="muted" style="margin:6px 0">Um toque leve no celular ao trocar de aba, responder e concluir.</p>'+seg('chap',[['on','📳 Ligada'],['off','Desligada']],localStorage.getItem('tmm-hap')||'on')+'</div>';
+  h='<div class="card"><b>Tema</b>'+seg('ctema',[['auto','📱 Auto'],['light','☀️ Claro'],['dark','🌙 Escuro'],['amoled','⚫ AMOLED']],localStorage.getItem('tmm-theme')||'auto')+'</div>'+
+   '<div class="card"><b>Cor do app</b><div class="cores" id="ccor">'+[['mila','Colorido',['#14a38b','#1f9cf0','#8e5cf7','#ff8a00']],['oceano','Oceano',['#1f78de','#16b3c9','#5ea9ff']],['uva','Uva',['#7a4bd9','#c25bd6','#ab8dff']],['laranja','Pôr do sol',['#ee7410','#f2b705','#e84a7f']],['menta','Menta',['#16a06b','#7fcf3a','#13a6a6']],['rimini','Rimini',['#1d1d1b','#ffe000','#ffffff']]].map(function(c){var cur=localStorage.getItem('tmm-cor')||'mila';var g=c[2].length>3?'conic-gradient('+c[2].map(function(x,i){return x+' '+(i*25)+'% '+((i+1)*25)+'%'}).join(',')+')':'linear-gradient(135deg,'+c[2][0]+' 0 50%,'+c[2][1]+' 50% 80%,'+c[2][2]+' 80%)';return '<button data-v="'+c[0]+'"'+(cur===c[0]?' class="on"':'')+'><i style="background:'+g+'"></i>'+c[1]+'</button>'}).join('')+'</div></div>'+
+   '<div class="card"><b>Animações</b>'+seg('canim',[['on','✨ Ligadas'],['off','Reduzidas']],localStorage.getItem('tmm-anim')||'on')+'</div>'+
+   '<div class="card"><b>Vibração ao tocar</b>'+seg('chap',[['on','📳 Ligada'],['off','Desligada']],localStorage.getItem('tmm-hap')||'on')+'</div>';
  }else if(sub==='estudo'){
   var s=G?G.stats():{goal:50};
   h='<div class="card"><b>Meta diária</b><div class="seg" id="goal" style="margin-top:8px">'+[[20,'Leve'],[50,'Regular'],[100,'Puxada'],[150,'Intensa']].map(function(g){return '<button data-g="'+g[0]+'"'+(s.goal===g[0]?' class="on"':'')+'>'+g[1]+'<br><small>'+g[0]+' XP</small></button>'}).join('')+'</div>'+
-   '<p class="muted">Aula concluída: 50 XP · cartão revisado: 2 XP (+10 no fim da sessão) · acerto em quiz: 10 XP · acerto no treino de simulado: 5 XP · simulado entregue: 20 XP + 2 por acerto.</p></div>'+reminderCard();
+   '</div>'+reminderCard();
  }else if(sub==='simulador'){
   var th=[['q','Quartz'],['b','Belize'],['c','Clássico azul']];
   h='<div class="card"><b>Layout</b>'+seg('smode',[['mob','📱 Modo celular'],['classic','🖥 SAP clássico']],simMode())+
-   '<p class="muted">Mesmas transações, campos e mensagens. O modo celular empilha os campos e mostra tabelas como cartões; o clássico mostra a janela igual ao SAP GUI.</p></div>'+
+   '</div>'+
    '<div class="card"><b>Sistema</b>'+seg('srel',[['s4','S/4HANA'],['ecc','ECC 6.0']],localStorage.getItem('simgui-rel')||'s4')+
-   '<p class="muted">O ECC 6.0 é o que a maioria dos clientes de suporte usa: fornecedor na XK01/XK02 (MK0x e FK0x), MB1A, MB1B, MB1C e MB03, documento de material em MKPF/MSEG. No S/4HANA a XK01 leva para a BP e as MB* dão "transação obsoleta" (M7 499). Também dá para trocar em Sistema > Status.</p></div>'+
+   '</div>'+
    '<div class="card"><b>Tema da janela</b>'+seg('thm',th,sets.theme)+'</div>'+
    '<div class="card"><b>No modo clássico, ao abrir</b>'+seg('rot',[['1','Girar para horizontal'],['0','Seguir o celular']],sets.rot?'1':'0')+
-   '<p class="muted">No simulador, a barra de baixo tem Enter, F1, F3, F4, F8, F12, Gravar, Roteiro, troca de modo e tamanho do texto (A− / A+).</p></div>';
+   '</div>';
  }else if(sub==='sync'&&window.ContaUI){location.replace('#/conta');return}
  else if(sub==='sync'){h=syncCard()||'<p class="muted">Sincronização indisponível.</p>'}
  else if(sub==='app'){
   h='<div class="card"><div class="kv"><span>Conteúdo</span><b>versão '+verLabel(C.version)+(C.notes?' · '+esc(C.notes):'')+'</b></div><div class="kv"><span>Publicado em</span><b>'+C.built.split('-').reverse().join('/')+'</b></div>'+
    (info?'<div class="kv"><span>App instalado</span><b>'+esc(info.name||('casca '+info.shell))+'</b></div>':'')+
-   '<p class="muted">O app procura conteúdo novo sempre que abre, baixa sozinho e guarda para usar sem internet. Quando baixar, toque em Recarregar.</p>'+
+   ''+
    (A?'<button class="btn3d w" id="upd">Procurar atualização agora</button>':'<p class="muted">Abra pelo app Android para atualizar sozinho.</p>')+'</div>'+
    (A?'<div class="card"><b>Algo parece desatualizado?</b><p class="muted">Volta para o conteúdo que veio dentro do app instalado e procura de novo.</p><button class="btn3d ghost w" id="rst">Recarregar conteúdo do app</button></div>':'');
  }else if(sub==='dados'){

@@ -59,6 +59,8 @@ function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0].replace(/^GR
 var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','#5b6b7b','#c25bd6','#1d1d1b'];
 var ICO=['📦','🚚','🏭','🧾','💼','🧠','📊','🛠️','🦊','🐼','🐯','🦉','🐧','🐙','🐱','🐶','🦁','🚀','⚡','🎧','☕','🌵','🌻','🎮','⚽','🎸','🍕','🌙'];
 /* moldura: liberada pelo nível (1, 3, 6, 10, 14) */
+var SVG_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+var SVG_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 var MOL=[['Nenhuma',1,''],['Bronze',3,'#c77d4a'],['Prata',6,'#9aa7b3'],['Ouro',10,'#e0a800'],['Diamante',14,'linear-gradient(135deg,#5ee7ff,#1f9cf0,#8e5cf7)']];
 
 var soc=get(KS,{});soc.ach=soc.ach||{};soc.hi5=soc.hi5||{};soc.nudge=soc.nudge||{};soc.sent=soc.sent||0;
@@ -190,7 +192,8 @@ var css=document.createElement('style');css.textContent=
  '.so-pick{display:flex;flex-wrap:wrap;gap:8px}.so-pick button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;font-size:22px;cursor:pointer;background:var(--card);box-shadow:0 0 0 1px var(--line)}.so-pick button.on{border-color:var(--pri,#1f9cf0)}.so-pick button:disabled{opacity:.35}'+
  '.so-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.so-stats div{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}.so-stats b{display:block;font-size:18px}.so-stats small{color:var(--mut,#888)}'+
  '.so-med{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.so-med div{text-align:center;font-size:11px;line-height:1.2}.so-med div i{display:block;font-style:normal;font-size:28px;margin-bottom:2px}.so-med div.off{opacity:.3;filter:grayscale(1)}'+
- '.so-ftb{display:flex;gap:8px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}.so-ftb .btn3d{width:auto;padding:9px 16px;font-size:14px}.so-ftv{border:0;background:none;padding:0;cursor:zoom-in;border-radius:50%}'+
+ '.so-pick .so-lk{font:900 13px var(--fun);color:var(--ink)}'+
+ '.so-ave{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;display:inline-block;line-height:0}.so-ave .so-av{display:block}.so-hov{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;opacity:0;transition:opacity .15s}.so-ave:hover .so-hov,.so-ave:focus-visible .so-hov{opacity:1}.so-hov svg{width:34px;height:34px}.so-pen{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--pri,#14a38b);display:grid;place-items:center;border:3px solid var(--card);box-shadow:0 2px 0 rgba(0,0,0,.18)}.so-pen svg{width:16px;height:16px}.so-ftv{border:0;background:none;padding:0;cursor:zoom-in;border-radius:50%}'+
  '.so-big{text-align:center}.so-big h2{margin:8px 0 0}.so-big .h{color:var(--mut,#888)}.so-big p{margin:6px 0}'+
  '.so-lb{display:block;font-size:13px;margin:0 0 4px}.so-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}'+
  '.so-at{position:relative}.so-at span{position:absolute;left:14px;top:calc(50% - 5px);transform:translateY(-50%);font-size:16px;line-height:1;font-weight:800;color:var(--mut,#888);pointer-events:none}.so-at input{padding-left:30px}'+
@@ -228,7 +231,7 @@ function ligaPage(ctx,sub){
   h+=row(p,i,p.uid===m.uid,'<span class="x">'+wxpOf(p)+' XP</span>');
  });
  if(mode==='amigos'&&list.length<2)h+='<li style="display:block;border:0"><p class="muted">Você ainda não segue ninguém. <a href="#/social/amigos">Encontrar pessoas ›</a></p></li>';
- h+='</ul></div><p class="muted" style="font-size:13px;text-align:center">XP da semana (segunda a domingo). Os 3 primeiros com XP sobem de liga; quem passa a semana sem XP desce.</p>';
+ h+='</ul></div><p class="muted" style="font-size:13px;text-align:center">Top 3 sobem · semana sem XP desce</p>';
  ctx.view.innerHTML=h;
  var sm=$('#somode');if(sm)sm.onclick=function(e){var b=e.target.closest('button');if(b)location.hash=b.dataset.v==='liga'?'#/social':'#/social/amigos-xp'};
 }
@@ -285,23 +288,25 @@ function editPage(ctx,isNew){
  var m=me()||{},a=C.user()||{},lvl=myStats().level;
  var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:(m.mod==='GRC · Acessos e riscos'?'GRC/DRC · Mensageria NF-e':m.mod)||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden,ft:m.ft||'',big:undefined};
  function draw(){
-  var h=(isNew?'<div class="card so-big"><b style="font-size:18px">Crie seu perfil</b><p class="muted">É assim que a turma vai te ver na liga e nos amigos. Dá para mudar depois.</p></div>':'')+
-   '<div class="card so-big" id="soprev"><span id="soavp">'+av({name:st.name,av:st.av,ft:st.ft},96)+'</span><div class="so-ftb"><button class="btn3d sm" id="soft">📷 '+(st.ft?'Trocar foto':'Usar uma foto')+'</button>'+(st.ft?'<button class="btn3d ghost sm" id="sofx">Remover foto</button>':'')+'</div><small class="muted">'+(st.ft?'Com foto, a cor e o ícone abaixo ficam guardados para quando você tirar a foto.':'A foto é conferida e compactada no próprio aparelho.')+'</small></div>'+
+  var h=(isNew?'<div class="card so-big"><b style="font-size:18px">Crie seu perfil</b></div>':'')+
+   '<div class="card so-big" id="soprev"><button class="so-ave" id="soft" aria-label="Alterar foto"><span id="soavp">'+av({name:st.name,av:st.av,ft:st.ft},96)+'</span><span class="so-hov">'+SVG_CAM+'</span><i class="so-pen">'+SVG_PEN+'</i></button></div>'+
    '<div class="card"><b>Cor</b><div class="so-pick" id="soc" style="margin-top:8px">'+COR.map(function(c,i){return '<button data-v="'+i+'" style="background:'+c+'"'+(st.av.c===i?' class="on"':'')+' aria-label="cor '+(i+1)+'"></button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Ícone</b><div class="so-pick" id="soi" style="margin-top:8px"><button data-v="-1"'+(st.av.i==null?' class="on"':'')+' style="font:800 18px inherit">Aa</button>'+ICO.map(function(c,i){return '<button data-v="'+i+'"'+(st.av.i===i?' class="on"':'')+'>'+c+'</button>'}).join('')+'</div>'+
-   '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'🔒')+'</button>'}).join('')+'</div><p class="muted" style="font-size:12px">Molduras liberam nos níveis 3, 6, 10 e 14.</p></div>'+
+   '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'<small class="so-lk">'+f[1]+'</small>')+'</button>'}).join('')+'</div></div>'+
    '<div class="card"><label class="muted so-lb" for="son">Nome</label><input class="acc-in" id="son" maxlength="40" value="'+esc(st.name)+'">'+
    '<label class="muted so-lb" for="soh">Nome de usuário</label><div class="so-at"><span>@</span><input class="acc-in" id="soh" maxlength="20" value="'+esc(st.handle)+'" autocapitalize="off" spellcheck="false"></div>'+
    sel('sot','Time',TIMES,st.team)+sel('sop','Projeto',PROJS,st.proj)+sel('som','Módulo principal',MODS,st.mod)+
    '<label class="muted so-lb" for="sob">Bio (opcional)</label><input class="acc-in" id="sob" maxlength="120" placeholder="Uma frase sobre você" value="'+esc(st.bio)+'">'+
-   '<label class="so-sw"><span><b>Perfil privado</b><small>Fica fora da liga e da busca. Quem você segue continua vendo você.</small></span><input type="checkbox" id="sohid"'+(st.hidden?' checked':'')+'><i></i></label>'+
+   '<label class="so-sw"><span><b>Perfil privado</b><small>Fora da liga e da busca</small></span><input type="checkbox" id="sohid"'+(st.hidden?' checked':'')+'><i></i></label>'+
    '<div class="acc-err" id="soerr"></div><button class="btn3d w" id="sosave">'+(isNew?'Criar perfil':'Salvar')+'</button></div>';
   ctx.view.innerHTML=h;
   function rd(){st.name=$('#son').value;st.handle=$('#soh').value.trim().toLowerCase().replace(/^@/,'');st.team=$('#sot').value;st.proj=$('#sop').value;st.mod=$('#som').value;st.bio=$('#sob').value;st.hidden=$('#sohid').checked}
   [['soc','c'],['soi','i'],['sof','f']].forEach(function(x){$('#'+x[0]).onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;rd();var v=+b.dataset.v;st.av[x[1]]=x[1]==='i'&&v<0?null:v;draw()}});
   $('#son').oninput=function(){st.name=this.value;$('#soavp').innerHTML=av({name:st.name,av:st.av,ft:st.ft},96)};
-  $('#soft').onclick=function(){rd();Foto.editar(function(ft,big){st.ft=ft;st.big=big||'';draw()})};
-  if($('#sofx'))$('#sofx').onclick=function(){rd();st.ft='';st.big='';draw()};
+  $('#soft').onclick=function(){rd();var pick=function(){Foto.editar(function(ft,big){st.ft=ft;st.big=big||'';draw()})};
+   if(!st.ft)return pick();
+   Foto.menu([['📷','Escolher outra foto',pick],['🗑️','Remover foto',function(){st.ft='';st.big='';draw()}]]);
+  };
   $('#sosave').onclick=function(){
    rd();var err=$('#soerr');err.textContent='';
    if(!st.name.trim())return err.textContent='Digite seu nome.';

@@ -101,13 +101,13 @@ function linha(m,q,act){
   (m.on?bar(q.pct,m.cor)+'<small>'+q.pct+'% · '+esc(q.faixa)+' · '+q.aulas+' de '+q.totAulas+' aulas · '+q.dom+' cartões dominados'+(q.simu?' · simulado '+q.simu+'%':'')+'</small>':'<small>Em breve</small>')+'</span></div>'}
 /* cartão "Meus módulos" no Perfil */
 function perfilCard(){var s=st();
- return '<div class="card"><b>Meus módulos</b><p class="muted" style="margin:4px 0 8px">O nível e a ofensiva valem para tudo. Cada módulo tem a sua maestria: o quanto você já sabe dele (aulas, cartões dominados e simulados).</p>'+
+ return '<div class="card"><b>Meus módulos</b>'+
   s.meus.map(function(id){var m=BY[id];return linha(m,maestria(id),id===s.ativo&&s.meus.length>1)}).join('')+'<a class="btn3d ghost w" href="#/modulos">Ver todos os módulos</a></div>'}
 function tela(ctx,inicio){
  var s=st(),v=ctx.view;
  ctx.header(inicio?'Bem-vindo!':'Módulos','',!inicio);ctx.nav('curso');
  var h=(inicio?'<div class="card mq-hello"><div>'+(window.Mascote&&Mascote.svg?Mascote.svg('oi',84):'')+'</div><div><b>O que você quer estudar?</b><p class="muted" style="margin:4px 0 0">Marque os módulos que te interessam. Hoje estão abertos os Fundamentos (base de SAP) e o MM; os outros chegam aos poucos e aparecem aqui.</p></div></div>':
-  '<p class="muted" style="margin:0 2px 10px">Toque num módulo aberto para estudar. Nos que ainda não abriram, marque interesse para ele já aparecer no seu perfil.</p>');
+  '');
  h+='<div class="card mq-list">'+LIST.map(function(m){var q=maestria(m.id),mine=s.meus.indexOf(m.id)>=0,act=m.id===s.ativo;
   return '<div class="mq-it'+(act?' act':'')+'" style="--mc:'+m.cor+'">'+linha(m,q,act)+
    (m.on?(act?'<span class="mq-tag">Estudando</span>':'<button class="btn3d sm" data-go="'+m.id+'">Estudar</button>'):
