@@ -45,7 +45,14 @@ var css=document.createElement('style');css.textContent=
  '.ft-ver img{width:min(92vw,560px);aspect-ratio:1;object-fit:cover;border-radius:20px;background:#222;box-shadow:0 10px 40px rgba(0,0,0,.5)}.ft-ver button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}';
 document.head.appendChild(css);
 
+function shell(){try{return JSON.parse(AndroidApp.info()).shell||0}catch(e){return 0}}
 function editar(cb){
+ if(window.AndroidApp&&shell()<5){
+  var APK='https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk';
+  if(window.App&&App.toast)App.toast('Para escolher foto, instale a versão nova do app.','Baixar',function(){AndroidApp.open(APK)},8000);
+  else menu([['⬇️','Baixar app novo para escolher foto',function(){AndroidApp.open(APK)}]]);
+  return;
+ }
  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
  inp.onchange=function(){var f=inp.files&&inp.files[0];if(f)abrir(f,cb)};
  inp.click();
