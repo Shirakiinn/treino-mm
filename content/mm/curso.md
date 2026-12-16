@@ -1410,7 +1410,7 @@ Fontes: [Listas de estoques e de documentos clássicas](https://learning.sap.com
 
 **Confira:** um ticket diz "não consigo lançar MIGO com data do mês passado". Que transação você olha primeiro?
 
-**Resolução do chamado:** A MB5B reconstrói o estoque numa data passada a partir dos movimentos. A MB52 é o saldo atual por depósito; a MB51 lista os movimentos. Para fechar o mês, os períodos do MM ficam na MMRV/MMPV. Responda com a MB5B e marque o chamado como resolvido.
+**Resolução do chamado:** A MB5B reconstrói o estoque numa data passada a partir dos movimentos. A MB52 é o saldo atual por depósito; a MB51 lista os movimentos. Para fechar o mês, os períodos do MM ficam na MMRV/MMPV. Responda com a MB5B; o chamado fecha quando você rodar a MB5B.
 
 **Quiz:**
 
@@ -2138,6 +2138,14 @@ Este módulo é o que nenhum curso de MM ensina e o que mais pesa no dia a dia d
 3. "Não consigo lançar entrada com data de ontem, mês anterior." (MMPV/MMRV)
 4. "O estoque no MMBE não bate com o MB52." (pistas: estoque 103, trânsito 303/351 ou estoque especial)
 5. "A NF de entrada saiu com CBS zerada." (NF 4520; pistas no SLG1, no ST22 e no J1BTAX)
+
+Os cinco casos mais comuns do dia a dia também estão na fila. Vale treinar todos, porque aparecem toda semana:
+
+6. "O sistema mostra zero, mas o material está na prateleira." (SUP-01: a entrada foi para o estoque em controle de qualidade; MMBE e MIGO 321)
+7. "O fornecedor não aparece no pedido." (200190 existe na contabilidade, mas não tem dados de compras na org. 1000; BP papel FLVN01 ou MK01)
+8. "O item sumiu da MIGO." (pedido 4500000892 com Remessa final marcada antes da hora; ME23N histórico e ME22N aba Remessa)
+9. "A requisição não vira pedido." (10001290 bloqueada pela estratégia de liberação; ME53N, ME54N e ME59N)
+10. "Lançaram a entrada com a quantidade errada." (documento 5000000951 com 1.000 em vez de 100; estorno na MIGO A03 e nova entrada)
 
 **Resolução do chamado:** Abra a Fila de chamados no painel lateral do simulador e resolva cinco. Para cada um, escreva: sintoma, transação, mensagem (classe e número), documento, causa e solução. O chamado fecha quando cinco chamados da fila estiverem resolvidos.
 

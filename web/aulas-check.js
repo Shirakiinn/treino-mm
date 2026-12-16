@@ -41,6 +41,7 @@ var CHECK={
  15:function(){return D('mb21')&&D('m201')},
  16:function(){return D('m303')&&D('m305')},
  17:function(){return D('mi07')},
+ 18:function(){return D('mb5b')},
  19:function(){return D('mrbr')},
  20:function(){return D('mrrl')},
  21:function(){return D('mr21')&&D('ckm3')},
