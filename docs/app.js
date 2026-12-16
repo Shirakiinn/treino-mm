@@ -194,7 +194,7 @@ function home(){
   h+='</div></section>';
  });
  /* mapa, como funciona e extras são do curso de MM; a apostila é a do módulo ativo */
- if(window.Modulos&&Modulos.ativo()!=='mm'&&temApostila())h+='<h3 class="mod">Material</h3><div class="list"><a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>Fundamentos SAP</small></span><span class="ch">›</span></a></div>';
+ if(window.Modulos&&Modulos.ativo()!=='mm'&&temApostila())h+='<h3 class="mod">Material</h3><div class="list"><a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>'+(Modulos.ativo()==='fund'?'Fundamentos SAP':'SAP '+esc(Modulos.get(Modulos.ativo()).nome))+'</small></span><span class="ch">›</span></a></div>';
  if(!window.Modulos||Modulos.ativo()==='mm'){
  h+='<h3 class="mod">Mais do curso</h3><div class="list">';
  h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>';
@@ -291,13 +291,13 @@ function lesson(n){
 function intro(){header('Como funciona','',true);nav('curso');view.innerHTML='<div class="prose">'+C.course.intro+'<h2>Mapa do curso</h2>'+C.course.map+'</div>'}
 function extra(id){var x=C.course.extras.filter(function(e){return e.id===id})[0];if(!x)return home();header(x.title,'',true);nav('curso');view.innerHTML='<div class="prose">'+x.html+'</div>'}
 /* apostila do módulo ativo (Fundamentos tem a sua; ids com prefixo f) */
-function bookOf(id){var bs=C.books||{};if(id!=null&&bs.fund&&bs.fund.chapters.some(function(c){return String(c.id)===String(id)}))return bs.fund;var a=window.Modulos?Modulos.ativo():'mm';return bs[a]||C.book}
+function bookOf(id){var bs=C.books||{},has=function(b){return b&&b.chapters&&b.chapters.some(function(c){return String(c.id)===String(id)})};if(id!=null){var ks=Object.keys(bs);for(var i=0;i<ks.length;i++)if(has(bs[ks[i]]))return bs[ks[i]];if(has(C.book))return C.book}var a=window.Modulos?Modulos.ativo():'mm';return bs[a]||C.book}
 function temApostila(){var a=window.Modulos?Modulos.ativo():'mm';return a==='mm'||!!(C.books&&C.books[a])}
 function book(){
- var B=bookOf(),fund=B!==C.book;
- header('Apostila',fund?'Fundamentos SAP':'Livro-texto do curso',true);nav('curso');
+ var B=bookOf(),fund=B!==C.book,M=fund&&window.Modulos?Modulos.get(Modulos.ativo()):null,mn=M?(M.id==='fund'?'Fundamentos SAP':'SAP '+M.nome):'';
+ header('Apostila',fund?mn:'Livro-texto do curso',true);nav('curso');
  var lido=load('tmm-lido',{}),cs=B.chapters,nl=cs.filter(function(c){return lido[c.id]}).length;
- var h='<div class="bk-hero"><div>'+mila('foco',80)+'</div><div><small>'+(fund?'APOSTILA DE FUNDAMENTOS SAP':'APOSTILA DE SAP MM')+'</small><b>'+(fund?'A base para qualquer módulo':'O livro-texto do curso')+'</b><span>'+nl+' de '+cs.length+' capítulos lidos</span><div class="lvbar"><i style="width:'+Math.round(nl*100/cs.length)+'%"></i></div></div></div><div class="bk-grid">';
+ var h='<div class="bk-hero"><div>'+mila('foco',80)+'</div><div><small>'+(fund?'APOSTILA DE '+mn.toUpperCase():'APOSTILA DE SAP MM')+'</small><b>'+(fund?(M&&M.id==='fund'?'A base para qualquer módulo':M?M.titulo:''):'O livro-texto do curso')+'</b><span>'+nl+' de '+cs.length+' capítulos lidos</span><div class="lvbar"><i style="width:'+Math.round(nl*100/cs.length)+'%"></i></div></div></div><div class="bk-grid">';
  cs.forEach(function(c,i){h+='<a class="bk u'+(i%6)+(lido[c.id]?' lido':'')+'" href="#/apostila/'+c.id+'"><span class="bk-n">'+(lido[c.id]?'✓':(c.n||'·'))+'</span><b>'+esc(c.title)+'</b><small>'+mins(c.html)+' min de leitura</small></a>'});
  view.innerHTML=h+'</div>';
 }

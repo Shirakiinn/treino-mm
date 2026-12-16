@@ -2870,7 +2870,7 @@ $('#msg').ondblclick=()=>{if(!curMsg)return;popup('Texto explicativo',`<div clas
 let dirty=false;const dirtyOn=()=>{if(TX[cur].guard&&!T.ro&&(!['MIGO','MIRO'].includes(cur)||(T.items&&T.items.length)))dirty=true};const clean=()=>{dirty=false};
 function go(tc,o){
  tc=String(tc).toUpperCase();if(!TX[tc]){msg('E',`A transação ${tc} não existe`,'Transações do simulador: '+Object.keys(TX).filter(k=>k!=='SMEN').join(', ')+'.');return}
- const doit=()=>{cur=tc;T=TX[tc].init(o||{});clean();if(tc!=='SMEN'){hist=[tc,...hist.filter(x=>x!==tc)].slice(0,12);$('#hist').innerHTML=hist.map(h=>`<option value="${h}">`).join('')}render();msg('S','')};
+ const doit=()=>{if(!$("#ovl").hidden)closePop();cur=tc;T=TX[tc].init(o||{});clean();if(tc!=='SMEN'){hist=[tc,...hist.filter(x=>x!==tc)].slice(0,12);$('#hist').innerHTML=hist.map(h=>`<option value="${h}">`).join('')}render();msg('S','')};
  if(dirty)return popup('Sair',`<div class="lt"><p>Os dados não gravados serão perdidos.</p><p>Deseja sair do processamento?</p></div>`,[{l:'Sim',ic:'ok',f(){closePop();clean();doit()}},{l:'Não',ic:'canc',f:closePop}]);
  doit();
 }
