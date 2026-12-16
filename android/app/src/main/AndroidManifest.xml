@@ -11,7 +11,7 @@
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
-    <application android:label="Treino MM" android:icon="@mipmap/ic_mila" android:roundIcon="@mipmap/ic_mila" android:allowBackup="true"
+    <application android:label="Treino SAP" android:icon="@mipmap/ic_mila" android:roundIcon="@mipmap/ic_mila" android:allowBackup="true"
         android:theme="@style/AppTheme" android:hardwareAccelerated="true" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
@@ -39,19 +39,19 @@
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".Widget" android:exported="true" android:label="Ofensiva · Treino MM">
+        <receiver android:name=".Widget" android:exported="true" android:label="Ofensiva · Treino SAP">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
-        <receiver android:name=".CardWidget" android:exported="true" android:label="Cartão do dia · Treino MM">
+        <receiver android:name=".CardWidget" android:exported="true" android:label="Cartão do dia · Treino SAP">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_card_info" />
         </receiver>
-        <receiver android:name=".TipWidget" android:exported="true" android:label="Dica da Mila · Treino MM">
+        <receiver android:name=".TipWidget" android:exported="true" android:label="Dica da Mila · Treino SAP">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
