@@ -1,2 +1,2 @@
-Perfil
-Botão de Amigos cabe no cartão e os nomes dos níveis valem para qualquer módulo (Estagiária(o) SAP, Analista SAP...).
+Escolhas no estilo do app
+Os campos de escolha (como Time, Projeto e Módulo no perfil) agora abrem uma folha no visual do app, em vez da lista padrão do Android.

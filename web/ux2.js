@@ -103,6 +103,23 @@ function after(v){
 new MutationObserver(function(){counters(false)}).observe($('#stats')||document.body,{childList:true,subtree:true});
 window.addEventListener('tmm-xp',function(){setTimeout(function(){counters(false)},60);hap(18)});
 
+
+/* ---------- campos de escolha (select): em vez da lista do Android, uma folha no estilo do app ---------- */
+function pickLabel(sel){var l=sel.id&&document.querySelector('label[for="'+sel.id+'"]');return l?l.textContent:''}
+function openPick(sel){
+ var old=document.querySelector('.pk');if(old)old.remove();
+ var o=document.createElement('div');o.className='pk';
+ var opts=[].slice.call(sel.options).filter(function(op){return op.value!==''||!/^Escolha/.test(op.textContent)});
+ o.innerHTML='<div class="pk-bg"></div><div class="pk-s" role="listbox"><div class="pk-h"><i></i><b>'+(pickLabel(sel)||'Escolha')+'</b></div><div class="pk-l">'+
+  opts.map(function(op){var on=op.selected&&op.value!=='';return '<button class="pk-o'+(on?' on':'')+'" data-v="'+op.value.replace(/"/g,'&quot;')+'" role="option"><span>'+op.textContent.replace(/</g,'&lt;')+'</span><em>'+(on?'✓':'')+'</em></button>'}).join('')+'</div></div>';
+ document.body.appendChild(o);hap(10);
+ requestAnimationFrame(function(){o.classList.add('in')});
+ function close(){o.classList.remove('in');setTimeout(function(){o.remove()},220)}
+ o.querySelector('.pk-bg').onclick=close;
+ o.querySelectorAll('.pk-o').forEach(function(b){b.onclick=function(){sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));hap(14);close()}});
+}
+document.addEventListener('mousedown',function(e){var s=e.target.closest&&e.target.closest('select');if(!s||s.disabled||s.multiple)return;e.preventDefault();s.blur();openPick(s)},true);
+document.addEventListener('keydown',function(e){var s=document.activeElement;if(s&&s.tagName==='SELECT'&&(e.key===' '||e.key==='Enter')){e.preventDefault();openPick(s)}},true);
 window.UX={after:after,hap:hap};
 after();
 })();
