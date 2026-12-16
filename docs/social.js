@@ -194,7 +194,7 @@ var css=document.createElement('style');css.textContent=
  '.so-sw{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}.so-sw>span{flex:1}.so-sw b{display:block}.so-sw small{color:var(--mut,#888);font-size:12px}.so-sw input{position:absolute;opacity:0;pointer-events:none}'+
  '.so-sw i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:.2s}.so-sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}.so-sw input:checked+i{background:var(--pri,#1f9cf0)}.so-sw input:checked+i:after{left:21px}'+
  '.so-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri,#1f9cf0) 10%,transparent);color:var(--pri,#1f9cf0);font-weight:700;font-size:13px}'+
- '.so-pc{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.so-acts{display:flex;gap:8px;margin-top:10px}.so-acts a{flex:1}';
+ '.so-pc{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.so-acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.so-acts a{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 14px;border-radius:12px;font-size:14px;overflow:hidden;text-overflow:ellipsis}.so-acts .so-n{background:var(--line);border-radius:9px;padding:1px 7px;font-size:12px}';
 document.head.appendChild(css);
 
 function needLogin(ctx){
@@ -346,7 +346,7 @@ function perfilCard(){
  var s=myStats(),rank='';
  if(people){var lg=m.league||0,l=people.filter(function(p){return !p.hidden&&(p.league||0)===lg||p.uid===m.uid}).sort(function(a,b){return wxpOf(b)-wxpOf(a)});var i=l.findIndex(function(p){return p.uid===m.uid});if(i>=0)rank=(i+1)+'º lugar'}
  return '<div class="card"><a class="so-pc" href="#/u/'+m.uid+'">'+av(m,52)+'<span style="flex:1;min-width:0"><b>'+esc(m.name)+'</b><br><small class="muted">@'+esc(m.handle)+'</small></span><span class="ch">›</span></a>'+
-  '<div class="so-acts"><a class="so-btn pri" href="#/social" style="text-align:center;text-decoration:none">'+LIGAS[m.league||0][2]+' Liga '+LIGAS[m.league||0][0]+(rank?' · '+rank:'')+'</a><a class="so-btn" href="#/social/amigos" style="text-align:center;text-decoration:none">👥 Amigos ('+(m.following||[]).length+')</a></div>'+
+  '<div class="so-acts"><a class="so-btn pri" href="#/social" style="text-align:center;text-decoration:none">'+LIGAS[m.league||0][2]+' Liga '+LIGAS[m.league||0][0]+(rank?' · '+rank:'')+'</a><a class="so-btn" href="#/social/amigos" style="text-decoration:none">👥 Amigos <span class="so-n">'+(m.following||[]).length+'</span></a></div>'+
   '<p class="muted" style="font-size:12px;margin:8px 0 0">'+s.wxp+' XP nesta semana · termina em '+left()+'</p></div>';
 }
 function start(){
