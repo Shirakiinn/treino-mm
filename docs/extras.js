@@ -9,41 +9,49 @@ function txBtn(t){var C=window.CONTEUDO;return C&&C.tx.indexOf(t)>=0?'<button cl
 function aulas(a){return (a||[]).map(function(n){return '<a class="apo" href="#/aula/'+n+'">Aula '+n+'</a>'}).join(' ')}
 
 /* ---------- Consulta rápida ---------- */
-var D=null,IDX=[],filt='tudo',lastQ='';
+var D=null,IDX=[],filt='tudo',fmod='tudo',lastQ='';
+/* módulo do item: g = Geral; o ativo vem primeiro, depois o Geral */
+function modAt(){var a=window.Modulos?Modulos.ativo():'mm';return a==='fund'?'g':a}
+function modNome(m){if(m==='g')return 'Geral';var r=window.Modulos&&Modulos.get?Modulos.get(m):null;return r?r.nome:m.toUpperCase()}
+function modRank(m){var a=modAt();return m===a?0:m==='g'?1:2}
+function mtag(r){return '<i class="cq-md m-'+esc(r.m)+'">'+esc(modNome(r.m))+'</i>'}
 function index(){
  if(D)return;D=window.CONSULTA||{tx:[],tab:[],msg:[]};
- D.tx.forEach(function(x){IDX.push({t:'tx',x:x,s:norm(x.k+' '+x.n+' '+x.d),k:norm(x.k),w:x.d?1:0})});
- D.tab.forEach(function(x){IDX.push({t:'tab',x:x,s:norm(x.k+' '+x.n+' '+x.d+' '+x.f),k:norm(x.k),w:x.d?1:0})});
- D.msg.forEach(function(x){IDX.push({t:'msg',x:x,s:norm(x.k+' '+x.k.replace(' ','')+' '+x.n+' '+(x.en||'')+' '+x.c+' '+x.v),k:norm(x.k),w:2})});
+ D.tx.forEach(function(x){IDX.push({t:'tx',x:x,m:x.m||'mm',s:norm(x.k+' '+x.n+' '+x.d),k:norm(x.k),w:x.d?1:0})});
+ D.tab.forEach(function(x){IDX.push({t:'tab',x:x,m:x.m||'mm',s:norm(x.k+' '+x.n+' '+x.d+' '+x.f),k:norm(x.k),w:x.d?1:0})});
+ D.msg.forEach(function(x){IDX.push({t:'msg',x:x,m:x.m||'mm',s:norm(x.k+' '+x.k.replace(' ','')+' '+x.n+' '+(x.en||'')+' '+x.c+' '+x.v),k:norm(x.k),w:2})});
 }
 function item(r){
  var x=r.x;
- if(r.t==='tx')return '<div class="cq-i tx"><div class="cq-h"><span class="cq-tag">Transação</span><b>'+esc(x.k)+'</b><span>'+esc(x.n)+'</span></div>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+
+ if(r.t==='tx')return '<div class="cq-i tx"><div class="cq-h"><span class="cq-tag">Transação'+mtag(r)+'</span><b>'+esc(x.k)+'</b><span>'+esc(x.n)+'</span></div>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+
   '<div class="cq-l">'+(x.sim?'<button class="tx" data-tx="'+esc(x.k)+'">Abrir no simulador</button>':'<small class="muted">Fora do simulador</small>')+' '+aulas(x.a)+'</div></div>';
- if(r.t==='tab')return '<div class="cq-i tab"><div class="cq-h"><span class="cq-tag">Tabela</span><b>'+esc(x.k)+'</b><span>'+esc(x.n)+'</span></div>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+
+ if(r.t==='tab')return '<div class="cq-i tab"><div class="cq-h"><span class="cq-tag">Tabela'+mtag(r)+'</span><b>'+esc(x.k)+'</b><span>'+esc(x.n)+'</span></div>'+(x.d?'<p>'+esc(x.d)+'</p>':'')+
   (x.f?'<p class="cq-f">'+esc(x.f)+'</p>':'')+(x.f?'<div class="cq-l"><button class="tx" data-tx="SE16N">Ver na SE16N</button></div>':'')+'</div>';
- return '<div class="cq-i msg"><div class="cq-h"><span class="cq-tag">Mensagem</span><b>'+esc(x.k)+'</b></div><p class="cq-m">“'+esc(x.n)+'”</p>'+(x.en?'<p class="cq-en"><small>EM INGLÊS</small>“'+esc(x.en)+'”</p>':'')+
+ return '<div class="cq-i msg"><div class="cq-h"><span class="cq-tag">Mensagem'+mtag(r)+'</span><b>'+esc(x.k)+'</b></div><p class="cq-m">“'+esc(x.n)+'”</p>'+(x.en?'<p class="cq-en"><small>EM INGLÊS</small>“'+esc(x.en)+'”</p>':'')+
   (x.c?'<p><b>Causa:</b> '+esc(x.c)+'</p>':'')+(x.v?'<p><b>Onde olhar:</b> '+esc(x.v)+'</p>':'')+
   '<div class="cq-l">'+String(x.tx||'').split(/,\s*/).filter(Boolean).map(txBtn).join(' ')+'</div></div>';
 }
 function results(q){
  index();q=norm(q).trim();
- var L=IDX.filter(function(r){return filt==='tudo'||r.t===filt});
+ var L=IDX.filter(function(r){return (filt==='tudo'||r.t===filt)&&(fmod==='tudo'||r.m===fmod)});
  if(q){var ws=q.split(/\s+/);L=L.filter(function(r){return ws.every(function(w){return r.s.indexOf(w)>=0})});
-  L.sort(function(a,b){var ea=a.k===q?0:a.k.indexOf(q)===0?1:2,eb=b.k===q?0:b.k.indexOf(q)===0?1:2;return ea-eb||b.w-a.w})}
- else L=L.filter(function(r){return r.w}).sort(function(a,b){return b.w-a.w});
+  L.sort(function(a,b){var ea=a.k===q?0:a.k.indexOf(q)===0?1:2,eb=b.k===q?0:b.k.indexOf(q)===0?1:2;return ea-eb||modRank(a.m)-modRank(b.m)||b.w-a.w})}
+ else L=L.filter(function(r){return r.w||fmod!=='tudo'}).sort(function(a,b){return modRank(a.m)-modRank(b.m)||b.w-a.w});
  var n=L.length;L=L.slice(0,60);
  if(!n)return '<div class="card cq-0"><b>Nada encontrado.</b><p class="muted">Tente o código (ME21N, EKBE, M7 021) ou uma palavra (estoque, fatura, período).</p></div>';
- return '<p class="muted cq-n">'+(q?n+' resultado'+(n>1?'s':''):'Os mais usados no suporte')+'</p>'+L.map(item).join('');
+ return '<p class="muted cq-n">'+(q||fmod!=='tudo'?n+' resultado'+(n>1?'s':''):'Os mais usados no suporte')+'</p>'+L.map(item).join('');
 }
 function consulta(){
  ctx.header('Consulta rápida','Transações, tabelas e erros',true);ctx.nav('');
  var F=[['tudo','Tudo'],['tx','Transações'],['tab','Tabelas'],['msg','Erros']];
+ index();var ms={};IDX.forEach(function(r){ms[r.m]=1});var M=['tudo'].concat(Object.keys(ms).sort(function(a,b){return modRank(a)-modRank(b)||(a<b?-1:1)}));if(fmod!=='tudo'&&!ms[fmod])fmod='tudo';
  ctx.view.innerHTML='<div class="cq-top"><input id="cq" type="search" placeholder="Ex.: MIGO, EKBE, M7 021, período" value="'+esc(lastQ)+'" autocomplete="off" autocapitalize="characters" spellcheck="false">'+
-  '<div class="seg" id="cqf">'+F.map(function(f){return '<button data-v="'+f[0]+'"'+(filt===f[0]?' class="on"':'')+'>'+f[1]+'</button>'}).join('')+'</div></div><div id="cqr">'+results(lastQ)+'</div>';
+  '<div class="seg" id="cqf">'+F.map(function(f){return '<button data-v="'+f[0]+'"'+(filt===f[0]?' class="on"':'')+'>'+f[1]+'</button>'}).join('')+'</div>'+
+  '<div class="cq-ms" id="cqm">'+M.map(function(m){return '<button data-v="'+m+'"'+(fmod===m?' class="on"':'')+'>'+(m==='tudo'?'Todos':esc(modNome(m)))+'</button>'}).join('')+'</div></div><div id="cqr">'+results(lastQ)+'</div>';
  var i=document.getElementById('cq'),r=document.getElementById('cqr'),t=null;
  i.oninput=function(){clearTimeout(t);t=setTimeout(function(){lastQ=i.value;r.innerHTML=results(lastQ)},120)};
  document.getElementById('cqf').onclick=function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});r.innerHTML=results(i.value)};
+ document.getElementById('cqm').onclick=function(e){var b=e.target.closest('button');if(!b)return;fmod=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});r.innerHTML=results(i.value)};
  if(!lastQ)setTimeout(function(){i.focus()},250);
 }
 
