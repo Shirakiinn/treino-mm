@@ -1,2 +1,2 @@
-App 1.10
-Escolher foto de perfil no celular agora funciona. Precisa instalar o app novo (1.10).
+Ajustes da foto
+O menu da foto abre com animação e o voltar do Android fecha o menu e o editor.
