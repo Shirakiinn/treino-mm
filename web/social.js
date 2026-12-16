@@ -3,6 +3,7 @@
    - profiles/{uid}: perfil público (qualquer pessoa logada lê; só o dono grava)
    - profiles/{uid}/kudos/{id}: recados recebidos (qualquer um cria como ele mesmo; só o dono lê e apaga)
    - handles/{nome}: reserva do @usuário (único)
+   - fotos/{uid}: foto grande (640px) para abrir em tela cheia; a pequena (ft, 192px) fica no próprio perfil
    Local: tmm-soc (medalhas sociais e envios do dia, sincroniza), tmm-prof (meu perfil), tmm-ppl (cache da turma). */
 (function(){
 'use strict';
@@ -168,9 +169,10 @@ function followers(id){return (people||[]).filter(function(p){return (p.followin
 /* ---------- avatar ---------- */
 function av(p,size){
  p=p||{};var a=p.av||{},c=COR[a.c||0]||COR[0],i=a.i!=null?ICO[a.i]:null,f=MOL[a.f||0]||MOL[0];
- var inner=i?'<span style="font-size:'+Math.round(size*.52)+'px;line-height:1">'+i+'</span>':'<b style="font-size:'+Math.round(size*.42)+'px;color:#fff">'+esc(((p.name||'?').trim()[0]||'?').toUpperCase())+'</b>';
+ var ft=p.ft&&window.Foto&&Foto.valida(p.ft);
+ var inner=ft?'<img src="'+p.ft+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">':i?'<span style="font-size:'+Math.round(size*.52)+'px;line-height:1">'+i+'</span>':'<b style="font-size:'+Math.round(size*.42)+'px;color:#fff">'+esc(((p.name||'?').trim()[0]||'?').toUpperCase())+'</b>';
  var ring=f[2]?'padding:'+Math.max(2,Math.round(size*.06))+'px;background:'+f[2]+';':'';
- return '<span class="so-av" style="width:'+size+'px;height:'+size+'px;'+ring+'"><span style="background:'+c+'">'+inner+'</span></span>';
+ return '<span class="so-av" style="width:'+size+'px;height:'+size+'px;'+ring+'"><span style="background:'+(ft?'var(--line)':c)+'">'+inner+'</span></span>';
 }
 function liga(n,small){var L=LIGAS[n||0];return '<span class="so-lg'+(small?' sm':'')+'" style="--lc:'+L[1]+'">'+L[2]+' '+L[0]+'</span>'}
 
@@ -188,6 +190,7 @@ var css=document.createElement('style');css.textContent=
  '.so-pick{display:flex;flex-wrap:wrap;gap:8px}.so-pick button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;font-size:22px;cursor:pointer;background:var(--card);box-shadow:0 0 0 1px var(--line)}.so-pick button.on{border-color:var(--pri,#1f9cf0)}.so-pick button:disabled{opacity:.35}'+
  '.so-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.so-stats div{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}.so-stats b{display:block;font-size:18px}.so-stats small{color:var(--mut,#888)}'+
  '.so-med{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.so-med div{text-align:center;font-size:11px;line-height:1.2}.so-med div i{display:block;font-style:normal;font-size:28px;margin-bottom:2px}.so-med div.off{opacity:.3;filter:grayscale(1)}'+
+ '.so-ftb{display:flex;gap:8px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}.so-ftb .btn3d{width:auto;padding:9px 16px;font-size:14px}.so-ftv{border:0;background:none;padding:0;cursor:zoom-in;border-radius:50%}'+
  '.so-big{text-align:center}.so-big h2{margin:8px 0 0}.so-big .h{color:var(--mut,#888)}.so-big p{margin:6px 0}'+
  '.so-lb{display:block;font-size:13px;margin:0 0 4px}.so-sel{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}'+
  '.so-at{position:relative}.so-at span{position:absolute;left:14px;top:calc(50% - 5px);transform:translateY(-50%);font-size:16px;line-height:1;font-weight:800;color:var(--mut,#888);pointer-events:none}.so-at input{padding-left:30px}'+
@@ -262,7 +265,7 @@ function profilePage(ctx,id){
  if(self){var s=myStats();p=Object.assign({},p,{xp:s.xp,streak:s.streak,level:s.level,aulas:s.aulas,ach:s.ach,soc:Object.keys(soc.ach),wxp:s.wxp,wk:s.wk})}
  var nm=window.MilaX&&MilaX.lvName?MilaX.lvName(p.level||1):'Nível '+(p.level||1);
  var since=p.since?new Date(p.since).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'';
- var h=tabs(self?'eu':'')+'<div class="card so-big">'+av(p,96)+'<h2>'+esc(p.name||'Sem nome')+'</h2><div class="h">'+(p.handle?'@'+esc(p.handle):'')+'</div>'+(tags(p)?'<p style="margin:6px 0 0"><span class="so-tag">'+tags(p)+'</span></p>':'')+
+ var h=tabs(self?'eu':'')+'<div class="card so-big">'+(p.ft&&Foto.valida(p.ft)?'<button class="so-ftv" id="softv" aria-label="Ver foto">'+av(p,96)+'</button>':av(p,96))+'<h2>'+esc(p.name||'Sem nome')+'</h2><div class="h">'+(p.handle?'@'+esc(p.handle):'')+'</div>'+(tags(p)?'<p style="margin:6px 0 0"><span class="so-tag">'+tags(p)+'</span></p>':'')+
   (p.bio?'<p>'+esc(p.bio)+'</p>':'')+'<p>'+liga(p.league)+' <small class="muted">'+(since?' · desde '+since:'')+'</small></p>'+
   '<p class="muted" style="font-size:13px">'+(p.following||[]).length+' seguindo · '+followers(p.uid).length+' seguidores</p>'+
   (self?'<a class="btn3d ghost w" href="#/social/editar">Editar perfil</a>':'<button class="btn3d w'+(fo?' ghost':'')+'" id="sofo">'+(fo?'Seguindo ✓':'Seguir')+'</button>')+'</div>';
@@ -273,16 +276,17 @@ function profilePage(ctx,id){
  var all=(window.Gami?Gami.ach:[]).concat(MED),got=(p.ach||[]).concat(p.soc||[]);
  h+='<h3 class="mod">Medalhas · '+all.filter(function(a){return got.indexOf(a.id)>=0}).length+' de '+all.length+'</h3><div class="card"><div class="so-med">'+all.map(function(a){return '<div class="'+(got.indexOf(a.id)>=0?'':'off')+'" title="'+esc(a.d)+'"><i>'+a.ic+'</i>'+(a.mod?a.mod.toUpperCase()+' · ':'')+esc(a.t)+'</div>'}).join('')+'</div></div>';
  ctx.view.innerHTML=h;
+ if($('#softv'))$('#softv').onclick=function(){Foto.ver(p.ft,C.fs('GET','fotos/'+p.uid).then(function(d){return d&&d.fields&&dec(d.fields.big)}))};
  var b=$('#sofo');if(b)b.onclick=function(){b.disabled=true;follow(p.uid,!fo).then(function(){profilePage(ctx,id)},function(){b.disabled=false;ctx.toast('Não consegui agora.')})};
 }
 function handleOk(h){return /^[a-z0-9_.]{3,20}$/.test(h)}
 function suggest(name){var b=(name||'aluno').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'').slice(0,14)||'aluno';return b+(Math.floor(Math.random()*90)+10)}
 function editPage(ctx,isNew){
  var m=me()||{},a=C.user()||{},lvl=myStats().level;
- var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:(m.mod==='GRC · Acessos e riscos'?'GRC/DRC · Mensageria NF-e':m.mod)||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden};
+ var st={name:m.name||a.name||'',handle:m.handle||suggest(m.name||a.name),team:m.team||'',proj:m.proj||'',mod:(m.mod==='GRC · Acessos e riscos'?'GRC/DRC · Mensageria NF-e':m.mod)||'',bio:m.bio||'',av:Object.assign({c:0,i:null,f:0},m.av||{}),hidden:!!m.hidden,ft:m.ft||'',big:undefined};
  function draw(){
   var h=(isNew?'<div class="card so-big"><b style="font-size:18px">Crie seu perfil</b><p class="muted">É assim que a turma vai te ver na liga e nos amigos. Dá para mudar depois.</p></div>':'')+
-   '<div class="card so-big" id="soprev">'+av({name:st.name,av:st.av},96)+'</div>'+
+   '<div class="card so-big" id="soprev"><span id="soavp">'+av({name:st.name,av:st.av,ft:st.ft},96)+'</span><div class="so-ftb"><button class="btn3d sm" id="soft">📷 '+(st.ft?'Trocar foto':'Usar uma foto')+'</button>'+(st.ft?'<button class="btn3d ghost sm" id="sofx">Remover foto</button>':'')+'</div><small class="muted">'+(st.ft?'Com foto, a cor e o ícone abaixo ficam guardados para quando você tirar a foto.':'A foto é conferida e compactada no próprio aparelho.')+'</small></div>'+
    '<div class="card"><b>Cor</b><div class="so-pick" id="soc" style="margin-top:8px">'+COR.map(function(c,i){return '<button data-v="'+i+'" style="background:'+c+'"'+(st.av.c===i?' class="on"':'')+' aria-label="cor '+(i+1)+'"></button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Ícone</b><div class="so-pick" id="soi" style="margin-top:8px"><button data-v="-1"'+(st.av.i==null?' class="on"':'')+' style="font:800 18px inherit">Aa</button>'+ICO.map(function(c,i){return '<button data-v="'+i+'"'+(st.av.i===i?' class="on"':'')+'>'+c+'</button>'}).join('')+'</div>'+
    '<b style="display:block;margin-top:14px">Moldura</b><div class="so-pick" id="sof" style="margin-top:8px">'+MOL.map(function(f,i){var ok=lvl>=f[1];return '<button data-v="'+i+'"'+(st.av.f===i?' class="on"':'')+(ok?'':' disabled')+' title="'+f[0]+(ok?'':' · nível '+f[1])+'" style="background:'+(f[2]||'var(--card)')+'">'+(ok?'':'🔒')+'</button>'}).join('')+'</div><p class="muted" style="font-size:12px">Molduras liberam nos níveis 3, 6, 10 e 14.</p></div>'+
@@ -295,7 +299,9 @@ function editPage(ctx,isNew){
   ctx.view.innerHTML=h;
   function rd(){st.name=$('#son').value;st.handle=$('#soh').value.trim().toLowerCase().replace(/^@/,'');st.team=$('#sot').value;st.proj=$('#sop').value;st.mod=$('#som').value;st.bio=$('#sob').value;st.hidden=$('#sohid').checked}
   [['soc','c'],['soi','i'],['sof','f']].forEach(function(x){$('#'+x[0]).onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;rd();var v=+b.dataset.v;st.av[x[1]]=x[1]==='i'&&v<0?null:v;draw()}});
-  $('#son').oninput=function(){st.name=this.value;$('#soprev').innerHTML=av({name:st.name,av:st.av},96)};
+  $('#son').oninput=function(){st.name=this.value;$('#soavp').innerHTML=av({name:st.name,av:st.av,ft:st.ft},96)};
+  $('#soft').onclick=function(){rd();Foto.editar(function(ft,big){st.ft=ft;st.big=big||'';draw()})};
+  if($('#sofx'))$('#sofx').onclick=function(){rd();st.ft='';st.big='';draw()};
   $('#sosave').onclick=function(){
    rd();var err=$('#soerr');err.textContent='';
    if(!st.name.trim())return err.textContent='Digite seu nome.';
@@ -313,13 +319,14 @@ function save(st){
   if(old&&old!==st.handle)C.fs('DELETE','handles/'+encodeURIComponent(old)).catch(function(){});
   var s=myStats();
   if(window.Modulos&&st.mod){var mid={MM:'mm',SD:'sd','FI/CO':'fico',PP:'pp',HCM:'hcm',ABAP:'abap',Basis:'basis',GRC:'grc'}[st.mod.split(' · ')[0]];if(mid){var mm=Modulos.meus();if(mm.indexOf(mid)<0){mm.push(mid);Modulos.setMeus(mm)}}}
- var p={name:st.name.trim(),handle:st.handle,team:st.team,proj:st.proj,mod:st.mod,bio:st.bio.trim(),av:st.av,hidden:st.hidden,
+ var p={name:st.name.trim(),handle:st.handle,team:st.team,proj:st.proj,mod:st.mod,bio:st.bio.trim(),av:st.av,ft:st.ft||'',hidden:st.hidden,
    xp:s.xp,wk:s.wk,wxp:s.wxp,streak:s.streak,best:s.best,level:s.level,aulas:s.aulas,lastDay:s.lastDay,ach:s.ach,soc:Object.keys(soc.ach),
    league:m?m.league||0:0,following:m?m.following||[]:[],since:m&&m.since||Date.now(),up:Date.now()};
   if(m&&m.pwk){p.pwk=m.pwk;p.pwxp=m.pwxp||0;p.pleague=m.pleague||0}
   return C.fs('PATCH','profiles/'+id,{fields:encF(p)}).then(function(){
    p.uid=id;put(KP,p);var i=(people||[]).findIndex(function(x){return x.uid===id});if(people){if(i>=0)people[i]=p;else people.push(p)}
    localStorage.removeItem(KL);medal('perfil');
+   if(st.big!==undefined){if(st.big)C.fs('PATCH','fotos/'+id,{fields:encF({big:st.big,up:Date.now()})}).catch(function(){});else C.fs('DELETE','fotos/'+id).catch(function(){})}
   });
  });
 }
