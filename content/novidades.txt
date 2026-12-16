@@ -1,2 +1,2 @@
-Perfil update
-Perfil com time, projeto e módulo de interesse, @ no nome de usuário e opção de perfil privado
+Perfil fix
+Lista de módulos de interesse enxuta (FI/CO juntos, GRC)

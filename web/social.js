@@ -52,7 +52,7 @@ var MED=[
 /* opções do perfil (Arthur aprova/ajusta a lista) */
 var TIMES=['SAP','EBS','TMS','Outro'];
 var PROJS=['Reforma tributária','Automação','GPD','Nenhum no momento','Outro'];
-var MODS=['MM · Compras e estoque','SD · Vendas','FI · Financeiro','CO · Controladoria','PP · Produção','QM · Qualidade','PM · Manutenção','WM/EWM · Armazém','PS · Projetos','HCM · RH e folha','Impostos Brasil (NF-e, SPED)','ABAP · Programação','Basis · Administração','Fiori/UI5','BW/BI · Relatórios','PI/PO/CPI · Integrações','Segurança e GRC','Ariba','SuccessFactors','Ainda não sei'];
+var MODS=['MM · Compras e estoque','SD · Vendas','FI/CO · Financeiro e Controladoria','PP · Produção','HCM · RH e folha','ABAP · Programação','Basis · Administração','GRC · Acessos e riscos','Ainda não sei'];
 function sel(id,label,opts,cur){return '<label class="muted so-lb" for="'+id+'">'+label+'</label><select class="acc-in so-sel" id="'+id+'"><option value="">Escolha…</option>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+(cur&&opts.indexOf(cur)<0?'<option selected>'+esc(cur)+'</option>':'')+'</select>'}
 function tags(p){return [p.team,p.proj,p.mod?p.mod.split(' · ')[0]:''].filter(Boolean).map(esc).join(' · ')}
 var COR=['#1f9cf0','#14a38b','#8e5cf7','#ff8a00','#e0245e','#16a06b','#ee7410','#5b6b7b','#c25bd6','#1d1d1b'];
