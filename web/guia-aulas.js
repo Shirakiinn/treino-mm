@@ -214,8 +214,8 @@ var scr1=function(E){return E('T.scr')===1};
 function tab(v,say){return {click:aba(v),say:say,until:function(){var t=q(aba(v));return !!t&&/\bon\b/.test(t.className)}}}
 var POPOK={click:'#ovl [data-pb="0"]',say:'Confirme com o botão ✓ da janela.',until:function(){var o=q('#ovl');return !o||o.hidden}};
 
-A['P1']={title:'Menu do SAP',end:'Agora, sozinho: abra pela árvore três transações de Gestão de estoques e de Revisão de faturas.',steps:[
- {tx:'SMEN',say:'Você está no **Menu de acesso fácil** (`SMEN`). Se não estiver, digite `SMEN` no campo de comando.'},
+A['P1']={title:'Menu do SAP',end:'Agora, sozinho: abra pela árvore três transações de Gestão de estoques e de Revisão de faturas.',prep:function(E){E('closePop();clean();go("SMEN")')},steps:[
+ {info:1,say:'Esta é a tela inicial, o **Menu de acesso fácil** (transação `SMEN`). Você já está nela: digitar `SMEN` aqui só recarrega a mesma tela. Ela serve para voltar ao menu quando você estiver longe (de dentro de uma transação, digite `/nSMEN`).'},
  {info:1,say:'A árvore à esquerda é o menu padrão: **Logística > Administração de materiais** reúne Compras, Administração de estoques e Revisão de faturas, lado a lado. Cada folha é uma transação.'},
  {click:function(){return q('[data-act=run][data-tc="ME23N"]')},say:'Abra a `ME23N` pela árvore: em Compras > Pedido, toque em **ME23N - Exibir**.',until:function(E){return E('cur')==='ME23N'},show:function(E){E('go("ME23N")')}},
  {info:1,say:'Mesma transação, aberta pelo menu. No dia a dia quase todo mundo digita o código, mas a árvore ajuda a descobrir onde as coisas ficam.'}
