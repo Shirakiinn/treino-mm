@@ -1,0 +1,515 @@
+{
+ "versao": 1,
+ "temas": [
+  {
+   "id": "erp",
+   "nome": "ERP e SAP"
+  },
+  {
+   "id": "nav",
+   "nome": "Navegação no SAP"
+  },
+  {
+   "id": "cont",
+   "nome": "Contabilidade básica"
+  },
+  {
+   "id": "custo",
+   "nome": "Estoque e custos"
+  },
+  {
+   "id": "compras",
+   "nome": "Compras e logística"
+  },
+  {
+   "id": "fiscal",
+   "nome": "Fiscal brasileiro"
+  },
+  {
+   "id": "suporte",
+   "nome": "Suporte"
+  }
+ ],
+ "questoes": [
+  {
+   "id": "f01",
+   "t": "erp",
+   "q": "O que caracteriza um ERP como o SAP?",
+   "o": [
+    "Um sistema só para contabilidade",
+    "Uma base única que integra compras, vendas, estoque, financeiro e RH",
+    "Um programa de planilhas",
+    "Um sistema que só roda na nuvem"
+   ],
+   "c": [
+    1
+   ],
+   "e": "ERP integra as áreas numa base de dados só; é por isso que um movimento num módulo aparece em outro.",
+   "a": "P1"
+  },
+  {
+   "id": "f02",
+   "t": "erp",
+   "q": "Qual a principal diferença entre S/4HANA e ECC que aparece em tickets?",
+   "o": [
+    "O S/4HANA não tem SAP GUI",
+    "Tabelas simplificadas e o Business Partner no lugar dos cadastros separados",
+    "O ECC não tem contabilidade",
+    "Não há diferença"
+   ],
+   "c": [
+    1
+   ],
+   "e": "No S/4HANA cliente e fornecedor viram BP e várias tabelas foram simplificadas (ex.: MATDOC, ACDOCA).",
+   "a": "P1"
+  },
+  {
+   "id": "f03",
+   "t": "erp",
+   "q": "O que é um mandante (client)?",
+   "o": [
+    "Um usuário com perfil de administrador",
+    "Uma divisão lógica com dados próprios dentro do mesmo sistema",
+    "Um módulo de vendas",
+    "Um tipo de relatório"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Mesmos programas, dados separados; ex.: mandante 100 de produção.",
+   "a": "P1"
+  },
+  {
+   "id": "f04",
+   "t": "erp",
+   "q": "Em que ordem uma mudança de configuração chega à produção?",
+   "o": [
+    "PRD → QAS → DEV",
+    "QAS → DEV → PRD",
+    "DEV → QAS → PRD",
+    "Direto no PRD"
+   ],
+   "c": [
+    2
+   ],
+   "e": "Nasce no desenvolvimento, é testada em qualidade e só então é transportada para produção.",
+   "a": "P1"
+  },
+  {
+   "id": "f05",
+   "t": "erp",
+   "q": "Qual destes é um dado mestre?",
+   "o": [
+    "Pedido de compra",
+    "Nota fiscal",
+    "Cadastro de fornecedor",
+    "Lançamento contábil"
+   ],
+   "c": [
+    2
+   ],
+   "e": "Dado mestre é cadastro que muda pouco; os outros são documentos.",
+   "a": "P1"
+  },
+  {
+   "id": "f06",
+   "t": "erp",
+   "q": "Onde fica a configuração de como o SAP se comporta para uma empresa?",
+   "o": [
+    "No customizing (SPRO)",
+    "Nos favoritos do usuário",
+    "Na SU53",
+    "No dado mestre do material"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O customizing é a configuração do consultor; dados mestres e documentos usam essa configuração.",
+   "a": "P1"
+  },
+  {
+   "id": "f07",
+   "t": "nav",
+   "q": "O que acontece ao digitar /nSE16N no campo de comando?",
+   "o": [
+    "Abre a SE16N numa janela nova",
+    "Abre a SE16N na mesma janela, saindo da transação atual",
+    "Fecha o SAP",
+    "Mostra a ajuda da SE16N"
+   ],
+   "c": [
+    1
+   ],
+   "e": "/n troca de transação na mesma janela; /o abriria numa nova.",
+   "a": "P1"
+  },
+  {
+   "id": "f08",
+   "t": "nav",
+   "q": "Para ver a tabela e o campo técnico onde um campo é gravado, você usa:",
+   "o": [
+    "F4",
+    "F1 e depois Informações técnicas",
+    "F3",
+    "Ctrl+S"
+   ],
+   "c": [
+    1
+   ],
+   "e": "F1 mostra a ajuda; o botão de informações técnicas mostra tabela e campo.",
+   "a": "P1"
+  },
+  {
+   "id": "f09",
+   "t": "nav",
+   "q": "Uma mensagem amarela na barra de status significa:",
+   "o": [
+    "Erro que bloqueia",
+    "Aviso: dá para seguir com Enter",
+    "Gravado com sucesso",
+    "Sem autorização"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Vermelha bloqueia, amarela avisa, verde confirma.",
+   "a": "P1"
+  },
+  {
+   "id": "f10",
+   "t": "nav",
+   "q": "Pelo padrão de nomes do SAP, uma transação terminada em 03 serve para:",
+   "o": [
+    "Criar",
+    "Modificar",
+    "Exibir",
+    "Apagar"
+   ],
+   "c": [
+    2
+   ],
+   "e": "01 cria, 02 modifica, 03 exibe.",
+   "a": "P1"
+  },
+  {
+   "id": "f11",
+   "t": "nav",
+   "q": "Qual print o suporte costuma pedir primeiro para saber onde o usuário estava?",
+   "o": [
+    "Sistema > Status",
+    "Tela de login",
+    "Lista de favoritos",
+    "Calendário"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Sistema > Status mostra transação, programa e tela.",
+   "a": "P1"
+  },
+  {
+   "id": "f12",
+   "t": "nav",
+   "q": "No S/4HANA, onde se cadastra um fornecedor?",
+   "o": [
+    "XK01",
+    "BP (Business Partner)",
+    "SU01",
+    "FB03"
+   ],
+   "c": [
+    1
+   ],
+   "e": "No S/4 o fornecedor é um parceiro de negócios na BP; XK01 é do ECC.",
+   "a": "P1"
+  },
+  {
+   "id": "f13",
+   "t": "cont",
+   "q": "Em partidas dobradas, um lançamento só é gravado quando:",
+   "o": [
+    "Tem só débito",
+    "Débitos e créditos somam o mesmo valor",
+    "Tem aprovação do gerente",
+    "Está em inglês"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Débito e crédito precisam fechar em zero.",
+   "a": "P2"
+  },
+  {
+   "id": "f14",
+   "t": "cont",
+   "q": "O que é a empresa (company code) no SAP?",
+   "o": [
+    "Um depósito",
+    "A unidade com balanço e resultado próprios",
+    "Um usuário",
+    "Um tipo de material"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Quase todo documento contábil aponta para uma empresa.",
+   "a": "P2"
+  },
+  {
+   "id": "f15",
+   "t": "cont",
+   "q": "Estoque de mercadorias é, na contabilidade:",
+   "o": [
+    "Passivo",
+    "Ativo",
+    "Receita",
+    "Despesa"
+   ],
+   "c": [
+    1
+   ],
+   "e": "É algo que a empresa tem, então é ativo.",
+   "a": "P2"
+  },
+  {
+   "id": "f16",
+   "t": "cont",
+   "q": "Um usuário não consegue lançar com data do mês passado. Causa mais provável:",
+   "o": [
+    "Bug do SAP",
+    "Período contábil fechado",
+    "Falta de internet",
+    "Material bloqueado"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Período fechado bloqueia lançamentos com aquela data.",
+   "a": "P2"
+  },
+  {
+   "id": "f17",
+   "t": "cont",
+   "q": "Por que uma entrada de mercadoria gera documento contábil?",
+   "o": [
+    "Por coincidência",
+    "Porque o SAP é integrado: o estoque aumenta em valor e isso é contabilizado",
+    "Porque o usuário pede",
+    "Só no ECC"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A integração entre módulos é a razão de quase todo erro de logística acabar no FI.",
+   "a": "P2"
+  },
+  {
+   "id": "f18",
+   "t": "cont",
+   "q": "A conta de um fornecedor mostra:",
+   "o": [
+    "Quanto ele deve à empresa",
+    "Quanto a empresa deve a ele",
+    "O estoque dele",
+    "As vendas da empresa"
+   ],
+   "c": [
+    1
+   ],
+   "e": "É contas a pagar.",
+   "a": "P2"
+  },
+  {
+   "id": "f19",
+   "t": "custo",
+   "q": "No custo médio, o preço do item:",
+   "o": [
+    "Nunca muda",
+    "É recalculado a cada entrada",
+    "É definido pelo fornecedor",
+    "Só muda no fim do ano"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Valor total dividido pela quantidade, a cada entrada.",
+   "a": "P3"
+  },
+  {
+   "id": "f20",
+   "t": "custo",
+   "q": "No custo padrão, a diferença entre o preço pago e o padrão vai para:",
+   "o": [
+    "O estoque",
+    "Uma conta de diferença de preço",
+    "O fornecedor",
+    "Lugar nenhum"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O preço do item fica fixo; a diferença é lançada à parte.",
+   "a": "P3"
+  },
+  {
+   "id": "f21",
+   "t": "custo",
+   "q": "Para que serve um centro de custo?",
+   "o": [
+    "Guardar estoque",
+    "Acumular custos de uma área para o controle",
+    "Emitir nota fiscal",
+    "Cadastrar clientes"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Mostra onde o dinheiro foi gasto (ex.: manutenção, TI).",
+   "a": "P3"
+  },
+  {
+   "id": "f22",
+   "t": "compras",
+   "q": "Qual a ordem certa do fluxo de compras?",
+   "o": [
+    "Pedido → requisição → nota → entrada",
+    "Requisição → pedido → entrada → nota → pagamento",
+    "Nota → pedido → pagamento",
+    "Entrada → requisição → pedido"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Necessidade, requisição, pedido, entrada, nota e pagamento.",
+   "a": "P4"
+  },
+  {
+   "id": "f23",
+   "t": "compras",
+   "q": "Qual documento é enviado ao fornecedor?",
+   "o": [
+    "Requisição de compra",
+    "Pedido de compra",
+    "Centro de custo",
+    "Plano de contas"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A requisição é interna; o pedido é externo.",
+   "a": "P4"
+  },
+  {
+   "id": "f24",
+   "t": "compras",
+   "q": "O que é um centro (plant)?",
+   "o": [
+    "Um usuário",
+    "Unidade onde o material é produzido, guardado ou vendido",
+    "Uma conta contábil",
+    "Um relatório"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Fábrica, loja ou depósito são exemplos.",
+   "a": "P4"
+  },
+  {
+   "id": "f25",
+   "t": "fiscal",
+   "q": "O que é a NF-e?",
+   "o": [
+    "Um relatório interno",
+    "Nota fiscal eletrônica autorizada pela Sefaz",
+    "Um pedido de compra",
+    "Um tipo de material"
+   ],
+   "c": [
+    1
+   ],
+   "e": "É o documento oficial de quase todo movimento de mercadoria no Brasil.",
+   "a": "P5"
+  },
+  {
+   "id": "f26",
+   "t": "fiscal",
+   "q": "Para que serve o CFOP?",
+   "o": [
+    "Classificar a mercadoria",
+    "Dizer a natureza da operação e se é dentro ou fora do estado",
+    "Calcular o frete",
+    "Identificar o fornecedor"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Classificar a mercadoria é papel do NCM.",
+   "a": "P5"
+  },
+  {
+   "id": "f27",
+   "t": "fiscal",
+   "q": "Quais tributos a reforma tributária cria no lugar de PIS, Cofins, ICMS, ISS e IPI?",
+   "o": [
+    "CBS, IBS e Imposto Seletivo",
+    "Só o IBS",
+    "IR e CSLL",
+    "ICMS-ST"
+   ],
+   "c": [
+    0
+   ],
+   "e": "CBS federal, IBS estadual/municipal e Imposto Seletivo, com transição até 2033.",
+   "a": "P5"
+  },
+  {
+   "id": "f28",
+   "t": "fiscal",
+   "q": "Qual código classifica a mercadoria para definir alíquotas?",
+   "o": [
+    "CFOP",
+    "NCM",
+    "CST",
+    "CNPJ"
+   ],
+   "c": [
+    1
+   ],
+   "e": "NCM é a classificação da mercadoria.",
+   "a": "P5"
+  },
+  {
+   "id": "f29",
+   "t": "suporte",
+   "q": "Usuário diz que \"não tem acesso\" a uma transação. O que pedir primeiro?",
+   "o": [
+    "Reinstalar o SAP",
+    "A SU53 logo depois do erro",
+    "A senha dele",
+    "Um print do e-mail"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A SU53 mostra qual autorização faltou.",
+   "a": "P1"
+  },
+  {
+   "id": "f30",
+   "t": "suporte",
+   "q": "O que deve ter um bom ticket?",
+   "o": [
+    "Só a palavra urgente",
+    "O que fez, o que esperava, o que aconteceu, print e número do documento",
+    "Só o nome do usuário",
+    "A transação em maiúsculas"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Com isso dá para reproduzir o erro.",
+   "a": "P1"
+  }
+ ]
+}

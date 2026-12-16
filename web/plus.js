@@ -26,7 +26,10 @@ var POOL=[
   {id:'ppt',ic:'⏱️',t:'Marque {n} critérios numa prova prática',m:'pratica',n:3,go:'#/pratica'}]
 ];
 var BONUS=15,BONUS_ALL=30;
-function todays(){var d=day(),h=hash(d);return POOL.map(function(g,i){return g[(h>>>(i*5))%g.length]})}
+/* missões que dependem de prova (treino, prova prática) ou da apostila só são sorteadas no módulo que tem isso */
+function todays(){var d=day(),h=hash(d),M=window.Modulos,ex=[];
+ if(M&&!M.temProva())ex=ex.concat(['tre','ppt']);if(M&&M.ativo()!=='mm')ex.push('cap');
+ return POOL.map(function(g,i){var gg=g.filter(function(m){return ex.indexOf(m.id)<0});return gg[(h>>>(i*5))%gg.length]})}
 function mst(){var s=load('tmm-mis',null),d=day();if(!s||s.day!==d)s={day:d,c:{},done:{},all:false};s.c=s.c||{};s.done=s.done||{};return s}
 function txt(m){return m.t.replace('{n}',m.n)}
 function list(){var s=mst();return todays().map(function(m){var c=Math.min(m.n,s.c[m.id]||0);return {id:m.id,ic:m.ic,t:txt(m),c:c,n:m.n,ok:!!s.done[m.id],go:m.go}})}
@@ -241,6 +244,7 @@ function plano(){
  return {d:d,rest:rest,tot:L.length,porDia:porDia,fase:d<0?'passou':d<=7?'reta':rest?'aulas':'revisao',data:e.data};
 }
 function provaCard(){
+ if(window.Modulos&&!Modulos.temProva())return '';
  var p=plano();
  if(!p)return '<a class="card exm exm0" href="#/exame"><span class="exm-i">📅</span><span><b>Quando é a sua prova?</b><small>Marque a data da C_TS452 e o app monta o plano do dia.</small></span></a>';
  if(p.fase==='passou')return '<a class="card exm" href="#/exame"><span class="exm-i">🎓</span><span><b>A data da prova passou</b><small>Como foi? Toque para marcar uma nova data.</small></span></a>';
@@ -277,15 +281,15 @@ function heat(){
 }
 
 /* ================= Questão do dia ================= */
-function qdia(){var Q=window.QUESTOES;if(!Q)return null;var a=Q.questoes.filter(function(q){return q.c.length===1});return a[hash('q'+day())%a.length]}
+function qdia(){var Q=window.Modulos?Modulos.questoes():window.QUESTOES;if(!Q)return null;var a=Q.questoes.filter(function(q){return q.c.length===1});return a[hash('q'+day())%a.length]}
 function qdiaState(){var s=load('tmm-qdia',{});return s.day===day()?s:{day:day()}}
 function qdiaCard(){var q=qdia();if(!q)return '';var s=qdiaState();
- return '<a class="card qd" href="#/qdia"><span class="qd-i">❓</span><span><b>Questão do dia</b><small>'+(s.ans!=null?(s.ok?'✓ Você acertou hoje':'✗ Errou hoje. Veja a explicação'):'Uma questão no estilo da prova')+'</small></span><span class="ch">›</span></a>'}
+ return '<a class="card qd" href="#/qdia"><span class="qd-i">❓</span><span><b>Questão do dia</b><small>'+(s.ans!=null?(s.ok?'✓ Você acertou hoje':'✗ Errou hoje. Veja a explicação'):''+(window.Modulos&&!Modulos.temProva()?'Uma pergunta básica de SAP por dia':'Uma questão no estilo da prova')+'')+'</small></span><span class="ch">›</span></a>'}
 function qdiaPage(){
  var q=qdia(),s=qdiaState();ctx.header('Questão do dia','',true);ctx.nav('provas');if(!q){ctx.view.innerHTML='';return}
  var h='<div class="card"><small class="muted">'+esc(temaN(q.t))+'</small><p style="font-weight:700;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){return i}).sort(function(a,b){return hash(q.id+a+day())-hash(q.id+b+day())}).map(function(i){var o=q.o[i],c='';if(s.ans!=null){if(q.c.indexOf(i)>=0)c=' ok';else if(i===s.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(s.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
   (s.ans!=null?'<div class="qz-fb '+(s.ok?'ok':'no')+'"><b>'+(s.ok?'Certo!':'Não foi dessa vez.')+'</b> '+esc(q.e||'')+'</div>':'')+'</div>'+
-  (s.ans!=null?'<a class="btn3d w" href="#/provas/rapido">Mais 10 questões rápidas</a><p class="muted" style="text-align:center">Amanhã tem outra.</p>':'');
+  (s.ans!=null&&(!window.Modulos||Modulos.temProva())?'<a class="btn3d w" href="#/provas/rapido">Mais 10 questões rápidas</a><p class="muted" style="text-align:center">Amanhã tem outra.</p>':'');
  ctx.view.innerHTML=h;
  ctx.view.querySelectorAll('.qd-o button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=q.c.indexOf(i)>=0;save('tmm-qdia',{day:day(),ans:i,ok:ok});
   var st=load('tmm-quiz',{});st.stats=st.stats||{};var r=st.stats[q.id]||[0,0,0];r[0]+=ok?1:0;r[1]++;r[2]=ok?1:0;st.stats[q.id]=r;save('tmm-quiz',st);

@@ -193,12 +193,15 @@ function home(){
   h+='<div class="nd-w" style="--x:0px"><a class="nd chest'+(all?' open':'')+'" href="#/revisar/m/'+m.n+'" aria-label="Revisão do módulo '+m.n+'"><span>🧠</span></a><div class="nd-l">Revisão do módulo</div></div>';
   h+='</div></section>';
  });
+ /* mapa, apostila, como funciona e extras são do curso de MM */
+ if(!window.Modulos||Modulos.ativo()==='mm'){
  h+='<h3 class="mod">Mais do curso</h3><div class="list">';
  h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>';
  h+='<a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>Livro-texto do curso</small></span><span class="ch">›</span></a>'+
   '<a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>As quatro partes de cada aula e o mapa</small></span><span class="ch">›</span></a>';
  C.course.extras.filter(function(x,i,all){var k=all.map(function(e){return e.title}).findIndex(function(t){return /^Depois do curso/.test(t)});return k<0||i<=k}).forEach(function(x){h+='<a class="li" href="#/extra/'+x.id+'"><span class="n">+</span><span class="t"><b>'+esc(x.title)+'</b></span><span class="ch">›</span></a>'});
  h+='</div>';
+ }
  view.innerHTML=h;
  view.querySelectorAll('.nd[data-n]').forEach(function(b){b.onclick=function(e){e.stopPropagation();pop(b)}});
  var va=view.querySelector('[data-va]');if(va)va.onclick=function(){playAula(va.dataset.va)};
@@ -371,7 +374,7 @@ function more(){
   ['#/raiox','📊','Raio-X da prova','Preparo por área','t6'],
   ['#/revisar/en','💬','Inglês de ticket','Termos dos chamados','t1'],
   ['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
- ].map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta)$/.test(t[0])}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
