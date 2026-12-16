@@ -1,1 +1,2 @@
-Login update
+Simulador fix
+Roteiro rola de novo, aviso da barra de status fecha (×) e some sozinho, balão do Me guie alinhado
