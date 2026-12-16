@@ -35,11 +35,11 @@ Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do
 
 ## Módulo 0. A base de SAP
 
-Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aulas curtas, sem pré-requisito, que dão o vocabulário que o resto do curso e a prova assumem que você já tem.
+Comece aqui se SAP, contabilidade ou fiscal ainda são novidade. São cinco aulas curtas, sem pré-requisito, que dão o vocabulário que qualquer módulo assume que você já tem.
 
 ### Aula P1. O que é um ERP e o que é o SAP
 
-**Chamado INC0050101 · Prioridade 4 · RH / onboarding:** "Bom dia. Sou da equipe nova de compras e me pediram para "lançar no SAP" o recebimento das peças. Mas o que exatamente é o SAP e por que a contabilidade vê na hora o que o almoxarifado lança?"
+**Chamado INC0050101 · Prioridade 4 · RH / onboarding:** "Bom dia. Acabei de entrar na empresa e todo mundo fala em "lançar no SAP". O que exatamente é o SAP e por que a contabilidade vê na hora o que o almoxarifado lança?"
 
 **Objetivo:** explicar o que um ERP resolve, como o SAP se organiza em módulos e a diferença entre ECC, S/4HANA e as formas de contratar o S/4.
 
@@ -48,8 +48,8 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - **ERP** é um sistema único onde todas as áreas da empresa gravam seus dados: compras, estoque, vendas, produção, contabilidade. A vantagem é a **integração**: quando o almoxarifado lança uma entrada, o estoque sobe e a contabilidade recebe o lançamento na mesma hora, sem digitação dupla.
 - O SAP é dividido em **módulos**: MM (materiais e compras), SD (vendas), PP (produção), FI (contabilidade financeira), CO (custos), WM/EWM (armazém), QM (qualidade). Os módulos não são sistemas separados: o pedido do MM vira lançamento do FI, a ordem do PP consome estoque do MM.
 - **SAP ECC 6.0** é a geração anterior (banco de dados de vários fornecedores, tabelas de totais, fornecedor em `XK01`). **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `MATDOC` no lugar de `MKPF`/`MSEG`, `ACDOCA` no FI), obriga o parceiro de negócios (`BP`) e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até 2027, por isso tantos clientes estão migrando ou, como os da Rimini, mantendo o ECC com suporte de terceiros.
-- O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo; é o que a prova C\_TS452 usa) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada). **RISE with SAP** é o pacote comercial que leva o cliente para a nuvem.
-- Duas interfaces: **SAP GUI** (transações como `ME21N`, a que o simulador imita) e **SAP Fiori** (apps no navegador). A prova e a documentação nova falam muito em apps Fiori; quase todo app tem uma transação equivalente.
+- O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada). **RISE with SAP** é o pacote comercial que leva o cliente para a nuvem.
+- Duas interfaces: **SAP GUI** (transações como `ME21N`, a que o simulador imita) e **SAP Fiori** (apps no navegador). A documentação nova fala muito em apps Fiori; quase todo app tem uma transação equivalente.
 
 **Leia:** Apostila dos Fundamentos, cap. 1 e 2. SAP: curso gratuito [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (4h17, iniciante), unidades 1 e 2.
 
@@ -58,15 +58,15 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 1. No simulador, abra o `SMEN` e percorra o menu Logística > Gestão de materiais. Note como Compras, Gestão de estoques e Revisão de faturas ficam lado a lado.
 2. Releia o processo de compra na Apostila dos Fundamentos, cap. 6 e identifique em cada etapa qual módulo trabalha (MM, MM, MM, MM/FI, FI).
 
-**Confira:** por que uma entrada de mercadoria no MM gera um documento no FI? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
+**Confira:** por que uma entrada de mercadoria gera na hora um documento contábil? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
 
-**Resolução do chamado:** É um pedido de informação, comum no suporte. Responda em linguagem simples: o SAP é um ERP, um sistema único em que compras (MM), contabilidade (FI) e os outros módulos gravam no mesmo banco de dados. Por isso a entrada de mercadoria no MM gera ao mesmo tempo o documento de material e o documento contábil. No simulador, mostre o caminho no SMEN (Logística > Gestão de materiais) e feche o chamado com o link do material de treinamento.
+**Resolução do chamado:** É um pedido de informação, comum no suporte. Responda em linguagem simples: o SAP é um ERP, um sistema único em que todas as áreas (compras, vendas, contabilidade e as outras) gravam no mesmo banco de dados. Por isso uma entrada de mercadoria gera ao mesmo tempo o documento de material e o documento contábil. No simulador, mostre o caminho no SMEN (Logística > Gestão de materiais) e feche o chamado com o link do material de treinamento.
 
 **Quiz:**
 
-1. Por que uma entrada de mercadoria no MM aparece na hora na contabilidade?
-    - [ ] Porque um job noturno copia os dados do MM para o FI
-    - [x] Porque MM e FI gravam no mesmo sistema integrado, e o movimento valorizado gera o documento contábil junto
+1. Por que uma entrada de mercadoria aparece na hora na contabilidade?
+    - [ ] Porque um job noturno copia os dados de uma área para a outra
+    - [x] Porque todas as áreas gravam no mesmo sistema integrado, e o movimento valorizado gera o documento contábil junto
     - [ ] Porque o almoxarife lança também no FB50
 
     Por quê: No ERP integrado, o mesmo lançamento gera documento de material e documento contábil, sem interface entre os módulos.
@@ -106,7 +106,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 | Pagamento (`F110`, do FI) | Fornecedor 200150 R$ 500 | Banco R$ 500 |
 
 - A conta **EM/EF** é uma conta de passagem: fica com saldo entre a entrada e a fatura. Saldo velho nela é sintoma de entrada sem fatura ou fatura sem entrada.
-- **Exercício** é o ano contábil; **período** é o mês. O FI e o MM controlam separadamente que períodos estão abertos.
+- **Exercício** é o ano contábil; **período** é o mês. Cada área controla que períodos estão abertos, e lançar num período fechado dá erro.
 
 **Leia:** Apostila dos Fundamentos, cap. 4.
 
@@ -194,7 +194,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Chamado INC0050104 · Prioridade 4 · Compras:** "Qual a diferença entre a requisição e o pedido? O fornecedor diz que recebeu "a requisição" por e-mail."
 
-**Objetivo:** conhecer o processo de compras de uma empresa antes de ver as telas.
+**Objetivo:** conhecer um processo de negócio de ponta a ponta, usando o de compras como exemplo.
 
 **Entenda:**
 
@@ -240,7 +240,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
 **Chamado INC0050105 · Prioridade 3 · Fiscal:** "A NF de entrada do pedido 4500000456 está com CFOP 2101. Está certo? O fornecedor é de outro estado."
 
-**Objetivo:** entender os impostos e documentos fiscais que aparecem em toda compra no Brasil.
+**Objetivo:** entender os impostos e documentos fiscais que aparecem em toda operação no Brasil.
 
 **Entenda:**
 
@@ -248,8 +248,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 - **CFOP** (4 dígitos) diz a natureza da operação: começando com 1 = entrada dentro do estado, 2 = de outro estado, 3 = do exterior; 5, 6 e 7 = as saídas equivalentes. **NCM** (8 dígitos) classifica o produto e define alíquotas. **CST** diz a situação tributária de cada imposto.
 - Impostos de hoje: **ICMS** (estadual, sobre circulação), **IPI** (federal, sobre produto industrializado), **PIS** e **COFINS** (federais, sobre faturamento), **ISS** (municipal, sobre serviços).
 - **Crédito:** em muitas compras a empresa recupera o imposto pago (ex.: ICMS de matéria-prima). O SAP separa o imposto recuperável numa conta de imposto a recuperar e o não recuperável no custo do material.
-- **Reforma tributária** (EC 132/2023, LC 214/2025): **CBS** (federal) e **IBS** (estados e municípios) substituem PIS, COFINS, IPI, ICMS e ISS aos poucos. Em 2026 é ano de teste: CBS 0,9% e IBS 0,1%, destacados na nota mas compensáveis. Em 2027 a CBS entra de vez e PIS/COFINS acabam. De 2029 a 2032 o ICMS e o ISS caem gradualmente, e em 2033 o sistema novo vale sozinho.
-- No SAP, tudo isso nasce do **código de imposto** do item do pedido e das regras da localização Brasil (`J1BTAX`), e vira a NF (`J1B3N`).
+- No SAP, os impostos nascem do **código de imposto** de cada item e das regras da localização Brasil (`J1BTAX`), e vão para a NF (`J1B3N`).
 
 **Leia:** Apostila dos Fundamentos, cap. 7.
 
@@ -258,7 +257,7 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 1. No simulador, abra a NF de entrada do pedido 4500000456 no `J1B3N` e ache CFOP, NCM e os impostos.
 2. No `ME23N`, ache o código de imposto do item.
 
-**Confira:** o que diz um CFOP 2101? Por que a CBS de 2026 não muda o custo da compra?
+**Confira:** o que diz um CFOP 2101? Por que o ICMS recuperável não entra no custo do material?
 
 **Resolução do chamado:** Está certo. CFOP que começa com 1 é entrada de dentro do estado, com 2 é de outro estado e com 3 é do exterior; o 101 é compra para industrialização. Confira na J1B3N (CFOP, NCM e impostos) e na ME23N o código de imposto do item, que é o que leva a esse CFOP. O chamado fecha quando você tiver aberto as duas.
 
@@ -271,12 +270,12 @@ Comece aqui se SAP, contabilidade ou compras ainda são novidade. São seis aula
 
     Por quê: 1 = estadual, 2 = interestadual, 3 = exterior (nas entradas).
 
-2. Em 2026, por que a CBS destacada na nota não muda o custo da compra?
-    - [x] Porque é ano-teste: 0,9% destacado, sem recolhimento efetivo para quem cumpre as obrigações
-    - [ ] Porque a CBS só vale para serviços
-    - [ ] Porque o SAP ignora a CBS
+2. Por que o ICMS recuperável de uma compra não entra no custo do material?
+    - [x] Porque vira crédito: vai para uma conta de imposto a recuperar e abate o ICMS devido nas vendas
+    - [ ] Porque o ICMS só vale para serviços
+    - [ ] Porque o SAP ignora o ICMS
 
-    Por quê: Em 2026 a CBS é informativa (estatística). A partir de 2027 ela entra de verdade e gera crédito.
+    Por quê: O imposto que a empresa recupera não é custo; o SAP o separa numa conta de imposto a recuperar.
 
 3. Onde fica o código de imposto que o pedido manda para a nota?
     - [x] No item do pedido (aba Fatura)

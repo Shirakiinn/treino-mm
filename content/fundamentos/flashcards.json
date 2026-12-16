@@ -292,26 +292,10 @@
   {
    "tipo": "conceito",
    "frente": "ICMS, IPI, PIS, Cofins",
-   "verso": "Principais tributos atuais sobre mercadorias e receita, que a reforma vai substituir até 2033.",
+   "verso": "Principais tributos sobre mercadorias e receita: ICMS (estadual), IPI, PIS e Cofins (federais).",
    "aula": "P5",
    "modulo": 0,
    "id": "fa119a6"
-  },
-  {
-   "tipo": "conceito",
-   "frente": "CBS e IBS",
-   "verso": "Tributos da reforma: CBS (federal) e IBS (estados e municípios), com teste em 2026 e transição até 2033.",
-   "aula": "P5",
-   "modulo": 0,
-   "id": "f84b580"
-  },
-  {
-   "tipo": "conceito",
-   "frente": "Imposto Seletivo",
-   "verso": "Tributo da reforma sobre bens prejudiciais à saúde ou ao meio ambiente (ex.: cigarro, bebida).",
-   "aula": "P5",
-   "modulo": 0,
-   "id": "fbf1c6f"
   },
   {
    "tipo": "conceito",
@@ -320,6 +304,22 @@
    "aula": "P5",
    "modulo": 0,
    "id": "fb5f914"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Crédito de imposto",
+   "verso": "Imposto pago na compra que a empresa recupera e abate do que deve nas vendas; vai para conta de imposto a recuperar, não para o custo.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "f427b21"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "CST",
+   "verso": "Código de situação tributária: diz como cada imposto foi tratado no item (tributado, isento, com redução...).",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "fb3319f"
   }
  ]
 }

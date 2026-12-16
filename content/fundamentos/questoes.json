@@ -450,17 +450,17 @@
   {
    "id": "f27",
    "t": "fiscal",
-   "q": "Quais tributos a reforma tributária cria no lugar de PIS, Cofins, ICMS, ISS e IPI?",
+   "q": "Qual tributo é estadual e incide sobre a circulação de mercadorias?",
    "o": [
-    "CBS, IBS e Imposto Seletivo",
-    "Só o IBS",
-    "IR e CSLL",
-    "ICMS-ST"
+    "ICMS",
+    "IPI",
+    "ISS",
+    "Cofins"
    ],
    "c": [
     0
    ],
-   "e": "CBS federal, IBS estadual/municipal e Imposto Seletivo, com transição até 2033.",
+   "e": "ICMS é estadual; IPI, PIS e Cofins são federais; ISS é municipal.",
    "a": "P5"
   },
   {
