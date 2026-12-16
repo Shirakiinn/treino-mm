@@ -12,6 +12,11 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var done=load(LS.done,{}), sets=load(LS.set,{rot:true,theme:'q'});
 var activeLesson=load(LS.last,null);
+/* modo livre: o simulador sem a missão da aula (chamado e Passos). Abrir uma aula traz a missão de volta. */
+var LIVRE='tmm-sim-livre';
+function simL(){return localStorage.getItem(LIVRE)?null:(activeLesson&&byN[activeLesson])}
+function missao(on){if(on)localStorage.removeItem(LIVRE);else localStorage.setItem(LIVRE,'1')}
+function sairMissao(){missao(false);$('#sheet').hidden=true;simPost({cmd:'appbar',steps:null});simPost({cmd:'aulatk',n:null});toast('Simulador livre: sem aula nem chamado. Para voltar à missão, abra uma aula.')}
 /* versão mostrada: conteúdo 16 = 1, 17 = 1.01, 18 = 1.02... */
 function verLabel(v){v=+v;if(!(v>=16))return String(v);var x=(1+(v-16)/100).toFixed(2);return x.replace(/\.00$/,'')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -33,8 +38,8 @@ function ensureSim(){
 }
 window.addEventListener('message',function(e){
  if(e.data&&e.data.app==='tts'){var d=e.data;if(A&&A.speak){if(d.stop)A.stopSpeak();else A.speak(d.text,d.rate||1,d.id)}return}
- if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='guia'){if(e.data.fim){var G=window.Gami;if(G)G.addXP(e.data.ajuda?10:20,'guia');toast(e.data.ajuda?'Guia concluído: +10 XP':'Guia sem ajuda: +20 XP')}return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
- if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});simPost({cmd:'caps',tts:!!(A&&A.speak)});var q=queue;queue=[];q.forEach(simPost);var l=activeLesson&&byN[activeLesson];simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
+ if(e.data&&e.data.app){var k=e.data.app;if(k==='mode'){simOrient();return}if(k==='guia'){if(e.data.fim){var G=window.Gami;if(G)G.addXP(e.data.ajuda?10:20,'guia');toast(e.data.ajuda?'Guia concluído: +10 XP':'Guia sem ajuda: +20 XP')}return}if(k==='livre'){sairMissao();return}if(k==='X')$('#simback').onclick();else if(k==='P')$('#simsteps').onclick();else if(k==='R')$('#simrot').onclick();return}
+ if(e.data&&e.data.sim==='ready'){simReady=true;simPost({cmd:'theme',t:sets.theme});simPost({cmd:'caps',tts:!!(A&&A.speak)});var q=queue;queue=[];q.forEach(simPost);var l=simL();simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null})}
 });
 var queue=[];
 function simPost(m){if(simReady&&frame)frame.contentWindow.postMessage(m,'*');else queue.push(m)}
@@ -48,7 +53,7 @@ function playAula(n){
 /* Me guie: você opera o simulador e ele aponta o próximo campo (web/guia.js) */
 var GUIAS=C.guias||[];
 function temGuia(n){return GUIAS.some(function(x){return String(x)===String(n)})}
-function playGuia(n){activeLesson=n;ensureSim();simPost({cmd:'guia',n:n});if(location.hash!=='#/sim')location.hash='#/sim'}
+function playGuia(n){activeLesson=n;missao(true);ensureSim();simPost({cmd:'guia',n:n});if(location.hash!=='#/sim')location.hash='#/sim'}
 /* os três modos de praticar a aula: Assistir (videoaula), Me guie e Sozinho */
 function modos(l){
  var v=VIDEOS.indexOf(+l.n)>=0,g=temGuia(l.n);if(!v&&!g)return '';
@@ -66,7 +71,7 @@ function simOrient(){orient(simMode()==='classic'&&sets.rot?'landscape':'auto')}
 function showSim(on){
  $('#simv').hidden=!on;document.body.classList.toggle('insim',on);
  if(on){ensureSim();simOrient();
-  var l=activeLesson&&byN[activeLesson];
+  var l=simL();
   simPost({cmd:'appbar',steps:l?'Passos · Aula '+l.n:null});
   setTimeout(function(){simPost({cmd:'layout'})},250);
  }else{orient('auto');$('#sheet').hidden=true}
@@ -76,7 +81,8 @@ $('#simrot').onclick=function(){sets.rot=!sets.rot;save(LS.set,sets);orient(sets
 $('#simsteps').onclick=function(){
  var l=byN[activeLesson];if(!l)return;
  $('#sheett').textContent='Aula '+l.n+'. '+l.title;
- $('#sheetb').innerHTML=(temGuia(l.n)?'<p><button class="btn w gubtn" id="sheetgu">🧭 Me guie nesta aula</button></p>':'')+l.steps+'<p><a class="btn sec w" href="#/aula/'+l.n+'">Abrir a aula inteira</a></p>';
+ $('#sheetb').innerHTML=(temGuia(l.n)?'<p><button class="btn w gubtn" id="sheetgu">🧭 Me guie nesta aula</button></p>':'')+l.steps+'<p><a class="btn sec w" href="#/aula/'+l.n+'">Abrir a aula inteira</a></p><p><button class="btn sec w" id="sheetfree">🚪 Sair da missão (simulador livre)</button></p>';
+ $('#sheetfree').onclick=sairMissao;
  if($('#sheetgu'))$('#sheetgu').onclick=function(){$('#sheet').hidden=true;playGuia(l.n)};
  $('#sheet').hidden=false;
 };
@@ -251,7 +257,7 @@ function lessonDone(n){
 
 function lesson(n){
  var l=byN[n];if(!l)return home();
- activeLesson=n;save(LS.last,n);
+ activeLesson=n;save(LS.last,n);missao(true);
  header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
  var i=lessons.indexOf(l),pv=lessons[i-1],nx=lessons[i+1];
  var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+modos(l)+'<div class="prose">'+l.html+'</div>'+

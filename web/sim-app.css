@@ -110,3 +110,11 @@ html.mob .win input.num{text-align:left}
 html.mob .ct div[style*="display:flex"]>div{flex:1 1 100%!important;width:auto!important;min-width:0!important}
 html.mob .r>.bt{align-self:flex-start;min-height:40px;min-width:48px;justify-content:center}
 html.mob #msg{cursor:pointer}
+/* menus do cabeçalho no celular: a barra rola na horizontal e cortava a lista (position:absolute dentro de overflow).
+   A lista abre fixa logo abaixo da barra, com rolagem própria; submenus abrem por toque, um embaixo do outro. */
+html.mob .mb .dd{position:fixed;left:6px;right:6px;top:var(--mbb,40px);min-width:0;max-height:calc(100% - var(--mbb,40px) - 60px);overflow-y:auto;border-radius:10px;z-index:80;padding:4px 0}
+html.mob .mb .dd button,html.mob .mb .smb{min-height:42px;font-size:15px;align-items:center}
+html.mob .mb .dd2{position:static;box-shadow:none;border:0;border-left:3px solid #0a6ed1;margin:0 0 4px 14px;min-width:0;padding:0}
+html.mob .mb .sm:hover>.dd2{display:none}
+html.mob .mb .sm.op>.dd2{display:block}
+html.mob .mb .sm.op>.smb span:last-child{transform:rotate(90deg)}
