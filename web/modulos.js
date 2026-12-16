@@ -70,7 +70,7 @@ function curso(id){var C=window.CONTEUDO,m=BY[id||ativo()];if(!C||!C.course||!m|
 /* de qual módulo é uma aula (pelo número da parte do curso) */
 function deAula(n){var C=window.CONTEUDO,r='mm';n=String(n);if(C&&C.course)C.course.modules.forEach(function(x){x.lessons.forEach(function(l){if(String(l.n)===n)LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+x.n)>=0&&(m.fora||[]).indexOf(n)<0)r=m.id;if((m.antes||[]).indexOf(n)>=0)r=m.id})})});return r}
 /* de qual módulo é um cartão: pela aula; inglês de ticket é do MM; sem aula, pela parte do curso */
-function deCartao(c){if(c.modulo==='en')return 'mm';if(c.aula!=null)return deAula(c.aula);var r='mm';LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+c.modulo)>=0)r=m.id});return r}
+function deCartao(c){if(c.modulo==='en')return c.m&&c.m!=='g'?c.m:ativo();if(c.aula!=null)return deAula(c.aula);var r='mm';LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+c.modulo)>=0)r=m.id});return r}
 /* questões do módulo ativo: as do MM são a C_TS452; os outros têm banco próprio em QUESTOES.mods */
 function questoes(id){id=id||ativo();var Q=window.QUESTOES;if(!Q)return null;if(id==='mm')return Q;return (Q.mods&&Q.mods[id])||null}
 function sigla(){var m=BY[ativo()];return m.sigla||m.nome}
