@@ -416,7 +416,7 @@ function config(sub){
  }else if(sub==='dados'){
   h='<div class="card"><b>Progresso do curso</b><p class="muted">'+nDone()+' de '+lessons.length+' aulas concluídas. XP, ofensiva e revisão não são apagados.</p><button class="btn3d red w" id="zera">Zerar aulas concluídas</button></div>';
  }else if(sub==='sobre'){
-  h='<div class="card about"><div>'+mila('oi',110)+'</div><p><b>Treino MM</b> · material de estudo pessoal. A Mila é a mascote, inspirada numa engenheira de MM de verdade (com autorização dela).</p><p class="muted">O simulador é uma simulação não oficial, sem vínculo com a SAP SE; empresa, materiais, fornecedores e valores são fictícios. Referências oficiais: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p></div>';
+  h='<div class="card about"><div>'+mila('oi',110)+'</div><p><b>Treino MM</b> · material de estudo pessoal. A Mila é a mascote, inspirada numa engenheira de MM de verdade (Lu Vieira).</p><p class="muted">Referências: <a href="https://learning.sap.com" target="_blank">SAP Learning</a> e <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE" target="_blank">SAP Help Portal</a>.</p></div>';
  }
  view.innerHTML=h;
  bindSync();bindPerfil();
