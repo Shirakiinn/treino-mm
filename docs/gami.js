@@ -8,19 +8,32 @@ var KEY='tmm-gami', A=window.AndroidApp||null;
 function day(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(k,n){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]+n);return day(d)}
 function load(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=s||{};
- s.xp=s.xp||{};s.frz=s.frz||[];s.ach=s.ach||{};s.cnt=s.cnt||{};if(s.goal==null)s.goal=50;if(s.freezes==null)s.freezes=1;if(s.best==null)s.best=0;return s}
+ s.xp=s.xp||{};s.frz=s.frz||[];s.ach=s.ach||{};s.cnt=s.cnt||{};if(s.goal==null)s.goal=50;if(s.freezes==null)s.freezes=1;if(s.best==null)s.best=0;
+ if(!s.log){s.log=s.frz.map(function(d){return {t:'frz',d:d}})} /* histórico começa com as proteções já usadas */
+ return s}
 var S=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function active(k){return (S.xp[k]||0)>0||S.frz.indexOf(k)>=0}
 function total(){var t=0;for(var k in S.xp)t+=S.xp[k];return t}
 
-/* Proteção: se ficou dias sem estudar, cada proteção cobre um dia perdido (até acabar). */
+/* Proteção: se ficou dias sem estudo, cada proteção cobre um dia perdido (até acabar).
+   Tudo fica registrado em S.log (histórico da ofensiva) e S.note (aviso para mostrar ao abrir o app). */
+function streakAt(k){var n=0;while(active(k)){if((S.xp[k]||0)>0)n++;k=addDays(k,-1)}return n}
+function logEv(e){S.log=(S.log||[]).filter(function(x){return !(x.t===e.t&&x.d===e.d)});S.log.push(e);S.log.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});if(S.log.length>40)S.log=S.log.slice(-40)}
 function applyFreezes(){
  var today=day(),y=addDays(today,-1),last=null;
  Object.keys(S.xp).concat(S.frz).forEach(function(k){if(k<today&&(!last||k>last))last=k});
  if(!last||active(y))return;
  var miss=[],k=addDays(last,1);while(k<=y){miss.push(k);k=addDays(k,1)}
- if(miss.length&&miss.length<=S.freezes){S.freezes-=miss.length;S.frzT=Date.now();S.frz=S.frz.concat(miss);S.usedFrz=miss;save()}
+ var prev=streakAt(last);
+ if(miss.length&&miss.length<=S.freezes){
+  S.freezes-=miss.length;S.frzT=Date.now();S.frz=S.frz.concat(miss);S.usedFrz=miss;
+  miss.forEach(function(d){logEv({t:'frz',d:d,n:prev})});
+  S.note={t:'frz',days:miss,n:prev,left:S.freezes,on:today};save();
+ } else if(prev>0&&S.lostLast!==last){
+  S.lostLast=last;logEv({t:'lost',d:today,n:prev,miss:miss.length,frz:S.freezes});
+  S.note={t:'lost',n:prev,miss:miss.length,frz:S.freezes,on:today};save();
+ }
 }
 function streak(){
  var k=day(),n=0;if(!active(k))k=addDays(k,-1);
@@ -70,8 +83,9 @@ function addXP(n,motivo,extra){
  S.xp[k]=(S.xp[k]||0)+n;
  var after=stats(),news=[];
  if(after.streak>S.best)S.best=after.streak;
+ if(!before.studiedToday&&after.studiedToday&&after.streak===1)logEv({t:'ini',d:k,n:1});
  // a cada 7 dias de ofensiva ganha uma proteção (máximo 2)
- if(after.streak>before.streak&&after.streak%7===0&&S.freezes<2){S.freezes++;S.frzT=Date.now();news.push({ic:'🧊',t:'Proteção de ofensiva',d:'Ganhou 1 proteção: ela cobre um dia sem estudo.'})}
+ if(after.streak>before.streak&&after.streak%7===0&&S.freezes<2){S.freezes++;S.frzT=Date.now();logEv({t:'gan',d:k,n:after.streak});news.push({ic:'🧊',t:'Proteção de ofensiva',d:'Ganhou 1 proteção: ela cobre um dia sem estudo.'})}
  if(!before.doneToday&&after.doneToday){S.cnt.meta=(S.cnt.meta||0)+1}
  if(motivo)S.cnt[motivo]=(S.cnt[motivo]||0)+1;
  var chk=function(c,id){if(c){var a=unlock(id);if(a)news.push(a)}};
@@ -101,6 +115,7 @@ window.SyncMerge[KEY]=function(a,b){var x={},y={};try{x=JSON.parse(a)||{}}catch(
  for(k in (y.cnt||{}))x.cnt[k]=Math.max(x.cnt[k]||0,y.cnt[k]);
  (y.frz||[]).forEach(function(d){if(x.frz.indexOf(d)<0)x.frz.push(d)});
  x.best=Math.max(x.best||0,y.best||0);
+ x.log=x.log||[];(y.log||[]).forEach(function(e){if(!x.log.some(function(z){return z.t===e.t&&z.d===e.d}))x.log.push(e)});x.log.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});if(x.log.length>40)x.log=x.log.slice(-40);
  if(x.frzT||y.frzT){if((y.frzT||0)>(x.frzT||0)){x.freezes=y.freezes;x.frzT=y.frzT}}
  else x.freezes=Math.min(x.freezes==null?1:x.freezes,y.freezes==null?1:y.freezes);
  if(y.goal!=null&&x.goal==null)x.goal=y.goal;
@@ -112,6 +127,9 @@ window.Gami={
  addXP:addXP,stats:stats,on:function(f){listeners.push(f)},day:day,ach:ACH,
  setGoal:function(g){S.goal=g;save();push()},
  reload:function(){S=load();applyFreezes();push()},
+ lastActive:lastActive,
+ note:function(){var n=S.note;if(n){delete S.note;delete S.usedFrz;save()}return n&&n.on===day()?n:null},
+ history:function(){return (S.log||[]).slice().reverse()},
  usedFreezes:function(){var u=S.usedFrz;if(u){delete S.usedFrz;save()}return u||null},
  push:push,
  addFreeze:function(){if(S.freezes>=2)return false;S.freezes++;S.frzT=Date.now();save();push();return true}

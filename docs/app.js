@@ -294,6 +294,28 @@ function chapter(id){
  var hs=enhance($('.prose.rd'));$('#toc').outerHTML=toc(hs);bindRead();
  $('#lido').onclick=function(){var L=load('tmm-lido',{});if(L[c.id]){delete L[c.id];save('tmm-lido',L);return chapter(id)}L[c.id]=Date.now();save('tmm-lido',L);if(G)G.addXP(20,'capitulo');if(nx)location.hash='#/apostila/'+nx.id;else book()};
 }
+/* aviso ao abrir: proteção usada ou ofensiva perdida (para não ficar "mágico" sem explicação) */
+function fmtDia(k){return new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}
+function streakNote(){
+ if(!G||!G.note||document.querySelector('.cel'))return;var n=G.note();if(!n)return;
+ var s=G.stats(),d=document.createElement('div');d.className='cel streak note-'+n.t;
+ var wk=s.week.map(function(x){var w=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div class="wd'+(x.xp?' on':x.frz?' frz':'')+'"><span>'+(x.xp?'🔥':x.frz?'🧊':'')+'</span><small>'+w+'</small></div>'}).join('');
+ var h;
+ if(n.t==='frz'){var dias=n.days.map(fmtDia).join(', ');
+  h='<div class="big-fire ice">🧊</div><h2>Proteção usada</h2><p>Você não estudou '+(n.days.length>1?'nestes dias: ':'')+esc(dias)+'. '+(n.days.length>1?n.days.length+' proteções seguraram':'Uma proteção segurou')+' sua ofensiva de '+n.n+(n.n===1?' dia':' dias')+'.</p>'+
+   '<p>O dia protegido não soma na ofensiva, só evita que ela zere. '+(n.left?'Você ainda tem '+n.left+(n.left===1?' proteção.':' proteções.'):'Agora você está <b>sem proteção</b>: se faltar amanhã, a ofensiva zera.')+'</p>';
+ } else {
+  h='<div class="big-fire lost">💔</div><h2>Ofensiva perdida</h2><p>Sua ofensiva de '+n.n+(n.n===1?' dia':' dias')+' acabou: foram '+n.miss+(n.miss===1?' dia':' dias')+' sem estudo e você tinha '+n.frz+(n.frz===1?' proteção':' proteções')+'.</p><p>Seu recorde continua '+s.best+'. Estude hoje para começar de novo.</p>';
+ }
+ d.innerHTML='<div class="cel-in">'+h+'<div class="week">'+wk+'</div><button class="btn3d w amber" id="celok">'+(n.t==='frz'?'Entendi, bora estudar':'Começar de novo')+'</button></div>';
+ document.body.appendChild(d);d.querySelector('#celok').onclick=function(){d.remove();route()};
+}
+function histCard(){
+ if(!G||!G.history)return '';var L=G.history().slice(0,10);if(!L.length)return '';
+ var T={frz:['🧊','Proteção usada','dia sem estudo coberto'],lost:['💔','Ofensiva perdida','de {n} dias'],gan:['🎁','Ganhou proteção','{n} dias seguidos'],ini:['🔥','Ofensiva começou','']};
+ return '<div class="card"><b>Histórico da ofensiva</b><div class="shist">'+L.map(function(e){var t=T[e.t]||['•',e.t,''];
+  return '<div><span>'+t[0]+'</span><div><b>'+t[1]+'</b><small>'+esc(fmtDia(e.d))+(t[2]?' · '+t[2].replace('{n}',e.n||'?'):'')+'</small></div></div>'}).join('')+'</div></div>';
+}
 /* ---------- perfil: nível, ofensiva, conquistas, meta e lembrete ---------- */
 function perfil(){
  if(!G)return '';var s=G.stats(),lv=s.level;
@@ -302,7 +324,7 @@ function perfil(){
  h+='<div class="pf-g"><div><span>🔥</span><b>'+s.streak+'</b><small>ofensiva</small></div><div><span>🏅</span><b>'+s.best+'</b><small>recorde</small></div><div><span>⚡</span><b>'+s.total+'</b><small>XP total</small></div><div><span>🎓</span><b>'+nDone()+'</b><small>aulas</small></div></div>'+(window.MilaX?'<a class="coinbar" href="#/loja"><span>🪙</span><b>'+MilaX.coins()+'</b><small>moedas</small><em>🛍️ Loja da Mila ›</em></a>':'');
  var mx=Math.max(s.goal,Math.max.apply(null,s.week.map(function(x){return x.xp})));
  h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc(18px + (100% - 18px) * '+(s.goal/mx).toFixed(3)+')"></em></div>'+
-  '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Ela cobre sozinha um dia sem estudo; você ganha uma a cada 7 dias seguidos.</p></div>';
+  '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Se você passar um dia sem estudar, ela é usada sozinha: a ofensiva não zera, mas o dia não soma. Você ganha uma a cada 7 dias seguidos (ou compra na loja).</p></div>'+histCard();
  h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
  return h;
 }
@@ -518,8 +540,9 @@ window.addEventListener('tmm-xp',function(e){
 });
 /* deixa o simulador pronto em segundo plano, para abrir na hora */
 setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(function(){if(!frame)ensureSim()},{timeout:4000})},2500);
-window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
+window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;setTimeout(streakNote,400);if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
 route();
+setTimeout(streakNote,900);
 
 /* ---------- ganchos do app Android ---------- */
 window.appBack=function(){
