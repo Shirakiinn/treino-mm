@@ -193,7 +193,8 @@ function home(){
   h+='<div class="nd-w" style="--x:0px"><a class="nd chest'+(all?' open':'')+'" href="#/revisar/m/'+m.n+'" aria-label="Revisão do módulo '+m.n+'"><span>🧠</span></a><div class="nd-l">Revisão do módulo</div></div>';
   h+='</div></section>';
  });
- /* mapa, apostila, como funciona e extras são do curso de MM */
+ /* mapa, como funciona e extras são do curso de MM; a apostila é a do módulo ativo */
+ if(window.Modulos&&Modulos.ativo()!=='mm'&&temApostila())h+='<h3 class="mod">Material</h3><div class="list"><a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>Fundamentos SAP</small></span><span class="ch">›</span></a></div>';
  if(!window.Modulos||Modulos.ativo()==='mm'){
  h+='<h3 class="mod">Mais do curso</h3><div class="list">';
  h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>';
@@ -289,22 +290,26 @@ function lesson(n){
 }
 function intro(){header('Como funciona','',true);nav('curso');view.innerHTML='<div class="prose">'+C.course.intro+'<h2>Mapa do curso</h2>'+C.course.map+'</div>'}
 function extra(id){var x=C.course.extras.filter(function(e){return e.id===id})[0];if(!x)return home();header(x.title,'',true);nav('curso');view.innerHTML='<div class="prose">'+x.html+'</div>'}
+/* apostila do módulo ativo (Fundamentos tem a sua; ids com prefixo f) */
+function bookOf(id){var bs=C.books||{};if(id!=null&&bs.fund&&bs.fund.chapters.some(function(c){return String(c.id)===String(id)}))return bs.fund;var a=window.Modulos?Modulos.ativo():'mm';return bs[a]||C.book}
+function temApostila(){var a=window.Modulos?Modulos.ativo():'mm';return a==='mm'||!!(C.books&&C.books[a])}
 function book(){
- header('Apostila','Livro-texto do curso',true);nav('curso');
- var lido=load('tmm-lido',{}),cs=C.book.chapters,nl=cs.filter(function(c){return lido[c.id]}).length;
- var h='<div class="bk-hero"><div>'+mila('foco',80)+'</div><div><small>APOSTILA DE SAP MM</small><b>O livro-texto do curso</b><span>'+nl+' de '+cs.length+' capítulos lidos</span><div class="lvbar"><i style="width:'+Math.round(nl*100/cs.length)+'%"></i></div></div></div><div class="bk-grid">';
+ var B=bookOf(),fund=B!==C.book;
+ header('Apostila',fund?'Fundamentos SAP':'Livro-texto do curso',true);nav('curso');
+ var lido=load('tmm-lido',{}),cs=B.chapters,nl=cs.filter(function(c){return lido[c.id]}).length;
+ var h='<div class="bk-hero"><div>'+mila('foco',80)+'</div><div><small>'+(fund?'APOSTILA DE FUNDAMENTOS SAP':'APOSTILA DE SAP MM')+'</small><b>'+(fund?'A base para qualquer módulo':'O livro-texto do curso')+'</b><span>'+nl+' de '+cs.length+' capítulos lidos</span><div class="lvbar"><i style="width:'+Math.round(nl*100/cs.length)+'%"></i></div></div></div><div class="bk-grid">';
  cs.forEach(function(c,i){h+='<a class="bk u'+(i%6)+(lido[c.id]?' lido':'')+'" href="#/apostila/'+c.id+'"><span class="bk-n">'+(lido[c.id]?'✓':(c.n||'·'))+'</span><b>'+esc(c.title)+'</b><small>'+mins(c.html)+' min de leitura</small></a>'});
  view.innerHTML=h+'</div>';
 }
 function chapter(id){
- var cs=C.book.chapters,i=-1;cs.forEach(function(c,k){if(String(c.id)===String(id))i=k});
+ var B=bookOf(id),cs=B.chapters,i=-1;cs.forEach(function(c,k){if(String(c.id)===String(id))i=k});
  if(i<0)return book();var c=cs[i],pv=cs[i-1],nx=cs[i+1],lido=load('tmm-lido',{});
  header(c.n?'Capítulo '+c.n:'Apostila',c.title,true);nav('curso');
  view.innerHTML='<div class="rd-hero u'+(i%6)+'"><small>'+(c.n?'CAPÍTULO '+c.n:'APOSTILA')+' · '+mins(c.html)+' MIN</small><h2>'+esc(c.title)+'</h2>'+readTools()+'</div><div id="toc"></div><div class="prose rd">'+c.html+'</div>'+
   '<button class="btn3d w'+(lido[c.id]?' ghost':'')+'" id="lido">'+(lido[c.id]?'✓ Capítulo lido':'Marcar como lido · +20 XP')+'</button>'+
   '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/apostila/'+pv.id+'">‹ Anterior</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/apostila/'+nx.id+'">Próximo ›</a>':'')+'</div>';
  var hs=enhance($('.prose.rd'));$('#toc').outerHTML=toc(hs);bindRead();
- $('#lido').onclick=function(){var L=load('tmm-lido',{});if(L[c.id]){delete L[c.id];save('tmm-lido',L);return chapter(id)}L[c.id]=Date.now();save('tmm-lido',L);if(G)G.addXP(20,'capitulo');if(nx)location.hash='#/apostila/'+nx.id;else book()};
+ $('#lido').onclick=function(){var L=load('tmm-lido',{});if(L[c.id]){delete L[c.id];save('tmm-lido',L);return chapter(id)}L[c.id]=Date.now();save('tmm-lido',L);if(G)G.addXP(20,'capitulo',{mod:B===C.book?'mm':'fund'});if(nx)location.hash='#/apostila/'+nx.id;else book()};
 }
 /* aviso ao abrir: proteção usada ou ofensiva perdida (para não ficar "mágico" sem explicação) */
 function fmtDia(k){return new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})}
@@ -338,7 +343,7 @@ function perfil(){
  var mx=Math.max(s.goal,Math.max.apply(null,s.week.map(function(x){return x.xp})));
  h+='<div class="card"><b>Últimos 7 dias</b><div class="wchart">'+s.week.map(function(x){var n=new Date(x.d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3);return '<div><i style="height:'+Math.round(x.xp*100/mx)+'%" class="'+(x.xp>=s.goal?'hit':'')+'"></i><small>'+(x.frz?'🧊':n)+'</small></div>'}).join('')+'<em style="bottom:calc(18px + (100% - 18px) * '+(s.goal/mx).toFixed(3)+')"></em></div>'+
   '<p class="muted">🧊 '+s.freezes+' '+(s.freezes===1?'proteção':'proteções')+' de ofensiva (máx. 2). Se você passar um dia sem estudar, ela é usada sozinha: a ofensiva não zera, mas o dia não soma. Você ganha uma a cada 7 dias seguidos (ou compra na loja).</p></div>'+histCard();
- h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+(a.mod?a.mod.toUpperCase()+' · ':'')+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
+ h+='<div class="card"><b>Conquistas</b><div class="ach">'+G.ach.filter(function(a){return !a.mod||!window.Modulos||a.mod===Modulos.ativo()}).map(function(a){var on=s.ach[a.id];return '<div class="'+(on?'on':'')+'" title="'+esc(a.d)+'"><span>'+a.ic+'</span><b>'+(a.mod?a.mod.toUpperCase()+' · ':'')+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div>'}).join('')+'</div></div>';
  return h;
 }
 function reminderCard(){
