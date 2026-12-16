@@ -17,9 +17,10 @@ function pr(){return news('pr').length>0}
 function mv(m){return md(function(x){return x.mov===m})}
 /* o que fecha cada chamado; sem entrada = fechar na aula ("Marcar como resolvido") */
 var CHECK={
- P2:function(){return D('fb03')&&mv('101')},
+ P1:function(){return D('fb03')},
+ P2:function(){return D('fb03')},
  P3:function(){return D('mm03')},
- P5:function(){return D('j1b3n')&&D('me23n')},
+ P5:function(){return D('j1b3n')},
  1:function(){return D('me23n')&&D('mmbe')},
  2:function(){return D('mmbe')&&D('me23n')},
  3:function(){return pr()&&po(function(d,n){return md(function(x){return x.po===n&&x.mov==='101'})&&iv(function(f){return f.po===n})})},

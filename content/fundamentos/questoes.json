@@ -19,7 +19,7 @@
   },
   {
    "id": "compras",
-   "nome": "Compras e logística"
+   "nome": "Processos de negócio"
   },
   {
    "id": "fiscal",
@@ -510,6 +510,22 @@
    ],
    "e": "Com isso dá para reproduzir o erro.",
    "a": "P1"
+  },
+  {
+   "id": "f31",
+   "t": "compras",
+   "q": "Em qual processo fica o faturamento ao cliente?",
+   "o": [
+    "Procure to Pay",
+    "Order to Cash",
+    "Record to Report",
+    "Plan to Produce"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O Order to Cash vai da ordem de venda ao recebimento, passando pelo faturamento.",
+   "a": "P4"
   }
  ]
 }

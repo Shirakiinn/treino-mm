@@ -214,24 +214,20 @@ var scr1=function(E){return E('T.scr')===1};
 function tab(v,say){return {click:aba(v),say:say,until:function(){var t=q(aba(v));return !!t&&/\bon\b/.test(t.className)}}}
 var POPOK={click:'#ovl [data-pb="0"]',say:'Confirme com o botão ✓ da janela.',until:function(){var o=q('#ovl');return !o||o.hidden}};
 
-A['P1']={title:'Menu do SAP',end:'Agora, sozinho: abra pela árvore três transações de Gestão de estoques e de Revisão de faturas.',prep:function(E){E('closePop();clean();go("SMEN")')},steps:[
- {info:1,say:'Esta é a tela inicial, o **Menu de acesso fácil** (transação `SMEN`). Você já está nela: digitar `SMEN` aqui só recarrega a mesma tela. Ela serve para voltar ao menu quando você estiver longe (de dentro de uma transação, digite `/nSMEN`).'},
- {info:1,say:'A árvore à esquerda é o menu padrão: **Logística > Administração de materiais** reúne Compras, Administração de estoques e Revisão de faturas, lado a lado. Cada folha é uma transação.'},
- {click:function(){return q('[data-act=run][data-tc="ME23N"]')},say:'Abra a `ME23N` pela árvore: em Compras > Pedido, toque em **ME23N - Exibir**.',until:function(E){return E('cur')==='ME23N'},show:function(E){E('go("ME23N")')}},
- {info:1,say:'Mesma transação, aberta pelo menu. No dia a dia quase todo mundo digita o código, mas a árvore ajuda a descobrir onde as coisas ficam.'}
+A['P1']={title:'Menu do SAP',end:'Agora, sozinho: abra a FB03 de novo pelo campo de comando (/nFB03) e use o F1 no campo Nº documento.',prep:function(E){E('closePop();clean();go("SMEN")')},steps:[
+ {info:1,say:'Esta é a tela inicial, o **Menu de acesso fácil** (transação `SMEN`). De dentro de qualquer transação, `/nSMEN` volta para cá.'},
+ {info:1,say:'A árvore à esquerda é o menu padrão, dividido por área: **Logística**, **Contabilidade** e outras. Cada folha é uma transação.'},
+ {click:function(){return q('[data-act=run][data-tc="FB03"]')},say:'Abra **Contabilidade > Contabilidade financeira** e toque em **FB03 - Exibir documento**.',until:function(E){return E('cur')==='FB03'},show:function(E){E('go("FB03")')}},
+ {info:1,say:'Mesma transação que você abriria digitando `/nFB03` no campo de comando. No dia a dia quase todo mundo digita o código; a árvore ajuda a descobrir onde as coisas ficam. Com o cursor num campo, **F1** mostra a tabela e o campo técnicos, e **Sistema > Status** mostra a transação e a tela.'}
 ]};
-A['P2']={title:'Contabilidade da entrada',end:'Agora, sozinho: faça outra entrada parcial e compare o documento contábil com o da fatura (MIR4 > Documento contábil).',steps:[
- {tx:'MIGO',say:'Abra a `MIGO`.'},
- {sel:'#f-no',val:'4500000456',say:'Ação A01, pedido `4500000456`.'},
- {key:'enter',say:'**Enter**.',until:function(){return !!q('#f-items-0-ok')}},
- OK_MIGO,
- {key:'save',say:'**Lance** a entrada.',until:novo('MD')},
- {sel:'#f-act',val:'A04',say:'Troque a ação para **A04 Exibir** (o documento que você acabou de lançar já vem no número).'},
- {key:'enter',say:'**Enter** para abrir o documento.',until:function(E){return E('T.act')==='A04'&&!!E('T.loaded')}},
- {click:'#at [data-act=fidoc]',say:'Toque em **Doc.FI** (documento contábil).',until:pop(/BSX|113100/)},
- {info:1,say:'Débito no **estoque** (BSX, chave 89) e crédito na **GR/IR** (WRX, chave 96). O estoque sobe e nasce a "dívida" de mercadoria recebida e ainda não faturada.'}
+A['P2']={title:'Ler um documento contábil',end:'Agora, sozinho: abra outro documento na FB03 (F4) e diga o que foi debitado e o que foi creditado.',steps:[
+ {tx:'FB03',say:'Abra a `FB03` (exibir documento contábil).'},
+ {sel:'#f-no',val:'5100600700',say:'Documento `5100600700`, uma fatura de fornecedor (tipo RE).'},
+ {key:'enter',say:'**Enter**.',until:function(E){return E('T.scr')===1}},
+ {info:1,say:'No cabeçalho: empresa, tipo de documento e **transação de origem** (de onde o lançamento veio).'},
+ {info:1,say:'Nas linhas: o **fornecedor** fica a crédito (a empresa passou a dever) e a outra conta a débito. A soma de débitos e créditos fecha em zero: são as **partidas dobradas**.'}
 ]};
-A['P3']={title:'Preço e controle de preço',end:'Agora, sozinho: faça uma entrada com preço diferente no pedido e veja se o preço do material muda.',steps:[
+A['P3']={title:'Preço e controle de preço',end:'Agora, sozinho: calcule o novo preço médio se entrassem 1.000 UN a R$ 0,60.',steps:[
  {tx:'MM03',say:'Abra a `MM03`.'},
  {key:'enter',say:'Material `PAR-M8` já vem. **Enter**.',until:pop(/Seleção de visões/)},
  {sel:'#ovl input[data-v=ct]',say:'Deixe marcada a visão **Contabilidade 1**.',until:function(){var e=q('#ovl input[data-v=ct]');return !!e&&e.checked},show:function(){var e=q('#ovl input[data-v=ct]');if(e&&!e.checked)e.click()}},
@@ -240,14 +236,12 @@ A['P3']={title:'Preço e controle de preço',end:'Agora, sozinho: faça uma entr
  tab('ct','Abra a aba **Contabilidade 1**.'),
  {info:1,say:'Anote o **controle de preço** (S = padrão, V = médio móvel) e o preço. Com S, entradas com outro preço não mudam o preço do material: a diferença vai para conta de diferença de preço.'}
 ]};
-A['P5']={title:'Fiscal na NF',end:'Agora, sozinho: ache o código de imposto do item na ME23N e compare com a NF.',steps:[
+A['P5']={title:'Fiscal na NF',end:'Agora, sozinho: diga para cada imposto da nota quem cobra (estado, União ou município).',steps:[
  {tx:'J1B3N',say:'Abra a `J1B3N` (exibir nota fiscal).'},
- {sel:'#f-no',val:'4521',say:'Documento `4521` (a NF da entrada do pedido 4500000455).'},
+ {sel:'#f-no',val:'4521',say:'Documento `4521`.'},
  {key:'enter',say:'**Enter**.',until:scr1},
  {info:1,say:'Na aba de itens: **NCM** (classificação fiscal do produto) e **CFOP** (1 = dentro do estado, 2 = de outro estado).'},
- tab('imp','Aba **Impostos**: ICMS, IPI, PIS, COFINS e, desde 2026, CBS e IBS.'),
- {tx:'ME23N',say:'Agora o código de imposto do pedido: abra a `ME23N`.'},
- tab('fat','No item, aba **Fatura**: o **código do imposto** (IVA) decide o cálculo de tudo isso.')
+ tab('imp','Aba **Impostos**: ICMS, IPI, PIS e COFINS de cada item.')
 ]};
 A[2]={title:'Estrutura organizacional',end:'Agora, sozinho: desenhe a árvore da Alfa (empresa, centros, depósitos, org. de compras).',steps:[
  {tx:'MMBE',say:'Abra a `MMBE` (síntese de estoques).'},
