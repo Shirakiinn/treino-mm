@@ -438,7 +438,7 @@ function config(sub){
  onSeg('smode',function(v){localStorage.setItem('tmm-sim-mode',v);simPost({cmd:'mode',mode:v});route()});
  onSeg('srel',function(v){localStorage.setItem('simgui-rel',v);simPost({cmd:'rel',v:v});route()});
  onSeg('rot',function(v){sets.rot=v==='1';save(LS.set,sets);route()});
- var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');A.checkUpdate()};
+ var u=$('#upd');if(u)u.onclick=function(){toast('Procurando…');buscaAtualizacao(true)};
  var z=$('#zera');if(z)z.onclick=function(){toast('Apagar as aulas concluídas?','Apagar',function(){done={};save(LS.done,done);route()},6000)};
  var r=$('#rst');if(r)r.onclick=function(){toast('Recarregar o conteúdo do app e procurar de novo?','Recarregar',function(){A.resetContent()},6000)};
 }
@@ -555,7 +555,7 @@ window.addEventListener('tmm-xp',function(e){
 });
 /* deixa o simulador pronto em segundo plano, para abrir na hora */
 setTimeout(function(){(window.requestIdleCallback||function(f){setTimeout(f,0)})(function(){if(!frame)ensureSim()},{timeout:4000})},2500);
-window.__onResume=function(){if(G)G.reload();if(document.querySelector('.cel'))return;setTimeout(streakNote,400);if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
+window.__onResume=function(){if(G)G.reload();if(window.__buscaAtt)__buscaAtt(false);if(document.querySelector('.cel'))return;setTimeout(streakNote,400);if(/^(#\/?(curso)?)?$/.test(location.hash)||location.hash==='#/revisar')route()};
 window.__toast=toast;
 
 if(window.ContaUI&&ContaUI.welcome())location.replace('#/conta/bemvindo');
@@ -570,6 +570,26 @@ window.appBack=function(){
  if(!$('#simv').hidden&&frame&&frame.contentWindow.appBack&&frame.contentWindow.appBack())return true;
  return false;
 };
+/* Procura de atualização. O raw.githubusercontent guarda o version.json por até 5 min (ignora ?t=),
+   então o app às vezes dizia "em dia" logo depois de uma publicação. Aqui pegamos o commit atual da main
+   pela API do GitHub e apontamos o app para os arquivos daquele commit, que nunca estão velhos.
+   Se a API falhar, volta para o endereço padrão. Automática ao abrir e ao voltar para o app (no máx. a cada 2 min). */
+var updLast=0;
+function buscaAtualizacao(manual){
+ if(!A||!A.checkUpdate)return;
+ if(!manual&&Date.now()-updLast<120000)return;updLast=Date.now();
+ var cur=(window.CONTEUDO&&CONTEUDO.version)||0;
+ fetch('https://api.github.com/repos/Shirakiinn/treino-mm/commits/main',{cache:'no-store',headers:{Accept:'application/vnd.github.sha'}})
+  .then(function(r){if(!r.ok)throw 0;return r.text()})
+  .then(function(sha){sha=String(sha).trim();if(!/^[0-9a-f]{40}$/.test(sha))throw 0;
+   var base='https://raw.githubusercontent.com/Shirakiinn/treino-mm/'+sha+'/dist/';
+   try{A.setUpdateBase&&A.setUpdateBase(base)}catch(e){}
+   return fetch(base+'version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+    if(manual||(v.version||0)>cur)A.checkUpdate()})})
+  .catch(function(){try{A.setUpdateBase&&A.setUpdateBase('')}catch(e){}if(manual)A.checkUpdate()});
+}
+window.__buscaAtt=buscaAtualizacao;setTimeout(function(){buscaAtualizacao(false)},4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)buscaAtualizacao(false)});
 window.onAppUpdate=function(v,notes){toast('Versão '+verLabel(v)+(notes?' · '+esc(notes):'')+' baixada.','Recarregar',function(){A&&A.reload()},0)};
 window.onShellUpdate=function(url){toast('Há uma versão nova do app para instalar.','Baixar',function(){A&&A.open(url)},0)};
 window.onUpdateStatus=function(s,x){
