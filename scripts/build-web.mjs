@@ -39,6 +39,8 @@ function enrich(html) {
     if (id === SIMKEY.curso) return 'href="#/curso"';
     return m;
   });
+  html = html.replace(/Apostila dos Fundamentos, cap\.\s*([0-9]+)((?:\s*(?:,|e)\s*[0-9]+)*)/g, (m, n, rest) =>
+    `<a href="#/apostila/f${n}" class="apo">Apostila dos Fundamentos, cap. ${n}</a>` + rest.replace(/([0-9]+)/g, (x, a) => `<a href="#/apostila/f${a}" class="apo">${a}</a>`));
   html = html.replace(/Apostila, (cap(?:ítulo|\.)\s*)([0-9]+)((?:\.[0-9]+)?)((?:\s*(?:,|e)\s*[0-9.]+)*)/g,
     (m, cap, n, sub, rest) => {
       let out = `<a href="#/apostila/${n}" class="apo">Apostila, ${cap}${n}${sub}</a>`;
@@ -115,27 +117,30 @@ function parseCourse(src) {
 }
 
 // ---------- apostila ----------
-function parseBook(src) {
+function parseBook(src, pre = '') {
   const parts = src.split(/^## /m);
   const title = (parts[0].match(/^# (.*)/m) || [])[1] || 'Apostila';
   const chapters = parts.slice(1).map(p => {
     const nl = p.indexOf('\n');
     const t = p.slice(0, nl).trim();
     const n = (t.match(/^(\d+)\./) || [])[1];
-    return { id: n || slug(t), n: n ? +n : null, title: t.replace(/^\d+\.\s*/, ''), html: md(p.slice(nl + 1)) };
+    return { id: n ? pre + n : pre + slug(t), n: n ? +n : null, title: t.replace(/^\d+\.\s*/, ''), html: md(p.slice(nl + 1)) };
   });
   return { title, chapters };
 }
 
 const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/mm/curso.md'), 'utf8'));
 const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/mm/apostila.md'), 'utf8'));
+/* apostila de cada módulo: ids com prefixo para não misturar o "lido" (fund: f1, f2...) */
+const books = {};
+if (fs.existsSync(path.join(ROOT, 'content/fundamentos/apostila.md'))) books.fund = parseBook(fs.readFileSync(path.join(ROOT, 'content/fundamentos/apostila.md'), 'utf8'), 'f');
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
 const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
 // aulas com modo "Me guie" (roteiros em web/guia-aulas.js)
 const guSrc = fs.existsSync(path.join(ROOT, 'web/guia-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/guia-aulas.js'), 'utf8') : '';
 const guias = [...guSrc.matchAll(/\bA\[(\d+|'[0-9A-Z]+')\]\s*=/g)].map(m => /^\d+$/.test(m[1]) ? +m[1] : m[1].replace(/'/g, ''));
-const data = { version, notes, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, videos, guias };
+const data = { version, notes, built: new Date().toISOString().slice(0, 10), tx: TX, course, book, books, videos, guias };
 fs.writeFileSync(path.join(OUT, 'data/conteudo.js'), 'window.CONTEUDO=' + jsData(data) + ';');
 
 // ---------- simulador com camada do app ----------

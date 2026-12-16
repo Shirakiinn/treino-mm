@@ -1,2 +1,2 @@
-On-Call
-On-Call nos projetos do perfil e molduras bloqueadas com cadeado e nível.
+Apostila dos Fundamentos
+Os Fundamentos ganharam apostila própria, sem conteúdo de MM, e as aulas apontam para ela. Também tiramos sobras de MM que apareciam fora do MM.
