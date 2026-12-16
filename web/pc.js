@@ -104,7 +104,7 @@ var spyObs=null;
 function spy(t,els){
  if(spyObs)spyObs.disconnect();if(!els.length||!window.IntersectionObserver)return;
  spyObs=new IntersectionObserver(function(){
-  var cur=null;els.forEach(function(e){if(e.getBoundingClientRect().top<160)cur=e});
+  var cur=els[0];els.forEach(function(e){if(e.getBoundingClientRect().top<160)cur=e});
   [].forEach.call(t.querySelectorAll('a'),function(a){a.classList.toggle('on',!!cur&&a.dataset.id===cur.id)});
  },{rootMargin:'-80px 0px -60% 0px',threshold:[0,1]});
  els.forEach(function(e){spyObs.observe(e)});
