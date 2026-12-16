@@ -1,2 +1,2 @@
-Menos texto
-Foto de perfil: toque na foto ou no lápis para trocar. Tiramos explicações que sobravam pelo app.
+App 1.10
+Escolher foto de perfil no celular agora funciona. Precisa instalar o app novo (1.10).

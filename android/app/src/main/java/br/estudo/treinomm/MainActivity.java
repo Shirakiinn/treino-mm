@@ -44,7 +44,9 @@ import java.util.zip.ZipInputStream;
  * baixa bundle.zip, descompacta em files/ e passa a usá-la (offline).
  */
 public class MainActivity extends Activity {
-    static final int SHELL_VERSION = 4;
+    static final int SHELL_VERSION = 5;
+    static final int REQ_FILE = 4711;
+    android.webkit.ValueCallback<Uri[]> fileCb;
     static final String HOST = "app.treinomm.local";
     static final String ORIGIN = "https://" + HOST + "/";
     static final String DEFAULT_UPDATE_BASE =
@@ -91,7 +93,22 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, android.webkit.ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                try {
+                    startActivityForResult(Intent.createChooser(i, "Escolher foto"), REQ_FILE);
+                } catch (Exception e) {
+                    fileCb = null; cb.onReceiveValue(null); return false;
+                }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -397,6 +414,23 @@ public class MainActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception ignored) { }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (req == REQ_FILE) {
+            if (fileCb != null) {
+                Uri[] r = null;
+                if (res == RESULT_OK && data != null) {
+                    if (data.getData() != null) r = new Uri[]{ data.getData() };
+                    else if (data.getClipData() != null && data.getClipData().getItemCount() > 0) r = new Uri[]{ data.getClipData().getItemAt(0).getUri() };
+                }
+                fileCb.onReceiveValue(r);
+                fileCb = null;
+            }
+            return;
+        }
+        super.onActivityResult(req, res, data);
     }
 
     /* ---------- ponte JS ---------- */
