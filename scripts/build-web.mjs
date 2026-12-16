@@ -14,7 +14,7 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 
 /* JSON.parse de uma string é mais rápido de carregar que um objeto literal grande */
 const jsData = v => 'JSON.parse(' + JSON.stringify(JSON.stringify(v)) + ')';
-const sim = fs.readFileSync(path.join(ROOT, 'content/simulador.html'), 'utf8');
+const sim = fs.readFileSync(path.join(ROOT, 'content/mm/simulador.html'), 'utf8');
 const TX = [...new Set([
   ...[...sim.matchAll(/TX\.([A-Z0-9_]+)\s*=/g)].map(m => m[1]),
   ...[...sim.matchAll(/TX\['([A-Z0-9\/-]+)'\]\s*=/g)].map(m => m[1]),
@@ -127,8 +127,8 @@ function parseBook(src) {
   return { title, chapters };
 }
 
-const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/curso.md'), 'utf8'));
-const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/apostila.md'), 'utf8'));
+const course = parseCourse(fs.readFileSync(path.join(ROOT, 'content/mm/curso.md'), 'utf8'));
+const book = parseBook(fs.readFileSync(path.join(ROOT, 'content/mm/apostila.md'), 'utf8'));
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
 const videos = [...vaSrc.matchAll(/VA\.aulas\[(\d+)\]\s*=/g)].map(m => +m[1]);
@@ -147,17 +147,17 @@ let simOut = sim.replace('</head>', `<style id="app-css">${injCss}</style>\n</he
 simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script>\n</body>`);
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
-const qz = path.join(ROOT, 'content/questoes.json');
+const qz = path.join(ROOT, 'content/mm/questoes.json');
 if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + jsData(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
-const fc = path.join(ROOT, 'content/flashcards.json');
+const fc = path.join(ROOT, 'content/mm/flashcards.json');
 if (fs.existsSync(fc)) {
   const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
   fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + jsData(F) + ';');
 }
-/* consulta rápida: transações, tabelas e mensagens do simulador + notas de suporte (content/consulta.json) */
+/* consulta rápida: transações, tabelas e mensagens do simulador + notas de suporte (content/mm/consulta.json) */
 {
-  const N = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/consulta.json'), 'utf8'));
+  const N = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/mm/consulta.json'), 'utf8'));
   const names = {};
   for (const m of sim.matchAll(/\['([A-Z][A-Z0-9_]{1,9})','([^'\]]{3,60})'\]/g)) if (TX.includes(m[1]) && !names[m[1]]) names[m[1]] = m[2];
   const aulas = {};
