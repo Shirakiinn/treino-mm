@@ -1,6 +1,6 @@
 {
- "version": 54,
- "notes": "Login update",
+ "version": 55,
+ "notes": "Simulador fix",
  "built": "2026-12-16",
  "zip": "bundle.zip",
  "minShell": 3,

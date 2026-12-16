@@ -4,8 +4,9 @@ html.in-app .top{display:none}
 html.in-app .wrap{display:block;padding:0;gap:0}
 html.in-app .ws{position:fixed;left:0;top:0;border-radius:0;box-shadow:none;overflow:auto;-webkit-overflow-scrolling:touch;transform-origin:0 0}
 html.in-app .win{min-width:0;height:100%}
-html.in-app .guide{position:fixed;top:0;right:0;bottom:44px;width:min(400px,92vw);overflow:auto;background:var(--pg);padding:12px;z-index:60;transform:translateX(105%);transition:transform .2s;box-shadow:-6px 0 18px rgba(0,0,0,.3)}
+html.in-app .guide{position:fixed;align-self:stretch;top:0;right:0;bottom:44px;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);box-sizing:border-box;overscroll-behavior:contain;width:min(400px,92vw);overflow:auto;background:var(--pg);padding:12px;z-index:60;transform:translateX(105%);transition:transform .2s;box-shadow:-6px 0 18px rgba(0,0,0,.3)}
 html.in-app .guide.open{transform:none}
+html.in-app .guide>*{flex-shrink:0}
 #appkb{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;gap:4px;align-items:center;padding:4px 6px;background:#1d2d3e;z-index:70;overflow-x:auto;scrollbar-width:none}
 #appkb::-webkit-scrollbar{display:none}
 #appkb button{flex:0 0 auto;min-width:44px;height:36px;border:0;border-radius:6px;background:#2c4157;color:#fff;font:600 13px Arial,sans-serif;padding:0 10px}
@@ -118,3 +119,6 @@ html.mob .mb .dd2{position:static;box-shadow:none;border:0;border-left:3px solid
 html.mob .mb .sm:hover>.dd2{display:none}
 html.mob .mb .sm.op>.dd2{display:block}
 html.mob .mb .sm.op>.smb span:last-child{transform:rotate(90deg)}
+/* botão para fechar a mensagem da barra de status (some sozinha depois de alguns segundos) */
+#msgx{flex:0 0 auto;border:0;background:none;font:700 15px Arial,sans-serif;color:#555;padding:0 10px;height:100%;cursor:pointer}
+#msgx[hidden]{display:none}
