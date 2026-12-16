@@ -54,7 +54,7 @@ function hand(h){
  if(h==='baquetas')return '<g>'+arm+'<path d="M80 188L58 146M120 188l22-42" stroke="#e2bf86" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="146" r="3.2" fill="#f3dcb2"/><circle cx="142" cy="146" r="3.2" fill="#f3dcb2"/>'+hands+'</g>';
  if(h==='vinil')return '<g>'+arm+'<circle cx="100" cy="182" r="22" fill="#141416"/><g fill="none" stroke="#2c2c31" stroke-width="1.2"><circle cx="100" cy="182" r="18"/><circle cx="100" cy="182" r="14"/><circle cx="100" cy="182" r="11"/></g><circle cx="100" cy="182" r="7" fill="#e84a7f"/><circle cx="100" cy="182" r="1.6" fill="#141416"/><path d="M86 170q6-6 14-7" stroke="#fff" stroke-width="2" fill="none" opacity=".25" stroke-linecap="round"/>'+hands+'</g>';
  if(h==='microfone')return '<g>'+arm+'<rect x="96" y="176" width="8" height="26" rx="3" fill="#2b2d31"/><circle cx="100" cy="170" r="10" fill="#9aa4b1"/><g stroke="#6b7480" stroke-width="1"><path d="M92 166h16M91 171h18M93 176h14M96 161v18M100 160v20M104 161v18"/></g><circle cx="94" cy="190" r="7" fill="'+SK+'"/><circle cx="106" cy="194" r="7" fill="'+SK+'"/></g>';
- if(h==='tablet')return '<g>'+arm+'<rect x="82" y="164" width="36" height="40" rx="6" fill="#1b2333"/><rect x="85.5" y="168" width="29" height="32" rx="3" fill="#ffe000"/><text x="100" y="188" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="900" text-anchor="middle" fill="#1b2333">MM</text>'+hands+'</g>';
+ if(h==='tablet')return '<g>'+arm+'<rect x="82" y="164" width="36" height="40" rx="6" fill="#1b2333"/><rect x="85.5" y="168" width="29" height="32" rx="3" fill="#ffe000"/><text x="100" y="188" font-family="Nunito,system-ui,sans-serif" font-size="11" font-weight="900" text-anchor="middle" fill="#1b2333">'+SIG()+'</text>'+hands+'</g>';
  return '';
 }
 /* versão pequena do item, para a mão que está livre nos humores oi, pensando e festa (centro em 0,0) */
@@ -66,12 +66,12 @@ function small(h){
  if(h==='baquetas')return '<path d="M-10 12L4 -14M10 12L-4 -14" stroke="#e2bf86" stroke-width="3.2" stroke-linecap="round"/>';
  if(h==='vinil')return '<circle r="13" fill="#141416"/><circle r="9" fill="none" stroke="#2c2c31" stroke-width="1"/><circle r="4.5" fill="#e84a7f"/>';
  if(h==='microfone')return '<rect x="-3" y="0" width="6" height="16" rx="2" fill="#2b2d31"/><circle cx="0" cy="-4" r="7" fill="#9aa4b1"/>';
- if(h==='tablet')return '<rect x="-10" y="-13" width="20" height="26" rx="4" fill="#1b2333"/><rect x="-7.5" y="-10.5" width="15" height="21" rx="2" fill="#ffe000"/><text x="0" y="3.5" font-family="Nunito,system-ui,sans-serif" font-size="7" font-weight="900" text-anchor="middle" fill="#1b2333">MM</text>';
+ if(h==='tablet')return '<rect x="-10" y="-13" width="20" height="26" rx="4" fill="#1b2333"/><rect x="-7.5" y="-10.5" width="15" height="21" rx="2" fill="#ffe000"/><text x="0" y="3.5" font-family="Nunito,system-ui,sans-serif" font-size="7" font-weight="900" text-anchor="middle" fill="#1b2333">'+SIG()+'</text>';
  return '';
 }
 function head(h){
  if(h==='capacete')return '<g><path d="M40 76q0-58 60-58q60 0 60 58z" fill="#f5b800"/><path d="M92 20h16v56H92z" fill="#ffd23f"/><rect x="28" y="70" width="144" height="11" rx="5.5" fill="#e0a400"/><path d="M58 40q14-14 30-16" stroke="#fff3bf" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g>';
- if(h==='bone')return '<g><path d="M44 74q0-52 56-52q56 0 56 52z" fill="#1f6fd1"/><path d="M100 70q52-8 82 6q-30 10-82 2z" fill="#16529c"/><circle cx="100" cy="24" r="5" fill="#16529c"/><text x="100" y="58" font-family="Nunito,system-ui,sans-serif" font-size="16" font-weight="900" text-anchor="middle" fill="#fff">MM</text></g>';
+ if(h==='bone')return '<g><path d="M44 74q0-52 56-52q56 0 56 52z" fill="#1f6fd1"/><path d="M100 70q52-8 82 6q-30 10-82 2z" fill="#16529c"/><circle cx="100" cy="24" r="5" fill="#16529c"/><text x="100" y="58" font-family="Nunito,system-ui,sans-serif" font-size="16" font-weight="900" text-anchor="middle" fill="#fff">'+SIG()+'</text></g>';
  if(h==='coroa')return '<g><path d="M60 50l8-34 18 20 14-28 14 28 18-20 8 34z" fill="#f5b800" stroke="#c98f00" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="38" r="5" fill="#e84a7f"/><circle cx="76" cy="42" r="4" fill="#1f9cf0"/><circle cx="124" cy="42" r="4" fill="#14a38b"/></g>';
  if(h==='headset')return '<g><path d="M40 102q0-80 60-80q60 0 60 80" stroke="#2c3b57" stroke-width="8" fill="none"/><rect x="30" y="88" width="16" height="30" rx="7" fill="#2c3b57"/><rect x="154" y="88" width="16" height="30" rx="7" fill="#2c3b57"/><path d="M40 116q4 26 40 24" stroke="#2c3b57" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="82" cy="140" r="5" fill="#e84a7f"/></g>';
  if(h==='gorro')return '<g><path d="M42 72q0-54 58-54q58 0 58 54z" fill="#1f1f24"/><g stroke="#2e2e35" stroke-width="3"><path d="M70 26v40M86 20v46M100 18v48M114 20v46M130 26v40"/></g><rect x="36" y="60" width="128" height="18" rx="9" fill="#2e2e35"/><rect x="118" y="63" width="18" height="12" rx="2" fill="#e84a7f"/><path d="M122 69l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
@@ -125,7 +125,7 @@ var DEFS='<defs><pattern id="mplaid" width="16" height="16" patternUnits="userSp
 function bg(b){
  if(b==='palco')return '<circle cx="100" cy="122" r="96" fill="#17121f"/><path d="M40 30l40 190H10zM160 30l-40 190h70z" fill="#ffd23f" opacity=".16"/><path d="M100 26l30 190H70z" fill="#e84a7f" opacity=".14"/><g fill="#ffd23f"><circle cx="40" cy="30" r="6"/><circle cx="160" cy="30" r="6"/></g><circle cx="100" cy="26" r="6" fill="#e84a7f"/>';
  if(b==='show')return '<circle cx="100" cy="122" r="96" fill="#3a1f6b"/><circle cx="100" cy="122" r="96" fill="#e84a7f" opacity=".18"/><g fill="#1a0f30"><circle cx="22" cy="196" r="14"/><circle cx="46" cy="204" r="13"/><circle cx="154" cy="204" r="13"/><circle cx="178" cy="196" r="14"/><path d="M18 170l-4-22 5 2 2-6 3 26zM174 168l3-24 3 6 5-2-4 22z"/></g>';
- if(b==='grafite')return '<circle cx="100" cy="122" r="96" fill="url(#mbrick)"/><path d="M14 90q20-30 50-10t30-16" stroke="#8e5cf7" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/><path d="M128 52q30 4 50 40" stroke="#14d3a0" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/><text x="152" y="160" font-family="Nunito,system-ui,sans-serif" font-size="22" font-weight="900" fill="#ffd23f" transform="rotate(-12 152 160)">MM</text>';
+ if(b==='grafite')return '<circle cx="100" cy="122" r="96" fill="url(#mbrick)"/><path d="M14 90q20-30 50-10t30-16" stroke="#8e5cf7" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/><path d="M128 52q30 4 50 40" stroke="#14d3a0" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/><text x="152" y="160" font-family="Nunito,system-ui,sans-serif" font-size="22" font-weight="900" fill="#ffd23f" transform="rotate(-12 152 160)">'+SIG()+'</text>';
  if(b==='vinilbg')return '<circle cx="100" cy="122" r="96" fill="#141416"/><g fill="none" stroke="#26262b" stroke-width="2"><circle cx="100" cy="122" r="86"/><circle cx="100" cy="122" r="76"/><circle cx="100" cy="122" r="66"/></g><circle cx="100" cy="122" r="96" fill="none" stroke="#e84a7f" stroke-width="3" opacity=".6"/>';
 
  if(b==='sol')return '<circle cx="100" cy="122" r="96" fill="#ffd9a8"/><circle cx="100" cy="122" r="70" fill="#ffb46b" opacity=".55"/>';
@@ -135,6 +135,8 @@ function bg(b){
  if(b==='verde')return '<circle cx="100" cy="122" r="96" fill="#c9f2e7"/>';
  return '';
 }
+/* sigla do módulo ativo na jaqueta e nos acessórios (MM, SAP nos Fundamentos...) */
+function SIG(){try{return window.Modulos?Modulos.sigla():'MM'}catch(e){return 'MM'}}
 function svg(mood,size,look){
  var L=look||LOOK;LOOK_CUR=L;var jc=JKS[L.jk]||JKS.verde;JK=jc[0];JKD=jc[1];var hc=HAIR[L.hair];HR=hc?hc[0]:HR0;HRL=hc?hc[1]:HRL0;LIP=lipOf(L.mk);var plain=!jc[2]||jc[2]==='couro'||jc[2]==='xadrez';
  mood=mood||'feliz';size=size||120;
@@ -151,7 +153,7 @@ function svg(mood,size,look){
  '<ellipse cx="86" cy="227" rx="12" ry="6" fill="#1b2333"/><ellipse cx="114" cy="227" rx="12" ry="6" fill="#1b2333"/>'+
  // corpo (jaqueta)
  '<path d="M60 206q-4-44 40-52q44 8 40 52z" fill="'+JK+'"/><path d="M100 154v52" stroke="'+JKD+'" stroke-width="3"/>'+
- '<path d="M86 156l14 14 14-14" fill="'+(jc[2]?'#26262b':'#fff')+'"/>'+(plain&&jc[2]!=='couro'?'<rect x="108" y="176" width="20" height="13" rx="3" fill="#fff"/><text x="118" y="186" font-family="Nunito,system-ui,sans-serif" font-size="9" font-weight="900" text-anchor="middle" fill="'+JKD+'">MM</text>':'')+jkDet(jc[2])+
+ '<path d="M86 156l14 14 14-14" fill="'+(jc[2]?'#26262b':'#fff')+'"/>'+(plain&&jc[2]!=='couro'?'<rect x="108" y="176" width="20" height="13" rx="3" fill="#fff"/><text x="118" y="186" font-family="Nunito,system-ui,sans-serif" font-size="9" font-weight="900" text-anchor="middle" fill="'+JKD+'">'+SIG()+'</text>':'')+jkDet(jc[2])+
  arms(mood)+
  // cabeça
  '<rect x="91" y="140" width="18" height="16" rx="6" fill="'+SKD+'"/>'+

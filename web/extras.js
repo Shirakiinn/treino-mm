@@ -104,7 +104,7 @@ function raiox(){
  ctx.view.innerHTML=h;
 }
 
-function route(h,c){ctx=c;if(h[0]==='consulta')return consulta();if(h[0]==='erros')return erros(h[1]);if(h[0]==='raiox')return raiox()}
+function route(h,c){ctx=c;if(h[0]==='consulta')return consulta();if(window.Modulos&&!Modulos.temProva()&&window.Provas&&Provas.route)return Provas.route(['provas'],c);if(h[0]==='erros')return erros(h[1]);if(h[0]==='raiox')return raiox()}
 window.Extras={route:route,errosCount:function(){var d=errosData();return d.sim.length+d.aul.length+d.cards.length}};
 if(/^#\/(consulta|erros|raiox)/.test(location.hash))window.dispatchEvent(new HashChangeEvent('hashchange'));
 })();

@@ -1,2 +1,2 @@
-Correção de módulos
-Trocar de módulo não deixa mais a Trilha em branco no celular.
+Módulos separados
+Cada módulo agora tem as suas coisas. Nos Fundamentos a Mila dá dicas gerais de SAP, a Revisar tem 40 cartões próprios e a Questão do dia vem de perguntas básicas. Simulados, apostila e atalhos de MM ficam só no MM, e a jaqueta da Mila mostra o módulo.

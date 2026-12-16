@@ -5,7 +5,10 @@
 'use strict';
 var F=window.FLASH, KEY='tmm-srs';
 if(!F){window.Flash={dueCount:function(){return 0}};return}
-var CARDS=F.cartoes, byId={};CARDS.forEach(function(c){byId[c.id]=c});
+/* só os cartões do módulo ativo (web/modulos.js); refaz ao trocar de módulo */
+var CARDS=[], byId={};
+function pick(){var md=window.Modulos?Modulos.ativo():'mm';CARDS=F.cartoes.filter(function(c){return !window.Modulos||Modulos.deCartao(c)===md});for(var k in byId)delete byId[k];CARDS.forEach(function(c){byId[c.id]=c})}
+pick();window.addEventListener('tmm-mod',pick);
 var IV=[0,1,3,7,16,35,90], NEW_DAY=10, SESSION=15;
 var TIPO={ingles:['Inglês de ticket','#ff9600'],tx:['Transação','#1f9cf0'],tabela:['Tabela','#8e5cf7'],erro:['Erro / ticket','#ff6b5a'],conceito:['Conceito','#14a38b']};
 function day(){return window.Gami?Gami.day():new Date().toISOString().slice(0,10)}
@@ -90,13 +93,14 @@ function home(){
  h+='<button class="btn3d w" id="flgo"'+(can?'':' disabled')+'>'+(can?'Começar revisão ('+Math.min(SESSION,o.due+o.newToday)+')':'Volte amanhã')+'</button>';
  h+='<div class="fl-stats"><div><b>'+o.novos+'</b><span>novos</span></div><div><b>'+o.aprendendo+'</b><span>aprendendo</span></div><div><b>'+o.dominados+'</b><span>dominados</span></div></div>';
  var en=enCounts(),wk=weak(st()).length;
- h+='<div class="fl-ex"><a class="fl-en cp" href="#/campos"><span>🧩</span><b>Qual é este campo?</b><small>Telas do SAP com um campo escondido</small></a><a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
+ if(!window.Modulos||Modulos.ativo()==='mm')h+='<div class="fl-ex"><a class="fl-en cp" href="#/campos"><span>🧩</span><b>Qual é este campo?</b><small>Telas do SAP com um campo escondido</small></a><a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
  h+='<h3 class="mod">Treinar um módulo</h3><div class="fl-mods">';
  var mods={};CARDS.forEach(function(c){if(!isEn(c))mods[c.modulo]=(mods[c.modulo]||0)+1});
  var C=window.CONTEUDO,names={};if(C)C.course.modules.forEach(function(m){names[m.n]=m.title});
  Object.keys(mods).sort(function(a,b){return a-b}).forEach(function(m){h+='<a class="fl-mod u'+(m%6)+'" href="#/revisar/m/'+m+'"><b>Módulo '+m+'</b><small>'+esc(names[m]||'')+'</small><i>'+mods[m]+' cartões</i></a>'});
  h+='</div><h3 class="mod">Tipos de cartão</h3><div class="fl-leg">';
- Object.keys(TIPO).forEach(function(k){h+='<span style="--c:'+TIPO[k][1]+'">'+TIPO[k][0]+'</span>'});
+ var tem={};CARDS.forEach(function(c){tem[c.tipo]=1});
+ Object.keys(TIPO).filter(function(k){return tem[k]}).forEach(function(k){h+='<span style="--c:'+TIPO[k][1]+'">'+TIPO[k][0]+'</span>'});
  ctx.view.innerHTML=h+'</div>';
  var b=document.getElementById('flgo');if(b&&can)b.onclick=function(){start(null);location.hash='#/revisar/sessao'};
 }

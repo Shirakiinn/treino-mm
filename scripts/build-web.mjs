@@ -148,10 +148,20 @@ simOut = simOut.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script>${injJs}</script
 fs.writeFileSync(path.join(OUT, 'sim.html'), simOut);
 
 const qz = path.join(ROOT, 'content/mm/questoes.json');
-if (fs.existsSync(qz)) fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + jsData(JSON.parse(fs.readFileSync(qz, 'utf8'))) + ';');
+/* questões: as do MM (C_TS452) em QUESTOES; as de outros módulos em QUESTOES.mods[id] (hoje: Fundamentos, só para a Questão do dia) */
+if (fs.existsSync(qz)) {
+  const Q = JSON.parse(fs.readFileSync(qz, 'utf8'));
+  Q.mods = {};
+  const qf = path.join(ROOT, 'content/fundamentos/questoes.json');
+  if (fs.existsSync(qf)) Q.mods.fund = JSON.parse(fs.readFileSync(qf, 'utf8'));
+  fs.writeFileSync(path.join(OUT, 'data/questoes.js'), 'window.QUESTOES=' + jsData(Q) + ';');
+}
 const fc = path.join(ROOT, 'content/mm/flashcards.json');
 if (fs.existsSync(fc)) {
   const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
+  /* cartões dos Fundamentos (aulas P1..P5) entram no mesmo baralho; o app filtra pelo módulo ativo */
+  const ff = path.join(ROOT, 'content/fundamentos/flashcards.json');
+  if (fs.existsSync(ff)) F.cartoes = JSON.parse(fs.readFileSync(ff, 'utf8')).cartoes.concat(F.cartoes);
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
   fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + jsData(F) + ';');
 }

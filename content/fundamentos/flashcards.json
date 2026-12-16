@@ -1,0 +1,325 @@
+{
+ "versao": 1,
+ "cartoes": [
+  {
+   "tipo": "conceito",
+   "frente": "ERP",
+   "verso": "Sistema único que junta compras, vendas, estoque, financeiro e RH numa base de dados só.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f5202bf"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Módulo SAP",
+   "verso": "Parte do SAP para uma área do negócio: MM (materiais), SD (vendas), FI (financeiro), CO (custos), PP (produção), HCM (pessoas).",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f38f4c8"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "S/4HANA x ECC",
+   "verso": "S/4HANA é a geração atual (banco HANA, tabelas simplificadas, Business Partner). ECC é a anterior, ainda usada por muitos clientes.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "fb7f57e"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Mandante (client)",
+   "verso": "Divisão lógica do sistema: mesmos programas, dados separados. Ex.: mandante 100 de produção.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f57145f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "DEV, QAS e PRD",
+   "verso": "Desenvolvimento, qualidade e produção. A mudança nasce no DEV, é testada no QAS e vai para o PRD por transporte.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f316ba4"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Dado mestre",
+   "verso": "Cadastro que muda pouco e é usado por muitos documentos: material, fornecedor, cliente, conta.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "fdfc318"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Documento",
+   "verso": "Registro de um fato do dia a dia: pedido, entrada de mercadoria, nota, lançamento contábil.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f34ea53"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Customizing",
+   "verso": "Configuração do SAP feita pelo consultor no SPRO, que diz como o sistema se comporta para aquela empresa.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f5a76a8"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Fiori x SAP GUI",
+   "verso": "Fiori é a interface web em blocos (apps); SAP GUI é a interface clássica. Os dois usam os mesmos dados.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f86eb58"
+  },
+  {
+   "tipo": "tx",
+   "frente": "SMEN",
+   "verso": "SAP Easy Access: o menu em árvore com as transações e os Favoritos.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f95dc3f"
+  },
+  {
+   "tipo": "tx",
+   "frente": "/n e /o",
+   "verso": "/n abre a transação na mesma janela (ex.: /nSE16N); /o abre numa janela nova.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f70ee25"
+  },
+  {
+   "tipo": "tx",
+   "frente": "F1 e F4",
+   "verso": "F1 mostra a ajuda do campo (com tabela e campo técnico); F4 mostra os valores possíveis.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "fb70516"
+  },
+  {
+   "tipo": "tx",
+   "frente": "Sistema > Status",
+   "verso": "Mostra transação, programa e tela atuais. É o primeiro print que o suporte pede.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f398ac2"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Final 01 / 02 / 03",
+   "verso": "Padrão de nome: 01 cria, 02 modifica, 03 exibe e vale em quase todos os módulos.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f093594"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Barra de status",
+   "verso": "Mensagem no rodapé: vermelha = erro (bloqueia), amarela = aviso (Enter segue), verde = sucesso.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "faf6484"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Business Partner (BP)",
+   "verso": "No S/4HANA, cliente e fornecedor são cadastrados como parceiro de negócios na transação BP.",
+   "aula": "P1",
+   "modulo": 0,
+   "id": "f487cc3"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Partidas dobradas",
+   "verso": "Todo lançamento tem débito e crédito de mesmo valor. Se não fecha em zero, o SAP não grava.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "f411283"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Empresa (company code)",
+   "verso": "Unidade com balanço e resultado próprios. Quase todo documento contábil aponta para uma empresa.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "f9e259c"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Plano de contas",
+   "verso": "Lista das contas contábeis que a empresa usa para lançar.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "f461f19"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Ativo x passivo",
+   "verso": "Ativo é o que a empresa tem (caixa, estoque); passivo é o que ela deve (fornecedores, impostos).",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "f9fa5af"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Receita x despesa",
+   "verso": "Contas de resultado: receita aumenta o lucro, despesa diminui. Fecham no fim do exercício.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "f67b0cf"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Período contábil",
+   "verso": "Mês em que dá para lançar. Período fechado bloqueia lançamentos com aquela data.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "fa2e7a9"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Conta de fornecedor",
+   "verso": "Conta do razão auxiliar que mostra quanto a empresa deve a cada fornecedor (contas a pagar).",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "fe6de3f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Integração",
+   "verso": "Um movimento num módulo gera documento em outro. Ex.: a entrada de mercadoria gera lançamento contábil.",
+   "aula": "P2",
+   "modulo": 0,
+   "id": "fc6cf01"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Custo médio",
+   "verso": "O preço do item é recalculado a cada entrada: valor total do estoque dividido pela quantidade.",
+   "aula": "P3",
+   "modulo": 0,
+   "id": "fb6b476"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Custo padrão",
+   "verso": "Preço fixo definido para o item. A diferença para o preço real vai para uma conta de diferença.",
+   "aula": "P3",
+   "modulo": 0,
+   "id": "fae1c5a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Estoque em quantidade x valor",
+   "verso": "O mesmo estoque é contado em unidades (logística) e em reais (contabilidade). Os dois têm que bater.",
+   "aula": "P3",
+   "modulo": 0,
+   "id": "f4fb76c"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Centro de custo",
+   "verso": "Área que acumula custos (ex.: manutenção, TI) para o controle saber onde o dinheiro foi gasto.",
+   "aula": "P3",
+   "modulo": 0,
+   "id": "f1f2f3a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Fluxo de compras",
+   "verso": "Necessidade → requisição → pedido → entrada de mercadoria → nota do fornecedor → pagamento.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "f374105"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Requisição x pedido",
+   "verso": "Requisição é o pedido interno a Compras; pedido é o documento externo enviado ao fornecedor.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "f63ae4e"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Fornecedor",
+   "verso": "Quem vende para a empresa. Tem cadastro com dados de compra e de pagamento.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "fa3d105"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Centro (plant)",
+   "verso": "Unidade física ou lógica onde o material é produzido, guardado ou vendido (fábrica, loja, depósito).",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "fbf2d7a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Depósito",
+   "verso": "Lugar dentro do centro onde o estoque fica guardado.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "f0e6253"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "NF-e",
+   "verso": "Nota fiscal eletrônica: documento oficial de quase todo movimento de mercadoria no Brasil, autorizado pela Sefaz.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "f7f86c7"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "CFOP",
+   "verso": "Código que diz a natureza da operação (compra, venda, transferência) e se é dentro ou fora do estado.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "f152db3"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "NCM",
+   "verso": "Código de classificação da mercadoria, usado para definir alíquotas de impostos.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "f35d05f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "ICMS, IPI, PIS, Cofins",
+   "verso": "Principais tributos atuais sobre mercadorias e receita, que a reforma vai substituir até 2033.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "fa119a6"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "CBS e IBS",
+   "verso": "Tributos da reforma: CBS (federal) e IBS (estados e municípios), com teste em 2026 e transição até 2033.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "f84b580"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Imposto Seletivo",
+   "verso": "Tributo da reforma sobre bens prejudiciais à saúde ou ao meio ambiente (ex.: cigarro, bebida).",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "fbf1c6f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Sefaz",
+   "verso": "Secretaria da Fazenda do estado, que autoriza a NF-e antes de a mercadoria circular.",
+   "aula": "P5",
+   "modulo": 0,
+   "id": "fb5f914"
+  }
+ ]
+}

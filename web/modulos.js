@@ -9,8 +9,8 @@
 (function(){
 'use strict';
 var LIST=[
- {id:'fund', nome:'Fundamentos', titulo:'Base de SAP para qualquer módulo', ic:'🧭', cor:'#0a6ed1', on:true, chaves:'mm', partes:[0], base:true},
- {id:'mm',   nome:'MM',    titulo:'Materials Management',     ic:'📦', cor:'#14a38b', on:true, partes:[1,2,3,4,5,6,7,8], prova:true},
+ {id:'fund', nome:'Fundamentos', titulo:'Base de SAP para qualquer módulo', ic:'🧭', cor:'#0a6ed1', on:true, chaves:'mm', partes:[0], fora:['P6'], titulos:{0:'A base de SAP'}, base:true, sigla:'SAP'},
+ {id:'mm',   nome:'MM',    titulo:'Materials Management',     ic:'📦', cor:'#14a38b', on:true, partes:[1,2,3,4,5,6,7,8], antes:['P6'], prova:true},
  {id:'sd',   nome:'SD',    titulo:'Sales and Distribution',   ic:'🛒', cor:'#1f9cf0'},
  {id:'fico', nome:'FI/CO', titulo:'Finanças e Controladoria', ic:'💰', cor:'#e0a800'},
  {id:'pp',   nome:'PP',    titulo:'Production Planning',      ic:'🏭', cor:'#ff8a00'},
@@ -50,14 +50,27 @@ function dados(id){
  var cu=curso(id);if(!cu)return null;
  var F=window.FLASH,ls=[];
  cu.modules.forEach(function(m){m.lessons.forEach(function(l){ls.push(String(l.n))})});
- var cards=F&&F.cartoes?F.cartoes.filter(function(c){return c.modulo!=='en'&&ls.indexOf(String(c.aula))>=0}):[];
+ var cards=F&&F.cartoes?F.cartoes.filter(function(c){return c.modulo!=='en'&&deCartao(c)===id}):[];
  return {aulas:ls,cards:cards,prova:!!BY[id].prova};
 }
 /* partes do curso (módulos do curso.md) que pertencem a cada módulo do app */
+/* fora: aulas da parte que ficam em outro módulo; antes: aulas de outra parte que abrem este módulo
+   (a P6, sobre a prova C_TS452, é do MM, não dos Fundamentos) */
 function curso(id){var C=window.CONTEUDO,m=BY[id||ativo()];if(!C||!C.course||!m||!m.partes)return null;
- return {modules:C.course.modules.filter(function(x){return m.partes.indexOf(+x.n)>=0})}}
+ var fora=m.fora||[],mods=[];
+ C.course.modules.forEach(function(x){if(m.partes.indexOf(+x.n)<0)return;
+  var ls=x.lessons.filter(function(l){return fora.indexOf(String(l.n))<0});
+  var tt=m.titulos&&m.titulos[x.n];mods.push(ls.length===x.lessons.length&&!tt?x:Object.assign({},x,{lessons:ls},tt?{title:tt}:{}))});
+ if(m.antes&&m.antes.length){var ls=[],p0=null;C.course.modules.forEach(function(x){x.lessons.forEach(function(l){if(m.antes.indexOf(String(l.n))>=0){ls.push(l);p0=p0||x}})});
+  if(ls.length)mods.unshift(Object.assign({},p0,{title:'Antes de começar: a prova',lessons:ls,extra:true}))}
+ return {modules:mods}}
 /* de qual módulo é uma aula (pelo número da parte do curso) */
-function deAula(n){var C=window.CONTEUDO,r='mm';if(C&&C.course)C.course.modules.forEach(function(x){x.lessons.forEach(function(l){if(String(l.n)===String(n))LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+x.n)>=0)r=m.id})})});return r}
+function deAula(n){var C=window.CONTEUDO,r='mm';n=String(n);if(C&&C.course)C.course.modules.forEach(function(x){x.lessons.forEach(function(l){if(String(l.n)===n)LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+x.n)>=0&&(m.fora||[]).indexOf(n)<0)r=m.id;if((m.antes||[]).indexOf(n)>=0)r=m.id})})});return r}
+/* de qual módulo é um cartão: pela aula; inglês de ticket é do MM; sem aula, pela parte do curso */
+function deCartao(c){if(c.modulo==='en')return 'mm';if(c.aula!=null)return deAula(c.aula);var r='mm';LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+c.modulo)>=0)r=m.id});return r}
+/* questões do módulo ativo: as do MM são a C_TS452; os outros têm banco próprio em QUESTOES.mods */
+function questoes(id){id=id||ativo();var Q=window.QUESTOES;if(!Q)return null;if(id==='mm')return Q;return (Q.mods&&Q.mods[id])||null}
+function sigla(){var m=BY[ativo()];return m.sigla||m.nome}
 function maestria(id){
  id=id||ativo();var D=dados(id);
  if(!D)return {id:id,pct:0,faixa:faixa(0),aulas:0,totAulas:0,dom:0,totCards:0,simu:0,vazio:true};
@@ -120,7 +133,7 @@ window.Modulos={
  meus:function(){return st().meus.slice()},
  setMeus:function(ids){var s=st();s.meus=ids.filter(function(id){return BY[id]});if(!s.meus.length)s.meus=['mm'];if(s.meus.indexOf(s.ativo)<0)s.ativo=s.meus.filter(function(id){return BY[id].on})[0]||'mm';put(s)},
  key:key,isModKey:isModKey,
- curso:curso,deAula:deAula,xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo,
+ curso:curso,deAula:deAula,deCartao:deCartao,questoes:questoes,sigla:sigla,temProva:function(id){return !!BY[id||ativo()].prova},xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo,
  pick:pick,perfilCard:perfilCard,primeiro:primeiro,
  route:function(h,ctx){tela(ctx,h[1]==='inicio')}
 };
