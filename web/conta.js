@@ -31,6 +31,7 @@ function post(url,body,form){
 function begin(j,prov){
  var a={uid:j.localId||j.user_id,email:j.email||'',name:j.displayName||'',prov:prov,rt:j.refreshToken||j.refresh_token,it:j.idToken||j.id_token,exp:Date.now()+((+(j.expiresIn||j.expires_in)||3600)-60)*1000};
  var owner=localStorage.getItem(KO),S=window.Sync;
+ if(owner&&owner!==a.uid){localStorage.removeItem('tmm-prof');localStorage.removeItem('tmm-ppl')}
  if(S){if(owner&&owner!==a.uid)S.wipe();if(S.viaGist())S.disconnect();S.fresh()}
  setAcc(a);localStorage.setItem(KO,a.uid);
  return a;
@@ -58,6 +59,19 @@ function fsReq(method,body){
   if(r.status===401||r.status===403)throw new Error('auth');
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
+ });
+}
+/* acesso genérico ao Firestore (perfis públicos, nomes de usuário, recados): path relativo a /documents */
+function docs(){return (CFG.firestore?CFG.firestore.replace(/\/$/,''):'https://firestore.googleapis.com')+'/v1/projects/'+CFG.projectId+'/databases/(default)/documents'}
+function fs(method,path,body){
+ return token().then(function(t){
+  return fetch(docs()+'/'+path,{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).catch(function(){throw new Error('rede')});
+ }).then(function(r){
+  if(r.status===404)return null;
+  if(r.status===409)throw new Error('existe');
+  if(r.status===401||r.status===403)throw new Error('negado');
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.status===204?{}:r.json().catch(function(){return {}});
  });
 }
 function readData(){
@@ -115,13 +129,13 @@ function signIn(email,pass){return post(idt('signInWithPassword'),{email:email.t
 function reset(email){return post(idt('sendOobCode'),{requestType:'PASSWORD_RESET',email:email.trim()})}
 
 function signOut(wipe){
- setAcc(null);localStorage.removeItem(KO);
+ setAcc(null);localStorage.removeItem(KO);localStorage.removeItem('tmm-prof');localStorage.removeItem('tmm-ppl');
  if(wipe&&window.Sync)Sync.wipe();
 }
 window.Conta={
  configured:on,signedIn:function(){return on()&&!!acc()},user:acc,
  on:function(f){ls.push(f)},
  google:google,googlePopup:googlePopup,fromRefresh:fromRefresh,signUp:signUp,signIn:signIn,reset:reset,signOut:signOut,
- readData:readData,writeData:writeData,msg:msg,isApp:isApp,appShell:appShell,PAGES:PAGES
+ readData:readData,writeData:writeData,fs:fs,msg:msg,isApp:isApp,appShell:appShell,PAGES:PAGES
 };
 })();
