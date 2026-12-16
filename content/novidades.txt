@@ -1,3 +1,6 @@
+Inglês em todos os módulos
+O baralho de inglês de chamado agora aparece também nos Fundamentos (frases de suporte que valem para qualquer módulo); os termos de MM continuam no MM. Por dentro, o progresso de cada módulo passa a ficar separado, pronto para os próximos módulos.
+
 Apostila update
 Apostila de MM com quatro capítulos novos: compras avançadas (contratos, fontes e liberação), MRP, ferramentas do suporte e casos clássicos de chamado. Mais 24 cartões de revisão.
 

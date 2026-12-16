@@ -66,9 +66,9 @@ function consulta(){
 /* ---------- Caderno de erros ---------- */
 function lessonsBy(){var o={},C=window.CONTEUDO;if(C)C.course.modules.forEach(function(m){m.lessons.forEach(function(l){o[l.n]=l})});return o}
 function errosData(){
- var Q=window.QUESTOES,qs=load('tmm-quiz',{}),st=(qs&&qs.stats)||{},sim=[],aul=[],cards=[];
+ var Q=window.QUESTOES,qs=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(qs&&qs.stats)||{},sim=[],aul=[],cards=[];
  if(Q)Q.questoes.forEach(function(q){var r=st[q.id];if(r&&!r[2])sim.push(q)});
- var aq=load('tmm-aquiz',{}),L=lessonsBy();
+ var aq=load((window.Modulos?Modulos.key('aquiz'):'tmm-aquiz'),{}),L=lessonsBy();
  Object.keys(aq).forEach(function(n){var w=aq[n].wrong,l=L[n];if(l&&l.quiz&&w)w.forEach(function(i){if(l.quiz[i])aul.push({l:l,q:l.quiz[i]})})});
  if(window.Flash&&Flash.weak)cards=Flash.weak();
  return {sim:sim,aul:aul,cards:cards};
@@ -101,7 +101,7 @@ function peso(p){var m=String(p).match(/(\d+)\D+(\d+)/);if(m)return (+m[1]+ +m[2
 function raiox(){
  var Q=window.QUESTOES;ctx.header('Raio-X da prova','C_TS452',true);ctx.nav('provas');
  if(!Q){ctx.view.innerHTML='<p class="muted">Sem questões.</p>';return}
- var s=load('tmm-quiz',{}),st=(s&&s.stats)||{},hist=(s&&s.hist)||[],tasks=(s&&s.tasks)||{};
+ var s=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(s&&s.stats)||{},hist=(s&&s.hist)||[],tasks=(s&&s.tasks)||{};
  var rows=Q.temas.map(function(t){var qs=Q.questoes.filter(function(q){return q.t===t.id}),seen=0,ok=0;qs.forEach(function(q){var r=st[q.id];if(r){seen++;if(r[2])ok++}});
   return {t:t,w:peso(t.peso),tot:qs.length,seen:seen,ok:ok,acc:seen?ok/seen:0,dom:qs.length?ok/qs.length:0}});
  var W=rows.reduce(function(a,r){return a+r.w},0),est=Math.round(rows.reduce(function(a,r){return a+r.w*r.dom},0)*100/W);

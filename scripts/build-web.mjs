@@ -167,6 +167,9 @@ if (fs.existsSync(fc)) {
   /* cartões dos Fundamentos (aulas P1..P5) entram no mesmo baralho; o app filtra pelo módulo ativo */
   const ff = path.join(ROOT, 'content/fundamentos/flashcards.json');
   if (fs.existsSync(ff)) F.cartoes = JSON.parse(fs.readFileSync(ff, 'utf8')).cartoes.concat(F.cartoes);
+  /* inglês de chamado é do núcleo: m = 'g' aparece em todo módulo; m = id do módulo, só nele */
+  const fi = path.join(ROOT, 'content/nucleo/ingles.json');
+  if (fs.existsSync(fi)) F.cartoes = F.cartoes.concat(JSON.parse(fs.readFileSync(fi, 'utf8')).cartoes);
   F.cartoes.forEach(c => { if (c.tx && !TX.includes(c.tx)) delete c.tx; });
   fs.writeFileSync(path.join(OUT, 'data/flashcards.js'), 'window.FLASH=' + jsData(F) + ';');
 }

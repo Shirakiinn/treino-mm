@@ -5,7 +5,7 @@ var C = window.CONTEUDO, A = window.AndroidApp || null;
 ['tmm-ia-key','tmm-ia-perfil','tmm-ia-chat','tmm-ia-chat-ctx','tmm-ia-pratica','tmm-ia-lasttx'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 var $ = function(s){return document.querySelector(s)};
 var view=$('#view'), ttl=$('#ttl'), sub=$('#sub'), bk=$('#bk');
-var LS={done:'tmm-done',last:'tmm-last',set:'tmm-set'};
+var LS={get done(){return (window.Modulos?Modulos.key('done'):'tmm-done')},get last(){return (window.Modulos?Modulos.key('last'):'tmm-last')},set:'tmm-set'};
 /* a Trilha mostra só o curso do módulo ativo (web/modulos.js); byN conhece todas as aulas para links */
 var CUR=(window.Modulos&&Modulos.curso())||C.course;
 var byN={},ALL=[]; C.course.modules.forEach(function(m){m.lessons.forEach(function(l){l.mod=m;byN[l.n]=l;ALL.push(l)})});
@@ -501,7 +501,7 @@ if(S)S.on(function(ev,x){
  done=load(LS.done,{});activeLesson=load(LS.last,null);
  if(G&&x.applied.indexOf('tmm-gami')>=0)G.reload();
  var simCh=x.applied.some(function(k){return /^simgui-/.test(k)});
- if(x.applied.indexOf('tmm-quiz')>=0&&/^#\/provas\/prova/.test(location.hash))return;
+ if(x.applied.some(function(a){return /^tmm-(?:[a-z]+-)?quiz$/.test(a)})&&/^#\/provas\/prova/.test(location.hash))return;
  if(simCh&&frame){
   var reloadSim=function(){simReady=false;frame.contentWindow.location.reload()};
   if(!$('#simv').hidden)toast('Chegaram dados do simulador do outro aparelho.','Atualizar',reloadSim,0);else reloadSim();
