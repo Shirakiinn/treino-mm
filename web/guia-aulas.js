@@ -314,7 +314,7 @@ A[11]={title:'Estratégia de liberação',end:'Agora, sozinho: faça uma requisi
  {key:'enter',say:'**Enter**.',until:function(){var e=q('#f-items-0-price');return !!e&&!!e.value}},
  {key:'save',say:'**Grave**. Leia a mensagem: o pedido nasce bloqueado.',until:novo('PO')},
  {tx:'ME29N',say:'Abra a `ME29N` (liberar pedido). O seu pedido já vem.'},
- tab('rel','Aba **Estratégia de liberação**: código G1 e status.'),
+ tab('rel','Aba **Estratégia de liberação**: código C1 e status.'),
  {click:'#at [data-act=relit]',say:'Toque em **Liberar**.',until:function(E){return /liberad/i.test(q('#msg').innerText)||E('T.relok')}},
  {key:'save',say:'**Grave**.',until:function(E){return E('S.po[S.lastPO].rel')==='L'}},
  {info:1,say:'Liberado: agora o pedido pode ser impresso e recebido. "Pedido não sai para o fornecedor" muitas vezes é liberação pendente.'}
@@ -441,7 +441,7 @@ A[27]={title:'Mensagens',end:'Agora, sozinho: use /h antes de gravar na ME21N e 
  POPOK,
  {info:1,say:'Com classe e número (ex.: M7 021 "déficit de estoque") você acha o texto longo e os programas que emitem a mensagem ("onde utilizado").'}
 ]};
-A[28]={title:'Customizing e transportes',end:'Agora, sozinho: faça as tarefas T13 a T17 da aba Simulados.',steps:[
+A[28]={title:'Customizing e transportes',end:'Agora, sozinho: faça as tarefas de customizing da aba Simulados (T13 a T20 e T36 a T43).',steps:[
  {tx:'SPRO',say:'Abra a `SPRO` (guia de implementação).'},
  {info:1,say:'É a árvore de todo o customizing. Em Gestão de materiais > Compras > Pedido ficam os tipos de documento (NB).'},
  {tx:'SE09',say:'Agora os transportes: `SE09`.'},
@@ -449,6 +449,53 @@ A[28]={title:'Customizing e transportes',end:'Agora, sozinho: faça as tarefas T
  {tx:'STMS',say:'A fila de importação de produção: `STMS`.'},
  {tx:'SCC4',say:'Por que não se muda customizing direto em produção: `SCC4`.'},
  {info:1,say:'O cliente 100 (produção) está como **sem modificações permitidas**. Toda mudança vem por transporte.'}
+]};
+A['8B']={title:'Configurar o pedido',end:'Agora, sozinho: deixe o Depósito obrigatório na chave NBF, crie um desconto RA01 na MEK1 e faça um pedido que mostre PB00 e RA01 nas condições.',steps:[
+ {info:1,say:'Dois customizings que geram muito chamado: **seleção de campos** (campo obrigatório, cinza ou sumido) e **esquema de cálculo** (de onde vem o preço líquido).'},
+ {tx:'OMF4',say:'Abra a `OMF4` (seleção de campos do pedido).'},
+ {info:1,say:'Cada linha é chave + grupo de campos, com quatro status: obrigatório, opcional, exibir, ocultar. `NBF` é a chave do tipo NB, `UBF` a do UB, e `ME21N`/`ME22N` são chaves da transação.'},
+ {info:1,say:'Veja na `UBF` que Preço e Unidade de preço estão em **Ocultar**: por isso o pedido de transferência não mostra preço. Quando duas chaves discordam, vale a **mais restritiva**: ocultar > exibir > obrigatório > opcional.'},
+ {tx:'M/08',say:'Agora o preço: abra a `M/08` (esquema de cálculo).'},
+ {info:1,say:'O **RM0000** tem PB00 (preço bruto), RA01 (desconto %), RB00 (desconto absoluto) e FRB1 (frete). O **ZM0001** tem o frete FRA1. A ordem dos passos define o cálculo do líquido.'},
+ {tx:'OMFJ',say:'Abra a `OMFJ` (determinação do esquema).'},
+ {info:1,say:'O grupo de esquema do fornecedor escolhe o esquema: `01` leva ao RM0000 e `02` ao ZM0001. Fornecedor "sem frete no pedido" costuma estar no grupo errado (dados de compras do BP).'},
+ {tx:'MEK1',say:'Por fim, `MEK1`: registros de condição (descontos e fretes do fornecedor).'},
+ {info:1,say:'Um RA01 de 3% para 200150 / PAR-M8 entra sozinho no próximo pedido: o preço líquido cai e a aba **Condições** do item mostra os dois passos.'}
+]};
+A['11B']={title:'Configurar a liberação',end:'Agora, sozinho: crie um pedido acima de R$ 200.000 e libere C1 e C2 na ME29N; depois faça as tarefas T41 a T43.',steps:[
+ {info:1,say:'A ordem do customizing é: **características > classe > grupo > códigos > estratégias > valores (CL24N)**. Vamos olhar cada peça.'},
+ {tx:'CT04',say:'Abra a `CT04` (características).'},
+ {info:1,say:'Cada característica aponta para um campo da estrutura de comunicação: `CEKKO-GNETW` é o valor total do pedido, `CEBAN-GSWRT` o da requisição. Também há tipo de documento, grupo de compradores e centro.'},
+ {tx:'CL02',say:'Abra a `CL02` (classes do tipo 032).'},
+ {info:1,say:'`FRG_EKKO` (pedido) e `FRG_EBAN` (requisição) juntam as características que valem. Característica fora da classe é ignorada.'},
+ {tx:'CL24N',say:'Abra a `CL24N` (classificação das estratégias).'},
+ {info:1,say:'Aqui moram as faixas: **P1** de 50.000 a 200.000 (C1) e **P2** acima de 200.000 (C1 e C2), ambas para NB; **S1** e **S2** para requisições. Pedido fora de todas as faixas **não bloqueia**.'},
+ {tx:'SPRO',say:'Abra a `SPRO` e, na pasta **Customizing: estratégia de liberação**, veja as estratégias (códigos e pré-requisitos) e a **simulação**.'},
+ {info:1,say:'Na estratégia P2, C1 é pré-requisito de C2: o gerente geral só libera depois do diretor. A simulação lista os documentos e qual estratégia cada um recebe.'}
+]};
+A['13B']={title:'Configurar o MRP',end:'Agora, sozinho: no MM02 do PAR-M8 ponha grupo MRP 0020 e lote FX 5000, rode a MD03, veja a ordem planejada na MD04 e converta na MD14. Depois volte ao grupo 0010 e lote EX.',steps:[
+ {tx:'OMDQ',say:'Abra a `OMDQ` (tipos de MRP).'},
+ {info:1,say:'O procedimento de cada tipo: **B** MRP com necessidades (PD), **R** ponto de reabastecimento (VB, V1), **N** sem planejamento (ND).'},
+ {tx:'OMI4',say:'Abra a `OMI4` (tamanhos de lote).'},
+ {info:1,say:'**EX** pede exatamente a falta, **FX** sempre a quantidade fixa, **HB** completa até o estoque máximo, **WB**/**MB** juntam por semana ou mês.'},
+ {tx:'OPPR',say:'Abra a `OPPR` (grupos MRP).'},
+ {info:1,say:'Grupo `0010`: indicador de criação **1**, gera requisição. Grupo `0020`: indicador **2**, gera ordem planejada. O grupo fica na visão MRP 1 do material.'},
+ {tx:'MD03',say:'Rode o MRP de um material: `MD03`.'},
+ {sel:'#f-mat',val:'PAR-M8',say:'Material `PAR-M8`.'},
+ {key:'exec',say:'**Execute** (F8).',until:scr1},
+ {info:1,say:'Com o grupo 0010, a proposta é **requisição**. Com o grupo 0020 seria **ordem planejada**, que precisa da `MD14` para virar requisição.'}
+]};
+A['21B']={title:'Avaliação separada',end:'Agora, sozinho: compre 100 KG de ACO-1020 IMPORTADO do 200160, receba, fature e veja na MMBE que só o IMPORTADO mudou.',steps:[
+ {tx:'OMS2',say:'Abra a `OMS2` (tipos de material).'},
+ {info:1,say:'O ROH tem a referência de categoria de conta `0001`. Só classes de avaliação dessa referência são aceitas no MM01.'},
+ {tx:'OMSK',say:'Abra a `OMSK` (classes de avaliação).'},
+ {info:1,say:'A `3000` é da referência 0001 (serve para ROH). A `3050` é da 0003: por isso o MM01 recusa 3050 num ROH.'},
+ {tx:'OMWC',say:'Abra a `OMWC` (avaliação separada).'},
+ {info:1,say:'**Tipos** globais (NACIONAL, IMPORTADO, PROPRIA...), **categorias** com seus tipos (H = origem) e as **definições locais**: quais categorias valem em cada centro.'},
+ {tx:'MMBE',say:'Veja o efeito: `MMBE`.'},
+ {sel:'#f-mat',val:'ACO-1020',say:'Material `ACO-1020`.'},
+ {key:'exec',say:'**Execute** (F8).',until:function(){return !q('#f-mat')}},
+ {info:1,say:'O mesmo material tem dois estoques parciais, **NACIONAL** e **IMPORTADO**, cada um com quantidade e preço. Toda entrada e saída precisa dizer de qual tipo é.'}
 ]};
 A[29]={title:'Integração MM-FI',end:'Agora, sozinho: rode o F110 para o fornecedor 200150 e veja a fatura ficar compensada na FBL1N.',steps:[
  {tx:'FBL1N',say:'Abra a `FBL1N` (partidas do fornecedor).'},
