@@ -123,7 +123,7 @@ function mapa(h){
  ctx.header('Mapa das tabelas','',true);ctx.nav('mais');
  if(h[1]&&tabs()[h[1]])msel=h[1];
  var T=tabs();
- var o='<div class="card tm-intro"><p class="muted" style="margin:0">Toque numa tabela para ver os campos e com quem ela se liga. Ou escolha um <b>caminho de ticket</b>: a ordem em que um engenheiro de suporte olha as tabelas. No S/4HANA, MATDOC substitui MKPF/MSEG e ACDOCA junta as linhas contábeis.</p></div>'+
+ var o=''+
   '<div class="tm-paths">'+PATHS.map(function(p){return '<button data-p="'+p.id+'"'+(mpath===p.id?' class="on"':'')+'>'+esc(p.t)+'</button>'}).join('')+'</div>'+
   '<div class="tm" id="tm"><svg class="tm-svg" id="tmsvg"></svg>'+
   LANES.map(function(L,i){return '<div class="tm-lane l'+i+'"><div class="tm-lh">'+L[1]+' '+esc(L[0])+'</div><div class="tm-ns">'+L[2].map(function(k){var t=T[k];return '<button class="tm-n" data-k="'+k+'"><b>'+k+'</b><small>'+esc(t?t.n:'')+'</small></button>'}).join('')+'</div></div>'}).join('')+
@@ -214,7 +214,7 @@ function prova(){
   h+='<div class="card pp-t'+(d.length===t.criterios.length?' ok':'')+'"><small class="muted">Tarefa '+(i+1)+' de '+c.ids.length+' · '+esc(temaN(t.t))+'</small><h3>'+esc(t.titulo)+'</h3><p>'+esc(t.contexto)+'</p>'+
    '<p>'+t.tx.map(function(x){return '<button class="tx" data-tx="'+esc(x)+'">'+esc(x)+'</button>'}).join(' ')+'</p>'+
    '<details><summary>Critérios de conferência ('+d.length+'/'+t.criterios.length+')</summary><div class="qz-cr" data-t="'+esc(id)+'">'+t.criterios.map(function(cr,j){return '<label><input type="checkbox" data-i="'+j+'"'+(d.indexOf(j)>=0?' checked':'')+'> '+esc(cr)+'</label>'}).join('')+'</div></details></div>'});
- h+='<button class="btn3d w" id="ppfim">Entregar a prova</button><p class="muted" style="text-align:center">Sem consultar a aula, como na prova. A tela de cada transação abre no simulador.</p>';
+ h+='<button class="btn3d w" id="ppfim">Entregar a prova</button>';
  ctx.view.innerHTML=h;
  ctx.view.querySelectorAll('.qz-cr').forEach(function(box){box.onchange=function(e){var s2=pst();if(!s2.cur)return;var id=box.dataset.t,j=+e.target.dataset.i,d=s2.cur.m[id]||[],k=d.indexOf(j);
   if(e.target.checked&&k<0){d.push(j);bump('pratica',1,true)}
@@ -253,7 +253,7 @@ function provaCard(){
 }
 function examePage(){
  ctx.header('Data da prova','C_TS452',true);ctx.nav('provas');var e=exame()||{},p=plano();
- var h='<div class="card"><b>Quando você vai fazer a prova?</b><p class="muted">Com a data, a trilha mostra a contagem regressiva e quantas aulas fazer por dia para terminar o curso uma semana antes, deixando a última semana para simulados.</p>'+
+ var h='<div class="card"><b>Quando você vai fazer a prova?</b>'+
   '<input type="date" id="exd" class="inp-d" value="'+esc(e.data||'')+'" min="'+day()+'"><p style="margin:12px 0 4px"><b>Dias de estudo por semana</b></p>'+
   '<div class="seg" id="exdias">'+[3,4,5,6,7].map(function(n){return '<button data-v="'+n+'"'+((e.dias||6)===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'+
   '<button class="btn3d w" id="exsv" style="margin-top:14px">Salvar</button>'+(e.data?'<button class="btn sec w" id="exrm" style="margin-top:8px">Tirar a data</button>':'')+'</div>';

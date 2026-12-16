@@ -66,7 +66,7 @@ function signedOut(ctx,welcome){
 function signedIn(){
  var a=C.user(),l=S.last();
  return '<div class="card"><div class="acc-me"><span class="acc-av">'+initial(a)+'</span><span><b>'+esc(a.name||'Sem nome')+'</b><small>'+esc(a.email)+' · '+provName(a.prov)+'</small></span></div></div>'+
-  '<div class="card"><b>Progresso salvo na conta</b><p class="muted">Aulas, XP, ofensiva, revisão, simulados e o que você fez no simulador. Funciona sem internet: guarda aqui e sobe quando a conexão voltar.</p>'+
+  '<div class="card"><b>Progresso salvo na conta</b>'+
   '<div class="kv"><span>Última sincronização</span><b id="slast">'+(l?hhmm(l.at):'ainda não')+'</b></div>'+
   '<button class="btn3d w" id="snow" style="margin-top:10px">Sincronizar agora</button></div>'+
   '<div class="card"><b>Sair da conta</b><p class="muted">O progresso continua salvo na conta e este aparelho fica limpo para outra pessoa.</p><button class="btn3d red w" id="accout">Sair</button></div>';
