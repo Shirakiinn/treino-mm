@@ -1,6 +1,6 @@
 /* Missões do dia, Mapa das tabelas e Prova prática cronometrada.
    Missões: 3 por dia (sorteadas pela data), contadas pelos eventos 'tmm-xp'. Guarda em 'tmm-mis'.
-   Prova prática: tarefas de QUESTOES.tarefas com cronômetro. Guarda em 'tmm-pp'.
+   Prova prática: tarefas de QUESTOES.tarefas com cronômetro. Guarda em tmm-pp (ou tmm-<módulo>-pp, via Modulos.key).
    Rotas: #/missoes, #/tabelas[/TABELA], #/pratica[/nova/<modo>|/prova|/res/<i>] */
 (function(){
 'use strict';
@@ -172,7 +172,7 @@ function lines(){
 /* ================= Prova prática cronometrada ================= */
 var MODOS={curta:{n:3,min:30,t:'Rápida',d:'3 tarefas em 30 min'},padrao:{n:5,min:60,t:'Padrão',d:'5 tarefas em 60 min'},longa:{n:8,min:120,t:'Maratona',d:'8 tarefas em 2 h'}};
 var ptimer=null;
-function pst(){var s=load('tmm-pp',{});s.hist=s.hist||[];return s}
+function pst(){var s=load((window.Modulos?Modulos.key('pp'):'tmm-pp'),{});s.hist=s.hist||[];return s}
 function Qd(){return window.QUESTOES&&QUESTOES.tarefas?QUESTOES:null}
 function temaN(t){var Q=Qd();var x=Q&&Q.temas.filter(function(y){return y.id===t})[0];return x?x.nome:''}
 function fmt(ms){ms=Math.max(0,ms);var h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
@@ -183,7 +183,7 @@ function pick(n){var Q=Qd(),by={},out=[];Q.tarefas.forEach(function(t){(by[t.t]=
 function tk(id){return Qd().tarefas.filter(function(t){return t.id===id})[0]}
 function score(cur){var ok=0,tot=0;cur.ids.forEach(function(id){var t=tk(id);if(!t)return;tot+=t.criterios.length;ok+=(cur.m[id]||[]).length});return {ok:ok,tot:tot,pct:tot?Math.round(100*ok/tot):0}}
 function finish(){var s=pst(),c=s.cur;if(!c)return;var sc=score(c);
- s.hist.unshift({d:Date.now(),modo:c.modo,ids:c.ids,ok:sc.ok,tot:sc.tot,pct:sc.pct,ms:Math.min(c.dur,Date.now()-c.start),m:c.m});s.hist=s.hist.slice(0,20);delete s.cur;save('tmm-pp',s);
+ s.hist.unshift({d:Date.now(),modo:c.modo,ids:c.ids,ok:sc.ok,tot:sc.tot,pct:sc.pct,ms:Math.min(c.dur,Date.now()-c.start),m:c.m});s.hist=s.hist.slice(0,20);delete s.cur;save((window.Modulos?Modulos.key('pp'):'tmm-pp'),s);
  if(window.Gami&&sc.ok)Gami.addXP(10+sc.ok*2,'pratica_fim');tick();return 0}
 function tick(){
  var s=pst(),c=s.cur,el=document.getElementById('pptimer');
@@ -192,7 +192,7 @@ function tick(){
  if(!el){el=document.createElement('a');el.id='pptimer';el.href='#/pratica/prova';document.body.appendChild(el)}
  if(el){el.textContent='⏱ '+fmt(left);el.classList.toggle('low',left<5*60000)}
  var v=document.getElementById('ppclock');if(v){v.textContent=fmt(left);v.parentNode.classList.toggle('low',left<5*60000)}
- if(left<=0&&!c.over){c.over=true;save('tmm-pp',s);if(ctx&&ctx.toast)ctx.toast('⏱ Acabou o tempo da prova prática.','Ver resultado',function(){location.hash='#/pratica/prova'},8000)}
+ if(left<=0&&!c.over){c.over=true;save((window.Modulos?Modulos.key('pp'):'tmm-pp'),s);if(ctx&&ctx.toast)ctx.toast('⏱ Acabou o tempo da prova prática.','Ver resultado',function(){location.hash='#/pratica/prova'},8000)}
  if(!ptimer)ptimer=setInterval(tick,1000);
 }
 function praticaHome(){
@@ -205,7 +205,7 @@ function praticaHome(){
  h+='<p class="muted">Todas as '+Q.tarefas.length+' tarefas, sem tempo: <a href="#/provas/tarefas">Tarefas práticas</a>.</p>';
  ctx.view.innerHTML=h;
 }
-function nova(modo){var m=MODOS[modo]||MODOS.padrao,s=pst();if(!s.cur){s.cur={modo:modo in MODOS?modo:'padrao',start:Date.now(),dur:m.min*60000,ids:pick(m.n),m:{}};save('tmm-pp',s)}location.replace('#/pratica/prova')}
+function nova(modo){var m=MODOS[modo]||MODOS.padrao,s=pst();if(!s.cur){s.cur={modo:modo in MODOS?modo:'padrao',start:Date.now(),dur:m.min*60000,ids:pick(m.n),m:{}};save((window.Modulos?Modulos.key('pp'):'tmm-pp'),s)}location.replace('#/pratica/prova')}
 function prova(){
  var s=pst(),c=s.cur;if(!c){location.replace('#/pratica');return}
  ctx.header('Prova prática',MODOS[c.modo].t,true);ctx.nav('provas');
@@ -218,7 +218,7 @@ function prova(){
  ctx.view.innerHTML=h;
  ctx.view.querySelectorAll('.qz-cr').forEach(function(box){box.onchange=function(e){var s2=pst();if(!s2.cur)return;var id=box.dataset.t,j=+e.target.dataset.i,d=s2.cur.m[id]||[],k=d.indexOf(j);
   if(e.target.checked&&k<0){d.push(j);bump('pratica',1,true)}
-  if(!e.target.checked&&k>=0)d.splice(k,1);s2.cur.m[id]=d;save('tmm-pp',s2);
+  if(!e.target.checked&&k>=0)d.splice(k,1);s2.cur.m[id]=d;save((window.Modulos?Modulos.key('pp'):'tmm-pp'),s2);
   var t=tk(id);box.closest('.pp-t').classList.toggle('ok',d.length===t.criterios.length);box.parentNode.querySelector('summary').textContent='Critérios de conferência ('+d.length+'/'+t.criterios.length+')'}});
  document.getElementById('ppfim').onclick=function(){var sc=score(pst().cur);ctx.toast('Entregar com '+sc.ok+' de '+sc.tot+' critérios marcados?','Entregar',function(){finish();location.replace('#/pratica/res/0')},6000)};
  tick();
@@ -235,8 +235,8 @@ function resultado(i){
 
 /* ================= Data da prova (contagem e plano) ================= */
 function lessonsAll(){var C=window.CONTEUDO;var a=[];if(C)C.course.modules.forEach(function(m){m.lessons.forEach(function(l){a.push(l)})});return a}
-function doneMap(){return load('tmm-done',{})}
-function exame(){return load('tmm-exame',null)}
+function doneMap(){return load((window.Modulos?Modulos.key('done'):'tmm-done'),{})}
+function exame(){return load((window.Modulos?Modulos.key('exame'):'tmm-exame'),null)}
 function daysTo(k){var a=new Date(k+'T12:00:00'),b=new Date(day()+'T12:00:00');return Math.round((a-b)/86400000)}
 function plano(){
  var e=exame();if(!e||!e.data)return null;var d=daysTo(e.data),L=lessonsAll(),dn=doneMap(),rest=L.filter(function(l){return !dn[l.n]}).length;
@@ -260,8 +260,8 @@ function examePage(){
  if(p&&p.d>=0)h+='<div class="card"><b>Seu plano</b><ul class="qz-l"><li>'+p.rest+' aulas faltando, umas '+p.porDia+' por dia de estudo</li><li>Cartões de revisão todo dia (mantém a ofensiva)</li><li>Simulado completo 1x por semana; na última semana, 1 por dia</li><li>Prova prática cronometrada pelo menos 2x antes da prova</li></ul><a href="#/raiox">Ver o Raio-X do preparo ›</a></div>';
  ctx.view.innerHTML=h;var dias=e.dias||6;
  ctx.view.querySelectorAll('#exdias button').forEach(function(b){b.onclick=function(){dias=+b.dataset.v;ctx.view.querySelectorAll('#exdias button').forEach(function(x){x.classList.toggle('on',x===b)})}});
- document.getElementById('exsv').onclick=function(){var v=document.getElementById('exd').value;if(!v){ctx.toast('Escolha a data primeiro.');return}save('tmm-exame',{data:v,dias:dias});location.hash='#/curso'};
- var rm=document.getElementById('exrm');if(rm)rm.onclick=function(){localStorage.removeItem('tmm-exame');examePage()};
+ document.getElementById('exsv').onclick=function(){var v=document.getElementById('exd').value;if(!v){ctx.toast('Escolha a data primeiro.');return}save((window.Modulos?Modulos.key('exame'):'tmm-exame'),{data:v,dias:dias});location.hash='#/curso'};
+ var rm=document.getElementById('exrm');if(rm)rm.onclick=function(){localStorage.removeItem((window.Modulos?Modulos.key('exame'):'tmm-exame'));examePage()};
 }
 
 /* ================= Mapa de calor ================= */
@@ -292,12 +292,12 @@ function qdiaPage(){
   (s.ans!=null&&(!window.Modulos||Modulos.temProva())?'<a class="btn3d w" href="#/provas/rapido">Mais 10 questões rápidas</a><p class="muted" style="text-align:center">Amanhã tem outra.</p>':'');
  ctx.view.innerHTML=h;
  ctx.view.querySelectorAll('.qd-o button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=q.c.indexOf(i)>=0;save('tmm-qdia',{day:day(),ans:i,ok:ok});
-  var st=load('tmm-quiz',{});st.stats=st.stats||{};var r=st.stats[q.id]||[0,0,0];r[0]+=ok?1:0;r[1]++;r[2]=ok?1:0;st.stats[q.id]=r;save('tmm-quiz',st);
+  var st=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{});st.stats=st.stats||{};var r=st.stats[q.id]||[0,0,0];r[0]+=ok?1:0;r[1]++;r[2]=ok?1:0;st.stats[q.id]=r;save((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),st);
   if(ok&&window.Gami)Gami.addXP(5,'treino');qdiaPage()}});
 }
 
 /* ================= Modo lendário (por módulo) ================= */
-function crowns(){return load('tmm-lend',{})}
+function crowns(){return load((window.Modulos?Modulos.key('lend'):'tmm-lend'),{})}
 function lendPool(mn){var C=window.CONTEUDO,m=C&&C.course.modules.filter(function(x){return String(x.n)===String(mn)})[0];if(!m)return null;var out=[];
  m.lessons.forEach(function(l){(l.quiz||[]).forEach(function(q){var o=q.opts.slice().sort(function(){return Math.random()-.5});out.push({q:q.q,o:o,a:o.indexOf(q.opts[q.a]),e:q.exp})})});
  if(window.Flash&&Flash.cards){var cs=Object.keys(Flash.cards).map(function(k){return Flash.cards[k]}).filter(function(c){return String(c.modulo)===String(mn)&&c.tipo!=='ingles'});
@@ -311,7 +311,7 @@ function lendario(mn){
  if(L.i===0&&L.ans==null&&!L.go){ctx.view.innerHTML='<div class="card lend-hero"><div class="lend-c">👑</div><h2>'+esc(L.m.title)+'</h2><p>'+L.qs.length+' perguntas do módulo inteiro, com <b>3 vidas</b>. Errou 3, perdeu. Passou, o módulo ganha a coroa dourada na trilha e +40 XP.</p>'+(cw[mn]?'<p><b>Você já tem esta coroa.</b> Dá para jogar de novo.</p>':'')+'<button class="btn3d w" id="lgo">Começar</button></div>';
   document.getElementById('lgo').onclick=function(){L.go=1;lendario(mn)};return}
  if(L.vidas<=0||L.i>=L.qs.length){var win=L.vidas>0;
-  if(win&&!L.paid){L.paid=1;var c=crowns();var first=!c[mn];c[mn]=Date.now();save('tmm-lend',c);if(window.Gami)Gami.addXP(first?40:10,'lendario')}
+  if(win&&!L.paid){L.paid=1;var c=crowns();var first=!c[mn];c[mn]=Date.now();save((window.Modulos?Modulos.key('lend'):'tmm-lend'),c);if(window.Gami)Gami.addXP(first?40:10,'lendario')}
   ctx.view.innerHTML='<div class="card lend-hero '+(win?'win':'lose')+'"><div class="lend-c">'+(win?'👑':'💔')+'</div><h2>'+(win?'Lendário!':'Acabaram as vidas')+'</h2><p>'+(win?'Módulo '+mn+' com coroa dourada. Errou '+(3-L.vidas)+' vez(es).':'Você chegou na pergunta '+(L.i+1)+' de '+L.qs.length+'. Revise o módulo e tente de novo.')+'</p><button class="btn3d w" id="lag">Jogar de novo</button><a class="btn sec w" href="#/curso" style="margin-top:8px">Voltar à trilha</a></div>';
   document.getElementById('lag').onclick=function(){LD=null;lendario(mn);LD.go=1;lendario(mn)};return}
  var q=L.qs[L.i],h='<div class="lend-top"><span>'+(L.i+1)+'/'+L.qs.length+'</span><span class="lend-v">'+'❤️'.repeat(L.vidas)+'<span class="lend-x">'+'🤍'.repeat(3-L.vidas)+'</span></span></div><div class="mis-b" style="margin-bottom:12px"><i style="width:'+Math.round(100*L.i/L.qs.length)+'%"></i></div>'+

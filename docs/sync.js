@@ -68,8 +68,9 @@ function sync(reason){
    var lc=L!=null&&L!==B, rc=R&&R.v!==B;
    var val=L,t=(R&&R.t)||0;
    if(lc&&rc&&R.v!==L){
-    if(k==='tmm-done'){val=mergeDone(L,R.v);t=now}
-    else if(window.SyncMerge&&window.SyncMerge[k]){val=window.SyncMerge[k](L,R.v);t=now}
+    var bk=(window.Modulos&&Modulos.isModKey(k))?k.replace(/^tmm-[a-z]+-/,'tmm-'):k;
+    if(bk==='tmm-done'){val=mergeDone(L,R.v);t=now}
+    else if(window.SyncMerge&&window.SyncMerge[bk]){val=window.SyncMerge[bk](L,R.v);t=now}
     else if(B===undefined){val=R.v;t=R.t}
     else if((dirty[k]||now)>=R.t){val=L;t=dirty[k]||now}
     else{val=R.v;t=R.t}

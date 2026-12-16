@@ -3,11 +3,12 @@
 (function(){
 'use strict';
 var Q=window.QUESTOES; if(!Q)return;
-var KEY='tmm-quiz', ctx=null, timer=null;
+var ctx=null, timer=null;
+function KEYF(){return (window.Modulos?Modulos.key('quiz'):'tmm-quiz')}
 var byId={}; Q.questoes.forEach(function(q){byId[q.id]=q});
 var tema={}; Q.temas.forEach(function(t){tema[t.id]=t});
-function st(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=s||{};s.stats=s.stats||{};s.hist=s.hist||[];s.tasks=s.tasks||{};return s}
-function put(s){localStorage.setItem(KEY,JSON.stringify(s))}
+function st(){var s;try{s=JSON.parse(localStorage.getItem(KEYF()))}catch(e){}s=s||{};s.stats=s.stats||{};s.hist=s.hist||[];s.tasks=s.tasks||{};return s}
+function put(s){localStorage.setItem(KEYF(),JSON.stringify(s))}
 function esc(x){return ctx.esc(x)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
@@ -34,7 +35,7 @@ function home(){
   (ex?'<a class="btn" href="#/provas/prova">Continuar o simulado ('+fmt(ex.start+ex.dur-Date.now())+' restantes)</a>':'<a class="btn" href="#/provas/nova">Começar simulado</a>')+'</div>'+
   '<div class="card"><b>Como a prova é hoje</b><p class="muted" style="margin:6px 0 0">A SAP está levando a C_TS452 para o formato prático: você recebe tarefas para fazer num sistema (3 horas, consulta permitida). As questões abaixo treinam os conceitos; as <a href="#/provas/tarefas">tarefas práticas</a> treinam o que a prova cobra no sistema. Faça as duas coisas.</p></div>';
  h+='<div class="qk"><a href="#/provas/rapido"><span>⚡</span><b>Rápido 10</b><small>10 questões soltas</small></a><a href="#/provas/fraco"><span>🎯</span><b>Ponto fraco</b><small>o tema que mais pesa contra</small></a><a href="#/qdia"><span>❓</span><b>Do dia</b><small>1 por dia</small></a></div>'+
-  '<a class="li exm-l card" href="#/exame">📅 '+(function(){var e=null;try{e=JSON.parse(localStorage.getItem('tmm-exame'))}catch(x){}return e&&e.data?'Prova em '+e.data.split('-').reverse().join('/')+' · mudar data':'Marcar a data da prova'})()+'</a>';
+  '<a class="li exm-l card" href="#/exame">📅 '+(function(){var e=null;try{e=JSON.parse(localStorage.getItem((window.Modulos?Modulos.key('exame'):'tmm-exame')))}catch(x){}return e&&e.data?'Prova em '+e.data.split('-').reverse().join('/')+' · mudar data':'Marcar a data da prova'})()+'</a>';
  h+='<div class="list menu"><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da prova</b><small>Seu preparo por área, com os pesos oficiais</small></span><span class="ch">›</span></a></div>';
  h+='<h3 class="mod">Treino por tema</h3><div class="list">';
  Q.temas.forEach(function(t){var p=pctT(s,t.id);
