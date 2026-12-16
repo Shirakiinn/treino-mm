@@ -21,7 +21,7 @@ Os cursos oficiais estão no [SAP Learning](https://learning.sap.com), de graça
 
 | Módulo | Aulas | Transações principais | Apostila |
 | --- | --- | --- | --- |
-| 0. Antes do MM | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Compras no mundo real · P5 Fiscal brasileiro · P6 A prova C\_TS452 | SMEN, FB03, MM03, J1B3N | Cap. 1, 4, 5, 7 |
+| 0. Antes do MM | P1 ERP e SAP · P2 Contabilidade · P3 Estoque em valor · P4 Processos ponta a ponta · P5 Fiscal brasileiro · P6 A prova C\_TS452 | SMEN, FB03, MM03, J1B3N | Cap. 1, 4, 5, 7 |
 | 1. Fundamentos | 1 Navegação · 2 Estrutura organizacional · 3 O P2P inteiro | SMEN, ME51N, ME21N, MIGO, MIRO | Cap. 1, 2, 4 |
 | 2. Dados mestres | 4 Material · 5 Fornecedor (BP) · 6 Info record, lista de fontes e condições | MM01/02/03, BP, XK03, ME11/12/13, ME01 | Cap. 3 |
 | 3. Compras | 7 Requisição · 8 Pedido · 9 Contratos e programas · 10 Determinação de fonte · 11 Liberação · 12 Processos especiais | ME51N–ME53N, ME21N–ME23N, ME31K, ME31L, ME57, ME59N, ME29N | Cap. 4 |
@@ -35,146 +35,149 @@ Ritmo sugerido: duas ou três aulas por semana, cerca de 15 semanas (as aulas do
 
 ## Módulo 0. A base de SAP
 
-Comece aqui se SAP, contabilidade ou fiscal ainda são novidade. São cinco aulas curtas, sem pré-requisito, que dão o vocabulário que qualquer módulo assume que você já tem.
+Comece aqui se SAP, contabilidade, processos ou fiscal ainda são novidade. São cinco aulas curtas, sem pré-requisito, que dão o vocabulário que qualquer módulo assume que você já tem.
 
 ### Aula P1. O que é um ERP e o que é o SAP
 
-**Chamado INC0050101 · Prioridade 4 · RH / onboarding:** "Bom dia. Acabei de entrar na empresa e todo mundo fala em "lançar no SAP". O que exatamente é o SAP e por que a contabilidade vê na hora o que o almoxarifado lança?"
+**Chamado INC0050101 · Prioridade 4 · RH / onboarding:** "Bom dia. Acabei de entrar na empresa e todo mundo fala em "lançar no SAP". O que exatamente é o SAP, e como eu acho uma tela nele?"
 
-**Objetivo:** explicar o que um ERP resolve, como o SAP se organiza em módulos e a diferença entre ECC, S/4HANA e as formas de contratar o S/4.
+**Objetivo:** explicar o que um ERP resolve, como o SAP se organiza em módulos, a diferença entre ECC e S/4HANA e como se navega no SAP GUI.
 
 **Entenda:**
 
-- **ERP** é um sistema único onde todas as áreas da empresa gravam seus dados: compras, estoque, vendas, produção, contabilidade. A vantagem é a **integração**: quando o almoxarifado lança uma entrada, o estoque sobe e a contabilidade recebe o lançamento na mesma hora, sem digitação dupla.
-- O SAP é dividido em **módulos**: MM (materiais e compras), SD (vendas), PP (produção), FI (contabilidade financeira), CO (custos), WM/EWM (armazém), QM (qualidade). Os módulos não são sistemas separados: o pedido do MM vira lançamento do FI, a ordem do PP consome estoque do MM.
-- **SAP ECC 6.0** é a geração anterior (banco de dados de vários fornecedores, tabelas de totais, fornecedor em `XK01`). **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `MATDOC` no lugar de `MKPF`/`MSEG`, `ACDOCA` no FI), obriga o parceiro de negócios (`BP`) e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até 2027, por isso tantos clientes estão migrando ou, como os da Rimini, mantendo o ECC com suporte de terceiros.
-- O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada). **RISE with SAP** é o pacote comercial que leva o cliente para a nuvem.
-- Duas interfaces: **SAP GUI** (transações como `ME21N`, a que o simulador imita) e **SAP Fiori** (apps no navegador). A documentação nova fala muito em apps Fiori; quase todo app tem uma transação equivalente.
+- **ERP** é um sistema único onde todas as áreas da empresa gravam seus dados: compras, estoque, vendas, produção, contabilidade, pessoas. A vantagem é a **integração**: quando uma área registra algo que mexe com dinheiro, a contabilidade recebe o lançamento na mesma hora, sem digitação dupla.
+- O SAP é dividido em **módulos**: FI (contabilidade financeira), CO (custos), MM (materiais e compras), SD (vendas), PP (produção), WM/EWM (armazém), QM (qualidade), HCM (pessoas). Os módulos não são sistemas separados: o documento de uma área vira lançamento de outra.
+- **SAP ECC 6.0** é a geração anterior. **SAP S/4HANA** é a atual: roda só no banco HANA, simplificou tabelas (ex.: `ACDOCA` reúne as linhas contábeis), obriga o parceiro de negócios (`BP`) para clientes e fornecedores e traz as telas Fiori. O suporte padrão da SAP ao ECC vai até 2027, por isso tantos clientes estão migrando ou mantendo o ECC com suporte de terceiros.
+- O S/4HANA pode ser contratado **on-premise** (o cliente instala), **Cloud Private Edition** (a SAP hospeda, mas o sistema é exclusivo e tem customizing completo) ou **Cloud Public Edition** (SaaS padronizado, configuração limitada).
+- Duas interfaces: **SAP GUI** (o programa instalado, com **transações** como `FB03`, que o simulador imita) e **SAP Fiori** (apps no navegador). Quase todo app Fiori tem uma transação equivalente.
+- No SAP GUI tudo começa pelo **campo de comando**: `/n` + código abre a transação na mesma janela, `/o` + código numa janela nova. **F1** mostra a ajuda e o nome técnico do campo, **F4** a lista de valores, e **Sistema > Status** diz em que transação e tela você está.
 
 **Leia:** Apostila dos Fundamentos, cap. 1 e 2. SAP: curso gratuito [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (4h17, iniciante), unidades 1 e 2.
 
 **Pratique:**
 
-1. No simulador, abra o `SMEN` e percorra o menu Logística > Gestão de materiais. Note como Compras, Gestão de estoques e Revisão de faturas ficam lado a lado.
-2. Releia o processo de compra na Apostila dos Fundamentos, cap. 6 e identifique em cada etapa qual módulo trabalha (MM, MM, MM, MM/FI, FI).
+1. No simulador, na tela inicial (`SMEN`), abra a árvore **Contabilidade > Contabilidade financeira** e abra a `FB03` pelo menu.
+2. Volte com `/nSMEN` e abra a mesma `FB03` digitando o código no campo de comando.
+3. Na `FB03`, coloque o cursor no campo do número do documento e aperte **F1**: anote a tabela e o campo técnicos. Depois abra **Sistema > Status**.
 
-**Confira:** por que uma entrada de mercadoria gera na hora um documento contábil? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
+**Confira:** qual a vantagem de um ERP integrado sobre um sistema por área? Cite duas diferenças entre ECC e S/4HANA que você vai ver em tickets.
 
-**Resolução do chamado:** É um pedido de informação, comum no suporte. Responda em linguagem simples: o SAP é um ERP, um sistema único em que todas as áreas (compras, vendas, contabilidade e as outras) gravam no mesmo banco de dados. Por isso uma entrada de mercadoria gera ao mesmo tempo o documento de material e o documento contábil. No simulador, mostre o caminho no SMEN (Logística > Gestão de materiais) e feche o chamado com o link do material de treinamento.
+**Resolução do chamado:** É um pedido de informação, comum no suporte. Responda em linguagem simples: o SAP é um ERP, um sistema único em que todas as áreas gravam no mesmo banco de dados, dividido em módulos (FI, CO, MM, SD e outros). Para achar uma tela, use o menu em árvore (`SMEN`) ou digite o código da transação no campo de comando com `/n`. Mostre o caminho no simulador e feche o chamado com o link do material de treinamento.
 
 **Quiz:**
 
-1. Por que uma entrada de mercadoria aparece na hora na contabilidade?
+1. Por que um lançamento de uma área aparece na hora na contabilidade?
     - [ ] Porque um job noturno copia os dados de uma área para a outra
-    - [x] Porque todas as áreas gravam no mesmo sistema integrado, e o movimento valorizado gera o documento contábil junto
-    - [ ] Porque o almoxarife lança também no FB50
+    - [x] Porque todas as áreas gravam no mesmo sistema integrado, e o movimento com valor gera o documento contábil junto
+    - [ ] Porque alguém da contabilidade digita de novo
 
-    Por quê: No ERP integrado, o mesmo lançamento gera documento de material e documento contábil, sem interface entre os módulos.
+    Por quê: No ERP integrado, o mesmo registro gera o documento da área e o documento contábil, sem interface entre os módulos.
 
 2. Qual a diferença central entre ECC e S/4HANA que você vai ver em tickets?
-    - [x] O S/4HANA roda no banco HANA e simplificou tabelas (por exemplo MATDOC e ACDOCA), e fornecedor virou Business Partner
-    - [ ] O S/4HANA não tem módulo MM
+    - [x] O S/4HANA roda no banco HANA, simplificou tabelas (por exemplo ACDOCA) e cliente e fornecedor viraram Business Partner
+    - [ ] O S/4HANA não tem módulo de contabilidade
     - [ ] O ECC só funciona na nuvem
 
-    Por quê: Tabelas novas (MATDOC, ACDOCA) e o BP são as diferenças que mais aparecem em análise de tickets.
+    Por quê: Tabelas novas e o BP são as diferenças que mais aparecem em análise de tickets.
 
-3. Em que módulo fica o pagamento ao fornecedor?
-    - [ ] MM
-    - [x] FI
-    - [ ] SD
+3. O que acontece ao digitar `/nFB03` no campo de comando?
+    - [ ] Abre a FB03 numa janela nova
+    - [x] Sai da tela atual e abre a FB03 na mesma janela
+    - [ ] Mostra a ajuda da FB03
 
-    Por quê: O ciclo de compras termina no FI: a fatura do MM vira partida em aberto do fornecedor, e o pagamento (F110) é do FI.
+    Por quê: `/n` troca de transação na mesma janela; `/o` abriria outra janela.
 
 ### Aula P2. Contabilidade para quem não é contador
 
-**Chamado INC0050102 · Prioridade 3 · Contabilidade:** "Apareceu um lançamento na conta "Entradas de mercadorias / faturas a receber" (GR/IR) com crédito de 2.250,00 vindo de uma MIGO do pedido 4500000456. Que conta é essa e por que ela recebeu crédito?"
+**Chamado INC0050102 · Prioridade 3 · Contabilidade:** "Recebi um documento contábil para conferir, mas não entendo nada: tem débito, crédito, várias contas, e o total dá zero. Isso está certo?"
 
-**Objetivo:** ler um lançamento contábil de compra e entender débito, crédito, razão, fornecedor e conta de compensação.
+**Objetivo:** ler um documento contábil e entender débito, crédito, razão, conta de fornecedor e período.
 
 **Entenda:**
 
-- **Partidas dobradas:** todo lançamento tem pelo menos um débito e um crédito de mesmo valor. Não é "bom" nem "ruim": débito é o lado esquerdo, crédito o direito.
-- **Ativo** (o que a empresa tem: estoque, banco) aumenta no débito. **Passivo** (o que deve: fornecedores) aumenta no crédito. **Despesa** aumenta no débito; **receita** no crédito.
-- **Razão** (G/L, *general ledger*) é o conjunto das contas contábeis; o **plano de contas** é a lista delas. Cada empresa (`BUKRS`) usa um plano de contas.
-- **Contas a pagar**: cada fornecedor tem uma conta própria (subrazão) ligada a uma **conta de reconciliação** no razão, cadastrada no fornecedor. Por isso o saldo de todos os fornecedores aparece somado numa conta só do balanço.
-- Exemplo da Alfa, compra de 1.000 UN de PAR-M8 a R$ 0,50 (sem impostos, para simplificar):
+- **Partidas dobradas:** todo lançamento tem pelo menos um débito e um crédito de mesmo valor. Não é "bom" nem "ruim": débito é o lado esquerdo, crédito o direito. Por isso a soma de um documento sempre fecha em zero.
+- **Ativo** (o que a empresa tem: caixa, estoque, clientes a receber) aumenta no débito. **Passivo** (o que deve: fornecedores, impostos a pagar) aumenta no crédito. **Despesa** aumenta no débito; **receita** no crédito.
+- **Razão** (G/L, *general ledger*) é o conjunto das contas contábeis; o **plano de contas** é a lista delas. Cada **empresa** (`BUKRS`) tem balanço próprio e usa um plano de contas.
+- **Contas a pagar e a receber:** cada fornecedor e cada cliente tem uma conta própria (razão auxiliar), ligada a uma **conta de reconciliação** no razão. Por isso o saldo de todos os fornecedores aparece somado numa conta só do balanço.
+- Exemplo da Alfa, sem impostos para simplificar:
 
-| Momento | Débito | Crédito |
+| Fato | Débito | Crédito |
 | --- | --- | --- |
-| Entrada de mercadoria (`MIGO` 101) | Estoque R$ 500 | Compensação EM/EF (GR/IR) R$ 500 |
-| Fatura (`MIRO`) | Compensação EM/EF R$ 500 | Fornecedor 200150 R$ 500 |
-| Pagamento (`F110`, do FI) | Fornecedor 200150 R$ 500 | Banco R$ 500 |
+| Compra a prazo de R$ 500 em matéria-prima | Estoque R$ 500 | Fornecedor R$ 500 |
+| Pagamento do fornecedor | Fornecedor R$ 500 | Banco R$ 500 |
+| Venda a prazo de R$ 800 | Cliente R$ 800 | Receita de vendas R$ 800 |
+| Recebimento do cliente | Banco R$ 800 | Cliente R$ 800 |
 
-- A conta **EM/EF** é uma conta de passagem: fica com saldo entre a entrada e a fatura. Saldo velho nela é sintoma de entrada sem fatura ou fatura sem entrada.
-- **Exercício** é o ano contábil; **período** é o mês. Cada área controla que períodos estão abertos, e lançar num período fechado dá erro.
+- Todo documento contábil tem **cabeçalho** (empresa, número, data, tipo, referência) e **linhas** (conta, débito ou crédito, valor). O campo **transação de origem** diz qual área gerou o lançamento.
+- **Exercício** é o ano contábil; **período** é o mês. Lançar com data de um período fechado dá erro, um dos chamados mais comuns.
 
 **Leia:** Apostila dos Fundamentos, cap. 4.
 
 **Pratique:**
 
-1. No simulador, faça uma entrada 101 do pedido 4500000456 e abra o documento contábil a partir do documento de material. Identifique o débito e o crédito.
-2. Abra o mesmo documento no `FB03` e veja os campos empresa, exercício e chave de lançamento. Nos lançamentos automáticos do MM, a conta de estoque usa 89 (débito) ou 99 (crédito) e a EM/EF usa 96 (crédito) ou 86 (débito); a fatura credita o fornecedor com 31; lançamentos manuais no razão usam 40 e 50.
+1. No simulador, abra a `FB03`, aperte **F4** no número do documento e escolha um documento de **fatura** (tipo RE).
+2. Nas linhas, ache o débito e o crédito, a conta do fornecedor e confira que a soma fecha em zero. Veja também a **transação de origem** no cabeçalho.
 
-**Confira:** se a fatura chegar antes da mercadoria, como fica a conta EM/EF? Em que lado aumenta a conta do fornecedor?
+**Confira:** numa compra a prazo, em que lado aumenta a conta do fornecedor? E num pagamento, o que acontece com o banco?
 
-**Resolução do chamado:** A entrada 101 debita Estoque (chave BSX, lançamento 89) e credita a GR/IR (WRX, lançamento 96), uma conta de compensação que espera a fatura. Quando a MIRO for lançada, ela debita a GR/IR e credita o fornecedor (31), zerando a GR/IR. Reproduza: MIGO 101 do pedido 4500000456, abra o documento contábil e depois o mesmo documento na FB03. O chamado fecha sozinho quando o simulador tiver uma entrada 101 sua e você tiver aberto a FB03.
+**Resolução do chamado:** Está certo. Em partidas dobradas todo lançamento tem débito e crédito de mesmo valor, por isso o total dá zero. Mostre no documento (`FB03`) o cabeçalho (empresa, exercício, tipo, transação de origem) e as linhas: quem foi debitado e quem foi creditado. O chamado fecha quando você tiver aberto um documento na FB03.
 
 **Quiz:**
 
-1. A entrada de mercadoria de um pedido de estoque lança:
+1. Numa compra a prazo de matéria-prima, o lançamento é:
     - [ ] D Fornecedor / C Estoque
-    - [x] D Estoque / C GR/IR
-    - [ ] D GR/IR / C Banco
+    - [x] D Estoque / C Fornecedor
+    - [ ] D Banco / C Estoque
 
-    Por quê: Estoque aumenta (débito) e a GR/IR fica com crédito esperando a fatura.
+    Por quê: O estoque (ativo) aumenta no débito e a dívida com o fornecedor (passivo) aumenta no crédito.
 
-2. O que zera a conta GR/IR de um item de pedido?
-    - [x] A fatura (MIRO) com a mesma quantidade e valor da entrada
-    - [ ] O pagamento F110
-    - [ ] O fechamento do período no MMPV
+2. Por que a soma das linhas de um documento contábil dá zero?
+    - [x] Porque débitos e créditos têm o mesmo valor (partidas dobradas)
+    - [ ] Porque o documento foi estornado
+    - [ ] Porque o SAP apaga os valores depois de gravar
 
-    Por quê: A MIRO debita a GR/IR pelo valor da entrada; o saldo zera quando entrada e fatura batem.
+    Por quê: Sem débito e crédito iguais, o SAP não grava o documento.
 
-3. Se a fatura chega antes da mercadoria, a GR/IR fica:
-    - [x] Com saldo devedor até a entrada
-    - [ ] Com saldo credor
-    - [ ] Zerada
+3. Um usuário não consegue lançar com data do mês passado. Causa mais provável:
+    - [ ] Falta de internet
+    - [x] O período contábil daquele mês está fechado
+    - [ ] O plano de contas está errado
 
-    Por quê: A MIRO debita a GR/IR antes de a MIGO creditar, então o saldo fica devedor até a entrada chegar.
+    Por quê: Período fechado bloqueia lançamentos com aquela data; é preciso abrir o período ou mudar a data.
 
 ### Aula P3. Estoque em valor e custos
 
-**Chamado INC0050103 · Prioridade 4 · Controladoria:** "O preço do PAR-M8 no mestre não mudou depois da última compra, que foi mais cara. Isso é erro do sistema?"
+**Chamado INC0050103 · Prioridade 4 · Controladoria:** "O preço do PAR-M8 no cadastro não mudou depois da última compra, que foi mais cara. Isso é erro do sistema?"
 
-**Objetivo:** entender por que o estoque tem preço, o que é preço padrão e preço médio, e a diferença entre comprar para estoque e para consumo.
+**Objetivo:** entender por que o estoque tem preço, o que é preço padrão e preço médio, e a diferença entre estoque e despesa.
 
 **Entenda:**
 
-- No balanço, estoque é dinheiro parado: quantidade × preço. O SAP guarda esse preço no mestre de material, visão Contabilidade.
+- No balanço, estoque é dinheiro parado: quantidade × preço. O SAP guarda esse preço no cadastro do material, na visão de contabilidade, que é usada por todas as áreas.
 - **Preço médio móvel (V):** recalculado a cada entrada. Ex.: 1.000 UN a R$ 0,50 (R$ 500) + entrada de 1.000 UN a R$ 0,60 (R$ 600) = 2.000 UN por R$ 1.100, preço médio R$ 0,55.
 - **Preço padrão (S):** fixo no período. Se a compra sair por outro valor, a diferença não mexe no estoque: vai para uma conta de **diferença de preço**. Indústrias usam padrão para ter custo de produção estável.
-- **Comprar para estoque:** o valor vai para o estoque e só vira custo quando o material sai (consumo). **Comprar para consumo** (com classificação contábil, como centro de custo): o valor vira despesa na hora da entrada ou da fatura.
-- **Centro de custo** é um departamento que acumula despesas (ex.: manutenção). **Ordem** junta custos de um trabalho específico. Ambos são do CO, mas aparecem no pedido de compra.
+- **Estoque x despesa:** o que vai para o estoque só vira custo quando sai (consumo ou venda). O que é comprado para uso direto (material de escritório, serviço) vira **despesa** na hora, num centro de custo.
+- **Centro de custo** é um departamento que acumula despesas (ex.: manutenção, TI). **Ordem** junta custos de um trabalho específico. Os dois são do CO e mostram onde o dinheiro foi gasto.
 
 **Leia:** Apostila dos Fundamentos, cap. 5.
 
 **Pratique:**
 
-1. `MM03` do PAR-M8, visão Contabilidade 1: anote o controle de preço e o preço.
-2. Faça uma entrada de 100 UN com preço diferente do mestre (altere o preço no pedido antes) e confira no `MM03` se o preço mudou. Explique por quê.
+1. No simulador, `MM03` do PAR-M8, visão Contabilidade 1: anote o controle de preço e o preço.
+2. No papel: se entrassem 1.000 UN a R$ 0,60, qual seria o novo preço com preço médio? E com preço padrão, para onde iria a diferença?
 
-**Confira:** com preço padrão, para onde vai a diferença entre o preço do pedido e o padrão? Uma compra com categoria K aumenta o estoque?
+**Confira:** com preço padrão, para onde vai a diferença entre o preço pago e o padrão? Uma compra para uso direto, com centro de custo, aumenta o estoque?
 
-**Resolução do chamado:** Depende do controle de preço do material. Com preço padrão (S) o preço do mestre não muda: a diferença entre o preço do pedido e o padrão vai para a conta de diferença de preço (PRD). Com preço médio móvel (V) o preço é recalculado a cada entrada. Abra o PAR-M8 na MM03, visão Contabilidade 1, e confira o campo Controle de preço antes de responder. Não é erro.
+**Resolução do chamado:** Depende do controle de preço do material. Com preço padrão (S) o preço do cadastro não muda: a diferença entre o preço pago e o padrão vai para a conta de diferença de preço. Com preço médio móvel (V) o preço é recalculado a cada entrada. Abra o PAR-M8 na MM03, visão Contabilidade 1, e confira o campo Controle de preço antes de responder. Não é erro.
 
 **Quiz:**
 
-1. Com preço padrão (S), para onde vai a diferença entre o preço do pedido e o padrão na entrada?
-    - [x] Para a conta de diferença de preço (PRD)
+1. Com preço padrão (S), para onde vai a diferença entre o preço pago e o padrão numa entrada?
+    - [x] Para a conta de diferença de preço
     - [ ] Para o estoque
     - [ ] Para o fornecedor
 
-    Por quê: O estoque fica sempre no preço padrão; a diferença vai para a PRD.
+    Por quê: O estoque fica sempre no preço padrão; a diferença vai para a conta de diferença de preço.
 
 2. Com preço médio móvel (V), uma entrada mais cara:
     - [ ] Não muda o preço do material
@@ -183,83 +186,86 @@ Comece aqui se SAP, contabilidade ou fiscal ainda são novidade. São cinco aula
 
     Por quê: No V o preço é recalculado: (valor em estoque + valor da entrada) / (quantidade total).
 
-3. Uma compra com categoria de classificação K (centro de custo) aumenta o estoque?
-    - [ ] Sim, no depósito do pedido
+3. Uma compra para uso direto, com centro de custo, aumenta o estoque?
+    - [ ] Sim, no depósito da empresa
     - [x] Não, o valor vai direto para despesa no centro de custo
-    - [ ] Só se o material tiver preço S
+    - [ ] Só se o material tiver preço padrão
 
-    Por quê: Compra para consumo não passa pelo estoque: debita a conta de despesa do centro de custo.
+    Por quê: Compra para consumo não passa pelo estoque: vira despesa do centro de custo.
 
-### Aula P4. Compras e logística no mundo real
+### Aula P4. Processos de negócio de ponta a ponta
 
-**Chamado INC0050104 · Prioridade 4 · Compras:** "Qual a diferença entre a requisição e o pedido? O fornecedor diz que recebeu "a requisição" por e-mail."
+**Chamado INC0050104 · Prioridade 4 · Suporte:** "O ticket diz que o problema é no O2C e não no P2P. O que são essas siglas e como eu sei de onde veio um documento?"
 
-**Objetivo:** conhecer um processo de negócio de ponta a ponta, usando o de compras como exemplo.
+**Objetivo:** conhecer os grandes processos que atravessam o SAP e como os documentos se ligam entre si.
 
 **Entenda:**
 
-- O ciclo **Procure-to-Pay (P2P)** é: necessidade > cotação e escolha do fornecedor > pedido > recebimento > conferência da fatura > pagamento.
-- **Requisição** é o pedido interno ("preciso disto"). **Pedido de compra** é o documento externo, com valor jurídico, enviado ao fornecedor. **Cotação** (RFQ) é pedir preço a vários fornecedores.
-- **Contrato** fixa preço e volume por um período; cada compra depois é só uma "liberação" contra ele. **Programa de remessas** é o contrato de entregas programadas (comum na indústria).
-- **Conferência de três vias** (*three-way match*): a fatura só é paga se bater com o pedido (preço) e com o recebimento (quantidade).
-- Termos de logística: **lead time** (prazo do pedido à entrega), **estoque de segurança** (colchão contra atraso), **ponto de reabastecimento** (nível que dispara nova compra), **Incoterms** (quem paga frete e seguro, ex.: CIF e FOB), **lote** (grupo de unidades fabricadas juntas).
-- **Estoque especial:** material no seu armazém que é do fornecedor (consignação) ou material seu no fornecedor (subcontratação).
+- **Procure to Pay (P2P), compra até o pagamento:** necessidade > requisição (interna) > pedido de compra (vai ao fornecedor) > entrada de mercadoria > conferência da fatura > pagamento.
+- **Order to Cash (O2C), venda até o recebimento:** cotação > ordem de venda > entrega e saída de mercadoria > faturamento (nota para o cliente) > recebimento.
+- **Plan to Produce:** o planejamento olha demanda e estoque e sugere comprar ou produzir; a ordem de produção consome matéria-prima e entrega produto acabado.
+- **Record to Report (R2R):** os lançamentos de todas as áreas chegam à contabilidade, que fecha o período e gera balanço e resultado.
+- Em todos eles cada etapa gera um **documento ligado ao anterior** (o "fluxo de documentos"). Para investigar, comece pelo documento que deu problema e siga a cadeia para trás e para frente.
+- Termos que aparecem em qualquer processo: **lead time** (prazo do pedido à entrega), **estoque de segurança** (colchão contra atraso), **Incoterms** (quem paga frete e seguro, ex.: CIF e FOB), **conferência de três vias** (a fatura só é paga se bater com o pedido e com o recebimento).
 
-**Leia:** Apostila dos Fundamentos, cap. 6. SAP: unidade 2 do [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana) (Procure-to-Pay).
+**Leia:** Apostila dos Fundamentos, cap. 6. SAP: unidade 2 do [Executing Basic ERP Processes with SAP S/4HANA](https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana).
 
-**Pratique:** desenhe no papel o P2P da Alfa para o PAR-M8, com quem faz cada passo (departamento, compras, almoxarifado, contas a pagar, tesouraria). Depois compare com a Apostila dos Fundamentos, cap. 6.
+**Pratique:**
 
-**Confira:** qual a diferença entre requisição e pedido? O que a conferência de três vias compara?
+1. No papel, desenhe o P2P e o O2C da Alfa lado a lado, com quem faz cada passo (área que pede, compras, almoxarifado, vendas, expedição, contas a pagar, contas a receber).
+2. No simulador, abra a `FB03`, escolha um documento com F4 e veja a **transação de origem**: ela diz de que processo o lançamento veio. Use **Documento original** para abrir o documento que o gerou.
 
-**Resolução do chamado:** A requisição é interna: alguém da empresa pede que se compre algo. O pedido é o documento externo, enviado ao fornecedor, com preço, prazo e condições. Fornecedor nunca recebe requisição; o que ele recebeu foi a mensagem de saída do pedido. Responda explicando o fluxo necessidade > requisição > pedido > entrada > fatura > pagamento.
+**Confira:** em qual processo está o faturamento ao cliente? Por que seguir o fluxo de documentos ajuda num ticket?
+
+**Resolução do chamado:** P2P (Procure to Pay) é o processo de compras, da necessidade ao pagamento do fornecedor; O2C (Order to Cash) é o de vendas, da ordem ao recebimento do cliente. Para saber de onde veio um documento, siga o fluxo: no lançamento contábil (`FB03`), a transação de origem e o botão Documento original levam ao documento que o gerou.
 
 **Quiz:**
 
-1. Qual documento vai para o fornecedor?
+1. Em qual processo fica o faturamento ao cliente?
+    - [ ] Procure to Pay
+    - [x] Order to Cash
+    - [ ] Record to Report
+
+    Por quê: O O2C vai da ordem de venda ao recebimento, passando pela entrega e pelo faturamento.
+
+2. Qual documento vai para o fornecedor no P2P?
     - [ ] Requisição de compra
     - [x] Pedido de compra
-    - [ ] Reserva
+    - [ ] Ordem de venda
 
     Por quê: A requisição é interna; o pedido é o compromisso com o fornecedor.
 
-2. O que a conferência de três vias (three-way match) compara?
-    - [x] Pedido, entrada de mercadoria e fatura
-    - [ ] Requisição, pedido e contrato
-    - [ ] Fatura, pagamento e extrato
+3. Por que seguir o fluxo de documentos ajuda num ticket?
+    - [x] Porque cada etapa gera um documento ligado ao anterior, e assim se acha onde o problema começou
+    - [ ] Porque o SAP apaga documentos antigos
+    - [ ] Porque só o último documento importa
 
-    Por quê: Preço vem do pedido, quantidade da entrada, e a fatura tem que bater com os dois.
-
-3. Quem normalmente cria a requisição?
-    - [ ] O fornecedor
-    - [x] A área que precisa do material, ou o MRP
-    - [ ] O contas a pagar
-
-    Por quê: A requisição nasce da necessidade: manual pela área ou automática pelo planejamento (MRP).
+    Por quê: A cadeia de documentos mostra o caminho do processo e em que etapa algo saiu errado.
 
 ### Aula P5. Fiscal brasileiro em uma aula
 
-**Chamado INC0050105 · Prioridade 3 · Fiscal:** "A NF de entrada do pedido 4500000456 está com CFOP 2101. Está certo? O fornecedor é de outro estado."
+**Chamado INC0050105 · Prioridade 3 · Fiscal:** "A NF 4521 está com CFOP 2101. Está certo? O emitente é de outro estado."
 
-**Objetivo:** entender os impostos e documentos fiscais que aparecem em toda operação no Brasil.
+**Objetivo:** entender os impostos e documentos fiscais que aparecem em toda operação com mercadoria no Brasil.
 
 **Entenda:**
 
-- **NF-e** (modelo 55) é o documento fiscal eletrônico de toda venda ou transferência de mercadoria. Quem vende emite; quem compra recebe e registra a NF de entrada.
+- **NF-e** (modelo 55) é o documento fiscal eletrônico de toda venda ou transferência de mercadoria, autorizado pela **Sefaz** antes de a mercadoria circular. Quem vende emite; quem compra recebe e registra a NF de entrada.
 - **CFOP** (4 dígitos) diz a natureza da operação: começando com 1 = entrada dentro do estado, 2 = de outro estado, 3 = do exterior; 5, 6 e 7 = as saídas equivalentes. **NCM** (8 dígitos) classifica o produto e define alíquotas. **CST** diz a situação tributária de cada imposto.
-- Impostos de hoje: **ICMS** (estadual, sobre circulação), **IPI** (federal, sobre produto industrializado), **PIS** e **COFINS** (federais, sobre faturamento), **ISS** (municipal, sobre serviços).
-- **Crédito:** em muitas compras a empresa recupera o imposto pago (ex.: ICMS de matéria-prima). O SAP separa o imposto recuperável numa conta de imposto a recuperar e o não recuperável no custo do material.
+- Impostos principais: **ICMS** (estadual, sobre circulação), **IPI** (federal, sobre produto industrializado), **PIS** e **COFINS** (federais, sobre faturamento), **ISS** (municipal, sobre serviços).
+- **Crédito:** em muitas compras a empresa recupera o imposto pago (ex.: ICMS de matéria-prima). O SAP separa o imposto recuperável numa conta de imposto a recuperar e o não recuperável no custo.
 - No SAP, os impostos nascem do **código de imposto** de cada item e das regras da localização Brasil (`J1BTAX`), e vão para a NF (`J1B3N`).
 
 **Leia:** Apostila dos Fundamentos, cap. 7.
 
 **Pratique:**
 
-1. No simulador, abra a NF de entrada do pedido 4500000456 no `J1B3N` e ache CFOP, NCM e os impostos.
-2. No `ME23N`, ache o código de imposto do item.
+1. No simulador, abra a NF 4521 no `J1B3N` e ache CFOP, NCM e os impostos de cada item.
+2. Para cada imposto, diga quem cobra (estado, União ou município).
 
 **Confira:** o que diz um CFOP 2101? Por que o ICMS recuperável não entra no custo do material?
 
-**Resolução do chamado:** Está certo. CFOP que começa com 1 é entrada de dentro do estado, com 2 é de outro estado e com 3 é do exterior; o 101 é compra para industrialização. Confira na J1B3N (CFOP, NCM e impostos) e na ME23N o código de imposto do item, que é o que leva a esse CFOP. O chamado fecha quando você tiver aberto as duas.
+**Resolução do chamado:** Está certo. CFOP que começa com 1 é entrada de dentro do estado, com 2 é de outro estado e com 3 é do exterior; o 101 é compra para industrialização. Confira na J1B3N o CFOP, o NCM e os impostos do item. O chamado fecha quando você tiver aberto a NF.
 
 **Quiz:**
 
@@ -277,12 +283,12 @@ Comece aqui se SAP, contabilidade ou fiscal ainda são novidade. São cinco aula
 
     Por quê: O imposto que a empresa recupera não é custo; o SAP o separa numa conta de imposto a recuperar.
 
-3. Onde fica o código de imposto que o pedido manda para a nota?
-    - [x] No item do pedido (aba Fatura)
-    - [ ] No mestre de material, visão MRP
-    - [ ] Na requisição
+3. O que decide quais impostos o SAP calcula em cada item?
+    - [x] O código de imposto do item e as regras fiscais da localização Brasil
+    - [ ] A cor da nota
+    - [ ] O nome do usuário que lançou
 
-    Por quê: O código de imposto é do item do pedido; vem normalmente do info record.
+    Por quê: O código de imposto, junto com as regras da J1BTAX, define o cálculo de cada imposto.
 
 ### Aula P6. Como funciona a prova C\_TS452 e como usar este curso para ela
 

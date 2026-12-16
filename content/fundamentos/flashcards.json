@@ -320,6 +320,30 @@
    "aula": "P5",
    "modulo": 0,
    "id": "fb3319f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Order to Cash (O2C)",
+   "verso": "Processo de vendas: ordem de venda → entrega → faturamento → recebimento do cliente.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "f36a21b"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Record to Report (R2R)",
+   "verso": "Processo contábil: os lançamentos de todas as áreas chegam ao FI, que fecha o período e gera balanço e resultado.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "fa3207b"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Fluxo de documentos",
+   "verso": "Cada etapa de um processo gera um documento ligado ao anterior; seguir essa cadeia mostra onde o problema começou.",
+   "aula": "P4",
+   "modulo": 0,
+   "id": "fb5aa03"
   }
  ]
 }
