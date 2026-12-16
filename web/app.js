@@ -10,6 +10,8 @@ var LS={done:'tmm-done',last:'tmm-last',set:'tmm-set'};
 var CUR=(window.Modulos&&Modulos.curso())||C.course;
 var byN={},ALL=[]; C.course.modules.forEach(function(m){m.lessons.forEach(function(l){l.mod=m;byN[l.n]=l;ALL.push(l)})});
 var lessons=[]; CUR.modules.forEach(function(m){m.lessons.forEach(function(l){lessons.push(l)})});
+/* trocou de módulo: refaz a lista sem recarregar a página (recarregar deixava a tela em branco no app Android) */
+window.addEventListener('tmm-mod',function(){CUR=(window.Modulos&&Modulos.curso())||C.course;lessons=[];CUR.modules.forEach(function(m){m.lessons.forEach(function(l){lessons.push(l)})});if(G&&G.push)G.push()});
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var done=load(LS.done,{}), sets=load(LS.set,{rot:true,theme:'q'});
