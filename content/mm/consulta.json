@@ -255,6 +255,38 @@
   "MRKO": {
    "n": "Liquidação de consignação",
    "d": "Paga o fornecedor pelo que foi consumido do estoque consignado."
+  },
+  "OB52": {
+   "n": "Períodos de lançamento do FI",
+   "d": "\"Período 011 2026 não está aberto\" com a MMRV aberta: o período do FI é por tipo de conta (K, M, S). Lançar no período aberto; reabrir é da contabilidade."
+  },
+  "MN04": {
+   "n": "Registros de condição de mensagem (NEU)",
+   "d": "Fornecedor que nunca recebe pedido: falta registro NEU (meio 5 e-mail, momento 4). MN05 exibe."
+  },
+  "ME9F": {
+   "n": "Processar mensagens do pedido",
+   "d": "Processada = mensagem gerada, não entregue. Sem mensagem = falta registro na MN04."
+  },
+  "SOST": {
+   "n": "Pedidos de envio (SAPconnect)",
+   "d": "Pedido \"processado\" que não chegou: veja se o e-mail está amarelo (fila), verde (saiu) ou vermelho (erro)."
+  },
+  "SCOT": {
+   "n": "Administração SAPconnect",
+   "d": "Fila parada na SOST: nó SMTP inativo ou job de envio parado. Em produção é do time Basis."
+  },
+  "MEMASSPO": {
+   "n": "Modificação em massa de pedidos",
+   "d": "Trocar código de imposto ou data em vários pedidos com log; item faturado não muda o imposto."
+  },
+  "ME80FN": {
+   "n": "Análises gerais de compras",
+   "d": "Levantar pedidos por qualquer critério (fornecedor, material, imposto) antes de uma correção em massa."
+  },
+  "NACE": {
+   "n": "Customizing de mensagens",
+   "d": "Tipos de mensagem, esquema RMBEF1 e requisitos da aplicação EF (pedido)."
   }
  },
  "tab": {
