@@ -145,7 +145,8 @@ var CAT={hoje:'Hoje',nav:'Navegação',ingles:'Inglês de suporte',tx:'Transaç�
 function tipHTML(t,cls){return '<div class="mtip '+(cls||'')+'" data-tip><small>💡 '+CAT[t.c]+'</small><span>'+esc(t.t)+'</span></div>'}
 
 /* ---------------- níveis ---------------- */
-var NAMES=['Estagiária(o) de MM','Analista júnior','Analista de MM','Analista pleno','Analista sênior','Consultor(a) júnior','Consultor(a) de MM','Consultor(a) sênior','Especialista MM','Engenheiro(a) L2','Engenheiro(a) L3','Engenheiro(a) L4','Arquiteto(a) de soluções','Mestre do S/4HANA','Lu, a lenda do MM'];
+/* o nível é geral (vale para todos os módulos), então os nomes não citam módulo */
+var NAMES=['Estagiária(o) SAP','Analista júnior','Analista SAP','Analista pleno','Analista sênior','Consultor(a) júnior','Consultor(a) SAP','Consultor(a) sênior','Especialista SAP','Engenheiro(a) L2','Engenheiro(a) L3','Engenheiro(a) L4','Arquiteto(a) de soluções','Mestre do S/4HANA','Lu, a lenda do SAP'];
 var LV=[0,100,250,500,900,1400,2000,2800,3800,5000,6500,8500,11000,14000,18000];
 function lvName(n){return NAMES[Math.min(NAMES.length,Math.max(1,n))-1]}
 
@@ -334,7 +335,7 @@ function levelUp(n){
 /* ---------------- telas ---------------- */
 var XPWAYS=[['🎓','Concluir uma aula','50'],['📖','Ler um capítulo da apostila','20'],['🧠','Cartão revisado','2 (+10 por sessão)'],['✅','Quiz da aula','10 por acerto'],['🎯','Simulado completo','20 + 2 por acerto'],['🏅','Missão do dia','15 (+30 com as três)'],['⏱️','Prova prática','10 + 2 por critério'],['❓','Questão do dia','5'],['👑','Modo lendário','40 na primeira vez'],['🧩','Qual é este campo?','3 por acerto']];
 function niveis(c){
- c.header('Níveis','Do estágio à lenda do MM',true);c.nav('mais');
+ c.header('Níveis','Do estágio à lenda do SAP',true);c.nav('mais');
  var s=G.stats(),lv=s.level,h='';
  h+='<div class="pf lvh"><div class="pf-m">'+(M?M.svg('festa',92):'')+'</div><div class="pf-t"><small>NÍVEL '+lv.n+' DE '+LV.length+'</small><b>'+esc(lvName(lv.n))+'</b><div class="lvbar"><i style="width:'+lv.pct+'%"></i></div><span>'+(lv.n<LV.length?'Faltam '+(lv.to-s.total)+' XP para '+esc(lvName(lv.n+1)):'Nível máximo! Você é lenda.')+'</span></div></div>';
  h+='<div class="lvl">';
