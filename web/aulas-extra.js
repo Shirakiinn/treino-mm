@@ -3,7 +3,7 @@
 'use strict';
 var C=window.CONTEUDO;if(!C)return;
 var $=function(s,r){return (r||document).querySelector(s)};
-var LK={tk:'tmm-atk',qz:'tmm-aquiz',last:'tmm-last'};
+var LK={get tk(){return (window.Modulos?Modulos.key('atk'):'tmm-atk')},get qz(){return (window.Modulos?Modulos.key('aquiz'):'tmm-aquiz')},get last(){return (window.Modulos?Modulos.key('last'):'tmm-last')}};
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -115,7 +115,7 @@ var MAP=[
 ];
 function mapa(view,h){
  h.header('Mapa do ciclo de compras','Toque numa etapa',true);h.nav('curso');
- var done=load('tmm-done',{}),tk=load(LK.tk,{});
+ var done=load((window.Modulos?Modulos.key('done'):'tmm-done'),{}),tk=load(LK.tk,{});
  function chip(n){var l=byN[n];if(!l)return '';return '<a class="aex-chip'+(done[l.n]?' ok':'')+'" href="#/aula/'+l.n+'">'+(done[l.n]?'✓ ':'')+'Aula '+l.n+'<small>'+esc(l.title)+'</small></a>'}
  function node(x,i){
   var prog=x.a.filter(function(n){return byN[n]&&done[byN[n].n]}).length;

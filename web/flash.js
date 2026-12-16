@@ -15,7 +15,7 @@ function day(){return window.Gami?Gami.day():new Date().toISOString().slice(0,10
 function addDays(k,n){var p=k.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function st(){var s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=s||{};s.c=s.c||{};s.nw=s.nw||{};return s}
 function put(s){localStorage.setItem(KEY,JSON.stringify(s))}
-function done(){try{return JSON.parse(localStorage.getItem('tmm-done'))||{}}catch(e){return {}}}
+function done(){try{return JSON.parse(localStorage.getItem((window.Modulos?Modulos.key('done'):'tmm-done')))||{}}catch(e){return {}}}
 function isEn(c){return c.modulo==='en'}
 function due(s,en){var t=day();return CARDS.filter(function(c){var r=s.c[c.id];return r&&r.due<=t&&isEn(c)===!!en}).sort(function(a,b){return s.c[a.id].due<s.c[b.id].due?-1:1})}
 /* cartões novos: primeiro os das aulas já concluídas, depois na ordem do curso */

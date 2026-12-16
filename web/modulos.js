@@ -4,6 +4,9 @@
    Chaves de progresso: as que já existem (tmm-done, tmm-srs, tmm-quiz, simgui-*...) são do MM e
    NÃO mudam de nome (aparelhos com versão antiga continuam sincronizando sem conflito).
    Módulos novos usam 'tmm-<id>-<base>', ex.: tmm-sd-done. Escolha do usuário em 'tmm-mods' (sincroniza).
+   Por módulo (sempre via Modulos.key): done, last, atk (chamados), aquiz, quiz (simulados), pp (prova prática),
+   exame, lend. Do núcleo (uma chave só): srs/srslog (cartão tem id único), gami, mis, qdia, lido, loja, soc, mods.
+   A sincronização junta tmm-<id>-<base> com a mesma regra de tmm-<base>.
    API: Modulos.list · ativo() · setAtivo(id) · meus() · setMeus(ids) · key(base,id) · isModKey(k)
         · xpDia(id) · xpTotal(id) · maestria(id) · resumo() */
 (function(){
@@ -74,7 +77,7 @@ function sigla(){var m=BY[ativo()];return m.sigla||m.nome}
 function maestria(id){
  id=id||ativo();var D=dados(id);
  if(!D)return {id:id,pct:0,faixa:faixa(0),aulas:0,totAulas:0,dom:0,totCards:0,simu:0,vazio:true};
- var done=get(key('done',id),{})||{},srs=(get(key('srs',id),{})||{}).c||{},quiz=get(key('quiz',id),{})||{};
+ var done=get(key('done',id),{})||{},srs=(get('tmm-srs',{})||{}).c||{},quiz=get(key('quiz',id),{})||{};
  var na=D.aulas.filter(function(n){return done[n]}).length;
  var dom=D.cards.filter(function(c){var r=srs[c.id];return r&&r.b>=4}).length;
  var best=0;if(D.prova)(quiz.hist||[]).forEach(function(h){if(h.pct>best)best=h.pct});
