@@ -10,7 +10,7 @@ function sv(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 /* ---------------- dicas ---------------- */
-/* [categoria, texto, módulo]: 'g' = geral (aparece em todos os módulos); 'mm' só no MM. Fundamentos mostra só as gerais. */
+/* [categoria, texto, módulo]: 'g' = geral (aparece em todos os módulos); 'mm' só no MM; 'sd' só no SD. Fundamentos mostra só as gerais. */
 var TIPS=[
  ['tx','A ME2M lista pedidos por material; a ME2L, por fornecedor; a ME2N, por número. No chamado, comece pela que bate com o que o usuário te deu.','mm'],
  ['tx','MB51 mostra os documentos de material; MMBE mostra o estoque agora. Quando os dois "não batem", olhe estoque em trânsito e bloqueado.','mm'],
@@ -112,7 +112,27 @@ var TIPS=[
  ['estudo','Revisar um pouco todo dia vence uma maratona no domingo. Os cartões aparecem no dia certo para você não esquecer.','g'],
  ['estudo','Depois de ler uma aula, faça o \"Pratique\" no simulador. Fazer com as mãos fixa muito mais que só ler.','g'],
  ['estudo','Não decore código de transação solto: ligue cada uma a uma pergunta de negócio (\"onde vejo o estoque?\").','g'],
- ['estudo','Entendeu a base? Os módulos (MM, SD, FI...) ficam muito mais fáceis, porque todos usam a mesma lógica.','g']
+ ['estudo','Entendeu a base? Os módulos (MM, SD, FI...) ficam muito mais fáceis, porque todos usam a mesma lógica.','g'],
+ ['tx','A VA05 lista as ordens por cliente ou material. Num chamado de vendas, comece por ela e abra o fluxo de documentos.','sd'],
+ ['tx','VF04 mostra o que está pronto para faturar. Se a remessa não aparece, marque "exibir documentos com bloqueio" e olhe a ordem.','sd'],
+ ['tx','Fatura sem contábil vai para a VFX3. Leia o erro, corrija a VKOA com a contabilidade e libere ali mesmo, sem refazer a fatura.','sd'],
+ ['tx','VKM1 lista as ordens bloqueadas por crédito. Quem libera é a área de crédito, não o suporte.','sd'],
+ ['tx','V.02 lista as ordens incompletas. O aviso amarelo na gravação quase sempre acaba aqui.','sd'],
+ ['tx','VK13 mostra os registros de condição. Preço sumiu? Veja a validade antes de tudo.','sd'],
+ ['conceito','O SD é o espelho do MM: cotação ↔ requisição, ordem ↔ pedido, saída 601 ↔ entrada 101, fatura ↔ MIRO, VKOA ↔ OBYC.','sd'],
+ ['conceito','Área de vendas = org. vendas + canal + setor. Cliente sem dados na área (KNVV) não entra na ordem.','sd'],
+ ['conceito','A categoria de item vem do tipo de ordem + grupo de categoria de item do material: OR + NORM = TAN; OR + BANS = TAS.','sd'],
+ ['conceito','A sequência de acesso lê da tabela mais específica para a geral e para na primeira que acha. Por isso o preço do cliente ganha do preço geral.','sd'],
+ ['conceito','A saída de mercadorias lança custo contra estoque. A receita só nasce na fatura.','sd'],
+ ['conceito','Bloqueio de faturamento (FAKSK) segura a fatura; bloqueio de remessa (LIFSK) segura a remessa; motivo de recusa fecha o item.','sd'],
+ ['tabela','No S/4HANA não existem VBUK e VBUP: os status estão na VBAK e na VBAP. E a KONV virou PRCD_ELEMENTS.','sd'],
+ ['tabela','VBFA é o fluxo de documentos: ordem → remessa → fatura. VBRP-AUBEL diz de que ordem veio cada item faturado.','sd'],
+ ['suporte','Chamado vago de vendas? Ache o documento, abra o fluxo e veja qual passo ficou em aberto. Daí em diante é só seguir o log daquele passo.','sd'],
+ ['suporte','Use a Análise de preço na aba Condições do item: ela mostra cada tabela consultada e por que o preço não veio.','sd'],
+ ['br','CFOP 5xxx é dentro do estado e 6xxx fora. Venda de produção: 5101/6101; revenda: 5102/6102.','sd'],
+ ['br','NF-e de saída sem grupo IBSCBS quase sempre é regra fiscal faltando para aquele NCM e CFOP. Compare uma nota certa com a errada.','sd'],
+ ['prova','A C_TS462 é prática: 3 horas no sistema, corte 82%. Vendas pesa 31-40%; preço e faturamento, 21-30% cada.','sd'],
+ ['erro','Devolução sem referência à fatura fica sem a NF original (refNFe). Crie a RE com referência e recuse a antiga.','sd']
 ];
 var JOKES=[
  ['Por que o pedido de compra foi ao psicólogo? Tinha muitos problemas de liberação. 😅','mm'],
@@ -121,7 +141,10 @@ var JOKES=[
  ['Bati o ponto de reabastecimento de café. MRP pessoal: VB, tamanho de lote HB. ☕','mm'],
  ['Estorno é tipo pedir desculpas: tem que ser do documento certo, senão piora.','mm'],
  ['Se a SU53 estiver vazia, não é falta de autorização: é falta de café do usuário.','g'],
- ['Minha estratégia de liberação para o fim de semana: aprovada sem workflow. 🎉','mm']
+ ['Minha estratégia de liberação para o fim de semana: aprovada sem workflow. 🎉','mm'],
+ ['A remessa saiu, a fatura não. Clássico bloqueio de faturamento emocional. 🧾','sd'],
+ ['Pedi aumento de limite de crédito para o café. A VKM1 ainda está analisando. ☕','sd'],
+ ['Sequência de acesso da vida: primeiro o preço especial, depois o geral, por último o "faz por quanto?". 🏷️','sd']
 ];
 var MS=ld('tmm-mila',{});
 function save(){sv('tmm-mila',MS)}
@@ -259,7 +282,7 @@ function wDraw(){
 function widget(){
  var s=G?G.stats():null,lv=s?s.level.n:1,tips=[],p=window.Plus&&Plus.plano?Plus.plano():null,ex='';
  for(var i=0;i<12;i++){var t=tipAt(tipIdx+1+i);tips.push(['💡 '+(t.c==='piada'?'Piada de SAP':CAT[t.c]||'Dica'),t.t])}
- if(p&&p.d>0)ex=p.d+(p.d===1?' dia':' dias')+' até a C_TS452';else if(p&&p.d===0)ex='Hoje é dia de prova! Boa sorte!';
+ if(p&&p.d>0)ex=p.d+(p.d===1?' dia':' dias')+' até a '+(((window.Modulos&&Modulos.questoes())||window.QUESTOES||{}).cert||'C_TS452');else if(p&&p.d===0)ex='Hoje é dia de prova! Boa sorte!';
  return {coins:coins(),lv:lvName(lv),tips:tips,exam:ex};
 }
 applyLook();
@@ -294,7 +317,7 @@ var REACT={
  treino:[['feliz','Boa! Treino de questões conta muito.'],['foco','Mais uma certa. Continua!']],
  capitulo:[['feliz','Capítulo lido! Agora pratique no simulador.']],
  missao:[['festa','Missão cumprida! 🏅']],
- pratica_fim:[['festa','Prova prática feita! Isso é o mais parecido com a C_TS452.']],
+ pratica_fim:[['festa','Prova prática feita! Isso é o mais parecido com a prova real.']],
  campo:[['feliz','Você já reconhece as telas do SAP de cabeça!']],
  qdia:[['feliz','Questão do dia feita. Volte amanhã para outra!']],
  _:[['feliz','Mais XP na conta! ⚡'],['oi','Tô vendo seu esforço, viu?'],['foco','Bora, cada pontinho conta!']]

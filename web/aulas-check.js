@@ -6,7 +6,7 @@ var inApp = window.parent !== window || /[?&]app=1/.test(location.search);
 if(!inApp) return;
 function ev(c){return window.__ev(c)}
 var Z=null;
-function seedKeys(){if(Z)return Z;var z=ev('seed()');Z={po:Object.keys(z.po||{}),md:Object.keys(z.md||{}),iv:Object.keys(z.iv||{}),pr:Object.keys(z.pr||{})};return Z}
+function seedKeys(){if(Z)return Z;var z=ev('seed()');Z={};['po','md','iv','pr','vbak','likp','vbrk'].forEach(function(k){Z[k]=Object.keys(z[k]||{})});return Z}
 function St(){return ev('S')}
 function D(k){return !!St().done[k]}
 function news(kind){var S=St(),sk=seedKeys()[kind]||[],o=S[kind]||{};return Object.keys(o).filter(function(n){return sk.indexOf(n)<0}).map(function(n){return [n,o[n]]})}
@@ -57,7 +57,38 @@ var CHECK={
  27:function(){return D('se91')},
  28:function(){return D('stmsimp')},
  29:function(){return D('mr11')},
- 30:function(){return ev("TICKETS.filter(function(t){return t.ok?t.ok():S.done['tk'+t.id]}).length")>=5}
+ 30:function(){return ev("TICKETS.filter(function(t){return t.ok?t.ok():S.done['tk'+t.id]}).length")>=5},
+ /* SD */
+ S1:function(){return D('sdflow')},
+ S2:function(){return D('se16_sd')},
+ S3:function(){var S=St();return news('vbrk').some(function(e){var l=S.likp[e[1].ref];return l&&l.wbstk==='C'&&!e[1].canc})},
+ S4:function(){return D('bpcus')||D('s4bpcus')||D('xd03')||D('vd03')},
+ S5:function(){return D('se16_sd')},
+ S6:function(){return D('vk11')},
+ S7:function(){return D('sdref_ag')},
+ S8:function(){return D('va02')},
+ S9:function(){return D('vov8')},
+ S10:function(){return D('sdinclog')&&D('v02')},
+ S11:function(){return D('mmbe')&&news('vbak').length>0},
+ S12:function(){return D('vk13')&&D('va03')},
+ S13:function(){var S=St();return Object.keys(S.vbrk||{}).some(function(k){var b=S.vbrk[k];return b.ref==='80000502'&&!b.canc})},
+ S14:function(){return D('vk11')},
+ S15:function(){return D('vl01n')},
+ S16:function(){return D('sdpgi')},
+ S17:function(){return D('vl09')},
+ S18:function(){var S=St();return Object.keys(S.likp||{}).some(function(k){return S.likp[k].vgbel==='10000116'})},
+ S19:function(){return D('vofa')&&D('vf01')},
+ S20:function(){var S=St();return Object.keys(S.vbrk||{}).some(function(k){var b=S.vbrk[k];return b.ref==='80000506'&&!b.canc})},
+ S21:function(){var b=(St().vbrk||{})['90000702'];return !!b&&b.rfbsk==='C'},
+ S22:function(){return D('sdg2')},
+ S23:function(){return D('sdre')},
+ S24:function(){var S=St();return news('vbrk').some(function(e){var d=S.vbak[e[1].so];return d&&d.auart==='KE'})},
+ S25:function(){return D('sdtas')},
+ S26:function(){return D('j1b3n')},
+ S27:function(){return D('sdibsok')},
+ S28:function(){return D('se16_sd')},
+ S29:function(){return D('va05')&&D('sdflow')},
+ S30:function(){return ev("TICKETS.filter(function(t){return /^INC00420/.test(t.id)&&t.ok&&t.ok()}).length")>=7}
 };
 window.__aulaCheck=CHECK;
 var tk=null, chip=null, box=null, timer=null;

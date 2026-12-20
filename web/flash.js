@@ -97,7 +97,7 @@ function home(){
  h+='<h3 class="mod">Treinar um módulo</h3><div class="fl-mods">';
  var mods={};CARDS.forEach(function(c){if(!isEn(c))mods[c.modulo]=(mods[c.modulo]||0)+1});
  var C=window.CONTEUDO,names={};if(C)C.course.modules.forEach(function(m){names[m.n]=m.title});
- Object.keys(mods).sort(function(a,b){return a-b}).forEach(function(m){h+='<a class="fl-mod u'+(m%6)+'" href="#/revisar/m/'+m+'"><b>Módulo '+m+'</b><small>'+esc(names[m]||'')+'</small><i>'+mods[m]+' cartões</i></a>'});
+ Object.keys(mods).sort(function(a,b){return a-b}).forEach(function(m){h+='<a class="fl-mod u'+(m%6)+'" href="#/revisar/m/'+m+'"><b>Módulo '+(window.Modulos&&Modulos.num?Modulos.num(m):m)+'</b><small>'+esc(names[m]||'')+'</small><i>'+mods[m]+' cartões</i></a>'});
  h+='</div><h3 class="mod">Tipos de cartão</h3><div class="fl-leg">';
  var tem={};CARDS.forEach(function(c){tem[c.tipo]=1});
  Object.keys(TIPO).filter(function(k){return tem[k]}).forEach(function(k){h+='<span style="--c:'+TIPO[k][1]+'">'+TIPO[k][0]+'</span>'});

@@ -173,7 +173,7 @@ function lines(){
 var MODOS={curta:{n:3,min:30,t:'Rápida',d:'3 tarefas em 30 min'},padrao:{n:5,min:60,t:'Padrão',d:'5 tarefas em 60 min'},longa:{n:8,min:120,t:'Maratona',d:'8 tarefas em 2 h'}};
 var ptimer=null;
 function pst(){var s=load((window.Modulos?Modulos.key('pp'):'tmm-pp'),{});s.hist=s.hist||[];return s}
-function Qd(){return window.QUESTOES&&QUESTOES.tarefas?QUESTOES:null}
+function Qd(){var Q=(window.Modulos&&Modulos.questoes())||window.QUESTOES;return Q&&Q.tarefas&&Q.tarefas.length?Q:null}
 function temaN(t){var Q=Qd();var x=Q&&Q.temas.filter(function(y){return y.id===t})[0];return x?x.nome:''}
 function fmt(ms){ms=Math.max(0,ms);var h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
 function pick(n){var Q=Qd(),by={},out=[];Q.tarefas.forEach(function(t){(by[t.t]=by[t.t]||[]).push(t)});
@@ -198,7 +198,7 @@ function tick(){
 function praticaHome(){
  var Q=Qd();ctx.header('Prova prática','Com cronômetro',true);ctx.nav('provas');
  if(!Q){ctx.view.innerHTML='<p class="muted">Sem tarefas no conteúdo.</p>';return}
- var s=pst(),h='<div class="card hero pp-hero"><h2>⏱️ Prova prática</h2><p>Como a C_TS452 nova: tarefas sorteadas de temas diferentes, um cronômetro e o simulador. O tempo aparece na barra do simulador enquanto você faz. No fim, marque os critérios que conferiu na tela.</p>'+
+ var s=pst(),h='<div class="card hero pp-hero"><h2>⏱️ Prova prática</h2><p>Como a '+(((window.Modulos&&Modulos.questoes())||window.QUESTOES||{}).cert||'C_TS452')+' nova: tarefas sorteadas de temas diferentes, um cronômetro e o simulador. O tempo aparece na barra do simulador enquanto você faz. No fim, marque os critérios que conferiu na tela.</p>'+
   (s.cur?'<a class="btn" href="#/pratica/prova">Continuar ('+fmt(s.cur.start+s.cur.dur-Date.now())+')</a>':'')+'</div>';
  if(!s.cur)h+='<div class="pp-modos">'+Object.keys(MODOS).map(function(k){var m=MODOS[k];return '<a class="pp-m" href="#/pratica/nova/'+k+'"><b>'+m.t+'</b><span>'+m.d+'</span></a>'}).join('')+'</div>';
  if(s.hist.length){h+='<h3 class="mod">Histórico</h3><div class="list">'+s.hist.map(function(r,i){var d=new Date(r.d);return '<a class="li" href="#/pratica/res/'+i+'"><span class="n">'+r.pct+'%</span><span class="t"><b>'+(MODOS[r.modo]?MODOS[r.modo].t:'Prova')+' · '+r.ok+'/'+r.tot+' critérios</b><small>'+d.toLocaleDateString('pt-BR')+' · '+fmt(r.ms)+'</small></span><span class="ch">›</span></a>'}).join('')+'</div>'}
@@ -246,13 +246,13 @@ function plano(){
 function provaCard(){
  if(window.Modulos&&!Modulos.temProva())return '';
  var p=plano();
- if(!p)return '<a class="card exm exm0" href="#/exame"><span class="exm-i">📅</span><span><b>Quando é a sua prova?</b><small>Marque a data da C_TS452 e o app monta o plano do dia.</small></span></a>';
+ if(!p)return '<a class="card exm exm0" href="#/exame"><span class="exm-i">📅</span><span><b>Quando é a sua prova?</b><small>Marque a data da '+(((window.Modulos&&Modulos.questoes())||window.QUESTOES||{}).cert||'C_TS452')+' e o app monta o plano do dia.</small></span></a>';
  if(p.fase==='passou')return '<a class="card exm" href="#/exame"><span class="exm-i">🎓</span><span><b>A data da prova passou</b><small>Como foi? Toque para marcar uma nova data.</small></span></a>';
  var t=p.fase==='reta'?'Reta final: 1 simulado completo por dia e revise o Caderno de erros.':p.fase==='aulas'?'Hoje: '+p.porDia+' aula'+(p.porDia>1?'s':'')+', os cartões do dia e 10 questões. Simulado completo aos sábados.':'Aulas concluídas! Agora: simulados, prova prática e cartões.';
- return '<a class="card exm" href="#/exame"><span class="exm-n"><b>'+p.d+'</b><small>'+(p.d===1?'dia':'dias')+'</small></span><span><b>até a C_TS452</b><small>'+esc(t)+'</small><span class="exm-b"><i style="width:'+Math.round(100*(p.tot-p.rest)/Math.max(1,p.tot))+'%"></i></span><small>'+(p.tot-p.rest)+' de '+p.tot+' aulas</small></span></a>';
+ return '<a class="card exm" href="#/exame"><span class="exm-n"><b>'+p.d+'</b><small>'+(p.d===1?'dia':'dias')+'</small></span><span><b>até a '+(((window.Modulos&&Modulos.questoes())||window.QUESTOES||{}).cert||'C_TS452')+'</b><small>'+esc(t)+'</small><span class="exm-b"><i style="width:'+Math.round(100*(p.tot-p.rest)/Math.max(1,p.tot))+'%"></i></span><small>'+(p.tot-p.rest)+' de '+p.tot+' aulas</small></span></a>';
 }
 function examePage(){
- ctx.header('Data da prova','C_TS452',true);ctx.nav('provas');var e=exame()||{},p=plano();
+ ctx.header('Data da prova',(((window.Modulos&&Modulos.questoes())||window.QUESTOES||{}).cert||'C_TS452'),true);ctx.nav('provas');var e=exame()||{},p=plano();
  var h='<div class="card"><b>Quando você vai fazer a prova?</b>'+
   '<input type="date" id="exd" class="inp-d" value="'+esc(e.data||'')+'" min="'+day()+'"><p style="margin:12px 0 4px"><b>Dias de estudo por semana</b></p>'+
   '<div class="seg" id="exdias">'+[3,4,5,6,7].map(function(n){return '<button data-v="'+n+'"'+((e.dias||6)===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'+
@@ -307,12 +307,12 @@ function lendPool(mn){var C=window.CONTEUDO,m=C&&C.course.modules.filter(functio
 var LD=null;
 function lendario(mn){
  if(!LD||LD.mn!==mn){var P=lendPool(mn);if(!P){location.replace('#/curso');return}LD={mn:mn,m:P.m,qs:P.qs,i:0,vidas:3,ans:null}}
- ctx.header('Modo lendário','Módulo '+mn,true);ctx.nav('curso');var L=LD,cw=crowns();
+ ctx.header('Modo lendário','Módulo '+(window.Modulos&&Modulos.num?Modulos.num(mn):mn),true);ctx.nav('curso');var L=LD,cw=crowns();
  if(L.i===0&&L.ans==null&&!L.go){ctx.view.innerHTML='<div class="card lend-hero"><div class="lend-c">👑</div><h2>'+esc(L.m.title)+'</h2><p>'+L.qs.length+' perguntas do módulo inteiro, com <b>3 vidas</b>. Errou 3, perdeu. Passou, o módulo ganha a coroa dourada na trilha e +40 XP.</p>'+(cw[mn]?'<p><b>Você já tem esta coroa.</b> Dá para jogar de novo.</p>':'')+'<button class="btn3d w" id="lgo">Começar</button></div>';
   document.getElementById('lgo').onclick=function(){L.go=1;lendario(mn)};return}
  if(L.vidas<=0||L.i>=L.qs.length){var win=L.vidas>0;
   if(win&&!L.paid){L.paid=1;var c=crowns();var first=!c[mn];c[mn]=Date.now();save((window.Modulos?Modulos.key('lend'):'tmm-lend'),c);if(window.Gami)Gami.addXP(first?40:10,'lendario')}
-  ctx.view.innerHTML='<div class="card lend-hero '+(win?'win':'lose')+'"><div class="lend-c">'+(win?'👑':'💔')+'</div><h2>'+(win?'Lendário!':'Acabaram as vidas')+'</h2><p>'+(win?'Módulo '+mn+' com coroa dourada. Errou '+(3-L.vidas)+' vez(es).':'Você chegou na pergunta '+(L.i+1)+' de '+L.qs.length+'. Revise o módulo e tente de novo.')+'</p><button class="btn3d w" id="lag">Jogar de novo</button><a class="btn sec w" href="#/curso" style="margin-top:8px">Voltar à trilha</a></div>';
+  ctx.view.innerHTML='<div class="card lend-hero '+(win?'win':'lose')+'"><div class="lend-c">'+(win?'👑':'💔')+'</div><h2>'+(win?'Lendário!':'Acabaram as vidas')+'</h2><p>'+(win?'Módulo '+(window.Modulos&&Modulos.num?Modulos.num(mn):mn)+' com coroa dourada. Errou '+(3-L.vidas)+' vez(es).':'Você chegou na pergunta '+(L.i+1)+' de '+L.qs.length+'. Revise o módulo e tente de novo.')+'</p><button class="btn3d w" id="lag">Jogar de novo</button><a class="btn sec w" href="#/curso" style="margin-top:8px">Voltar à trilha</a></div>';
   document.getElementById('lag').onclick=function(){LD=null;lendario(mn);LD.go=1;lendario(mn)};return}
  var q=L.qs[L.i],h='<div class="lend-top"><span>'+(L.i+1)+'/'+L.qs.length+'</span><span class="lend-v">'+'❤️'.repeat(L.vidas)+'<span class="lend-x">'+'🤍'.repeat(3-L.vidas)+'</span></span></div><div class="mis-b" style="margin-bottom:12px"><i style="width:'+Math.round(100*L.i/L.qs.length)+'%"></i></div>'+
   '<div class="card"><p style="font-weight:800;font-size:17px">'+esc(q.q)+'</p><div class="qd-o">'+q.o.map(function(o,i){var c='';if(L.ans!=null){if(i===q.a)c=' ok';else if(i===L.ans)c=' no'}return '<button data-i="'+i+'" class="'+c+'"'+(L.ans!=null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+

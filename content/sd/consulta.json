@@ -1,0 +1,188 @@
+{
+ "tx": {
+  "VA01": {
+   "n": "Criar ordem do cliente",
+   "d": "Erro na criação: veja cliente na área de vendas (KNVV), material na org. vendas (MVKE), preço (análise de preço) e o log de incompletude."
+  },
+  "VA02": {
+   "n": "Modificar ordem",
+   "d": "Tirar bloqueios, completar dados, recusar item, Novo cálculo de preço. O que já foi fornecido ou faturado não muda."
+  },
+  "VA03": {
+   "n": "Exibir ordem",
+   "d": "Primeira tela de chamado de vendas: abas de status e Fluxo de documentos (F5)."
+  },
+  "VA21": {
+   "n": "Criar cotação",
+   "d": "Documento de pré-venda com validade; a ordem é criada com referência a ela."
+  },
+  "VA22": {
+   "n": "Modificar cotação",
+   "d": ""
+  },
+  "VA23": {
+   "n": "Exibir cotação",
+   "d": ""
+  },
+  "VA05": {
+   "n": "Lista de ordens",
+   "d": "Ordens por cliente ou material; ponto de partida quando o usuário não tem o número."
+  },
+  "V.02": {
+   "n": "Documentos de vendas incompletos",
+   "d": "Ordem gravada com aviso amarelo que não vai para remessa ou fatura: veja o que falta e o que bloqueia."
+  },
+  "VK11": {
+   "n": "Criar registro de condição",
+   "d": "Preço, desconto, frete por chave (tabela de condição) e validade."
+  },
+  "VK12": {
+   "n": "Modificar registro de condição",
+   "d": ""
+  },
+  "VK13": {
+   "n": "Exibir registro de condição",
+   "d": "Chamado de preço: confira validade e tabela do registro."
+  },
+  "VL01N": {
+   "n": "Criar remessa de saída",
+   "d": "Com referência à ordem. Erros comuns: ordem bloqueada (crédito, remessa), incompleta, sem quantidade confirmada."
+  },
+  "VL02N": {
+   "n": "Modificar remessa",
+   "d": "Picking, depósito e Registrar saída de mercadorias (601)."
+  },
+  "VL03N": {
+   "n": "Exibir remessa",
+   "d": "Status de picking e de saída; fluxo de documentos."
+  },
+  "VL09": {
+   "n": "Estornar saída de mercadorias",
+   "d": "602. Se a remessa já tem fatura, estorne a fatura antes (VF11)."
+  },
+  "VF01": {
+   "n": "Criar documento de faturamento",
+   "d": "Com referência à remessa (ou à ordem, para G2/L2/venda direta). Gera contábil e NF."
+  },
+  "VF03": {
+   "n": "Exibir documento de faturamento",
+   "d": "Botões Contabilidade e Nota fiscal mostram o que a fatura gerou."
+  },
+  "VF04": {
+   "n": "Processar índice de faturamento",
+   "d": "Remessa que não aparece: bloqueio de faturamento ou incompletude na ordem."
+  },
+  "VF11": {
+   "n": "Estornar documento de faturamento",
+   "d": "Cria S1/S2, estorna o contábil e cancela a NF-e."
+  },
+  "VFX3": {
+   "n": "Liberar faturas para a contabilidade",
+   "d": "Fatura gravada sem contábil (erro de determinação de contas): corrija a VKOA e libere aqui."
+  },
+  "VKOA": {
+   "n": "Determinação de contas de receita",
+   "d": "Grp. class. contábil do cliente + do material + chave de conta (ERL, ERS, ERF) → conta."
+  },
+  "VKM1": {
+   "n": "Documentos SD bloqueados (crédito)",
+   "d": "Libera ordens bloqueadas por crédito, com autorização da área de crédito."
+  },
+  "UKM_BP": {
+   "n": "Perfil de crédito do BP (S/4HANA)",
+   "d": "Limite, classe de risco e exposição no SAP Credit Management."
+  },
+  "FD32": {
+   "n": "Modificar dados de crédito (ECC)",
+   "d": "Limite de crédito na KNKK; no S/4HANA, UKM_BP."
+  },
+  "FD33": {
+   "n": "Exibir dados de crédito (ECC)",
+   "d": ""
+  },
+  "VOV8": {
+   "n": "Tipos de documento de vendas",
+   "d": "Referência obrigatória, bloqueio padrão, tipo de remessa e de fatura, esquema de incompletude."
+  },
+  "VOFA": {
+   "n": "Tipos de documento de faturamento",
+   "d": "Tipo de estorno, procedimento de contas, tipo de NF."
+  },
+  "XD03": {
+   "n": "Exibir cliente (ECC)",
+   "d": "No S/4HANA, use a BP."
+  },
+  "VD03": {
+   "n": "Exibir cliente: vendas (ECC)",
+   "d": "No S/4HANA, use a BP (papel FLCU01)."
+  },
+  "FBL5N": {
+   "n": "Partidas individuais de clientes",
+   "d": "Fatura em aberto, compensada ou ausente (se ausente, veja a VFX3)."
+  },
+  "VL10A": {
+   "n": "Lista de itens a fornecer",
+   "d": "Cria remessas em massa."
+  },
+  "VF06": {
+   "n": "Faturamento em background",
+   "d": "Job do índice de faturamento."
+  },
+  "VTAA": {
+   "n": "Controle de cópia: vendas → vendas",
+   "d": "Cotação → ordem, fatura → devolução."
+  },
+  "VTLA": {
+   "n": "Controle de cópia: vendas → remessa",
+   "d": ""
+  },
+  "VTFL": {
+   "n": "Controle de cópia: remessa → fatura",
+   "d": "Inclui o tipo de cálculo de preço na cópia."
+  },
+  "V/08": {
+   "n": "Procedimento de cálculo (preço)",
+   "d": ""
+  },
+  "V/06": {
+   "n": "Tipos de condição",
+   "d": ""
+  },
+  "V/07": {
+   "n": "Sequências de acesso",
+   "d": ""
+  },
+  "OVKK": {
+   "n": "Determinação do procedimento de cálculo",
+   "d": ""
+  }
+ },
+ "tab": {
+  "VBAK": "Cabeçalho do documento de vendas. No S/4HANA também os status (antes VBUK).",
+  "VBAP": "Item do documento de vendas (MATNR, PSTYV, ABGRU). Status no próprio item no S/4HANA.",
+  "VBEP": "Linhas de divisão: datas e quantidades confirmadas.",
+  "VBKD": "Dados comerciais: pedido do cliente (BSTKD), condições de pagamento.",
+  "VBFA": "Fluxo de documentos: VBELV (anterior) → VBELN (seguinte), VBTYP_N (categoria).",
+  "LIKP": "Cabeçalho da remessa.",
+  "LIPS": "Item da remessa (VGBEL = ordem).",
+  "VBRK": "Cabeçalho da fatura (RFBSK = status contábil).",
+  "VBRP": "Item da fatura (AUBEL = ordem, VGBEL = remessa).",
+  "PRCD_ELEMENTS": "Condições de preço do documento no S/4HANA (substitui KONV).",
+  "KONV": "Condições do documento no ECC.",
+  "KNA1": "Cliente: dados gerais.",
+  "KNB1": "Cliente por empresa (conta de reconciliação).",
+  "KNVV": "Cliente por área de vendas (KTGRD, esquema, condição de expedição).",
+  "MVKE": "Material por org. vendas/canal (MTPOS, KTGRM).",
+  "A304": "Condição: org. vendas/canal/material.",
+  "A305": "Condição: org. vendas/canal/cliente/material.",
+  "KONP": "Itens do registro de condição (montante).",
+  "TVAK": "Tipos de documento de vendas.",
+  "TVAP": "Categorias de item.",
+  "TVFK": "Tipos de faturamento.",
+  "C001": "Determinação de contas de receita (VKOA).",
+  "VBUK": "Status de cabeçalho no ECC (eliminada no S/4HANA).",
+  "VBUP": "Status de item no ECC (eliminada no S/4HANA).",
+  "UKMBP_CMS_SGM": "Limite de crédito por segmento (S/4HANA).",
+  "KNKK": "Crédito do cliente no ECC."
+ }
+}

@@ -47,6 +47,10 @@ function enrich(html) {
   });
   html = html.replace(/Apostila dos Fundamentos, cap\.\s*([0-9]+)((?:\s*(?:,|e)\s*[0-9]+)*)/g, (m, n, rest) =>
     `<a href="#/apostila/f${n}" class="apo">Apostila dos Fundamentos, cap. ${n}</a>` + rest.replace(/([0-9]+)/g, (x, a) => `<a href="#/apostila/f${a}" class="apo">${a}</a>`));
+  html = html.replace(/Apostila de (SD|FI\/CO|PP|HCM|ABAP|Basis|GRC), cap\.\s*([0-9]+)((?:\s*(?:,|e)\s*[0-9]+)*)/g, (m, mod, n, rest) => {
+    const id = { SD: 'sd', 'FI/CO': 'fico', PP: 'pp', HCM: 'hcm', ABAP: 'abap', Basis: 'basis', GRC: 'grc' }[mod];
+    return `<a href="#/apostila/${id}-${n}" class="apo">Apostila de ${mod}, cap. ${n}</a>` + rest.replace(/([0-9]+)/g, (x, a) => `<a href="#/apostila/${id}-${a}" class="apo">${a}</a>`);
+  });
   html = html.replace(/Apostila, (cap(?:ítulo|\.)\s*)([0-9]+)((?:\.[0-9]+)?)((?:\s*(?:,|e)\s*[0-9.]+)*)/g,
     (m, cap, n, sub, rest) => {
       let out = `<a href="#/apostila/${n}" class="apo">Apostila, ${cap}${n}${sub}</a>`;
@@ -144,11 +148,14 @@ const books = {};
 const MODDIRS = fs.readdirSync(path.join(ROOT, 'content'), { withFileTypes: true })
   .filter(d => d.isDirectory() && !['mm', 'nucleo'].includes(d.name))
   .map(d => ({ dir: path.join(ROOT, 'content', d.name), id: d.name === 'fundamentos' ? 'fund' : d.name }));
+/* números dos módulos do curso de cada módulo do app: o curso.md usa 1, 2, 3... e o build soma a base (SD = 101...);
+   o app mostra o número sem a base (Modulos.num). Os cartões (flashcards.json, campo modulo) seguem a mesma regra. */
+const MODBASE = { sd: 100, fico: 200, pp: 300, hcm: 400, abap: 500, basis: 600, grc: 700 };
 const modFile = (m, f) => { const p = path.join(m.dir, f); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null; };
 for (const m of MODDIRS) {
   const a = modFile(m, 'apostila.md'); if (a) books[m.id] = parseBook(a, m.id === 'fund' ? 'f' : m.id + '-');
   const c = modFile(m, 'curso.md');
-  if (c) parseCourse(c).modules.forEach(x => { if (course.modules.some(y => y.n === x.n)) throw new Error('módulo ' + x.n + ' repetido em ' + m.dir); course.modules.push(x); });
+  if (c) parseCourse(c).modules.forEach(x => { x.n += MODBASE[m.id] || 0; x.lessons.forEach(l => { l.module = x.n; }); if (course.modules.some(y => y.n === x.n)) throw new Error('módulo ' + x.n + ' repetido em ' + m.dir); course.modules.push(x); });
 }
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
 const vaSrc = fs.existsSync(path.join(ROOT, 'web/videoaula-aulas.js')) ? fs.readFileSync(path.join(ROOT, 'web/videoaula-aulas.js'), 'utf8') : '';
@@ -180,7 +187,7 @@ const fc = path.join(ROOT, 'content/mm/flashcards.json');
 if (fs.existsSync(fc)) {
   const F = JSON.parse(fs.readFileSync(fc, 'utf8'));
   /* cartões dos Fundamentos (aulas P1..P5) entram no mesmo baralho; o app filtra pelo módulo ativo */
-  for (const m of MODDIRS) { const f = modFile(m, 'flashcards.json'); if (f) F.cartoes = JSON.parse(f).cartoes.concat(F.cartoes); }
+  for (const m of MODDIRS) { const f = modFile(m, 'flashcards.json'); if (f) F.cartoes = JSON.parse(f).cartoes.map(c => (MODBASE[m.id] && typeof c.modulo === 'number' ? { ...c, modulo: c.modulo + MODBASE[m.id] } : c)).concat(F.cartoes); }
   /* inglês de chamado é do núcleo: m = 'g' aparece em todo módulo; m = id do módulo, só nele */
   const fi = path.join(ROOT, 'content/nucleo/ingles.json');
   if (fs.existsSync(fi)) F.cartoes = F.cartoes.concat(JSON.parse(fs.readFileSync(fi, 'utf8')).cartoes);
@@ -190,6 +197,10 @@ if (fs.existsSync(fc)) {
 /* consulta rápida: transações, tabelas e mensagens do simulador + notas de suporte (content/mm/consulta.json) */
 {
   const N = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/mm/consulta.json'), 'utf8'));
+  /* notas de outros módulos (content/<id>/consulta.json): o item é desse módulo, salvo se consulta-modulos.json disser outra coisa */
+  const ORIG = {};
+  for (const m of MODDIRS) { const f = modFile(m, 'consulta.json'); if (!f) continue; const x = JSON.parse(f);
+    Object.entries(x.tx || {}).forEach(([k, v]) => { N.tx[k] = v; ORIG[k] = m.id; }); Object.entries(x.tab || {}).forEach(([k, v]) => { N.tab[k] = v; ORIG[k] = m.id; }); }
   const names = {};
   for (const m of sim.matchAll(/\['([A-Z][A-Z0-9_]{1,9})','([^'\]]{3,60})'\]/g)) if (TX.includes(m[1]) && !names[m[1]]) names[m[1]] = m[2];
   const aulas = {};
@@ -203,7 +214,7 @@ if (fs.existsSync(fc)) {
   (N.extra || []).forEach(e => { const ex = e.num && msg.find(m => m.k === e.num); if (ex) { ex.en = e.k; if (e.v.length > ex.v.length) ex.v = e.v; } else msg.push({ k: e.num || 'Mensagem', n: e.k, tx: e.tx, c: e.c, v: e.v }); });
   /* módulo de cada item: content/consulta-modulos.json lista o que é Geral (g) ou de outro módulo; o resto vem da pasta (mm) */
   const MOD = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/consulta-modulos.json'), 'utf8'));
-  const modOf = (k, n) => { for (const id of Object.keys(MOD)) { if (id[0] === '_') continue; const L = MOD[id]; if (L.includes(k) || (n && L.some(x => x.startsWith('~') && n.includes(x.slice(1))))) return id; } return 'mm'; };
+  const modOf = (k, n) => { for (const id of Object.keys(MOD)) { if (id[0] === '_') continue; const L = MOD[id]; if (L.includes(k) || (n && L.some(x => x.startsWith('~') && n.includes(x.slice(1))))) return id; } return ORIG[k] || 'mm'; };
   tx.forEach(x => { x.m = modOf(x.k); }); tab.forEach(x => { x.m = modOf(x.k); }); msg.forEach(x => { x.m = modOf(x.k, x.n); });
   fs.writeFileSync(path.join(OUT, 'data/consulta.js'), 'window.CONSULTA=' + jsData({ tx, tab, msg }) + ';');
 }

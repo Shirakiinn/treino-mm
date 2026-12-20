@@ -1,0 +1,1429 @@
+{
+ "versao": 1,
+ "cert": "C_TS462",
+ "provaTxt": "A C_TS462 é prática: você recebe tarefas para fazer num sistema S/4HANA (3 horas, corte 82%, em inglês).",
+ "temas": [
+  {
+   "id": "ven",
+   "nome": "Vendas",
+   "en": "Sales",
+   "peso": "31-40%",
+   "prova": 14
+  },
+  {
+   "id": "fat",
+   "nome": "Faturamento",
+   "en": "Billing",
+   "peso": "21-30%",
+   "prova": 10
+  },
+  {
+   "id": "pre",
+   "nome": "Determinação de preço",
+   "en": "Pricing",
+   "peso": "21-30%",
+   "prova": 9
+  },
+  {
+   "id": "rem",
+   "nome": "Remessa",
+   "en": "Delivery",
+   "peso": "11-20%",
+   "prova": 5
+  },
+  {
+   "id": "bp",
+   "nome": "Parceiro de negócios",
+   "en": "Business Partner",
+   "peso": "≤10%",
+   "prova": 2
+  },
+  {
+   "id": "brs",
+   "nome": "Brasil e reforma (fora da prova)",
+   "en": "Brazil localization",
+   "peso": "0%",
+   "prova": 0
+  },
+  {
+   "id": "sup",
+   "nome": "Suporte em SD (fora da prova)",
+   "en": "Support",
+   "peso": "0%",
+   "prova": 0
+  }
+ ],
+ "prova": {
+  "questoes": 40,
+  "minutos": 80,
+  "corte": 82
+ },
+ "questoes": [
+  {
+   "id": "sdven01",
+   "t": "ven",
+   "q": "Quais campos formam a área de vendas?",
+   "o": [
+    "Empresa, centro e depósito",
+    "Organização de vendas, canal de distribuição e setor de atividade",
+    "Local de expedição e rota",
+    "Org. vendas e grupo de vendedores"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Área de vendas = VKORG + VTWEG + SPART. Dados de vendas do cliente e muitos customizings são por área.",
+   "a": "S2"
+  },
+  {
+   "id": "sdven02",
+   "t": "ven",
+   "q": "Uma organização de vendas pode ser atribuída a quantas empresas?",
+   "o": [
+    "Exatamente uma",
+    "Duas",
+    "Quantas quiser",
+    "Nenhuma: é independente"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A receita da org. vendas vai para uma contabilidade só; uma empresa pode ter várias org. vendas.",
+   "a": "S2"
+  },
+  {
+   "id": "sdven03",
+   "t": "ven",
+   "q": "Qual transação de customizing controla a cópia de uma cotação para uma ordem?",
+   "o": [
+    "VTLA",
+    "VTFL",
+    "VTAA",
+    "VOV4"
+   ],
+   "c": [
+    2
+   ],
+   "e": "VTAA é o controle de cópia de documento de vendas para documento de vendas; VTLA vendas → remessa; VTFL remessa → fatura.",
+   "a": "S7"
+  },
+  {
+   "id": "sdven04",
+   "t": "ven",
+   "q": "O que acontece com a cotação quando uma ordem é criada com referência a todos os itens dela?",
+   "o": [
+    "É apagada",
+    "Fica com status processada totalmente e aparece no fluxo",
+    "Vira uma ordem",
+    "Gera uma remessa"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A referência atualiza o status da cotação e a ligação fica na VBFA.",
+   "a": "S7"
+  },
+  {
+   "id": "sdven05",
+   "t": "ven",
+   "q": "Onde ficam a data e a quantidade confirmadas de um item da ordem?",
+   "o": [
+    "Cabeçalho (VBAK)",
+    "Dados comerciais (VBKD)",
+    "Linha de divisão (VBEP)",
+    "Fluxo (VBFA)"
+   ],
+   "c": [
+    2
+   ],
+   "e": "Cada linha de divisão tem data e quantidade confirmada.",
+   "a": "S8"
+  },
+  {
+   "id": "sdven06",
+   "t": "ven",
+   "q": "No S/4HANA, onde ficam os status do documento de vendas?",
+   "o": [
+    "VBUK e VBUP",
+    "Na VBAK e na VBAP",
+    "Na VBFA",
+    "Na KONV"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A simplificação eliminou VBUK/VBUP; os status estão nas tabelas de cabeçalho e item.",
+   "a": "S8"
+  },
+  {
+   "id": "sdven07",
+   "t": "ven",
+   "q": "O que determina a categoria de item na ordem? (Selecione 2)",
+   "o": [
+    "Tipo de documento de vendas",
+    "Grupo de categoria de item do material",
+    "Condição de pagamento do cliente",
+    "Local de expedição"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "e": "A determinação (VOV4) usa tipo de ordem + grupo de categoria de item (+ uso + item superior).",
+   "a": "S9"
+  },
+  {
+   "id": "sdven08",
+   "t": "ven",
+   "q": "Onde se define que um tipo de ordem exige referência?",
+   "o": [
+    "VOV8",
+    "VOV7",
+    "VOV6",
+    "VKOA"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Referência obrigatória é campo do tipo de documento de vendas (TVAK), mantido na VOV8.",
+   "a": "S9"
+  },
+  {
+   "id": "sdven09",
+   "t": "ven",
+   "q": "Qual relevância de faturamento indica fatura com base na remessa?",
+   "o": [
+    "A",
+    "C",
+    "F",
+    "B"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A = remessa; B/C = ordem; F = pedido de compra (venda direta).",
+   "a": "S9"
+  },
+  {
+   "id": "sdven10",
+   "t": "ven",
+   "q": "Ordem OR com material de grupo de categoria de item BANS gera qual categoria de item?",
+   "o": [
+    "TAN",
+    "TAS",
+    "TAD",
+    "REN"
+   ],
+   "c": [
+    1
+   ],
+   "e": "OR + BANS = TAS (venda direta, third-party).",
+   "a": "S5"
+  },
+  {
+   "id": "sdven11",
+   "t": "ven",
+   "q": "Uma ordem foi gravada com aviso amarelo de incompletude. O que acontece?",
+   "o": [
+    "Ela não é gravada",
+    "Ela é gravada, mas os passos bloqueados pelo esquema de incompletude não andam",
+    "Ela é apagada à noite",
+    "Ela vai para a VKM1"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O esquema de incompletude define o que cada campo faltante bloqueia (remessa, faturamento ou tudo).",
+   "a": "S10"
+  },
+  {
+   "id": "sdven12",
+   "t": "ven",
+   "q": "Qual transação lista os documentos de vendas incompletos?",
+   "o": [
+    "VA05",
+    "V.02",
+    "VKM1",
+    "VF04"
+   ],
+   "c": [
+    1
+   ],
+   "e": "V.02 lista incompletos; VKM1 lista bloqueados por crédito.",
+   "a": "S10"
+  },
+  {
+   "id": "sdven13",
+   "t": "ven",
+   "q": "Um item não será mais fornecido. Qual a ação certa?",
+   "o": [
+    "Apagar o item",
+    "Informar um motivo de recusa",
+    "Pôr bloqueio de remessa no cabeçalho",
+    "Zerar o preço"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O motivo de recusa fecha o item e mantém o histórico; item com fluxo não pode ser apagado.",
+   "a": "S10"
+  },
+  {
+   "id": "sdven14",
+   "t": "ven",
+   "q": "Por que a solicitação de nota de crédito G2 nasce com bloqueio de faturamento?",
+   "o": [
+    "Por falta de estoque",
+    "Para que alguém aprove o crédito antes de faturar",
+    "Porque está incompleta",
+    "Por causa do limite de crédito"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O bloqueio 08 vem do tipo de documento, como controle interno.",
+   "a": "S10"
+  },
+  {
+   "id": "sdven15",
+   "t": "ven",
+   "q": "A verificação de disponibilidade (ATP) considera:",
+   "o": [
+    "Só o estoque livre",
+    "Estoque, entradas previstas e saídas já prometidas, conforme a regra de verificação",
+    "O limite de crédito",
+    "O preço do material"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O escopo vem da regra de verificação e do grupo de disponibilidade.",
+   "a": "S11"
+  },
+  {
+   "id": "sdven16",
+   "t": "ven",
+   "q": "O que o aATP acrescenta no S/4HANA? (Selecione 2)",
+   "o": [
+    "Alocação de produto",
+    "Reconfirmação em massa (backorder processing)",
+    "Determinação de contas de receita",
+    "Picking automático"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "e": "Advanced ATP inclui alocação de produto, BOP e verificação por regras alternativas.",
+   "a": "S11"
+  },
+  {
+   "id": "sdven17",
+   "t": "ven",
+   "q": "Qual tipo de ordem fatura a consignação de cliente?",
+   "o": [
+    "KB",
+    "KE",
+    "KA",
+    "KR"
+   ],
+   "c": [
+    1
+   ],
+   "e": "KB transfere para o estoque especial; KE é a retirada, com fatura.",
+   "a": "S24"
+  },
+  {
+   "id": "sdven18",
+   "t": "ven",
+   "q": "Na venda direta (third-party), o que a linha de divisão do item TAS cria?",
+   "o": [
+    "Uma remessa",
+    "Uma requisição de compra",
+    "Uma ordem de produção",
+    "Uma fatura"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A categoria de divisão CS gera a requisição de compra com entrega no cliente.",
+   "a": "S25"
+  },
+  {
+   "id": "sdven19",
+   "t": "ven",
+   "q": "Remessa de consignação (KB) usa qual movimento?",
+   "o": [
+    "601",
+    "631",
+    "633",
+    "651"
+   ],
+   "c": [
+    1
+   ],
+   "e": "631 transfere para o estoque especial W do cliente; 633 é a retirada.",
+   "a": "S24"
+  },
+  {
+   "id": "sdfat01",
+   "t": "fat",
+   "q": "O estorno de uma fatura F2 gera documento do tipo:",
+   "o": [
+    "RE",
+    "G2",
+    "S1",
+    "L2"
+   ],
+   "c": [
+    2
+   ],
+   "e": "S1 é o tipo de estorno configurado na F2.",
+   "a": "S19"
+  },
+  {
+   "id": "sdfat02",
+   "t": "fat",
+   "q": "A nota de crédito G2 é faturada com base em:",
+   "o": [
+    "Remessa",
+    "Solicitação de nota de crédito (ordem)",
+    "Pedido de compra",
+    "Fatura do fornecedor"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Não há mercadoria: relevância de faturamento com base na ordem.",
+   "a": "S19"
+  },
+  {
+   "id": "sdfat03",
+   "t": "fat",
+   "q": "Duas remessas do mesmo pagador viram uma só fatura quando:",
+   "o": [
+    "Sempre",
+    "Nunca",
+    "Os dados de cabeçalho da fatura são iguais (sem critério de divisão)",
+    "O cliente pede por e-mail"
+   ],
+   "c": [
+    2
+   ],
+   "e": "Campos diferentes no cabeçalho (condições de pagamento, Incoterms) dividem a fatura.",
+   "a": "S19"
+  },
+  {
+   "id": "sdfat04",
+   "t": "fat",
+   "q": "O que a VF04 mostra?",
+   "o": [
+    "Faturas com erro contábil",
+    "O índice de faturamento: documentos prontos para faturar",
+    "Ordens bloqueadas por crédito",
+    "Notas fiscais rejeitadas"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O índice de faturamento (VKDFS) é a lista da VF04.",
+   "a": "S20"
+  },
+  {
+   "id": "sdfat05",
+   "t": "fat",
+   "q": "Uma remessa com saída lançada não aparece na VF04. Causas prováveis (Selecione 2)",
+   "o": [
+    "Bloqueio de faturamento na ordem",
+    "Ordem incompleta para faturamento",
+    "VKOA sem conta",
+    "Material sem preço médio"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "e": "A VKOA só dá erro depois da fatura gravada (VFX3).",
+   "a": "S20"
+  },
+  {
+   "id": "sdfat06",
+   "t": "fat",
+   "q": "A determinação de contas de receita (VKOA) usa, na tabela 001:",
+   "o": [
+    "Grupo de class. contábil do cliente, do material e chave de conta",
+    "Tipo de movimento e classe de avaliação",
+    "Centro e depósito",
+    "Código de imposto"
+   ],
+   "c": [
+    0
+   ],
+   "e": "Tipo de movimento e classe de avaliação são a OBYC do MM.",
+   "a": "S21"
+  },
+  {
+   "id": "sdfat07",
+   "t": "fat",
+   "q": "Uma fatura foi gravada sem documento contábil. Onde ela aparece?",
+   "o": [
+    "VF04",
+    "VFX3",
+    "V.02",
+    "VKM1"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A VFX3 lista faturas bloqueadas ou com erro na transferência para a contabilidade.",
+   "a": "S21"
+  },
+  {
+   "id": "sdfat08",
+   "t": "fat",
+   "q": "Depois de corrigir a VKOA, o que se faz com a fatura sem contábil?",
+   "o": [
+    "Estorna e fatura de novo",
+    "Libera na VFX3",
+    "Nada, contabiliza à noite",
+    "Lança manualmente na FB01"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A liberação refaz a transferência; o documento contábil recebe o número da fatura.",
+   "a": "S21"
+  },
+  {
+   "id": "sdfat09",
+   "t": "fat",
+   "q": "Qual chave de conta costuma ser usada para descontos concedidos?",
+   "o": [
+    "ERL",
+    "ERS",
+    "ERF",
+    "BSX"
+   ],
+   "c": [
+    1
+   ],
+   "e": "ERL receita, ERS deduções, ERF frete; BSX é do MM (estoque).",
+   "a": "S21"
+  },
+  {
+   "id": "sdfat10",
+   "t": "fat",
+   "q": "Para anular por inteiro uma fatura emitida por engano, usa-se:",
+   "o": [
+    "VF11",
+    "Nota de crédito G2",
+    "Devolução RE",
+    "VL09"
+   ],
+   "c": [
+    0
+   ],
+   "e": "VF11 estorna a fatura (S1) e o contábil; no Brasil, cancela a NF.",
+   "a": "S22"
+  },
+  {
+   "id": "sdfat11",
+   "t": "fat",
+   "q": "Nota de débito L2 serve para:",
+   "o": [
+    "Devolver mercadoria",
+    "Cobrar um valor a mais sem nova remessa",
+    "Estornar a saída",
+    "Liberar crédito"
+   ],
+   "c": [
+    1
+   ],
+   "e": "É ajuste de valor a favor da empresa.",
+   "a": "S22"
+  },
+  {
+   "id": "sdfat12",
+   "t": "fat",
+   "q": "Na devolução, a nota de crédito é do tipo:",
+   "o": [
+    "G2",
+    "RE",
+    "S1",
+    "F2"
+   ],
+   "c": [
+    1
+   ],
+   "e": "RE é faturada com base na remessa de devolução (LR).",
+   "a": "S23"
+  },
+  {
+   "id": "sdfat13",
+   "t": "fat",
+   "q": "A entrada da mercadoria devolvida usa o movimento:",
+   "o": [
+    "601",
+    "651",
+    "101",
+    "343"
+   ],
+   "c": [
+    1
+   ],
+   "e": "651 recebe a devolução em estoque bloqueado.",
+   "a": "S23"
+  },
+  {
+   "id": "sdfat14",
+   "t": "fat",
+   "q": "Qual transação roda o faturamento em background (job)?",
+   "o": [
+    "VF01",
+    "VF06",
+    "VF03",
+    "VA05"
+   ],
+   "c": [
+    1
+   ],
+   "e": "VF06 (ou VF04 em background) processa o índice em massa.",
+   "a": "S20"
+  },
+  {
+   "id": "sdfat15",
+   "t": "fat",
+   "q": "A receita da venda é lançada:",
+   "o": [
+    "Na saída de mercadorias",
+    "Na fatura",
+    "Na ordem",
+    "Na remessa"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A saída lança o custo; a fatura lança receita e contas a receber.",
+   "a": "S16"
+  },
+  {
+   "id": "sdpre01",
+   "t": "pre",
+   "q": "A sequência de acesso:",
+   "o": [
+    "Soma todos os preços",
+    "Lê as tabelas de condição em ordem e para na primeira com registro válido",
+    "Escolhe o menor preço",
+    "Calcula impostos"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Por isso a tabela mais específica vem antes.",
+   "a": "S12"
+  },
+  {
+   "id": "sdpre02",
+   "t": "pre",
+   "q": "A determinação do procedimento de cálculo (OVKK) usa:",
+   "o": [
+    "Área de vendas, esquema do documento e esquema do cliente",
+    "Material e centro",
+    "Empresa e plano de contas",
+    "Tipo de fatura"
+   ],
+   "c": [
+    0
+   ],
+   "e": "O esquema do documento vem do tipo de ordem; o do cliente, da KNVV.",
+   "a": "S12"
+  },
+  {
+   "id": "sdpre03",
+   "t": "pre",
+   "q": "Onde a condição recebe a chave de conta?",
+   "o": [
+    "No registro de condição",
+    "No procedimento de cálculo",
+    "No cliente",
+    "Na VKOA"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Cada passo do procedimento tem chave de conta (ERL, ERS...); a VKOA usa essa chave.",
+   "a": "S12"
+  },
+  {
+   "id": "sdpre04",
+   "t": "pre",
+   "q": "Qual transação cria um tipo de condição?",
+   "o": [
+    "VK11",
+    "V/06",
+    "V/07",
+    "V/08"
+   ],
+   "c": [
+    1
+   ],
+   "e": "V/06 tipo de condição; V/07 sequência de acesso; V/08 procedimento; VK11 registro.",
+   "a": "S12"
+  },
+  {
+   "id": "sdpre05",
+   "t": "pre",
+   "q": "Qual transação cria registros de condição?",
+   "o": [
+    "VK11",
+    "V/06",
+    "VOK0",
+    "VK13"
+   ],
+   "c": [
+    0
+   ],
+   "e": "VK11 cria, VK12 modifica, VK13 exibe.",
+   "a": "S6"
+  },
+  {
+   "id": "sdpre06",
+   "t": "pre",
+   "q": "Como se muda um preço a partir de janeiro sem perder o atual?",
+   "o": [
+    "Modificando o montante do registro atual",
+    "Criando um registro com início em janeiro",
+    "Apagando o atual",
+    "Mudando o procedimento"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O SAP corta a validade do anterior e guarda o histórico.",
+   "a": "S6"
+  },
+  {
+   "id": "sdpre07",
+   "t": "pre",
+   "q": "Um registro de preço criado depois da ordem entra nela sozinho?",
+   "o": [
+    "Sim, sempre",
+    "Não: é preciso novo cálculo (ou recalcular na cópia para a fatura)",
+    "Só no dia seguinte",
+    "Só se for desconto"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O preço gravado no documento vem da data de determinação do preço.",
+   "a": "S13"
+  },
+  {
+   "id": "sdpre08",
+   "t": "pre",
+   "q": "O tipo de novo cálculo B:",
+   "o": [
+    "Refaz tudo, inclusive manuais",
+    "Mantém manuais",
+    "Só impostos",
+    "Não faz nada"
+   ],
+   "c": [
+    0
+   ],
+   "e": "B = cálculo completo; C mantém componentes manuais; G reavalia impostos.",
+   "a": "S13"
+  },
+  {
+   "id": "sdpre09",
+   "t": "pre",
+   "q": "Item sem preço obrigatório (PR00) bloqueia:",
+   "o": [
+    "A gravação da ordem",
+    "A fatura (incompleto para faturamento)",
+    "A cotação",
+    "O cadastro do cliente"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A ordem grava com aviso; o faturamento fica bloqueado.",
+   "a": "S13"
+  },
+  {
+   "id": "sdpre10",
+   "t": "pre",
+   "q": "Qual condição é estatística e traz o custo do material?",
+   "o": [
+    "PR00",
+    "K007",
+    "VPRS",
+    "KF00"
+   ],
+   "c": [
+    2
+   ],
+   "e": "VPRS serve para margem; não soma no total.",
+   "a": "S14"
+  },
+  {
+   "id": "sdpre11",
+   "t": "pre",
+   "q": "Quem define se dois descontos incidem sobre o preço bruto ou em cascata?",
+   "o": [
+    "O cliente",
+    "O procedimento de cálculo (base de cada passo)",
+    "A VKOA",
+    "O registro de condição"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O passo \"de\" de cada condição define a base.",
+   "a": "S14"
+  },
+  {
+   "id": "sdpre12",
+   "t": "pre",
+   "q": "Qual ferramenta mostra cada acesso tentado para achar um preço?",
+   "o": [
+    "Fluxo de documentos",
+    "Análise de preço",
+    "VFX3",
+    "V.02"
+   ],
+   "c": [
+    1
+   ],
+   "e": "A análise de preço lista tabela, chave e resultado de cada acesso.",
+   "a": "S12"
+  },
+  {
+   "id": "sdpre13",
+   "t": "pre",
+   "q": "Condições de grupo servem para:",
+   "o": [
+    "Calcular escala pela soma dos itens do documento",
+    "Agrupar clientes",
+    "Somar impostos",
+    "Bloquear a fatura"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A escala considera o total dos itens com a mesma condição de grupo.",
+   "a": "S14"
+  },
+  {
+   "id": "sdrem01",
+   "t": "rem",
+   "q": "A remessa de saída é criada com referência a:",
+   "o": [
+    "Fatura",
+    "Ordem",
+    "Pedido de compra",
+    "Cotação"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Controle de cópia VTLA (vendas → remessa).",
+   "a": "S15"
+  },
+  {
+   "id": "sdrem02",
+   "t": "rem",
+   "q": "Antes da saída de mercadorias, a quantidade de picking deve ser:",
+   "o": [
+    "Zero",
+    "Igual à quantidade de remessa",
+    "Maior que a da ordem",
+    "Qualquer uma"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Picking completo é pré-requisito da saída.",
+   "a": "S15"
+  },
+  {
+   "id": "sdrem03",
+   "t": "rem",
+   "q": "Qual transação cria remessas em massa?",
+   "o": [
+    "VL01N",
+    "VL10A",
+    "VF04",
+    "VA05"
+   ],
+   "c": [
+    1
+   ],
+   "e": "VL10A processa a lista de itens a fornecer.",
+   "a": "S15"
+  },
+  {
+   "id": "sdrem04",
+   "t": "rem",
+   "q": "A saída de mercadorias de uma venda lança:",
+   "o": [
+    "Custo das vendas contra estoque",
+    "Receita contra cliente",
+    "Fornecedor contra estoque",
+    "Nada no FI"
+   ],
+   "c": [
+    0
+   ],
+   "e": "GBB/VAX contra BSX na OBYC; receita é da fatura.",
+   "a": "S16"
+  },
+  {
+   "id": "sdrem05",
+   "t": "rem",
+   "q": "Como se estorna a saída de uma remessa ainda não faturada?",
+   "o": [
+    "MIGO 102",
+    "VL09 (602)",
+    "VF11",
+    "VA02"
+   ],
+   "c": [
+    1
+   ],
+   "e": "VL09 estorna os movimentos da remessa.",
+   "a": "S17"
+  },
+  {
+   "id": "sdrem06",
+   "t": "rem",
+   "q": "A saída dá \"déficit de estoque de utilização livre\". Causa provável:",
+   "o": [
+    "Estoque em outro depósito ou em outro tipo de estoque",
+    "VKOA sem conta",
+    "Cliente bloqueado",
+    "Falta de registro de condição"
+   ],
+   "c": [
+    0
+   ],
+   "e": "M7 021 é estoque: confira na MMBE.",
+   "a": "S17"
+  },
+  {
+   "id": "sdrem07",
+   "t": "rem",
+   "q": "O local de expedição do item é determinado por: (Selecione 2)",
+   "o": [
+    "Centro fornecedor e condição de expedição",
+    "Grupo de carregamento do material",
+    "Condição de pagamento",
+    "Grupo de class. contábil"
+   ],
+   "c": [
+    0,
+    1
+   ],
+   "e": "Determinação: centro + condição de expedição + grupo de carregamento.",
+   "a": "S2"
+  },
+  {
+   "id": "sdrem08",
+   "t": "rem",
+   "q": "Para estornar a saída de uma remessa faturada:",
+   "o": [
+    "Basta a VL09",
+    "Estorna-se a fatura antes (VF11)",
+    "Apaga-se a ordem",
+    "Não é possível nunca"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Ordem inversa da criação.",
+   "a": "S17"
+  },
+  {
+   "id": "sdrem09",
+   "t": "rem",
+   "q": "Ordem bloqueada por crédito: o que acontece na remessa?",
+   "o": [
+    "Sai normalmente",
+    "Não pode ser criada até a liberação",
+    "Sai sem preço",
+    "Vira consignação"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Libera-se na VKM1 ou revê-se o limite.",
+   "a": "S18"
+  },
+  {
+   "id": "sdbp01",
+   "t": "bp",
+   "q": "No S/4HANA, como se cria um cliente?",
+   "o": [
+    "XD01",
+    "BP com os papéis FLCU00 e FLCU01",
+    "VD01",
+    "MK01"
+   ],
+   "c": [
+    1
+   ],
+   "e": "XD/VD foram substituídas pela BP; as tabelas KNA1/KNB1/KNVV continuam.",
+   "a": "S4"
+  },
+  {
+   "id": "sdbp02",
+   "t": "bp",
+   "q": "Qual função de parceiro define o endereço de entrega?",
+   "o": [
+    "Emissor da ordem",
+    "Recebedor da mercadoria",
+    "Recebedor da fatura",
+    "Pagador"
+   ],
+   "c": [
+    1
+   ],
+   "e": "WE/SH = recebedor da mercadoria.",
+   "a": "S4"
+  },
+  {
+   "id": "sdbp03",
+   "t": "bp",
+   "q": "Em que tabela fica o grupo de classificação contábil do cliente?",
+   "o": [
+    "KNA1",
+    "KNB1",
+    "KNVV",
+    "KNKK"
+   ],
+   "c": [
+    2
+   ],
+   "e": "É dado de vendas, por área de vendas.",
+   "a": "S4"
+  },
+  {
+   "id": "sdbp04",
+   "t": "bp",
+   "q": "No S/4HANA, onde se mantém o limite de crédito?",
+   "o": [
+    "FD32",
+    "UKM_BP (SAP Credit Management)",
+    "VKOA",
+    "OVA8"
+   ],
+   "c": [
+    1
+   ],
+   "e": "FD32/FD33 são do ECC.",
+   "a": "S18"
+  },
+  {
+   "id": "sdbp05",
+   "t": "bp",
+   "q": "O papel FLCU00 guarda:",
+   "o": [
+    "Dados de vendas por área",
+    "Dados da empresa (contabilidade): conta de reconciliação, condições de pagamento",
+    "Limite de crédito",
+    "Dados de compras"
+   ],
+   "c": [
+    1
+   ],
+   "e": "FLCU01 é o papel de vendas.",
+   "a": "S4"
+  },
+  {
+   "id": "sdbrs01",
+   "t": "brs",
+   "q": "Venda de produção de SP para o PR usa CFOP:",
+   "o": [
+    "5101",
+    "6101",
+    "7101",
+    "1201"
+   ],
+   "c": [
+    1
+   ],
+   "e": "6 = interestadual.",
+   "a": "S26"
+  },
+  {
+   "id": "sdbrs02",
+   "t": "brs",
+   "q": "A NF de saída nasce:",
+   "o": [
+    "Na ordem",
+    "Na remessa",
+    "Na fatura",
+    "Na cotação"
+   ],
+   "c": [
+    2
+   ],
+   "e": "O tipo de fatura aponta o tipo de nota fiscal.",
+   "a": "S26"
+  },
+  {
+   "id": "sdbrs03",
+   "t": "brs",
+   "q": "Em 2026, o IBS/CBS na NF-e de saída:",
+   "o": [
+    "É recolhido integralmente",
+    "É destacado como teste, sem recolhimento",
+    "Não aparece",
+    "Substitui o ICMS"
+   ],
+   "c": [
+    1
+   ],
+   "e": "CBS 0,9% e IBS 0,1% informativos em 2026.",
+   "a": "S27"
+  },
+  {
+   "id": "sdbrs04",
+   "t": "brs",
+   "q": "Venda interna sai com grupo IBSCBS e a interestadual sem. Causa provável:",
+   "o": [
+    "Regra fiscal faltando para o CFOP interestadual",
+    "Cliente sem crédito",
+    "Material sem MVKE",
+    "VKOA sem conta"
+   ],
+   "c": [
+    0
+   ],
+   "e": "A determinação depende de NCM, CFOP e operação.",
+   "a": "S27"
+  },
+  {
+   "id": "sdbrs05",
+   "t": "brs",
+   "q": "Remessa em consignação dentro do estado usa CFOP:",
+   "o": [
+    "5101",
+    "5917",
+    "5113",
+    "1201"
+   ],
+   "c": [
+    1
+   ],
+   "e": "5917/6917 remessa em consignação; 5113/6113 venda de consignação.",
+   "a": "S24"
+  },
+  {
+   "id": "sdbrs06",
+   "t": "brs",
+   "q": "Estornar a fatura com NF autorizada faz o quê com a NF?",
+   "o": [
+    "Nada",
+    "Cancela (evento enviado à SEFAZ, no prazo)",
+    "Apaga o XML",
+    "Gera nova NF igual"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Cancelamento é evento.",
+   "a": "S26"
+  },
+  {
+   "id": "sdsup01",
+   "t": "sup",
+   "q": "No S/4HANA, as condições de preço do documento ficam em:",
+   "o": [
+    "KONV",
+    "PRCD_ELEMENTS",
+    "KONP",
+    "A305"
+   ],
+   "c": [
+    1
+   ],
+   "e": "KONV foi substituída; KONP é do registro de condição.",
+   "a": "S28"
+  },
+  {
+   "id": "sdsup02",
+   "t": "sup",
+   "q": "Qual tabela guarda o fluxo de documentos?",
+   "o": [
+    "VBFA",
+    "VBUK",
+    "LIPS",
+    "VBPA"
+   ],
+   "c": [
+    0
+   ],
+   "e": "VBFA liga documento anterior e seguinte.",
+   "a": "S28"
+  },
+  {
+   "id": "sdsup03",
+   "t": "sup",
+   "q": "Primeiro passo num chamado vago de vendas:",
+   "o": [
+    "Debugar",
+    "Achar o documento e abrir o fluxo",
+    "Pedir para refazer",
+    "Abrir a SE38"
+   ],
+   "c": [
+    1
+   ],
+   "e": "O fluxo mostra onde a cadeia parou.",
+   "a": "S29"
+  },
+  {
+   "id": "sdsup04",
+   "t": "sup",
+   "q": "Ordem bloqueada por crédito: o suporte deve...",
+   "o": [
+    "Liberar, porque o cliente é antigo",
+    "Mostrar a causa e encaminhar à área de crédito",
+    "Apagar a ordem",
+    "Aumentar o limite"
+   ],
+   "c": [
+    1
+   ],
+   "e": "Liberação de crédito é decisão de negócio.",
+   "a": "S29"
+  },
+  {
+   "id": "sdsup05",
+   "t": "sup",
+   "q": "Para listar as faturas de uma ordem direto nas tabelas:",
+   "o": [
+    "VBRP com AUBEL = ordem (ou VBFA)",
+    "KNA1",
+    "LIKP com VBELN = ordem",
+    "KONP"
+   ],
+   "c": [
+    0
+   ],
+   "e": "VBRP-AUBEL guarda a ordem de origem de cada item faturado.",
+   "a": "S28"
+  }
+ ],
+ "tarefas": [
+  {
+   "id": "S-T01",
+   "t": "ven",
+   "titulo": "Venda completa",
+   "tx": [
+    "VA01",
+    "VL01N",
+    "VF01",
+    "VF03"
+   ],
+   "contexto": "Venda 10 EST-5P para o cliente 300100 (pedido do cliente PC-900), do pedido à nota.",
+   "criterios": [
+    "Ordem OR gravada sem aviso de incompletude",
+    "Remessa com picking e saída 601",
+    "Fatura F2 com documento contábil",
+    "NF-e de saída gerada e aberta na J1B3N"
+   ],
+   "aula": "S3"
+  },
+  {
+   "id": "S-T02",
+   "t": "ven",
+   "titulo": "Cotação para ordem",
+   "tx": [
+    "VA21",
+    "VA01",
+    "VA03"
+   ],
+   "contexto": "Crie uma cotação para 300130 com 3 EST-5P, válida por 30 dias, e transforme em ordem com referência.",
+   "criterios": [
+    "Cotação gravada com validade",
+    "Ordem criada com referência à cotação",
+    "Fluxo da ordem mostra a cotação como documento anterior"
+   ],
+   "aula": "S7"
+  },
+  {
+   "id": "S-T03",
+   "t": "pre",
+   "titulo": "Preço novo e novo cálculo",
+   "tx": [
+    "VK11",
+    "VK13",
+    "VA02",
+    "VF01"
+   ],
+   "contexto": "A ordem 10000112 está sem preço. Cadastre o PR00 do CAR-150 (540,00 desde 01.12.2026) e fature a remessa 80000502.",
+   "criterios": [
+    "Registro PR00 A304 criado com a validade certa",
+    "Análise de preço do item mostra registro encontrado",
+    "Novo cálculo gravado na VA02",
+    "Fatura da 80000502 criada"
+   ],
+   "aula": "S13"
+  },
+  {
+   "id": "S-T04",
+   "t": "pre",
+   "titulo": "Preço especial por cliente",
+   "tx": [
+    "VK11",
+    "VA01"
+   ],
+   "contexto": "Combine um preço de 380,00 para o EST-5P só para a Construtora Gama (300110).",
+   "criterios": [
+    "Registro PR00 na tabela A305 para 300110/EST-5P",
+    "Ordem para 300110 pega 380,00",
+    "Ordem para outro cliente continua com o preço geral"
+   ],
+   "aula": "S6"
+  },
+  {
+   "id": "S-T05",
+   "t": "fat",
+   "titulo": "Fatura que não foi para a contabilidade",
+   "tx": [
+    "VFX3",
+    "VKOA",
+    "FBL5N"
+   ],
+   "contexto": "A fatura 90000702 da Alfa Comercial Rio está sem documento contábil.",
+   "criterios": [
+    "Erro de determinação de contas lido na VFX3",
+    "Entradas 03/01/ERL e ERS criadas na VKOA",
+    "Fatura liberada e contabilizada",
+    "Partida aparece na FBL5N do 300120"
+   ],
+   "aula": "S21"
+  },
+  {
+   "id": "S-T06",
+   "t": "fat",
+   "titulo": "Remessa fora do índice",
+   "tx": [
+    "VF04",
+    "VA02"
+   ],
+   "contexto": "A remessa 80000506 não aparece na VF04. Ache a causa e fature com faturamento coletivo.",
+   "criterios": [
+    "Bloqueio Z3 identificado na ordem 10000115",
+    "Bloqueio retirado na VA02",
+    "Remessa faturada pelo faturamento coletivo da VF04"
+   ],
+   "aula": "S20"
+  },
+  {
+   "id": "S-T07",
+   "t": "fat",
+   "titulo": "Nota de crédito com aprovação",
+   "tx": [
+    "VA01",
+    "VA02",
+    "VF01"
+   ],
+   "contexto": "Dê ao Comercial Beta um crédito de 1 estante da fatura 90000700, sem devolução de mercadoria.",
+   "criterios": [
+    "Solicitação G2 com referência à fatura",
+    "Bloqueio 08 retirado depois da aprovação",
+    "Nota de crédito G2 faturada"
+   ],
+   "aula": "S22"
+  },
+  {
+   "id": "S-T08",
+   "t": "fat",
+   "titulo": "Devolução com referência",
+   "tx": [
+    "VA01",
+    "VL01N",
+    "VF01"
+   ],
+   "contexto": "O Comercial Beta devolveu 2 estantes da fatura 90000700.",
+   "criterios": [
+    "Ordem RE com referência à fatura",
+    "Remessa LR com entrada 651",
+    "Nota de crédito RE com NF de devolução"
+   ],
+   "aula": "S23"
+  },
+  {
+   "id": "S-T09",
+   "t": "rem",
+   "titulo": "Crédito e remessa",
+   "tx": [
+    "VKM1",
+    "UKM_BP",
+    "VL01N"
+   ],
+   "contexto": "A ordem 10000116 da Construtora Gama está bloqueada por crédito. A área de crédito aprovou a liberação.",
+   "criterios": [
+    "Exposição e limite conferidos (UKM_BP ou FD33)",
+    "Ordem liberada na VKM1",
+    "Remessa criada com saída lançada"
+   ],
+   "aula": "S18"
+  },
+  {
+   "id": "S-T10",
+   "t": "rem",
+   "titulo": "Estorno da saída",
+   "tx": [
+    "VL01N",
+    "VL09",
+    "MB51"
+   ],
+   "contexto": "Crie uma remessa para uma ordem nova, lance a saída e estorne (o caminhão não saiu).",
+   "criterios": [
+    "Saída 601 lançada",
+    "Estorno 602 pela VL09",
+    "Estoque de volta na MMBE"
+   ],
+   "aula": "S17"
+  },
+  {
+   "id": "S-T11",
+   "t": "ven",
+   "titulo": "Consignação",
+   "tx": [
+    "VA01",
+    "VL01N",
+    "VF01",
+    "MMBE"
+   ],
+   "contexto": "Mande 6 EST-5P em consignação para o 300100 e fature 4 vendidas.",
+   "criterios": [
+    "KB com saída 631",
+    "Estoque especial do cliente na MMBE",
+    "KE com saída 633 e fatura F2"
+   ],
+   "aula": "S24"
+  },
+  {
+   "id": "S-T12",
+   "t": "ven",
+   "titulo": "Venda direta",
+   "tx": [
+    "VA01",
+    "ME53N",
+    "ME21N"
+   ],
+   "contexto": "Venda 2 BAL-200 para a Indústria Ômega com entrega direta pelo fornecedor 200170.",
+   "criterios": [
+    "Item TAS na ordem",
+    "Requisição de compra criada pela ordem",
+    "Pedido de compra com referência à requisição"
+   ],
+   "aula": "S25"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 /* Treino SAP: curso + apostila + simulador num app só. Funciona no app Android e no navegador. */
 (function(){
 'use strict';
+function MN(n){return window.Modulos&&Modulos.num?Modulos.num(n):n}
 var C = window.CONTEUDO, A = window.AndroidApp || null;
 ['tmm-ia-key','tmm-ia-perfil','tmm-ia-chat','tmm-ia-chat-ctx','tmm-ia-pratica','tmm-ia-lasttx'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
 var $ = function(s){return document.querySelector(s)};
@@ -163,7 +164,7 @@ function contCard(nx,nd){
  if(!nx&&window.Modulos&&Modulos.get(Modulos.ativo()).base)return '<div class="cont u2"><div class="cont-t"><small>FUNDAMENTOS CONCLUÍDOS</small><b>Base de SAP pronta!</b><span>Agora escolha o módulo para seguir. O MM já está aberto.</span></div><a class="btn3d inv" href="#/modulos">Escolher módulo</a><span class="cont-ic">🧭</span></div>';
  if(!nx)return '<div class="cont u2"><div class="cont-t"><small>CURSO CONCLUÍDO</small><b>Você terminou as '+tot+' aulas!</b><span>Agora é revisar e treinar simulados.</span></div><a class="btn3d inv" href="#/provas">🎯 Ir para os simulados</a><span class="cont-ic">🏆</span></div>';
  var m=nx.mod,vid=VIDEOS.indexOf(nx.n)>=0;
- return '<div class="cont u'+(m.n%6)+'"><div class="cont-t"><small>'+(nd?'CONTINUAR':'COMEÇAR')+' · MÓDULO '+m.n+'</small><b>Aula '+nx.n+'. '+esc(nx.title)+'</b>'+(nx.tx&&nx.tx.length?'<span class="cont-tx">'+nx.tx.slice(0,4).map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>':'')+
+ return '<div class="cont u'+(m.n%6)+'"><div class="cont-t"><small>'+(nd?'CONTINUAR':'COMEÇAR')+' · MÓDULO '+MN(m.n)+'</small><b>Aula '+nx.n+'. '+esc(nx.title)+'</b>'+(nx.tx&&nx.tx.length?'<span class="cont-tx">'+nx.tx.slice(0,4).map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</span>':'')+
   '<div class="cont-p"><div class="prog"><i style="width:'+pc+'%"></i></div><em>'+nd+'/'+tot+'</em></div></div>'+
   '<div class="cont-a"><a class="btn3d inv" href="#/aula/'+nx.n+'">'+(nd?'Continuar':'Começar')+' · +50 XP</a>'+(vid?'<button class="btn3d ghost" data-va="'+nx.n+'" aria-label="Videoaula">▶</button>':'')+'</div><span class="cont-ic">'+(vid?'🎓':'📖')+'</span></div>';
 }
@@ -181,7 +182,7 @@ function home(){
  }
  CUR.modules.forEach(function(m){
   var u='u'+(m.n%6),md=m.lessons.filter(function(l){return done[l.n]}).length,all=md===m.lessons.length;
-  h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+m.n+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div>'+(all?'<a class="ub-g ub-cr'+(window.Plus&&Plus.crowns()[m.n]?' won':'')+'" href="#/lendario/'+m.n+'" aria-label="Modo lendário">👑</a>':'')+'<a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
+  h+='<section class="unit '+u+'"><div class="ub"><div><small>MÓDULO '+MN(m.n)+(all?' · CONCLUÍDO':'')+'</small><b>'+esc(m.title)+'</b><i>'+md+' de '+m.lessons.length+' aulas</i></div>'+(all?'<a class="ub-g ub-cr'+(window.Plus&&Plus.crowns()[m.n]?' won':'')+'" href="#/lendario/'+m.n+'" aria-label="Modo lendário">👑</a>':'')+'<a class="ub-g" href="#/modulo/'+m.n+'" aria-label="Guia do módulo">📖</a></div><div class="path">';
   m.lessons.forEach(function(l,i){
    var st=done[l.n]?'done':(nx&&nx.n===l.n?'cur':'todo'),off=OFF[(i+(m.n%2?4:0))%OFF.length];
    var vid=VIDEOS.indexOf(l.n)>=0;
@@ -190,7 +191,7 @@ function home(){
     '<div class="nd-l">'+esc(l.title)+'</div></div>';
    if(i===1&&m.lessons.length>2)h+='<div class="path-mila" style="--side:'+(m.n%2?'-1':'1')+'">'+mila(['oi','pensando','feliz','foco'][m.n%4],70)+'</div>';
   });
-  h+='<div class="nd-w" style="--x:0px"><a class="nd chest'+(all?' open':'')+'" href="#/revisar/m/'+m.n+'" aria-label="Revisão do módulo '+m.n+'"><span>🧠</span></a><div class="nd-l">Revisão do módulo</div></div>';
+  h+='<div class="nd-w" style="--x:0px"><a class="nd chest'+(all?' open':'')+'" href="#/revisar/m/'+m.n+'" aria-label="Revisão do módulo '+MN(m.n)+'"><span>🧠</span></a><div class="nd-l">Revisão do módulo</div></div>';
   h+='</div></section>';
  });
  /* mapa, como funciona e extras são do curso de MM; a apostila é a do módulo ativo */
@@ -223,8 +224,8 @@ function pop(b){
 }
 document.addEventListener('click',function(e){if(!e.target.closest('.ndp,.nd')){var o=document.querySelector('.ndp');if(o)o.remove()}});
 function modGuide(n){var m=C.course.modules.filter(function(x){return String(x.n)===String(n)})[0];if(!m)return home();
- header('Módulo '+m.n,m.title,true);nav('curso');
- var h='<div class="unit u'+(m.n%6)+'"><div class="ub"><div><small>GUIA DO MÓDULO '+m.n+'</small><b>'+esc(m.title)+'</b></div></div></div><div class="prose">'+(m.intro||'')+'</div><div class="list">';
+ header('Módulo '+MN(m.n),m.title,true);nav('curso');
+ var h='<div class="unit u'+(m.n%6)+'"><div class="ub"><div><small>GUIA DO MÓDULO '+MN(m.n)+'</small><b>'+esc(m.title)+'</b></div></div></div><div class="prose">'+(m.intro||'')+'</div><div class="list">';
  m.lessons.forEach(function(l){h+='<a class="li'+(done[l.n]?' done':'')+'" href="#/aula/'+l.n+'"><span class="n">'+(done[l.n]?'✓':l.n)+'</span><span class="t"><b>'+esc(l.title)+'</b><small>'+esc(l.goal||'')+'</small></span><span class="ch">›</span></a>'});
  view.innerHTML=h+'</div><p><a class="btn3d w" href="#/revisar/m/'+m.n+'">🧠 Revisar cartões do módulo</a></p>';
 }
@@ -262,7 +263,7 @@ function lessonDone(n){
  var l=byN[n],i=ALL.indexOf(l),nx=ALL[i+1],m=l.mod;
  var modAll=m.lessons.every(function(x){return done[x.n]}),all=nDone()===lessons.length;
  var dm=window.Modulos?Modulos.deAula(l.n):'mm';if(window.Modulos&&dm!==Modulos.ativo())all=false;var ev=G?G.addXP(50,'aula',{modulo:modAll&&dm==='mm',curso:all&&dm==='mm',mod:dm}):null;
- var lines=['Aula '+l.n+'. '+l.title];if(modAll)lines.push('Módulo '+m.n+' concluído! 🎉');
+ var lines=['Aula '+l.n+'. '+l.title];if(modAll)lines.push('Módulo '+MN(m.n)+' concluído! 🎉');
  if(ev&&ev.streakUp)lines.push(ev.stats.streak>1?'Ofensiva subiu para '+ev.stats.streak+' dias!':'Você começou uma ofensiva!');
  if(ev&&ev.goalHit)lines.push('Meta diária batida!');
  celebrate({mood:'festa',title:all?'Curso concluído!':'Aula concluída!',xp:50,lines:lines,news:ev?ev.news:[],next:nx?'#/curso':'#/curso'});
@@ -271,9 +272,9 @@ function lessonDone(n){
 function lesson(n){
  var l=byN[n];if(!l)return home();
  activeLesson=n;save(LS.last,n);missao(true);
- header('Aula '+l.n,'Módulo '+l.mod.n+'. '+l.mod.title,true);nav('curso');
+ header('Aula '+l.n,'Módulo '+MN(l.mod.n)+'. '+l.mod.title,true);nav('curso');
  var i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
- var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+l.mod.n+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+modos(l)+'<div class="prose">'+l.html+'</div>'+
+ var h='<div class="rd-hero u'+(l.mod.n%6)+'"><small>AULA '+l.n+' · MÓDULO '+MN(l.mod.n)+' · '+mins(l.html)+' MIN</small><h2>'+esc(l.title)+'</h2>'+readTools()+'</div>'+modos(l)+'<div class="prose">'+l.html+'</div>'+
   '<div class="pn">'+(pv?'<a class="btn3d ghost" href="#/aula/'+pv.n+'">‹ Aula '+pv.n+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn3d ghost" href="#/aula/'+nx.n+'">Aula '+nx.n+' ›</a>':'')+'</div>'+
   '<div class="actions"><button class="btn" id="prat">🖥️ Praticar'+(l.tx[0]?' ('+l.tx[0]+')':'')+'</button><button class="btn '+(done[n]?'ok':'sec')+'" id="feito">'+(done[n]?'✓ Concluída':'Marcar concluída')+'</button></div>';
  view.innerHTML=h;
@@ -382,7 +383,7 @@ function more(){
   ['#/raiox','📊','Raio-X da prova','Preparo por área','t6'],
   ['#/revisar/en','💬','Inglês de ticket','Termos dos chamados','t1'],
   ['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
- ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta|erros|revisar\/en)$/.test(t[0])}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+ ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta|erros|revisar\/en)$/.test(t[0])||(Modulos.temProva()&&/^#\/(pratica|raiox)$/.test(t[0]))}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[
