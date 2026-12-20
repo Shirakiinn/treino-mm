@@ -1,12 +1,13 @@
-/* Simulados da C_TS452: prova cronometrada, treino por tema, tarefas práticas e revisão de erros.
-   Dados: window.QUESTOES (content/mm/questoes.json). Progresso: localStorage 'tmm-quiz' (sincronizado). */
+/* Simulados da certificação do módulo ativo (MM: C_TS452; SD: C_TS462): prova cronometrada, treino por tema, tarefas práticas e revisão de erros.
+   Dados: Modulos.questoes() (MM = window.QUESTOES; outros = QUESTOES.mods[id]). Progresso: Modulos.key('quiz') (sincronizado). */
 (function(){
 'use strict';
 var Q=window.QUESTOES; if(!Q)return;
-var ctx=null, timer=null;
+var ctx=null, timer=null, byId={}, tema={};
 function KEYF(){return (window.Modulos?Modulos.key('quiz'):'tmm-quiz')}
-var byId={}; Q.questoes.forEach(function(q){byId[q.id]=q});
-var tema={}; Q.temas.forEach(function(t){tema[t.id]=t});
+/* banco do módulo ativo; troca de módulo recarrega índices e zera o treino em andamento */
+function useQ(){var X=(window.Modulos&&Modulos.questoes())||window.QUESTOES;if(X===Q&&Object.keys(byId).length)return;Q=X;byId={};tema={};Q.questoes.forEach(function(q){byId[q.id]=q});Q.temas.forEach(function(t){tema[t.id]=t});tr=null}
+function CERT(){return Q.cert||'C_TS452'}
 function st(){var s;try{s=JSON.parse(localStorage.getItem(KEYF()))}catch(e){}s=s||{};s.stats=s.stats||{};s.hist=s.hist||[];s.tasks=s.tasks||{};return s}
 function put(s){localStorage.setItem(KEYF(),JSON.stringify(s))}
 function esc(x){return ctx.esc(x)}
@@ -29,11 +30,11 @@ function wrongIds(s){return Q.questoes.filter(function(q){var r=s.stats[q.id];re
 
 /* ---------- início ---------- */
 function home(){
- stop();ctx.header('Simulados','C_TS452');ctx.nav('provas');
+ stop();ctx.header('Simulados',CERT());ctx.nav('provas');
  var s=st(),P=Q.prova,ex=s.exam,w=wrongIds(s);
- var h='<div class="card hero"><h2>Simulado da C_TS452</h2><p>'+P.questoes+' questões em '+P.minutos+' minutos, distribuídas pelos pesos oficiais. Nota de corte '+P.corte+'%.</p>'+
+ var h='<div class="card hero"><h2>Simulado da '+CERT()+'</h2><p>'+P.questoes+' questões em '+P.minutos+' minutos, distribuídas pelos pesos oficiais. Nota de corte '+P.corte+'%.</p>'+
   (ex?'<a class="btn" href="#/provas/prova">Continuar o simulado ('+fmt(ex.start+ex.dur-Date.now())+' restantes)</a>':'<a class="btn" href="#/provas/nova">Começar simulado</a>')+'</div>'+
-  '<div class="card"><b>Como a prova é hoje</b><p class="muted" style="margin:6px 0 0">A SAP está levando a C_TS452 para o formato prático: você recebe tarefas para fazer num sistema (3 horas, consulta permitida). As questões abaixo treinam os conceitos; as <a href="#/provas/tarefas">tarefas práticas</a> treinam o que a prova cobra no sistema. Faça as duas coisas.</p></div>';
+  '<div class="card"><b>Como a prova é hoje</b><p class="muted" style="margin:6px 0 0">'+(Q.provaTxt||'A SAP está levando a C_TS452 para o formato prático: você recebe tarefas para fazer num sistema (3 horas, consulta permitida).')+' As questões abaixo treinam os conceitos; as <a href="#/provas/tarefas">tarefas práticas</a> treinam o que a prova cobra no sistema. Faça as duas coisas.</p></div>';
  h+='<div class="qk"><a href="#/provas/rapido"><span>⚡</span><b>Rápido 10</b><small>10 questões soltas</small></a><a href="#/provas/fraco"><span>🎯</span><b>Ponto fraco</b><small>o tema que mais pesa contra</small></a><a href="#/qdia"><span>❓</span><b>Do dia</b><small>1 por dia</small></a></div>'+
   '<a class="li exm-l card" href="#/exame">📅 '+(function(){var e=null;try{e=JSON.parse(localStorage.getItem((window.Modulos?Modulos.key('exame'):'tmm-exame')))}catch(x){}return e&&e.data?'Prova em '+e.data.split('-').reverse().join('/')+' · mudar data':'Marcar a data da prova'})()+'</a>';
  h+='<div class="list menu"><a class="li" href="#/raiox"><span class="n">📊</span><span class="t"><b>Raio-X da prova</b><small>Seu preparo por área, com os pesos oficiais</small></span><span class="ch">›</span></a></div>';
@@ -188,6 +189,7 @@ function semProva(){var M=Modulos.get(Modulos.ativo());ctx.header('Simulados',''
 function route(h,c){
  ctx=c;var p=h[1];
  if(window.Modulos&&!Modulos.temProva()){stop();return semProva()}
+ useQ();
  if(p!=='prova')stop();
  if(p==='nova')return st().exam?location.replace('#/provas/prova'):novo();
  if(p==='prova')return prova();

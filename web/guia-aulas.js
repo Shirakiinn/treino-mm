@@ -526,4 +526,159 @@ A[29]={title:'Integração MM-FI',end:'Agora, sozinho: rode o F110 para o fornec
  {key:'exec',say:'Conta `211400`. **Execute** (F8).',until:scr1},
  {info:1,say:'Partidas abertas da GR/IR: entrada sem fatura ou fatura sem entrada. Cada uma leva a um pedido.'}
 ]};
+/* ---------- SD ---------- */
+A['S1']={title:"O mapa do SD",end:"Agora, sozinho: abra o fluxo da ordem 10000108 e diga em que passo ela está.",steps:[
+ {tx:"VA05",say:"Abra a `VA05` (lista de ordens)."},
+ {info:1,say:"Execute sem filtro (F8). Cada linha é um item de ordem da área de vendas 1000/10/00."},
+ {info:1,say:"Clique na ordem **10000110**: ela abre na `VA03`."},
+ {info:1,say:"Use **Fluxo de documentos** na barra. Veja ordem, remessa, movimento 601, fatura, documento contábil e nota fiscal: a cadeia O2C inteira."}
+]};
+A['S2']={title:"Estrutura de vendas",end:"Agora, sozinho: na SE16N, ache a área de vendas do cliente 300130 na KNVV.",steps:[
+ {tx:"VA01",say:"Abra a `VA01`."},
+ {info:1,say:"Tipo de ordem, organização de vendas, canal e setor: esses três últimos formam a **área de vendas**."},
+ {info:1,say:"Troque o canal para **20**, tecle Enter, informe o cliente **300100** e um item. Leia o erro: o cliente não está criado nessa área."},
+ {tx:"SE16N",say:"Abra a `SE16N`."},
+ {info:1,say:"Tabela `KNVV`, executar. Cada linha é um cliente numa área de vendas."}
+]};
+A['S3']={title:"O ciclo O2C de ponta a ponta",end:"Agora, sozinho: faça a mesma venda para a Construtora Gama (300110) com 2 estantes.",steps:[
+ {tx:"VA01",say:"Abra a `VA01`. Tipo **OR**, área 1000/10/00, Enter."},
+ {info:1,say:"Emissor **300100**, pedido do cliente **PC-777**, material **EST-5P**, quantidade **10**. Enter: confira preço e CFOP na aba Condições. Grave com Ctrl+S."},
+ {tx:"VL01N",say:"Abra a `VL01N`. Local de expedição **1100** e a sua ordem. Enter."},
+ {info:1,say:"Confira o depósito **0003**, informe o picking igual à quantidade e use **Registrar saída de mercadorias**."},
+ {tx:"VF01",say:"Abra a `VF01`. A remessa já vem sugerida: grave."},
+ {info:1,say:"Na `VF03`, use **Contabilidade** e **Nota fiscal** para ver o que a fatura gerou."}
+]};
+A['S4']={title:"Cliente como BP",end:"Agora, sozinho: ache as condições de pagamento do cliente 300120.",steps:[
+ {tx:"BP",say:"Abra a `BP` e abra o parceiro **300120**."},
+ {info:1,say:"Veja os papéis **FLCU00** (empresa) e **FLCU01** (vendas). Na aba de vendas, o grupo de classificação contábil é **03** (coligadas)."},
+ {info:1,say:"No S/4HANA a `XD03` não existe mais: o sistema manda para a BP. As tabelas KNA1, KNB1 e KNVV continuam por baixo."}
+]};
+A['S5']={title:"Material para vendas",end:"Agora, sozinho: crie uma ordem com BAL-200 e confira a categoria de item TAS.",steps:[
+ {tx:"SE16N",say:"Abra a `SE16N`."},
+ {info:1,say:"Tabela `MVKE`, executar. Compare o **grupo de categoria de item**: NORM nas estantes e carrinhos, **BANS** na balança."},
+ {info:1,say:"BANS na ordem OR vira item TAS (venda direta, sem remessa). O grupo de class. contábil 02 manda a receita para outra conta."}
+]};
+A['S6']={title:"Registros de condição",end:"Agora, sozinho: crie um desconto K007 de -1,5% para o cliente 300110.",steps:[
+ {tx:"VK13",say:"Abra a `VK13`. Tipo **PR00**, material **EST-5P**, Enter."},
+ {info:1,say:"Há dois registros: o geral (A304, 389,00) e o do cliente 300100 (A305, 375,00). A sequência de acesso lê primeiro a A305."},
+ {tx:"VK11",say:"Abra a `VK11` e informe o tipo **K007**. Preencha cliente, montante e validade e grave."}
+]};
+A['S7']={title:"Cotação e ordem com referência",end:"Agora, sozinho: faça uma cotação de 3 estantes para o 300100 e a ordem com referência.",steps:[
+ {tx:"VA21",say:"Abra a `VA21`. Enter na tela inicial."},
+ {info:1,say:"Cliente **300130**, material **BAL-200**, quantidade **2**. Grave e anote o número da cotação."},
+ {tx:"VA01",say:"Abra a `VA01` e use **Criar com referência**. Informe a cotação."},
+ {info:1,say:"Itens e preço vieram copiados (controle de cópia VTAA). Preencha o pedido do cliente e grave. O fluxo mostra a cotação antes da ordem."}
+]};
+A['S8']={title:"A ordem por dentro",end:"Agora, sozinho: complete a ordem 10000118 e confira que ela foi para a expedição.",steps:[
+ {tx:"VA03",say:"Abra a `VA03` com a ordem **10000110**."},
+ {info:1,say:"Cabeçalho: abas Vendas, Expedição, Faturamento e Status. Item: Condições, Divisões (data e quantidade confirmadas) e Fiscal."},
+ {tx:"VA02",say:"Abra a `VA02` com a ordem **10000118**."},
+ {info:1,say:"Na aba Vendas, preencha o **pedido do cliente** e grave."}
+]};
+A['S9']={title:"Tipos de ordem e categorias de item",end:"Agora, sozinho: na SE16N, confira a relevância de faturamento do TAS na TVAP.",steps:[
+ {tx:"VOV8",say:"Abra a `VOV8`."},
+ {info:1,say:"Abra **OR**, **RE** e **G2**: compare referência obrigatória, bloqueio padrão, tipo de remessa e tipo de fatura."},
+ {info:1,say:"A RE exige referência: devolução nasce de uma fatura. A G2 nasce com bloqueio 08 para aprovação."}
+]};
+A['S10']={title:"Bloqueios e incompletude",end:"Agora, sozinho: crie a remessa da 10000118 depois de completar a ordem.",steps:[
+ {tx:"V.02",say:"Abra a `V.02` e execute."},
+ {info:1,say:"A ordem **10000118** está sem pedido do cliente, e isso bloqueia remessa e fatura."},
+ {tx:"VA02",say:"Abra a `VA02` com a **10000118** e use o botão do **log de incompletude**."},
+ {info:1,say:"Preencha o pedido do cliente na aba Vendas e grave. A ordem sai da V.02."}
+]};
+A['S11']={title:"Disponibilidade",end:"Agora, sozinho: confira na VA05 a quantidade da ordem que você criou.",steps:[
+ {tx:"MMBE",say:"Abra a `MMBE` para **CAR-150**, centro **1100**: há só 8 livres."},
+ {tx:"VA01",say:"Abra a `VA01` e crie uma ordem para 300100 com **20 CAR-150**."},
+ {info:1,say:"Leia o aviso: só 8 foram confirmados. A aba **Divisões** do item mostra o que ficou sem confirmação."}
+]};
+A['S12']={title:"Técnica de condições",end:"Agora, sozinho: compare com as condições de um pedido de compra na ME23N.",steps:[
+ {tx:"VA03",say:"Abra a `VA03` com a ordem **10000110**."},
+ {info:1,say:"Na aba **Condições** do item: PR00, descontos, valor líquido, impostos e total. Cada condição tem chave de conta (ERL, ERS)."},
+ {info:1,say:"Use **Análise**: veja cada tabela consultada para cada condição e qual registro foi achado."},
+ {tx:"VK13",say:"Abra a `VK13` (PR00, EST-5P) e compare com o que a ordem mostrou."}
+]};
+A['S13']={title:"Preço na ordem",end:"Agora, sozinho: confira o fluxo da 10000112 até a fatura.",steps:[
+ {tx:"VA03",say:"Abra a `VA03` com a **10000112**. O item de CAR-150 está sem PR00."},
+ {info:1,say:"Use **Análise**: o registro do CAR-150 existe, mas venceu em 30.11.2026."},
+ {tx:"VK11",say:"Abra a `VK11`, tipo **PR00**, escolha **Material (A304)**: CAR-150, 540,00, de **01.12.2026**. Grave."},
+ {tx:"VA02",say:"Abra a `VA02` com a **10000112**, use **Novo cálculo** e grave."},
+ {tx:"VF01",say:"Abra a `VF01` com a remessa **80000502** e grave."}
+]};
+A['S14']={title:"Descontos, frete e impostos",end:"Agora, sozinho: ponha um frete KF00 e veja o total mudar.",steps:[
+ {tx:"VA01",say:"Abra a `VA01` e crie uma ordem para **300130** com **10 EST-5P**. Enter."},
+ {info:1,say:"Na aba **Condições**: PR00, K004 (-2% do material em dezembro), K007 (-3% do cliente), líquido, IPI, ICMS, PIS, COFINS, CBS e IBS."},
+ {info:1,say:"Os dois descontos incidem sobre o preço bruto: somam 5%. A VPRS (custo) é estatística: não entra no total."}
+]};
+A['S15']={title:"Remessa e picking",end:"Agora, sozinho: crie a remessa de outra ordem e grave sem lançar a saída.",steps:[
+ {tx:"VA01",say:"Crie na `VA01` uma ordem para 300100 com **5 EST-5P** e grave."},
+ {tx:"VL01N",say:"Abra a `VL01N` com a ordem. Enter."},
+ {info:1,say:"Tente **Registrar saída** sem picking e leia o erro. Depois informe o picking igual à quantidade."}
+]};
+A['S16']={title:"Saída de mercadorias",end:"Agora, sozinho: confira o estoque do EST-5P na MMBE.",steps:[
+ {tx:"VL02N",say:"Abra a `VL02N` com a remessa da aula anterior e use **Registrar saída de mercadorias**."},
+ {tx:"MB51",say:"Abra a `MB51` para **EST-5P** e veja o movimento **601**."},
+ {info:1,say:"A saída lança custo das vendas contra estoque. A receita só vem na fatura."}
+]};
+A['S17']={title:"Estorno da saída",end:"Agora, sozinho: tente estornar a 80000500 e leia por que não dá.",steps:[
+ {tx:"VL09",say:"Abra a `VL09`."},
+ {info:1,say:"Informe a sua remessa da aula anterior e use **Estornar**: movimento 602, o estoque volta."}
+]};
+A['S18']={title:"Gestão de crédito",end:"Agora, sozinho: crie a remessa da 10000116 na VL01N.",steps:[
+ {tx:"VKM1",say:"Abra a `VKM1`."},
+ {info:1,say:"A **10000116** da Construtora Gama passou do limite. Selecione e use **Dados de crédito** para ver exposição e limite."},
+ {info:1,say:"Com o \"ok\" da área de crédito: volte à `VKM1`, selecione e use **Liberar**."}
+]};
+A['S19']={title:"Fatura e tipos de fatura",end:"Agora, sozinho: fature a remessa que você criou na aula S15.",steps:[
+ {tx:"VOFA",say:"Abra a `VOFA` e compare **F2**, **RE**, **G2** e **S1**."},
+ {tx:"VF03",say:"Abra a `VF03` com a **90000700**."},
+ {info:1,say:"Veja itens e condições. Use **Contabilidade** e **Nota fiscal**."}
+]};
+A['S20']={title:"Índice de faturamento",end:"Agora, sozinho: fature pela VF04 com faturamento coletivo.",steps:[
+ {tx:"VF04",say:"Abra a `VF04` e execute. A 80000506 não aparece."},
+ {info:1,say:"Volte, marque **Exibir documentos com bloqueio** e execute de novo: ela aparece com bloqueio **Z3**."},
+ {tx:"VA02",say:"Abra a `VA02` com a **10000115**, aba **Faturamento**, tire o bloqueio e grave."}
+]};
+A['S21']={title:"VKOA e VFX3",end:"Agora, sozinho: libere a fatura na VFX3 e confira na FBL5N.",steps:[
+ {tx:"VFX3",say:"Abra a `VFX3` e execute. Leia o erro da **90000702**."},
+ {tx:"VKOA",say:"Abra a `VKOA`, tabela 001. Não há linha para o grupo **03**."},
+ {info:1,say:"Use **Modificar** e **Novas entradas**: 03 / 01 / **ERL** → 311000, e 03 / 01 / **ERS** → 311800."}
+]};
+A['S22']={title:"Estorno, crédito e débito",end:"Agora, sozinho: fature a G2 depois de tirar o bloqueio 08.",steps:[
+ {tx:"VA01",say:"Abra a `VA01`, escolha o tipo **G2** e use **Criar com referência** à fatura **90000700**."},
+ {info:1,say:"Deixe 1 unidade e grave. A solicitação nasce com bloqueio de faturamento **08** para aprovação."}
+]};
+A['S23']={title:"Devolução",end:"Agora, sozinho: faça a remessa de devolução, a entrada e a nota de crédito.",steps:[
+ {tx:"VA03",say:"Abra a `VA03` com a **60000010**: sem referência à fatura."},
+ {tx:"VA01",say:"Abra a `VA01`, tipo **RE**, **Criar com referência** à **90000700**. Deixe 2 unidades e grave."},
+ {tx:"VL01N",say:"Abra a `VL01N` com a devolução: remessa **LR**. Picking e **Registrar entrada** (651)."}
+]};
+A['S24']={title:"Consignação",end:"Agora, sozinho: faça a retirada KE de 4 estantes e fature.",steps:[
+ {tx:"VA01",say:"Abra a `VA01`, tipo **KB**, cliente 300100, **6 EST-5P**. Grave."},
+ {tx:"VL01N",say:"Remessa na `VL01N` e saída (631)."},
+ {tx:"MMBE",say:"Na `MMBE`, veja o estoque especial no cliente."}
+]};
+A['S25']={title:"Venda direta",end:"Agora, sozinho: converta a requisição em pedido na ME21N.",steps:[
+ {tx:"VA01",say:"Abra a `VA01` e crie uma ordem para 300130 com **2 BAL-200**. Grave."},
+ {info:1,say:"A mensagem mostra a **requisição de compra** criada: o item é TAS."},
+ {tx:"ME53N",say:"Abra a `ME53N` com a requisição: fornecedor fixo 200170, entrega no cliente."}
+]};
+A['S26']={title:"Nota fiscal de saída",end:"Agora, sozinho: ache na J_1BNFLIN o CFOP de cada item.",steps:[
+ {tx:"J1BNFE",say:"Abra a `J1BNFE` e execute: notas de saída."},
+ {info:1,say:"Abra a NF da **90000700** (SP → SP, 5101) e a da **90000704** (SP → PR, 6101). Compare CFOP e ICMS."}
+]};
+A['S27']={title:"IBS e CBS na venda",end:"Agora, sozinho: estorne a 90000704 e fature de novo a remessa 80000508.",steps:[
+ {tx:"J1BTAX",say:"Abra a `J1BTAX` e a aba **Reforma: saída (SD)**."},
+ {info:1,say:"Falta a regra para **9403.20.00 / 6101**. Use **Nova regra** e crie."}
+]};
+A['S28']={title:"Tabelas do SD",end:"Agora, sozinho: na VBRP, ache a ordem de origem de cada item faturado.",steps:[
+ {tx:"SE16N",say:"Abra a `SE16N`."},
+ {info:1,say:"Tabela `VBRK`, executar. Depois `VBFA`, `PRCD_ELEMENTS` e tente `KONV`: no S/4HANA ela não é mais usada para documentos."}
+]};
+A['S29']={title:"Roteiro de chamado",end:"Agora, sozinho: para cada ordem da Construtora Gama, diga onde a cadeia parou.",steps:[
+ {tx:"VA05",say:"Abra a `VA05` com o cliente **300110** e execute."},
+ {info:1,say:"Abra cada ordem e o **Fluxo de documentos**. Onde a cadeia parou é por onde o chamado começa."}
+]};
+A['S30']={title:"A fila de chamados",end:"Agora, sozinho: resolva os sete chamados de SD da fila.",steps:[
+ {info:1,say:"Na fila de chamados do simulador estão os sete de SD (INC0042010 a INC0042022). Use o roteiro: documento, fluxo, status, causa, dono."}
+]};
 })();

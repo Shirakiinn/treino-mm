@@ -1,3 +1,6 @@
+SD update
+Módulo novo: SD (Vendas e Distribuição). 30 aulas da cotação à NF-e de saída, apostila de 13 capítulos, 72 questões e 12 tarefas da C_TS462, 64 cartões e 7 chamados de vendas na fila do simulador. O simulador ganhou ordem, remessa, fatura, preço, crédito, VKOA e IBS/CBS na saída.
+
 NF-e de entrada update
 Aula nova 22B: NF-e de entrada do XML à MIGO e à MIRO, com monitor (EDOC_COCKPIT), conferência com o pedido e manifestação do destinatário. IDocs com erro na WE02 e BD87 (aula 26) e o Fiori Launchpad com 3 apps (aula 1). Mais 3 chamados na fila do simulador.
 
