@@ -99,8 +99,8 @@ function render(l,view){
 }
 
 /* ---------- mapa do ciclo de compras ---------- */
-var TABS=['MARA','MAKT','MARC','MARD','MBEW','LFA1','EINE','EORD','EBAN','EKKO','EKPO','EKBE','MATDOC','MSEG','MKPF','RKPF','RESB','RBKP','RSEG','BKPF','ACDOCA','BSEG','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX','T030','MARV','CDHDR','CDPOS','IKPF','ISEG','MCHA','MCHB','BSIK','BSAK'];
-var MAP=[
+var TABS0=['MARA','MAKT','MARC','MARD','MBEW','LFA1','EINE','EORD','EBAN','EKKO','EKPO','EKBE','MATDOC','MSEG','MKPF','RKPF','RESB','RBKP','RSEG','BKPF','ACDOCA','BSEG','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX','T030','MARV','CDHDR','CDPOS','IKPF','ISEG','MCHA','MCHB','BSIK','BSAK'];
+var MAP0=[
  {k:'md',ic:'🗂️',t:'Dados mestres',d:'Material, fornecedor e info record alimentam todo o ciclo.',a:['4','5','6'],tx:['MM03','MM01','BP','XK03','ME13'],tb:['MARA','MARC','MBEW','LFA1','EINE'],side:1},
  {k:'nec',ic:'📝',t:'1. Necessidade',d:'Alguém (ou o MRP) diz que precisa comprar: nasce a requisição.',a:['7','13'],tx:['ME51N','ME53N','ME5A','MD04','MD01N'],tb:['EBAN','RESB']},
  {k:'fonte',ic:'🔍',t:'2. Fonte de suprimento',d:'De quem e a que preço: info record, lista de fontes, contrato, cotas.',a:['6','9','10'],tx:['ME57','ME59N','ME33K','MEQ1','ME01'],tb:['EORD','EINE','EKKO']},
@@ -113,8 +113,23 @@ var MAP=[
  {k:'pag',ic:'🏦',t:'9. Pagamento (FI)',d:'A fatura vira partida em aberto do fornecedor e o F110 paga.',a:['29'],tx:['F110','FBL1N','FBRA'],tb:['BSIK','BSAK']},
  {k:'sup',ic:'🛠️',t:'Suporte: onde investigar',d:'Ferramentas que valem para qualquer etapa quando algo dá errado.',a:['24','25','26','27','28','30'],tx:['SE16N','SE11','SU53','ST22','SLG1','SM13','SE91','SE09','STMS'],tb:[],side:1}
 ];
+/* ciclo de vendas (SD) */
+var TABS_SD=['KNA1','KNB1','KNVV','MVKE','A304','A305','A004','A307','VBAK','VBAP','VBEP','VBKD','VBFA','PRCD_ELEMENTS','KONV','LIKP','LIPS','MATDOC','VBRK','VBRP','BKPF','ACDOCA','C001','UKMBP_CMS_SGM','KNKK','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX','TVAK','TVAP','TVFK'];
+var MAP_SD=[
+ {k:'md',ic:'🗂️',t:'Dados mestres',d:'Cliente (BP), material com visões de vendas e registros de condição.',a:['S4','S5','S6'],tx:['BP','VK13','VK11','MM03'],tb:['KNA1','KNVV','MVKE','A305'],side:1},
+ {k:'pre',ic:'📝',t:'1. Pré-venda',d:'Cotação com validade; a ordem nasce com referência a ela.',a:['S7'],tx:['VA21','VA23'],tb:['VBAK','VBAP']},
+ {k:'ord',ic:'🧾',t:'2. Ordem do cliente',d:'Preço, disponibilidade, incompletude, bloqueios e crédito.',a:['S3','S8','S9','S10','S11'],tx:['VA01','VA02','VA03','VA05','V.02'],tb:['VBAK','VBAP','VBEP','VBKD','TVAK','TVAP']},
+ {k:'prc',ic:'🏷️',t:'3. Preço',d:'Técnica de condições: procedimento, sequência de acesso, registros.',a:['S12','S13','S14'],tx:['VK11','VK12','VK13'],tb:['PRCD_ELEMENTS','A304','A305','A004','A307']},
+ {k:'cred',ic:'🛡️',t:'4. Crédito',d:'Exposição x limite; acima do limite a ordem fica bloqueada.',a:['S18'],tx:['VKM1','UKM_BP'],tb:['UKMBP_CMS_SGM']},
+ {k:'rem',ic:'🚚',t:'5. Remessa e saída',d:'Picking e saída 601: baixa estoque e lança o custo.',a:['S15','S16','S17'],tx:['VL01N','VL02N','VL03N','VL09','MB51'],tb:['LIKP','LIPS','MATDOC']},
+ {k:'fat',ic:'💰',t:'6. Faturamento',d:'Fatura com base na remessa; estorno, crédito, débito e devolução.',a:['S19','S20','S22','S23'],tx:['VF01','VF03','VF04','VF11'],tb:['VBRK','VBRP','VBFA','TVFK']},
+ {k:'cont',ic:'📒',t:'7. Contabilidade',d:'A VKOA acha a conta de receita; erro aparece na VFX3.',a:['S21'],tx:['VKOA','VFX3','FB03','FBL5N'],tb:['C001','BKPF','ACDOCA']},
+ {k:'nf',ic:'🇧🇷',t:'8. Nota fiscal de saída',d:'A fatura gera a NF-e: CFOP, impostos e IBS/CBS.',a:['S26','S27'],tx:['J1BNFE','J1B3N','J1BTAX'],tb:['J_1BNFDOC','J_1BNFLIN','J_1BNFSTX']},
+ {k:'sup',ic:'🛠️',t:'Suporte: onde investigar',d:'Fluxo de documentos, tabelas e o roteiro de chamado.',a:['S28','S29','S30'],tx:['VA05','SE16N','VFX3','VKM1','V.02'],tb:['VBFA'],side:1}
+];
 function mapa(view,h){
- h.header('Mapa do ciclo de compras','Toque numa etapa',true);h.nav('curso');
+ var isSD=window.Modulos&&Modulos.ativo()==='sd',MAP=isSD?MAP_SD:MAP0,TABS=isSD?TABS_SD:TABS0;
+ h.header(isSD?'Mapa do ciclo de vendas':'Mapa do ciclo de compras','Toque numa etapa',true);h.nav('curso');
  var done=load((window.Modulos?Modulos.key('done'):'tmm-done'),{}),tk=load(LK.tk,{});
  function chip(n){var l=byN[n];if(!l)return '';return '<a class="aex-chip'+(done[l.n]?' ok':'')+'" href="#/aula/'+l.n+'">'+(done[l.n]?'✓ ':'')+'Aula '+l.n+'<small>'+esc(l.title)+'</small></a>'}
  function node(x,i){
@@ -126,7 +141,7 @@ function mapa(view,h){
    '</div></div>';
  }
  var main=MAP.filter(function(x){return !x.side}),side=MAP.filter(function(x){return x.side});
- view.innerHTML='<p class="aex-muted" style="margin:2px 0 12px">Do pedido ao pagamento: toque numa etapa para ver as aulas, abrir as transações no simulador ou consultar as tabelas.</p>'+
+ view.innerHTML='<p class="aex-muted" style="margin:2px 0 12px">'+(isSD?'Da cotação ao recebimento':'Do pedido ao pagamento')+': toque numa etapa para ver as aulas, abrir as transações no simulador ou consultar as tabelas.</p>'+
   node(side[0])+'<div class="aex-flow">'+main.map(function(x,i){return node(x,i)+(i<main.length-1?'<div class="aex-arrow">↓</div>':'')}).join('')+'</div>'+node(side[1]);
  view.onclick=function(e){
   var hb=e.target.closest('.aex-nh');if(hb){var b=hb.nextElementSibling;b.hidden=!b.hidden;hb.parentNode.classList.toggle('open',!b.hidden);return}

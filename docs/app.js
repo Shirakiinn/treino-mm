@@ -195,7 +195,7 @@ function home(){
   h+='</div></section>';
  });
  /* mapa, como funciona e extras são do curso de MM; a apostila é a do módulo ativo */
- if(window.Modulos&&Modulos.ativo()!=='mm'&&temApostila())h+='<h3 class="mod">Material</h3><div class="list"><a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>'+(Modulos.ativo()==='fund'?'Fundamentos SAP':'SAP '+esc(Modulos.get(Modulos.ativo()).nome))+'</small></span><span class="ch">›</span></a></div>';
+ if(window.Modulos&&Modulos.ativo()!=='mm'&&temApostila()){var mi=(C.course.mods||{})[Modulos.ativo()];h+='<h3 class="mod">Material</h3><div class="list">'+(Modulos.ativo()==='sd'?'<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de vendas</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>':'')+'<a class="li" href="#/apostila"><span class="n">📖</span><span class="t"><b>Apostila</b><small>'+(Modulos.ativo()==='fund'?'Fundamentos SAP':'SAP '+esc(Modulos.get(Modulos.ativo()).nome))+'</small></span><span class="ch">›</span></a>'+(mi?'<a class="li" href="#/intro"><span class="n">i</span><span class="t"><b>Como o curso funciona</b><small>Ementa e mapa do curso</small></span><span class="ch">›</span></a>':'')+'</div>'}
  if(!window.Modulos||Modulos.ativo()==='mm'){
  h+='<h3 class="mod">Mais do curso</h3><div class="list">';
  h+='<a class="li" href="#/mapa"><span class="n">🗺️</span><span class="t"><b>Mapa do ciclo de compras</b><small>Etapas ligadas a aulas, transações e tabelas</small></span><span class="ch">›</span></a>';
@@ -262,7 +262,7 @@ if(G)G.on(function(ev){
 function lessonDone(n){
  var l=byN[n],i=ALL.indexOf(l),nx=ALL[i+1],m=l.mod;
  var modAll=m.lessons.every(function(x){return done[x.n]}),all=nDone()===lessons.length;
- var dm=window.Modulos?Modulos.deAula(l.n):'mm';if(window.Modulos&&dm!==Modulos.ativo())all=false;var ev=G?G.addXP(50,'aula',{modulo:modAll&&dm==='mm',curso:all&&dm==='mm',mod:dm}):null;
+ var dm=window.Modulos?Modulos.deAula(l.n):'mm';if(window.Modulos&&dm!==Modulos.ativo())all=false;var ev=G?G.addXP(50,'aula',{modulo:modAll&&(dm==='mm'||dm==='sd'),curso:all&&(dm==='mm'||dm==='sd'),mod:dm}):null;
  var lines=['Aula '+l.n+'. '+l.title];if(modAll)lines.push('Módulo '+MN(m.n)+' concluído! 🎉');
  if(ev&&ev.streakUp)lines.push(ev.stats.streak>1?'Ofensiva subiu para '+ev.stats.streak+' dias!':'Você começou uma ofensiva!');
  if(ev&&ev.goalHit)lines.push('Meta diária batida!');
@@ -289,7 +289,7 @@ function lesson(n){
   done[n]=Date.now();save(LS.done,done);lesson(n);lessonDone(n);
  };
 }
-function intro(){header('Como funciona','',true);nav('curso');view.innerHTML='<div class="prose">'+C.course.intro+'<h2>Mapa do curso</h2>'+C.course.map+'</div>'}
+function intro(){header('Como funciona','',true);nav('curso');var mi=window.Modulos&&(C.course.mods||{})[Modulos.ativo()],x=mi||C.course;view.innerHTML='<div class="prose">'+x.intro+'<h2>Mapa do curso</h2>'+x.map+'</div>'}
 function extra(id){var x=C.course.extras.filter(function(e){return e.id===id})[0];if(!x)return home();header(x.title,'',true);nav('curso');view.innerHTML='<div class="prose">'+x.html+'</div>'}
 /* apostila do módulo ativo (Fundamentos tem a sua; ids com prefixo f) */
 function bookOf(id){var bs=C.books||{},has=function(b){return b&&b.chapters&&b.chapters.some(function(c){return String(c.id)===String(id)})};if(id!=null){var ks=Object.keys(bs);for(var i=0;i<ks.length;i++)if(has(bs[ks[i]]))return bs[ks[i]];if(has(C.book))return C.book}var a=window.Modulos?Modulos.ativo():'mm';return bs[a]||C.book}
@@ -376,14 +376,14 @@ function more(){
   ['#/loja','🛍️','Loja da Mila','Roupinhas e upgrades','t3'],
   ['#/niveis','🪜','Níveis','Do estágio à lenda','t4'],
   ['#/campos','🧩','Qual é este campo?','Campos nas telas do SAP','t1'],
-  ['#/tabelas','🗺️','Mapa das tabelas','EKKO, EKBE, MATDOC…','t2'],
+  ['#/tabelas','🗺️','Mapa das tabelas',(window.Modulos&&Modulos.ativo()==='sd')?'VBAK, LIKP, VBRK…':'EKKO, EKBE, MATDOC…','t2'],
   ['#/pratica','⏱️','Prova prática','Tarefas com cronômetro','t3'],
   ['#/consulta','🔍','Consulta rápida','Transações e erros','t4'],
   ['#/erros','📕','Caderno de erros',ec?ec+' para revisar':'O que você errou','t5'],
   ['#/raiox','📊','Raio-X da prova','Preparo por área','t6'],
   ['#/revisar/en','💬','Inglês de ticket','Termos dos chamados','t1'],
-  ['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
- ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta|erros|revisar\/en)$/.test(t[0])||(Modulos.temProva()&&/^#\/(pratica|raiox)$/.test(t[0]))}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
+  (window.Modulos&&Modulos.ativo()==='sd')?['#/mapa','🛒','Ciclo de vendas','Da cotação ao recebimento','t2']:['#/mapa','📦','Ciclo de compras','Do pedido ao pagamento','t2']
+ ].filter(function(t){return !window.Modulos||Modulos.ativo()==='mm'||/^#\/(loja|niveis|consulta|erros|revisar\/en)$/.test(t[0])||(Modulos.temProva()&&/^#\/(pratica|raiox)$/.test(t[0]))||(Modulos.ativo()==='sd'&&/^#\/(campos|tabelas|mapa)$/.test(t[0]))}).map(function(t){return '<a class="tile '+t[4]+'" href="'+t[0]+'"><span class="tile-i">'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></a>'}).join('')+'</div><h3 class="mod">Ajustes</h3><div class="list menu"><a class="li" href="#/config"><span class="n c-g">⚙️</span><span class="t"><b>Configurações</b><small>Aparência, lembrete, simulador, sincronização e atualizações</small></span><span class="ch">›</span></a></div>';
 }
 /* ---------- configurações (organizadas por seção) ---------- */
 var CFG=[

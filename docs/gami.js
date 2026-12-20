@@ -58,7 +58,11 @@ var ACH=[
  {id:'quiz100',ic:'💯',t:'Gabaritou',d:'Acertar tudo no quiz de uma aula'},
  {id:'simu',ic:'🎯',t:'Primeiro simulado',d:'Entregar um simulado da C_TS452',mod:'mm'},
  {id:'simu70',ic:'🥇',t:'Aprovado',d:'Passar da nota de corte (76%) num simulado',mod:'mm'},
- {id:'meta7',ic:'✅',t:'Meta firme',d:'Bater a meta diária 7 vezes'}
+ {id:'meta7',ic:'✅',t:'Meta firme',d:'Bater a meta diária 7 vezes'},
+ {id:'sdmod',ic:'🧩',t:'Módulo de vendas fechado',d:'Concluir um módulo inteiro do SD',mod:'sd'},
+ {id:'sdcurso',ic:'🏆',t:'Curso de SD completo',d:'Concluir as 30 aulas de SD',mod:'sd'},
+ {id:'sdsimu',ic:'🎯',t:'Primeiro simulado de SD',d:'Entregar um simulado da C_TS462',mod:'sd'},
+ {id:'sdsimu82',ic:'🥇',t:'Aprovado em SD',d:'Passar da nota de corte (82%) num simulado da C_TS462',mod:'sd'}
 ];
 var listeners=[];
 function emit(x){listeners.forEach(function(f){try{f(x)}catch(e){}})}
@@ -96,9 +100,10 @@ function addXP(n,motivo,extra){
  chk(after.total>=500,'xp500');chk(after.total>=2000,'xp2000');
  chk((S.cnt.cartao||0)>=50,'rev50');chk((S.cnt.cartao||0)>=300,'rev300');
  chk((S.cnt.meta||0)>=7,'meta7');
+ if(window.Modulos&&Modulos.ativo()==='sd'){var qsd=Modulos.questoes('sd');chk(motivo==='simulado','sdsimu');chk(motivo==='simulado'&&extra&&extra.pct>=((qsd&&qsd.prova&&qsd.prova.corte)||82),'sdsimu82')}
  if(!window.Modulos||Modulos.ativo()==='mm'){chk(motivo==='simulado','simu');chk(motivo==='simulado'&&extra&&extra.pct>=((window.QUESTOES&&QUESTOES.prova&&QUESTOES.prova.corte)||76),'simu70')}
  chk(after.lessons>=1,'aula1');chk(after.lessons>=10,'aula10');
- if(extra&&extra.modulo)chk(true,'mod');if(extra&&extra.curso)chk(true,'curso');
+ var pre=md==='mm'?'':md==='sd'?'sd':null;if(pre!=null){if(extra&&extra.modulo)chk(true,pre+'mod');if(extra&&extra.curso)chk(true,pre+'curso')}
  save();
  var ev={xp:n,motivo:motivo,before:before,stats:stats(),news:news,streakUp:!before.studiedToday&&after.studiedToday,goalHit:!before.doneToday&&after.doneToday};
  emit(ev);try{window.dispatchEvent(new CustomEvent('tmm-xp',{detail:ev}))}catch(e){}

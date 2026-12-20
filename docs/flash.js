@@ -93,7 +93,7 @@ function home(){
  h+='<button class="btn3d w" id="flgo"'+(can?'':' disabled')+'>'+(can?'Começar revisão ('+Math.min(SESSION,o.due+o.newToday)+')':'Volte amanhã')+'</button>';
  h+='<div class="fl-stats"><div><b>'+o.novos+'</b><span>novos</span></div><div><b>'+o.aprendendo+'</b><span>aprendendo</span></div><div><b>'+o.dominados+'</b><span>dominados</span></div></div>';
  var en=enCounts(),wk=weak(st()).length;
- var mmA=!window.Modulos||Modulos.ativo()==='mm';h+='<div class="fl-ex">'+(mmA?'<a class="fl-en cp" href="#/campos"><span>🧩</span><b>Qual é este campo?</b><small>Telas do SAP com um campo escondido</small></a>':'')+'<a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
+ var mmA=!window.Modulos||/^(mm|sd)$/.test(Modulos.ativo());h+='<div class="fl-ex">'+(mmA?'<a class="fl-en cp" href="#/campos"><span>🧩</span><b>Qual é este campo?</b><small>Telas do SAP com um campo escondido</small></a>':'')+'<a class="fl-en" href="#/revisar/en"><span>🇺🇸</span><b>Inglês de ticket</b><small>'+(en.due?en.due+' para hoje · ':'')+en.novos+' novos · '+en.dom+' dominados</small></a><a class="fl-en wk" href="#/erros/cartoes"><span>📕</span><b>Caderno de erros</b><small>'+(wk?wk+' cartões fracos':'Tudo o que você errou')+'</small></a></div>';
  h+='<h3 class="mod">Treinar um módulo</h3><div class="fl-mods">';
  var mods={};CARDS.forEach(function(c){if(!isEn(c))mods[c.modulo]=(mods[c.modulo]||0)+1});
  var C=window.CONTEUDO,names={};if(C)C.course.modules.forEach(function(m){names[m.n]=m.title});
