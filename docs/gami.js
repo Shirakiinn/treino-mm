@@ -96,7 +96,7 @@ function addXP(n,motivo,extra){
  chk(after.total>=500,'xp500');chk(after.total>=2000,'xp2000');
  chk((S.cnt.cartao||0)>=50,'rev50');chk((S.cnt.cartao||0)>=300,'rev300');
  chk((S.cnt.meta||0)>=7,'meta7');
- chk(motivo==='simulado','simu');chk(motivo==='simulado'&&extra&&extra.pct>=((window.QUESTOES&&QUESTOES.prova&&QUESTOES.prova.corte)||76),'simu70');
+ if(!window.Modulos||Modulos.ativo()==='mm'){chk(motivo==='simulado','simu');chk(motivo==='simulado'&&extra&&extra.pct>=((window.QUESTOES&&QUESTOES.prova&&QUESTOES.prova.corte)||76),'simu70')}
  chk(after.lessons>=1,'aula1');chk(after.lessons>=10,'aula10');
  if(extra&&extra.modulo)chk(true,'mod');if(extra&&extra.curso)chk(true,'curso');
  save();

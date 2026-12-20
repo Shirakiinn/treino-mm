@@ -66,7 +66,7 @@ function consulta(){
 /* ---------- Caderno de erros ---------- */
 function lessonsBy(){var o={},C=window.CONTEUDO;if(C)C.course.modules.forEach(function(m){m.lessons.forEach(function(l){o[l.n]=l})});return o}
 function errosData(){
- var Q=window.QUESTOES,qs=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(qs&&qs.stats)||{},sim=[],aul=[],cards=[];
+ var Q=(window.Modulos&&Modulos.questoes())||window.QUESTOES,qs=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(qs&&qs.stats)||{},sim=[],aul=[],cards=[];
  var md=window.Modulos?Modulos.ativo():'mm',meu=function(n){return !window.Modulos||Modulos.deAula(n)===md};
  if(Q&&(!window.Modulos||Modulos.temProva()))Q.questoes.forEach(function(q){var r=st[q.id];if(r&&!r[2])sim.push(q)});
  var aq=load((window.Modulos?Modulos.key('aquiz'):'tmm-aquiz'),{}),L=lessonsBy();
@@ -83,7 +83,7 @@ function erros(sub){
  if(!tot)h+='<div class="card ce-0">'+(window.Mascote?Mascote.svg('festa',90):'')+'<b>Caderno limpo!</b><p class="muted">Quando você errar '+(window.Modulos&&!Modulos.temProva()?'':'uma questão de simulado, ')+'uma pergunta do quiz de uma aula ou um cartão, ela aparece aqui até você acertar.</p></div>';
  else if(tab==='simulados'){
   if(!d.sim.length)h+='<p class="muted ce-e">Nenhuma questão de simulado pendente.</p>';
-  else{var tm={};window.QUESTOES.temas.forEach(function(t){tm[t.id]=t.nome});
+  else{var tm={};((window.Modulos&&Modulos.questoes())||window.QUESTOES).temas.forEach(function(t){tm[t.id]=t.nome});
    h+='<a class="btn3d w" href="#/provas/erros">Refazer essas '+d.sim.length+' questões</a>';
    d.sim.forEach(function(q){h+='<details class="card ce-q"><summary><small>'+esc(tm[q.t]||'')+'</small>'+esc(q.q)+'</summary><div class="ce-a"><b>Resposta:</b> '+q.c.map(function(i){return esc(q.o[i])}).join(' · ')+'<p>'+esc(q.e||'')+'</p>'+(q.a?'<a class="apo" href="#/aula/'+q.a+'">Rever a Aula '+q.a+'</a>':'')+'</div></details>'})}
  }else if(tab==='aulas'){
@@ -97,10 +97,10 @@ function erros(sub){
  ctx.view.innerHTML=h;
 }
 
-/* ---------- Raio-X da C_TS452 ---------- */
+/* ---------- Raio-X da prova do módulo ativo ---------- */
 function peso(p){var m=String(p).match(/(\d+)\D+(\d+)/);if(m)return (+m[1]+ +m[2])/2;m=String(p).match(/(\d+)/);return m?(+m[1])/2:5}
 function raiox(){
- var Q=window.QUESTOES;ctx.header('Raio-X da prova','C_TS452',true);ctx.nav('provas');
+ var Q=(window.Modulos&&Modulos.questoes())||window.QUESTOES;ctx.header('Raio-X da prova',(Q&&Q.cert)||'C_TS452',true);ctx.nav('provas');
  if(!Q){ctx.view.innerHTML='<p class="muted">Sem questões.</p>';return}
  var s=load((window.Modulos?Modulos.key('quiz'):'tmm-quiz'),{}),st=(s&&s.stats)||{},hist=(s&&s.hist)||[],tasks=(s&&s.tasks)||{};
  var rows=Q.temas.map(function(t){var qs=Q.questoes.filter(function(q){return q.t===t.id}),seen=0,ok=0;qs.forEach(function(q){var r=st[q.id];if(r){seen++;if(r[2])ok++}});

@@ -1,7 +1,7 @@
 {
- "version": 92,
- "notes": "NF-e de entrada update",
- "built": "2026-12-16",
+ "version": 93,
+ "notes": "SD update",
+ "built": "2026-12-20",
  "zip": "bundle.zip",
  "minShell": 3,
  "apk": "https://github.com/Shirakiinn/treino-mm/raw/main/dist/treino-mm.apk"

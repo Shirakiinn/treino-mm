@@ -14,7 +14,7 @@
 var LIST=[
  {id:'fund', nome:'Fundamentos', titulo:'Base de SAP para qualquer módulo', ic:'🧭', cor:'#0a6ed1', on:true, chaves:'mm', partes:[0], fora:['P6'], titulos:{0:'A base de SAP'}, base:true, sigla:'SAP'},
  {id:'mm',   nome:'MM',    titulo:'Materials Management',     ic:'📦', cor:'#14a38b', on:true, partes:[1,2,3,4,5,6,7,8], antes:['P6'], prova:true},
- {id:'sd',   nome:'SD',    titulo:'Sales and Distribution',   ic:'🛒', cor:'#1f9cf0'},
+ {id:'sd',   nome:'SD',    titulo:'Sales and Distribution',   ic:'🛒', cor:'#1f9cf0', on:true, partes:[101,102,103,104,105,106,107,108,109], prova:true},
  {id:'fico', nome:'FI/CO', titulo:'Finanças e Controladoria', ic:'💰', cor:'#e0a800'},
  {id:'pp',   nome:'PP',    titulo:'Production Planning',      ic:'🏭', cor:'#ff8a00'},
  {id:'hcm',  nome:'HCM',   titulo:'Human Capital Management', ic:'👥', cor:'#e0245e'},
@@ -71,6 +71,8 @@ function curso(id){var C=window.CONTEUDO,m=BY[id||ativo()];if(!C||!C.course||!m|
 function deAula(n){var C=window.CONTEUDO,r='mm';n=String(n);if(C&&C.course)C.course.modules.forEach(function(x){x.lessons.forEach(function(l){if(String(l.n)===n)LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+x.n)>=0&&(m.fora||[]).indexOf(n)<0)r=m.id;if((m.antes||[]).indexOf(n)>=0)r=m.id})})});return r}
 /* de qual módulo é um cartão: pela aula; inglês de ticket é do MM; sem aula, pela parte do curso */
 function deCartao(c){if(c.modulo==='en')return c.m&&c.m!=='g'?c.m:ativo();if(c.aula!=null)return deAula(c.aula);var r='mm';LIST.forEach(function(m){if(m.partes&&m.partes.indexOf(+c.modulo)>=0)r=m.id});return r}
+/* número do módulo do curso como o aluno vê: SD usa 101..109 por dentro e mostra 1..9 */
+function num(n){n=+n;return n>=100?n%100:n}
 /* questões do módulo ativo: as do MM são a C_TS452; os outros têm banco próprio em QUESTOES.mods */
 function questoes(id){id=id||ativo();var Q=window.QUESTOES;if(!Q)return null;if(id==='mm')return Q;return (Q.mods&&Q.mods[id])||null}
 function sigla(){var m=BY[ativo()];return m.sigla||m.nome}
@@ -109,7 +111,7 @@ function perfilCard(){var s=st();
 function tela(ctx,inicio){
  var s=st(),v=ctx.view;
  ctx.header(inicio?'Bem-vindo!':'Módulos','',!inicio);ctx.nav('curso');
- var h=(inicio?'<div class="card mq-hello"><div>'+(window.Mascote&&Mascote.svg?Mascote.svg('oi',84):'')+'</div><div><b>O que você quer estudar?</b><p class="muted" style="margin:4px 0 0">Marque os módulos que te interessam. Hoje estão abertos os Fundamentos (base de SAP) e o MM; os outros chegam aos poucos e aparecem aqui.</p></div></div>':
+ var h=(inicio?'<div class="card mq-hello"><div>'+(window.Mascote&&Mascote.svg?Mascote.svg('oi',84):'')+'</div><div><b>O que você quer estudar?</b><p class="muted" style="margin:4px 0 0">Marque os módulos que te interessam. Hoje estão abertos os Fundamentos (base de SAP), o MM e o SD; os outros chegam aos poucos e aparecem aqui.</p></div></div>':
   '');
  h+='<div class="card mq-list">'+LIST.map(function(m){var q=maestria(m.id),mine=s.meus.indexOf(m.id)>=0,act=m.id===s.ativo;
   return '<div class="mq-it'+(act?' act':'')+'" style="--mc:'+m.cor+'">'+linha(m,q,act)+
@@ -136,7 +138,7 @@ window.Modulos={
  meus:function(){return st().meus.slice()},
  setMeus:function(ids){var s=st();s.meus=ids.filter(function(id){return BY[id]});if(!s.meus.length)s.meus=['mm'];if(s.meus.indexOf(s.ativo)<0)s.ativo=s.meus.filter(function(id){return BY[id].on})[0]||'mm';put(s)},
  key:key,isModKey:isModKey,
- curso:curso,deAula:deAula,deCartao:deCartao,questoes:questoes,sigla:sigla,temProva:function(id){return !!BY[id||ativo()].prova},xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo,
+ num:num,curso:curso,deAula:deAula,deCartao:deCartao,questoes:questoes,sigla:sigla,temProva:function(id){return !!BY[id||ativo()].prova},xpDia:xpDia,xpTotal:xpTotal,maestria:maestria,faixa:faixa,resumo:resumo,
  pick:pick,perfilCard:perfilCard,primeiro:primeiro,
  route:function(h,ctx){tela(ctx,h[1]==='inicio')}
 };
