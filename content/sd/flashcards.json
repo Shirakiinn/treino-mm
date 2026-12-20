@@ -106,8 +106,7 @@
    "verso": "Criar remessas em massa (lista de itens a fornecer).",
    "aula": "S15",
    "modulo": 5,
-   "id": "sde00599",
-   "tx": "VL10A"
+   "id": "sde00599"
   },
   {
    "tipo": "tx",
@@ -537,6 +536,923 @@
    "aula": "S23",
    "modulo": 6,
    "id": "sda30a47"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA22",
+   "verso": "Modificar cotação (validade, itens, motivo de recusa).",
+   "aula": "S7",
+   "modulo": 3,
+   "id": "sd561176",
+   "tx": "VA22"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA23",
+   "verso": "Exibir cotação e o fluxo até a ordem.",
+   "aula": "S7",
+   "modulo": 3,
+   "id": "sddb60d3",
+   "tx": "VA23"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA25",
+   "verso": "Lista de cotações por cliente (ver o que expira).",
+   "aula": "S7",
+   "modulo": 3,
+   "id": "sdde0924"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA02 → Novo cálculo",
+   "verso": "Botão de atualização de preço na aba Condições (tipos B, C, G...).",
+   "aula": "S13",
+   "modulo": 4,
+   "id": "sdbcbfd9",
+   "tx": "VA02"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA14L",
+   "verso": "Documentos de vendas bloqueados para remessa.",
+   "aula": "S10",
+   "modulo": 3,
+   "id": "sd6a9436"
+  },
+  {
+   "tipo": "tx",
+   "frente": "V_UC",
+   "verso": "Documentos incompletos para remessa/faturamento (lista).",
+   "aula": "S10",
+   "modulo": 3,
+   "id": "sd90f82f"
+  },
+  {
+   "tipo": "tx",
+   "frente": "CO09",
+   "verso": "Visão geral de disponibilidade do material (ATP).",
+   "aula": "S11",
+   "modulo": 3,
+   "id": "sdbed7b4"
+  },
+  {
+   "tipo": "tx",
+   "frente": "MD04",
+   "verso": "Lista de necessidades/estoque: ver a ordem do cliente como necessidade.",
+   "aula": "S11",
+   "modulo": 3,
+   "id": "sd8d3407",
+   "tx": "MD04"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VK12",
+   "verso": "Modificar registro de condição (preço, validade).",
+   "aula": "S13",
+   "modulo": 4,
+   "id": "sd52bf91",
+   "tx": "VK12"
+  },
+  {
+   "tipo": "tx",
+   "frente": "V/06",
+   "verso": "Tipos de condição (customizing): regra de cálculo, escala, manual.",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sd035428"
+  },
+  {
+   "tipo": "tx",
+   "frente": "V/07",
+   "verso": "Sequências de acesso (customizing).",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sdd182b6"
+  },
+  {
+   "tipo": "tx",
+   "frente": "V/08",
+   "verso": "Procedimentos de cálculo (customizing).",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sd41d463"
+  },
+  {
+   "tipo": "tx",
+   "frente": "OVKK",
+   "verso": "Determinação do procedimento de cálculo: área de vendas + esquema do doc. + esquema do cliente.",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sd05e28d"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VL02N → Saída de mercadorias",
+   "verso": "Registra a saída 601: baixa estoque e lança custo das vendas.",
+   "aula": "S16",
+   "modulo": 5,
+   "id": "sd41d252",
+   "tx": "VL02N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VL03N",
+   "verso": "Exibir remessa: status de picking, saída, fluxo.",
+   "aula": "S15",
+   "modulo": 5,
+   "id": "sdafeadb",
+   "tx": "VL03N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VL06O",
+   "verso": "Monitor de remessas de saída: para picking, para saída de mercadorias.",
+   "aula": "S15",
+   "modulo": 5,
+   "id": "sd6306e4"
+  },
+  {
+   "tipo": "tx",
+   "frente": "MB03",
+   "verso": "Exibir documento de material da saída (601/602).",
+   "aula": "S16",
+   "modulo": 5,
+   "id": "sd319658",
+   "tx": "MB03"
+  },
+  {
+   "tipo": "tx",
+   "frente": "MMBE",
+   "verso": "Visão de estoque do material por centro/depósito.",
+   "aula": "S16",
+   "modulo": 5,
+   "id": "sd594824",
+   "tx": "MMBE"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VKM3",
+   "verso": "Ordens bloqueadas por crédito (ECC, por documento).",
+   "aula": "S18",
+   "modulo": 5,
+   "id": "sdc883b4"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VKM4",
+   "verso": "Documentos SD bloqueados por crédito (ECC, todos).",
+   "aula": "S18",
+   "modulo": 5,
+   "id": "sd3b58b4"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VF02",
+   "verso": "Modificar fatura: liberar para a contabilidade.",
+   "aula": "S21",
+   "modulo": 6,
+   "id": "sd4c1d80"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VF05",
+   "verso": "Lista de faturas por cliente/material.",
+   "aula": "S19",
+   "modulo": 6,
+   "id": "sd452503"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VF31",
+   "verso": "Emitir/reemitir mensagens da fatura (impressão, NF).",
+   "aula": "S19",
+   "modulo": 6,
+   "id": "sdcf73f4"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VF44",
+   "verso": "Faturamento de receita por período (contratos/serviços).",
+   "aula": "S20",
+   "modulo": 6,
+   "id": "sdcdb105"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VTFL",
+   "verso": "Controle de cópia remessa → fatura.",
+   "aula": "S19",
+   "modulo": 6,
+   "id": "sdb3ebd0"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VTAA",
+   "verso": "Controle de cópia vendas → vendas (cotação → ordem).",
+   "aula": "S7",
+   "modulo": 3,
+   "id": "sd16298f"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VTLA",
+   "verso": "Controle de cópia vendas → remessa.",
+   "aula": "S15",
+   "modulo": 5,
+   "id": "sdc8518f"
+  },
+  {
+   "tipo": "tx",
+   "frente": "FB03",
+   "verso": "Exibir o documento contábil gerado pela fatura (tipo RV).",
+   "aula": "S21",
+   "modulo": 6,
+   "id": "sdf7481f",
+   "tx": "FB03"
+  },
+  {
+   "tipo": "tx",
+   "frente": "FBL3N",
+   "verso": "Partidas de razão: conta de receita.",
+   "aula": "S21",
+   "modulo": 6,
+   "id": "sd98a446",
+   "tx": "FBL3N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "F-28",
+   "verso": "Entrada de pagamento do cliente: compensa a partida em aberto.",
+   "aula": "S3",
+   "modulo": 1,
+   "id": "sd5cecc5"
+  },
+  {
+   "tipo": "tx",
+   "frente": "BP",
+   "verso": "Criar/modificar parceiro de negócios (cliente) no S/4HANA.",
+   "aula": "S4",
+   "modulo": 2,
+   "id": "sdde950a",
+   "tx": "BP"
+  },
+  {
+   "tipo": "tx",
+   "frente": "XD03",
+   "verso": "Exibir cliente no ECC (central).",
+   "aula": "S4",
+   "modulo": 2,
+   "id": "sd37f90c",
+   "tx": "XD03"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VD02",
+   "verso": "Modificar cliente: dados de vendas (ECC).",
+   "aula": "S4",
+   "modulo": 2,
+   "id": "sd604cf6"
+  },
+  {
+   "tipo": "tx",
+   "frente": "MM03 vendas",
+   "verso": "Visões Vendas: org. vendas 1 e 2 (grupo de categoria de item, grp. class. contábil).",
+   "aula": "S5",
+   "modulo": 2,
+   "id": "sd40cbd0",
+   "tx": "MM03"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA01 com tipo KB",
+   "verso": "Remessa de consignação: material vai ao estoque especial do cliente.",
+   "aula": "S24",
+   "modulo": 7,
+   "id": "sd2ceb89",
+   "tx": "VA01"
+  },
+  {
+   "tipo": "tx",
+   "frente": "VA01 com tipo KE",
+   "verso": "Retirada da consignação: gera fatura.",
+   "aula": "S24",
+   "modulo": 7,
+   "id": "sdedd978",
+   "tx": "VA01"
+  },
+  {
+   "tipo": "tx",
+   "frente": "ME23N (venda direta)",
+   "verso": "Ver o pedido de compra que nasceu da requisição TAS.",
+   "aula": "S25",
+   "modulo": 7,
+   "id": "sd429cd2",
+   "tx": "ME23N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "J1B3N",
+   "verso": "Exibir nota fiscal (NF de saída da fatura).",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sdf02bb5",
+   "tx": "J1B3N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "J1BTAX",
+   "verso": "Customizing de impostos do Brasil.",
+   "aula": "S27",
+   "modulo": 8,
+   "id": "sdea448c",
+   "tx": "J1BTAX"
+  },
+  {
+   "tipo": "tx",
+   "frente": "SE16N",
+   "verso": "Consultar tabela: VBAK, LIKP, VBRK... (filtros e campos).",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sdbc8b5a",
+   "tx": "SE16N"
+  },
+  {
+   "tipo": "tx",
+   "frente": "NACE",
+   "verso": "Determinação de mensagens (saída da fatura, confirmação de ordem).",
+   "aula": "S29",
+   "modulo": 9,
+   "id": "sde8b05c",
+   "tx": "NACE"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBUK / VBUP",
+   "verso": "Status de cabeçalho/item no ECC (no S/4HANA os status estão na VBAK/VBAP).",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sd21f45b"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBPA",
+   "verso": "Parceiros do documento de vendas (AG, WE, RE, RG).",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sdd70cac"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "KNA1",
+   "verso": "Dados gerais do cliente.",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sd193964"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "KNB1",
+   "verso": "Dados do cliente por empresa (conta de reconciliação).",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sda925b6"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "KNVP",
+   "verso": "Funções de parceiro do cliente.",
+   "aula": "S4",
+   "modulo": 9,
+   "id": "sd1f0545"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "KONP",
+   "verso": "Itens dos registros de condição (valor).",
+   "aula": "S6",
+   "modulo": 9,
+   "id": "sdc00e0b"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "KONV",
+   "verso": "Condições do documento no ECC (S/4HANA: PRCD_ELEMENTS).",
+   "aula": "S12",
+   "modulo": 9,
+   "id": "sd74f5c7"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "T683S",
+   "verso": "Passos do procedimento de cálculo.",
+   "aula": "S12",
+   "modulo": 9,
+   "id": "sde41352"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBUV",
+   "verso": "Log de incompletude do documento.",
+   "aula": "S10",
+   "modulo": 9,
+   "id": "sde85201"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBEH",
+   "verso": "Histórico de linhas de divisão.",
+   "aula": "S11",
+   "modulo": 9,
+   "id": "sdc68b98"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBRK-RFBSK",
+   "verso": "Status de transferência para a contabilidade (A = erro, C = contabilizado).",
+   "aula": "S21",
+   "modulo": 9,
+   "id": "sdbc74b7"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "LIKP-WBSTK",
+   "verso": "Status da saída de mercadorias da remessa (C = concluída).",
+   "aula": "S16",
+   "modulo": 9,
+   "id": "sd2b0237"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "VBAK-CMGST",
+   "verso": "Status geral de crédito (B = bloqueado).",
+   "aula": "S18",
+   "modulo": 9,
+   "id": "sd1797c5"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "UKMBP_CMS_SGM",
+   "verso": "Segmento de crédito do BP (limite) no S/4HANA.",
+   "aula": "S18",
+   "modulo": 9,
+   "id": "sd3ead45"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "J_1BNFDOC",
+   "verso": "Cabeçalho da nota fiscal.",
+   "aula": "S26",
+   "modulo": 9,
+   "id": "sdecd397"
+  },
+  {
+   "tipo": "tabela",
+   "frente": "J_1BNFLIN",
+   "verso": "Itens da nota fiscal.",
+   "aula": "S26",
+   "modulo": 9,
+   "id": "sd9645d9"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Setor de atividade",
+   "verso": "Divisão de produtos (00 = comum); parte da área de vendas.",
+   "aula": "S2",
+   "modulo": 1,
+   "id": "sdbbd7fc"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Escritório / equipe de vendas",
+   "verso": "Estrutura interna de vendedores; não é obrigatória.",
+   "aula": "S2",
+   "modulo": 1,
+   "id": "sd722c4f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Funções de parceiro AG, WE, RE, RG",
+   "verso": "Emissor da ordem, recebedor da mercadoria, recebedor da fatura, pagador.",
+   "aula": "S4",
+   "modulo": 2,
+   "id": "sd2c3f68"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Esquema do cliente",
+   "verso": "Campo KNVV-KALKS que entra na escolha do procedimento de cálculo.",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sd8250aa"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Status do material para vendas",
+   "verso": "MVKE-VMSTA: bloqueia o material em vendas.",
+   "aula": "S5",
+   "modulo": 2,
+   "id": "sdbd494f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Cabeçalho, item e divisão",
+   "verso": "Cabeçalho = cliente e datas; item = material e preço; divisão = data e quantidade confirmada.",
+   "aula": "S8",
+   "modulo": 3,
+   "id": "sda8343e"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Ordem com referência",
+   "verso": "Copia cliente, itens e preço da cotação; o fluxo liga os dois.",
+   "aula": "S7",
+   "modulo": 3,
+   "id": "sdfcb366"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Motivo de recusa",
+   "verso": "VBAP-ABGRU: encerra o item sem remessa.",
+   "aula": "S10",
+   "modulo": 3,
+   "id": "sdaacd92"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Bloqueio de remessa",
+   "verso": "VBAK-LIFSK: a ordem não entra na VL10A/VL01N.",
+   "aula": "S10",
+   "modulo": 3,
+   "id": "sd20effd"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "ATP",
+   "verso": "Verificação de disponibilidade: estoque − necessidades + entradas previstas.",
+   "aula": "S11",
+   "modulo": 3,
+   "id": "sd6b2585"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Data de remessa x data de disponibilidade",
+   "verso": "A confirmação calcula para trás: transporte, carregamento, picking.",
+   "aula": "S11",
+   "modulo": 3,
+   "id": "sd35b105"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Regra de cálculo A / C",
+   "verso": "Percentual / quantidade (por unidade).",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sda82155"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Condição manual",
+   "verso": "Entra só digitada no documento (ex.: desconto especial).",
+   "aula": "S13",
+   "modulo": 4,
+   "id": "sdf70893"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Tipo de novo cálculo B",
+   "verso": "Recalcula tudo (B); C mantém componentes manuais.",
+   "aula": "S13",
+   "modulo": 4,
+   "id": "sdf197dc"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "PR00",
+   "verso": "Preço bruto do material.",
+   "aula": "S12",
+   "modulo": 4,
+   "id": "sd7ab915"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "K004 / K007",
+   "verso": "Desconto por material / por cliente.",
+   "aula": "S14",
+   "modulo": 4,
+   "id": "sdbb439a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Escala",
+   "verso": "Valor muda conforme a quantidade (ex.: acima de 100 unidades).",
+   "aula": "S14",
+   "modulo": 4,
+   "id": "sdbdc094"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Condição de frete",
+   "verso": "Cobrada do cliente na fatura; chave de conta ERF.",
+   "aula": "S14",
+   "modulo": 4,
+   "id": "sd84a148"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Picking",
+   "verso": "Separar a mercadoria no depósito; quantidade na remessa.",
+   "aula": "S15",
+   "modulo": 5,
+   "id": "sdc8af0a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Remessa sem saída",
+   "verso": "Status de saída pendente: não fatura, estoque não baixou.",
+   "aula": "S17",
+   "modulo": 5,
+   "id": "sd810fa1"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Estorno 602",
+   "verso": "Desfaz a 601 (VL09); a fatura precisa ser estornada antes.",
+   "aula": "S17",
+   "modulo": 5,
+   "id": "sd5aa4cd"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Verificação de crédito estática x dinâmica",
+   "verso": "Estática: tudo em aberto. Dinâmica: só o que vence até o horizonte.",
+   "aula": "S18",
+   "modulo": 5,
+   "id": "sd96a17d"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Categoria de risco",
+   "verso": "Classe de risco do cliente que define a regra de verificação.",
+   "aula": "S18",
+   "modulo": 5,
+   "id": "sdbb07a1"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "F2",
+   "verso": "Fatura normal.",
+   "aula": "S19",
+   "modulo": 6,
+   "id": "sd28028d"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "G2 / L2",
+   "verso": "Nota de crédito / de débito (com base em solicitação de crédito/débito).",
+   "aula": "S22",
+   "modulo": 6,
+   "id": "sd7738ee"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "S1",
+   "verso": "Estorno de fatura.",
+   "aula": "S22",
+   "modulo": 6,
+   "id": "sd311ee6"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Faturamento coletivo",
+   "verso": "Várias remessas do mesmo pagador, data e condições numa só fatura.",
+   "aula": "S20",
+   "modulo": 6,
+   "id": "sde2181c"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Divisão da fatura",
+   "verso": "Critérios diferentes (pagador, cond. pagamento) geram faturas separadas.",
+   "aula": "S20",
+   "modulo": 6,
+   "id": "sda9df5d"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Documento contábil da fatura",
+   "verso": "D cliente; C receita (ERL) e impostos; na saída: D custo das vendas, C estoque.",
+   "aula": "S21",
+   "modulo": 6,
+   "id": "sde4e7c5"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Ordem de devolução (RE)",
+   "verso": "Com referência à fatura; gera remessa de devolução e nota de crédito.",
+   "aula": "S23",
+   "modulo": 6,
+   "id": "sd1284bc"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Consignação: KA / KR",
+   "verso": "Coleta (devolve ao estoque próprio, 632) / devolução de consignação (634).",
+   "aula": "S24",
+   "modulo": 7,
+   "id": "sd083b11"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Venda direta",
+   "verso": "Fornecedor entrega no cliente: TAS → requisição → pedido → MIRO e fatura sem remessa.",
+   "aula": "S25",
+   "modulo": 7,
+   "id": "sd4cd08f"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "NF de saída",
+   "verso": "Gerada pela fatura; CFOP, NCM, impostos e chave de acesso.",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sd130185"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "CFOP 5102 / 6102",
+   "verso": "Revenda de mercadoria dentro / fora do estado.",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sda77ce7"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Status 100 da NF-e",
+   "verso": "Autorizada pela SEFAZ.",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sdc13546"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Cancelamento de NF-e",
+   "verso": "Até 24 h da autorização (regra geral); depois, nota de devolução/entrada.",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sd63a3d6"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Grupo IBS/CBS na NF-e",
+   "verso": "Obrigatório na NF-e do regime regular desde 3/8/2026.",
+   "aula": "S27",
+   "modulo": 8,
+   "id": "sdd85cd1"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Fluxo de documentos",
+   "verso": "Primeiro passo de todo chamado de SD: onde o processo parou.",
+   "aula": "S29",
+   "modulo": 9,
+   "id": "sdf26200"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Roteiro de chamado SD",
+   "verso": "Documento → fluxo → status → log (incompletude, crédito, VFX3) → customizing.",
+   "aula": "S29",
+   "modulo": 9,
+   "id": "sddc257a"
+  },
+  {
+   "tipo": "conceito",
+   "frente": "Status geral do documento",
+   "verso": "A = não processado, B = parcial, C = concluído.",
+   "aula": "S28",
+   "modulo": 9,
+   "id": "sd325d86"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Preço PR00 ausente na ordem",
+   "verso": "Sem registro válido na data (VK13 validade) ou procedimento errado: criar/ajustar e Novo cálculo.",
+   "aula": "S13",
+   "modulo": 4,
+   "id": "sda31273"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Ordem bloqueada por crédito",
+   "verso": "Limite excedido: liberar na VKM1 (com aprovação) ou aumentar limite.",
+   "aula": "S18",
+   "modulo": 5,
+   "id": "sd316a69"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Remessa não cria: \"nenhum item a fornecer\"",
+   "verso": "Bloqueio de remessa, data de remessa futura ou item recusado.",
+   "aula": "S15",
+   "modulo": 5,
+   "id": "sd4ac883"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Saída de mercadorias com erro de estoque",
+   "verso": "Estoque livre insuficiente no depósito/centro: MMBE e transferência.",
+   "aula": "S16",
+   "modulo": 5,
+   "id": "sdeeafeb"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Não estorna saída: fatura existe",
+   "verso": "Estornar a fatura (VF11) antes da VL09.",
+   "aula": "S17",
+   "modulo": 5,
+   "id": "sd78197f"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Fatura com conta errada",
+   "verso": "Grupo de class. contábil no cliente ou material diferente do esperado: VKOA.",
+   "aula": "S21",
+   "modulo": 6,
+   "id": "sde1c94d"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Material não vendável na área de vendas",
+   "verso": "Falta a visão de vendas (MVKE) para org. vendas/canal.",
+   "aula": "S5",
+   "modulo": 2,
+   "id": "sd1f4971"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Cliente não definido na área de vendas",
+   "verso": "Falta KNVV (dados de vendas) do BP para a área.",
+   "aula": "S4",
+   "modulo": 2,
+   "id": "sdaaf705"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Venda direta sem pedido de compra",
+   "verso": "Categoria TAS sem requisição convertida: ME57/ME21N.",
+   "aula": "S25",
+   "modulo": 7,
+   "id": "sd7521de"
+  },
+  {
+   "tipo": "erro",
+   "frente": "NF-e rejeitada",
+   "verso": "Ler o código de rejeição no J1BNFE, corrigir dado e reenviar.",
+   "aula": "S26",
+   "modulo": 8,
+   "id": "sd3b7282"
+  },
+  {
+   "tipo": "erro",
+   "frente": "IBS/CBS faltando na NF de saída",
+   "verso": "Regra de imposto não encontrada para NCM/CFOP: J1BTAX.",
+   "aula": "S27",
+   "modulo": 8,
+   "id": "sd7bb9ef"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Nota de crédito sem valor",
+   "verso": "Solicitação de crédito (G2) bloqueada para faturamento: liberar.",
+   "aula": "S22",
+   "modulo": 6,
+   "id": "sd3e4bd4"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Item fora do faturamento coletivo",
+   "verso": "Critério de divisão diferente: fatura separada por design.",
+   "aula": "S20",
+   "modulo": 6,
+   "id": "sd6161c5"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Chamado: \"o cliente não recebeu a nota\"",
+   "verso": "Ver fluxo, status da NF-e e mensagens (VF31/NACE).",
+   "aula": "S30",
+   "modulo": 9,
+   "id": "sd9614d6"
+  },
+  {
+   "tipo": "erro",
+   "frente": "Chamado: \"a ordem sumiu da lista\"",
+   "verso": "Filtros da VA05 (data, área de vendas) ou ordem já concluída/recusada.",
+   "aula": "S30",
+   "modulo": 9,
+   "id": "sd088259"
   }
  ]
 }

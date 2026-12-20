@@ -81,7 +81,7 @@ function cardsW(){
 function widget(){var L=list(),cd=cardDay();if(cd){var x=Flash.cards[cd.id];cd.t=x?TIPO[x.tipo]||'':''}return {mis:L.map(function(m){return {t:m.t,c:m.c,n:m.n,ok:m.ok}}),card:cd,cards:cardsW()}}
 
 /* ================= Mapa das tabelas ================= */
-var LANES=[
+var LANES0=[
  ['Dados mestres','🧱',['MARA','MAKT','MARC','MARD','MBEW','LFA1','EINE','EORD']],
  ['Compras','🛒',['EBAN','EKKO','EKPO','EKBE']],
  ['Estoque','📦',['MATDOC','MKPF','RESB','MCHB','MCH1']],
@@ -90,7 +90,7 @@ var LANES=[
  ['Nota fiscal (Brasil)','🇧🇷',['J_1BNFDOC','J_1BNFLIN','J_1BNFSTX']],
  ['Configuração e auditoria','⚙️',['T001W','T001L','T156','MARV','CDHDR','CDPOS']]
 ];
-var LINKS=[
+var LINKS0=[
  ['MARA','MAKT','MATNR'],['MARA','MARC','MATNR'],['MARC','MARD','MATNR + WERKS'],['MARC','MBEW','MATNR + BWKEY (= centro)'],['MARC','T001W','WERKS'],
  ['MARD','T001L','WERKS + LGORT'],['LFA1','EINE','LIFNR'],['MARA','EINE','MATNR'],['MARC','EORD','MATNR + WERKS'],['EORD','LFA1','LIFNR'],
  ['EBAN','EKPO','EBELN (pedido gerado)'],['EBAN','MARA','MATNR'],['EKKO','EKPO','EBELN'],['EKKO','LFA1','LIFNR'],['EKPO','MARA','MATNR'],
@@ -103,7 +103,7 @@ var LINKS=[
  ['J_1BNFLIN','J_1BNFSTX','DOCNUM + ITMNUM'],['J_1BNFLIN','MARA','MATNR'],['EKKO','CDHDR','OBJECTID = EBELN (classe EINKBELEG)'],
  ['CDHDR','CDPOS','OBJECTCLAS + OBJECTID + CHANGENR'],['MARV','MATDOC','período aberto para lançar (MMRV)']
 ];
-var PATHS=[
+var PATHS0=[
  {id:'fat',t:'Fatura não bate com o pedido',ts:['EKKO','EKPO','EKBE','RBKP','RSEG'],d:'Veja o pedido (EKKO/EKPO), o histórico no EKBE (VGABE 1 = entrada, 2 = fatura) e compare quantidade e valor com a fatura em RBKP/RSEG. Se a fatura passou da tolerância, RBKP fica com bloqueio.'},
  {id:'est',t:'Estoque divergente',ts:['MARD','MATDOC','T156','MBEW','ACDOCA'],d:'MARD mostra o saldo; MATDOC tem cada movimento (BWART em T156). O valor do estoque está no MBEW e o lançamento contábil no ACDOCA.'},
  {id:'nf',t:'Imposto errado na nota',ts:['RBKP','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX'],d:'A partir da fatura (RBKP), ache a nota fiscal (J_1BNFDOC), os itens (CFOP e NCM em J_1BNFLIN) e os impostos por item em J_1BNFSTX (ICMS, IPI, PIS, COFINS, IBS, CBS).'},
@@ -114,12 +114,44 @@ var PATHS=[
  {id:'grir',t:'Conta GR/IR não fecha',ts:['EKBE','RBKP','ACDOCA','BSIK'],d:'Compare entradas e faturas do item no EKBE: quantidade recebida e faturada têm que bater. A diferença fica na conta WRX do ACDOCA até a fatura, um ajuste (MR11) ou um estorno.'},
  {id:'mrp',t:'Material sem fonte / não existe no centro',ts:['MARA','MARC','EORD','EINE','LFA1'],d:'Material sem MARC não existe no centro. A lista de fontes (EORD) e o registro info (EINE) dizem de quem comprar e por quanto.'}
 ];
+/* SD: mesmas telas, outras tabelas */
+var LANES_SD=[
+ ['Dados mestres','🧱',['KNA1','KNB1','KNVV','MARA','MVKE']],
+ ['Preço','🏷️',['A304','A305','KONP','PRCD_ELEMENTS']],
+ ['Vendas','🛒',['VBAK','VBAP','VBEP','VBKD']],
+ ['Remessa','🚚',['LIKP','LIPS','MATDOC']],
+ ['Fatura e contabilidade','🧾',['VBRK','VBRP','C001','BKPF','ACDOCA']],
+ ['Fluxo e crédito','🔗',['VBFA','UKMBP_CMS_SGM']],
+ ['Nota fiscal (Brasil)','🇧🇷',['J_1BNFDOC','J_1BNFLIN','J_1BNFSTX']],
+ ['Configuração','⚙️',['TVAK','TVAP','TVFK']]
+];
+var LINKS_SD=[
+ ['KNA1','KNB1','KUNNR'],['KNA1','KNVV','KUNNR'],['KNVV','VBAK','KUNNR + área de vendas'],['MARA','MVKE','MATNR'],['MVKE','VBAP','MATNR + VKORG + VTWEG (MTPOS → PSTYV)'],
+ ['A305','KONP','KNUMH'],['A304','KONP','KNUMH'],['KONP','PRCD_ELEMENTS','KNUMH (registro usado)'],['VBAK','PRCD_ELEMENTS','KNUMV'],
+ ['VBAK','VBAP','VBELN'],['VBAP','VBEP','VBELN + POSNR'],['VBAK','VBKD','VBELN'],['VBAK','TVAK','AUART'],['VBAP','TVAP','PSTYV'],
+ ['VBAP','LIPS','VGBEL + VGPOS'],['LIKP','LIPS','VBELN'],['LIKP','MATDOC','XBLNR/LE_VBELN (saída 601)'],
+ ['LIPS','VBRP','VGBEL + VGPOS'],['VBRK','VBRP','VBELN'],['VBRK','TVFK','FKART'],['VBRP','VBAP','AUBEL + AUPOS'],
+ ['VBRK','BKPF','AWKEY = VBELN (AWTYP VBRK)'],['BKPF','ACDOCA','BUKRS + BELNR + GJAHR'],['C001','ACDOCA','KTGRD + KTGRM + KVSL → conta'],['KNVV','C001','KTGRD'],['MVKE','C001','KTGRM'],
+ ['VBFA','VBAK','VBELV (anterior)'],['VBFA','LIKP','VBELN (seguinte)'],['VBFA','VBRK','VBELN (seguinte)'],['KNA1','UKMBP_CMS_SGM','PARTNER = KUNNR'],
+ ['VBRK','J_1BNFDOC','REFKEY da nota = fatura'],['J_1BNFDOC','J_1BNFLIN','DOCNUM'],['J_1BNFLIN','J_1BNFSTX','DOCNUM + ITMNUM']
+];
+var PATHS_SD=[
+ {id:'ord',t:'Ordem não vai para remessa',ts:['VBAK','VBAP','VBEP','UKMBP_CMS_SGM'],d:'Na VBAK veja status de crédito (CMGST), bloqueio de remessa (LIFSK) e incompletude; na VBAP, motivo de recusa (ABGRU); na VBEP, se há quantidade confirmada. Crédito: limite no UKMBP_CMS_SGM.'},
+ {id:'fat',t:'Remessa não foi faturada',ts:['LIKP','VBFA','VBAK','VBRK'],d:'LIKP mostra se a saída foi lançada (WBSTK). A VBFA diz se já existe fatura. Na VBAK da ordem, veja o bloqueio de faturamento (FAKSK).'},
+ {id:'cta',t:'Fatura sem documento contábil',ts:['VBRK','KNVV','MVKE','C001'],d:'VBRK-RFBSK diferente de C indica problema na transferência. A conta vem da C001 (VKOA) pelo grupo do cliente (KNVV-KTGRD), do material (MVKE-KTGRM) e da chave de conta.'},
+ {id:'prc',t:'Preço errado na ordem',ts:['VBAK','PRCD_ELEMENTS','KONP','A305'],d:'PRCD_ELEMENTS (KONV no ECC) guarda as condições do documento com o registro usado (KNUMH). Volte ao KONP e à tabela de condição para ver validade e chave.'},
+ {id:'nf',t:'Imposto ou CFOP errado na NF',ts:['VBRK','J_1BNFDOC','J_1BNFLIN','J_1BNFSTX'],d:'Da fatura (VBRK) ache a NF (J_1BNFDOC), os itens com CFOP e NCM (J_1BNFLIN) e os impostos por item (J_1BNFSTX), inclusive IBS e CBS.'},
+ {id:'flx',t:'De que ordem veio esta fatura?',ts:['VBRK','VBRP','LIPS','VBAP'],d:'VBRP-AUBEL guarda a ordem e VGBEL a remessa de cada item faturado; ou siga a VBFA de trás para frente.'}
+];
+var EXTRA_SD={KONP:'Itens do registro de condição: montante, unidade, escala.',MARA:'Dados gerais do material.'};
+var LANES=LANES0,LINKS=LINKS0,PATHS=PATHS0,MMOD=null;
 var EXTRA={MAKT:'Texto breve do material por idioma (SPRAS).',RKPF:'Cabeçalho da reserva.',T001W:'Centros (WERKS) e a área de avaliação (BWKEY).',T001L:'Depósitos de cada centro.',IKPF:'Cabeçalho do documento de inventário.',ISEG:'Itens do inventário.',MCH1:'Lote no nível material: vencimento, fornecedor.',MCHB:'Estoque por lote e depósito.'};
 var TAB=null;
 function tabs(){if(TAB)return TAB;TAB={};((window.CONSULTA&&CONSULTA.tab)||[]).forEach(function(t){TAB[t.k]=t});return TAB}
 function nb(k){var r=[];LINKS.forEach(function(l){if(l[0]===k)r.push([l[1],l[2]]);else if(l[1]===k)r.push([l[0],l[2]])});return r}
 var msel=null,mpath=null;
 function mapa(h){
+ var md=window.Modulos&&Modulos.ativo()==='sd'?'sd':'mm';if(md!==MMOD){MMOD=md;msel=null;mpath=null;LANES=md==='sd'?LANES_SD:LANES0;LINKS=md==='sd'?LINKS_SD:LINKS0;PATHS=md==='sd'?PATHS_SD:PATHS0;if(md==='sd')Object.keys(EXTRA_SD).forEach(function(k){if(!EXTRA[k])EXTRA[k]=EXTRA_SD[k]})}
  ctx.header('Mapa das tabelas','',true);ctx.nav('mais');
  if(h[1]&&tabs()[h[1]])msel=h[1];
  var T=tabs();
@@ -327,9 +359,9 @@ var CQ=null;
 function camposLoad(cb){if(window.CAMPOS)return cb();var s=document.createElement('script');s.src='campos/campos.js';s.onload=cb;document.head.appendChild(s)}
 function campos(){
  camposLoad(function(){
-  var D=window.CAMPOS;ctx.header('Qual é este campo?','Telas do simulador',true);ctx.nav('revisar');
-  if(!CQ||CQ.i>=CQ.qs.length&&CQ.reset){var all=[];Object.keys(D).forEach(function(k){D[k].f.forEach(function(f){all.push({tx:k,f:f})})});
-   all.sort(function(){return Math.random()-.5});CQ={qs:all.slice(0,8),i:0,ok:0,ans:null}}
+  var md=window.Modulos?Modulos.ativo():'mm',D={};Object.keys(window.CAMPOS).forEach(function(k){if((window.CAMPOS[k].m||'mm')===md)D[k]=window.CAMPOS[k]});ctx.header('Qual é este campo?','Telas do simulador',true);ctx.nav('revisar');
+  if(!CQ||CQ.md!==md||CQ.i>=CQ.qs.length&&CQ.reset){var all=[];Object.keys(D).forEach(function(k){D[k].f.forEach(function(f){all.push({tx:k,f:f})})});
+   all.sort(function(){return Math.random()-.5});CQ={qs:all.slice(0,8),i:0,ok:0,ans:null,md:md}}
   if(CQ.i>=CQ.qs.length){ctx.view.innerHTML='<div class="card lend-hero win"><div class="lend-c">🧩</div><h2>'+CQ.ok+' de '+CQ.qs.length+'</h2><p>Reconhecer os campos de cara é o que deixa você rápido no suporte: o usuário manda o print e você já sabe o que olhar.</p><button class="btn3d w" id="cqa">Outra rodada</button></div>';
    document.getElementById('cqa').onclick=function(){CQ=null;campos()};return}
   var it=CQ.qs[CQ.i],S=D[it.tx],f=it.f,labels=[];Object.keys(D).forEach(function(k){D[k].f.forEach(function(x){if(labels.indexOf(x[0])<0)labels.push(x[0])})});

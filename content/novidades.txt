@@ -1,3 +1,6 @@
+SD revisão update
+SD completo como o MM: mapa do ciclo de vendas, mapa das tabelas, "Qual é este campo?" com telas de vendas, conquistas do SD, inglês de ticket de vendas e mensagens de erro na consulta. Questões 72 → 137 (simulado agora com 60), tarefas 12 → 22, cartões 64 → 176 e apostila com estudo de caso de ponta a ponta, glossário e exercícios.
+
 SD update
 Módulo novo: SD (Vendas e Distribuição). 30 aulas da cotação à NF-e de saída, apostila de 13 capítulos, 72 questões e 12 tarefas da C_TS462, 64 cartões e 7 chamados de vendas na fila do simulador. O simulador ganhou ordem, remessa, fatura, preço, crédito, VKOA e IBS/CBS na saída.
 

@@ -136,6 +136,10 @@ Os códigos dos impostos no simulador são ilustrativos: cada empresa tem o seu 
 
 **Estorno.** `VL09` (602), só sem fatura válida; com fatura, primeiro `VF11`.
 
+**Monitorar e criar em massa.** `VL10A` lista os itens de ordem vencidos para remessa (por local de expedição e data) e cria as remessas de uma vez; o log mostra o que não foi criado e por quê. `VL06O` é o monitor de remessas de saída: para picking, para saída de mercadorias, para faturamento. No dia a dia do suporte, é ali que se vê a fila parada.
+
+**Datas da remessa.** A ordem calcula para trás a partir da data pedida pelo cliente: tempo de trânsito, de carregamento e de picking (rota e local de expedição). Remessa com data futura não aparece na seleção de hoje; aumentar a data de seleção na VL10A resolve.
+
 **Erros comuns.**
 
 | Mensagem | Causa | Ação |
@@ -155,6 +159,10 @@ Os códigos dos impostos no simulador são ilustrativos: cada empresa tem o seu 
 | Limite | `UKM_BP` (BP papel UKM000), UKMBP_CMS_SGM | `FD32`/`FD33`, KNKK |
 | Exposição | UKM_ITEM | S066/S067 |
 | Liberação | `VKM1` / UKM_CASE | `VKM1` |
+
+**Tipos de verificação.** Estática: compara toda a exposição com o limite. Dinâmica: considera só o que vence até um horizonte (por exemplo, 30 dias), útil para clientes com pedidos programados. Documento máximo: bloqueia uma ordem acima de um valor, mesmo com limite. A regra vem da combinação área de controle de crédito + categoria de risco do cliente + grupo de crédito do documento (`OVA8` no ECC; regras do SAP Credit Management no S/4HANA).
+
+**Quando a verificação roda.** Na gravação da ordem e, se configurado, na remessa e na saída de mercadorias. Uma ordem liberada que é modificada (mais quantidade, mais valor) pode voltar a bloquear.
 
 **Quem decide.** A área de crédito libera ou revê o limite. O suporte mostra a causa (exposição x limite) e encaminha.
 
@@ -298,3 +306,62 @@ Chaves de conta comuns: ERL receita, ERS deduções, ERF frete, EVV/ERU conforme
 | NF sem IBS/CBS | Regra fiscal faltando | Regra + estorno e nova fatura |
 | Devolução sem nota de referência | RE criada sem referência | RE com referência à fatura |
 | CFOP errado | Utilização do material ou região | Cadastro do material/cliente, determinação de CFOP |
+
+## 14. Estudo de caso de ponta a ponta
+
+Siga com o simulador aberto. Cliente 300100 (Comercial Beta, SP), material EST-5P, 10 unidades.
+
+1. **Cotação (`VA21`).** Área 1000/10/00; a cotação tem validade. Grave e anote o número (2000...).
+2. **Ordem com referência (`VA01`).** Tipo OR, botão Criar com referência, aba Cotação. Itens e preço vêm da cotação; o fluxo liga os dois. Confira na aba Condições: PR00 da A305 ou da A304, descontos e impostos.
+3. **Disponibilidade.** A linha de divisão mostra a data confirmada. Se faltar estoque, a confirmação vai para outra data.
+4. **Crédito.** Ao gravar, o sistema compara a exposição com o limite. Para ver um bloqueio, faça o mesmo com o cliente 300110 (limite 20.000) e uma quantidade alta; libere na `VKM1`.
+5. **Remessa (`VL01N`).** Local de expedição 1100, data de hoje. Picking de 10 no depósito; Registrar saída de mercadorias: movimento 601 (veja na `MB03`) e lançamento de custo das vendas x estoque.
+6. **Fatura (`VF04` ou `VF01`).** A remessa aparece no índice; fature. O número da fatura (9000...) é também o do documento contábil: débito cliente, crédito receita (VKOA, ERL), impostos.
+7. **NF de saída (`J1BNFE`).** Status, CFOP 5101 (venda de produção dentro do estado) e o grupo IBS/CBS.
+8. **Recebimento (`FBL5N`).** A partida do cliente está em aberto até o pagamento (F-28 no FI).
+
+**O que olhar no fluxo de documentos ao final:** cotação → ordem → remessa → saída (documento de material) → fatura → documento contábil e NF. Se um elo falta, é ali que o chamado começa.
+
+**Variações para treinar.** CAR-150 (preço vencido em 30.11: ordem incompleta para faturamento até o novo registro e o Novo cálculo); BAL-200 (item TAS, sem remessa; requisição de compra para o fornecedor); 300120 (grupo de class. contábil 03, coligada: sem conta na VKOA, fatura cai na VFX3).
+
+## 15. Glossário e exercícios
+
+**Glossário rápido.**
+
+| Termo | Significado |
+| --- | --- |
+| AG, WE, RE, RG | Emissor da ordem, recebedor da mercadoria, recebedor da fatura, pagador |
+| ATP | Verificação de disponibilidade |
+| Área de vendas | Org. vendas + canal + setor de atividade |
+| Categoria de item | Comportamento do item (TAN, TAS, REN, KBN...) |
+| Chave de conta | Liga a condição à conta (ERL, ERS, ERF) |
+| Controle de cópia | O que um documento copia do anterior (VTAA, VTLA, VTFL) |
+| Esquema de incompletude | Campos obrigatórios e o que a falta bloqueia |
+| Exposição de crédito | Ordens + remessas + faturas em aberto |
+| Fluxo de documentos | Cadeia de documentos (VBFA) |
+| Índice de faturamento | Lista do que está pronto para faturar (VF04) |
+| Linha de divisão | Data e quantidade confirmadas do item |
+| Local de expedição | De onde a remessa sai |
+| O2C | Order to cash |
+| Procedimento de cálculo | Esquema de preço do documento |
+| Sequência de acesso | Ordem de busca das tabelas de condição |
+| Venda direta | Fornecedor entrega direto ao cliente (TAS) |
+
+**Exercícios.** Responda e confira na linha de baixo.
+
+1. Uma ordem não aparece para criar remessa. Onde você olha primeiro?
+   *Log de incompletude (VA03 ou `V.02`) e bloqueio de remessa no cabeçalho; depois crédito na `VKM1`.*
+2. A fatura foi gravada, mas a `FBL5N` não mostra a partida do cliente. O que aconteceu?
+   *A fatura não passou para a contabilidade: ver `VFX3` (em geral, conta não encontrada na `VKOA`).*
+3. O cliente mudou de estado e as notas saem com CFOP 5101. Por quê?
+   *A região do cliente no BP ainda é a antiga, ou a determinação de CFOP não considera a nova; corrigir o cadastro e refaturar conforme o fiscal.*
+4. O preço do material mudou ontem, mas a ordem de hoje cedo saiu com o valor antigo. É erro?
+   *Não necessariamente: o registro novo vale a partir da data de início; ordens gravadas antes não recalculam sozinhas. Se o comercial quiser, Novo cálculo na VA02.*
+5. Precisa estornar a saída de mercadorias de uma remessa já faturada. Qual a ordem dos passos?
+   *Estornar a fatura (`VF11`), depois a saída (`VL09`), corrigir e refazer.*
+6. Na venda direta, o cliente pede a nota, mas não há remessa. Está certo?
+   *Sim: o item TAS é faturado com base na fatura do fornecedor (relevância F); não há remessa nem saída no seu estoque.*
+7. Uma nota de crédito G2 não aparece para faturar. Por quê?
+   *A solicitação G2 nasce com bloqueio de faturamento (08) para aprovação; liberar na VA02.*
+8. A NF de saída foi autorizada sem o grupo IBS/CBS em setembro de 2026. Qual a gravidade?
+   *Alta para o regime regular: o grupo é obrigatório desde 03/08/2026. Corrigir a regra fiscal e tratar a nota com o fiscal (estorno e nova emissão, ou o procedimento que a empresa definir).*
