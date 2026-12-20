@@ -1,486 +1,742 @@
 {
-"versao": 1,
-"nota": "Inglês de chamado. m = g (todos os módulos) ou id do módulo (só nele).",
-"cartoes": [
-{
-"tipo": "ingles",
-"frente": "Goods receipt (GR)",
-"verso": "Entrada de mercadorias (MIGO, movimento 101).",
-"modulo": "en",
-"id": "c5f634b",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Invoice receipt (IR)",
-"verso": "Recebimento/registro da fatura (MIRO).",
-"modulo": "en",
-"id": "cb2dc3c",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "GR/IR clearing account",
-"verso": "Conta de compensação entrada/fatura: fica com saldo enquanto a entrada e a fatura não batem.",
-"modulo": "en",
-"id": "c883deb",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Purchase requisition (PR)",
-"verso": "Requisição de compra (ME51N).",
-"modulo": "en",
-"id": "c8a5860",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Purchase order (PO)",
-"verso": "Pedido de compra (ME21N).",
-"modulo": "en",
-"id": "cc9af49",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Vendor / Supplier",
-"verso": "Fornecedor (no S/4HANA, parceiro de negócios na BP).",
-"modulo": "en",
-"id": "ca34599",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Plant",
-"verso": "Centro (WERKS).",
-"modulo": "en",
-"id": "c2751e0",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Storage location",
-"verso": "Depósito (LGORT).",
-"modulo": "en",
-"id": "c3841f7",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Company code",
-"verso": "Empresa (BUKRS).",
-"modulo": "en",
-"id": "c73ec39",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Movement type",
-"verso": "Tipo de movimento (101, 201, 311...).",
-"modulo": "en",
-"id": "cf0f4a2",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Valuation class",
-"verso": "Classe de avaliação (liga o material às contas na OBYC).",
-"modulo": "en",
-"id": "c45a278",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Account determination",
-"verso": "Determinação de contas automática (OBYC).",
-"modulo": "en",
-"id": "cff3809",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Posting period is closed",
-"verso": "O período de lançamento está fechado (M7 053, ver MMRV).",
-"modulo": "en",
-"id": "c3543c3",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Deficit of unrestricted-use stock",
-"verso": "Falta estoque de utilização livre (M7 021).",
-"modulo": "en",
-"id": "ca0e372",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Release strategy",
-"verso": "Estratégia de liberação (aprovação de requisição ou pedido).",
-"modulo": "en",
-"id": "cc2b18e",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Blocked for payment",
-"verso": "Bloqueado para pagamento (fatura com bloqueio, MRBR).",
-"modulo": "en",
-"id": "cd534d9",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Price variance",
-"verso": "Divergência de preço entre pedido e fatura.",
-"modulo": "en",
-"id": "c633241",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Quantity variance",
-"verso": "Divergência de quantidade.",
-"modulo": "en",
-"id": "cc26b3d",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Tolerance limit",
-"verso": "Limite de tolerância.",
-"modulo": "en",
-"id": "c544def",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Reversal / Cancel",
-"verso": "Estorno (MIGO, MR8M).",
-"modulo": "en",
-"id": "cb55a62",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Batch",
-"verso": "Lote.",
-"modulo": "en",
-"id": "c51ffe9",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Serial number",
-"verso": "Número de série.",
-"modulo": "en",
-"id": "c346027",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Physical inventory",
-"verso": "Inventário físico (MI01, MI04, MI07).",
-"modulo": "en",
-"id": "cc29bc2",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Info record",
-"verso": "Registro info de compras (ME11).",
-"modulo": "en",
-"id": "c9dd4a3",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Source list",
-"verso": "Lista de fontes (ME01).",
-"modulo": "en",
-"id": "ce56f9a",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Outline agreement",
-"verso": "Contrato ou programa de remessas.",
-"modulo": "en",
-"id": "c1a1093",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Scheduling agreement",
-"verso": "Programa de remessas (ME31L).",
-"modulo": "en",
-"id": "c2ef787",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Consignment",
-"verso": "Consignação (estoque do fornecedor no cliente).",
-"modulo": "en",
-"id": "c0b98d1",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Subcontracting",
-"verso": "Subcontratação (beneficiamento por terceiro).",
-"modulo": "en",
-"id": "cce1f0a",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Stock transport order (STO)",
-"verso": "Pedido de transferência entre centros (UB).",
-"modulo": "en",
-"id": "c24f850",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Authorization missing",
-"verso": "Falta autorização. Peça a SU53 logo depois do erro.",
-"modulo": "en",
-"id": "c6a9db9",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Short dump",
-"verso": "Dump ABAP (ST22).",
-"modulo": "en",
-"id": "c36526d",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Transport request",
-"verso": "Request de transporte (SE09, STMS).",
-"modulo": "en",
-"id": "cad99fe",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Root cause",
-"verso": "Causa raiz.",
-"modulo": "en",
-"id": "ca3c25c",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Workaround",
-"verso": "Solução de contorno, provisória.",
-"modulo": "en",
-"id": "c7aebfa",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Steps to reproduce",
-"verso": "Passos para reproduzir o erro.",
-"modulo": "en",
-"id": "caa6be9",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Expected vs. actual behavior",
-"verso": "Comportamento esperado x o que aconteceu.",
-"modulo": "en",
-"id": "cd00ea8",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Please provide a screenshot of the error message",
-"verso": "Por favor, envie um print da mensagem de erro.",
-"modulo": "en",
-"id": "c075dd5",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Could you please share the document number?",
-"verso": "Pode passar o número do documento?",
-"modulo": "en",
-"id": "c9be908",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "The issue cannot be reproduced",
-"verso": "Não conseguimos reproduzir o problema.",
-"modulo": "en",
-"id": "cebb3e9",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Pending customer feedback",
-"verso": "Aguardando retorno do cliente.",
-"modulo": "en",
-"id": "c47a2f5",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "We are investigating the issue",
-"verso": "Estamos investigando o problema.",
-"modulo": "en",
-"id": "c4989ae",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Please confirm if the issue is resolved so we can close the ticket",
-"verso": "Confirme se resolveu para podermos fechar o chamado.",
-"modulo": "en",
-"id": "ca8130f",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Escalate to L4",
-"verso": "Escalar para o nível 4 (especialista).",
-"modulo": "en",
-"id": "c0a68ab",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Priority 1 (P1) / Critical",
-"verso": "Prioridade 1: crítico, parou a operação.",
-"modulo": "en",
-"id": "ca579ee",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "SLA (Service Level Agreement)",
-"verso": "Acordo de nível de serviço: prazo de resposta e de solução.",
-"modulo": "en",
-"id": "cc10ada",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Business impact",
-"verso": "Impacto no negócio.",
-"modulo": "en",
-"id": "c486590",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Production system (PRD)",
-"verso": "Ambiente de produção.",
-"modulo": "en",
-"id": "cd98593",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Quality system (QAS)",
-"verso": "Ambiente de qualidade/testes.",
-"modulo": "en",
-"id": "ccbe148",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Configuration change",
-"verso": "Mudança de customizing.",
-"modulo": "en",
-"id": "cb69730",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Custom code (Z program)",
-"verso": "Código do cliente (programas Z).",
-"modulo": "en",
-"id": "c8309bd",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Standard SAP behavior",
-"verso": "Comportamento padrão do SAP (não é erro).",
-"modulo": "en",
-"id": "c7ee444",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "SAP Note / KBA",
-"verso": "Nota SAP / artigo da base de conhecimento.",
-"modulo": "en",
-"id": "cd195c1",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Tax code",
-"verso": "Código de imposto (IVA).",
-"modulo": "en",
-"id": "c14db61",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Tax reform (IBS/CBS)",
-"verso": "Reforma tributária (IBS e CBS).",
-"modulo": "en",
-"id": "cebf677",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Fiscal document / Nota fiscal",
-"verso": "Documento fiscal brasileiro (J1B3N).",
-"modulo": "en",
-"id": "c845561",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Duplicate invoice check",
-"verso": "Verificação de fatura em duplicidade.",
-"modulo": "en",
-"id": "ce2ddc1",
-"m": "mm"
-},
-{
-"tipo": "ingles",
-"frente": "Open item",
-"verso": "Partida em aberto.",
-"modulo": "en",
-"id": "c2c36a4",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Cleared item",
-"verso": "Partida compensada.",
-"modulo": "en",
-"id": "cc02e9a",
-"m": "g"
-},
-{
-"tipo": "ingles",
-"frente": "Change log / Change documents",
-"verso": "Log de modificações (CDHDR/CDPOS).",
-"modulo": "en",
-"id": "c9d3178",
-"m": "g"
-}
-]
+ "versao": 1,
+ "nota": "Inglês de chamado. m = g (todos os módulos) ou id do módulo (só nele).",
+ "cartoes": [
+  {
+   "tipo": "ingles",
+   "frente": "Goods receipt (GR)",
+   "verso": "Entrada de mercadorias (MIGO, movimento 101).",
+   "modulo": "en",
+   "id": "c5f634b",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Invoice receipt (IR)",
+   "verso": "Recebimento/registro da fatura (MIRO).",
+   "modulo": "en",
+   "id": "cb2dc3c",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "GR/IR clearing account",
+   "verso": "Conta de compensação entrada/fatura: fica com saldo enquanto a entrada e a fatura não batem.",
+   "modulo": "en",
+   "id": "c883deb",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Purchase requisition (PR)",
+   "verso": "Requisição de compra (ME51N).",
+   "modulo": "en",
+   "id": "c8a5860",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Purchase order (PO)",
+   "verso": "Pedido de compra (ME21N).",
+   "modulo": "en",
+   "id": "cc9af49",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Vendor / Supplier",
+   "verso": "Fornecedor (no S/4HANA, parceiro de negócios na BP).",
+   "modulo": "en",
+   "id": "ca34599",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Plant",
+   "verso": "Centro (WERKS).",
+   "modulo": "en",
+   "id": "c2751e0",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Storage location",
+   "verso": "Depósito (LGORT).",
+   "modulo": "en",
+   "id": "c3841f7",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Company code",
+   "verso": "Empresa (BUKRS).",
+   "modulo": "en",
+   "id": "c73ec39",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Movement type",
+   "verso": "Tipo de movimento (101, 201, 311...).",
+   "modulo": "en",
+   "id": "cf0f4a2",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Valuation class",
+   "verso": "Classe de avaliação (liga o material às contas na OBYC).",
+   "modulo": "en",
+   "id": "c45a278",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Account determination",
+   "verso": "Determinação de contas automática (OBYC).",
+   "modulo": "en",
+   "id": "cff3809",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Posting period is closed",
+   "verso": "O período de lançamento está fechado (M7 053, ver MMRV).",
+   "modulo": "en",
+   "id": "c3543c3",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Deficit of unrestricted-use stock",
+   "verso": "Falta estoque de utilização livre (M7 021).",
+   "modulo": "en",
+   "id": "ca0e372",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Release strategy",
+   "verso": "Estratégia de liberação (aprovação de requisição ou pedido).",
+   "modulo": "en",
+   "id": "cc2b18e",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Blocked for payment",
+   "verso": "Bloqueado para pagamento (fatura com bloqueio, MRBR).",
+   "modulo": "en",
+   "id": "cd534d9",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Price variance",
+   "verso": "Divergência de preço entre pedido e fatura.",
+   "modulo": "en",
+   "id": "c633241",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Quantity variance",
+   "verso": "Divergência de quantidade.",
+   "modulo": "en",
+   "id": "cc26b3d",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Tolerance limit",
+   "verso": "Limite de tolerância.",
+   "modulo": "en",
+   "id": "c544def",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Reversal / Cancel",
+   "verso": "Estorno (MIGO, MR8M).",
+   "modulo": "en",
+   "id": "cb55a62",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Batch",
+   "verso": "Lote.",
+   "modulo": "en",
+   "id": "c51ffe9",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Serial number",
+   "verso": "Número de série.",
+   "modulo": "en",
+   "id": "c346027",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Physical inventory",
+   "verso": "Inventário físico (MI01, MI04, MI07).",
+   "modulo": "en",
+   "id": "cc29bc2",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Info record",
+   "verso": "Registro info de compras (ME11).",
+   "modulo": "en",
+   "id": "c9dd4a3",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Source list",
+   "verso": "Lista de fontes (ME01).",
+   "modulo": "en",
+   "id": "ce56f9a",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Outline agreement",
+   "verso": "Contrato ou programa de remessas.",
+   "modulo": "en",
+   "id": "c1a1093",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Scheduling agreement",
+   "verso": "Programa de remessas (ME31L).",
+   "modulo": "en",
+   "id": "c2ef787",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Consignment",
+   "verso": "Consignação (estoque do fornecedor no cliente).",
+   "modulo": "en",
+   "id": "c0b98d1",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Subcontracting",
+   "verso": "Subcontratação (beneficiamento por terceiro).",
+   "modulo": "en",
+   "id": "cce1f0a",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Stock transport order (STO)",
+   "verso": "Pedido de transferência entre centros (UB).",
+   "modulo": "en",
+   "id": "c24f850",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Authorization missing",
+   "verso": "Falta autorização. Peça a SU53 logo depois do erro.",
+   "modulo": "en",
+   "id": "c6a9db9",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Short dump",
+   "verso": "Dump ABAP (ST22).",
+   "modulo": "en",
+   "id": "c36526d",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Transport request",
+   "verso": "Request de transporte (SE09, STMS).",
+   "modulo": "en",
+   "id": "cad99fe",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Root cause",
+   "verso": "Causa raiz.",
+   "modulo": "en",
+   "id": "ca3c25c",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Workaround",
+   "verso": "Solução de contorno, provisória.",
+   "modulo": "en",
+   "id": "c7aebfa",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Steps to reproduce",
+   "verso": "Passos para reproduzir o erro.",
+   "modulo": "en",
+   "id": "caa6be9",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Expected vs. actual behavior",
+   "verso": "Comportamento esperado x o que aconteceu.",
+   "modulo": "en",
+   "id": "cd00ea8",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Please provide a screenshot of the error message",
+   "verso": "Por favor, envie um print da mensagem de erro.",
+   "modulo": "en",
+   "id": "c075dd5",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Could you please share the document number?",
+   "verso": "Pode passar o número do documento?",
+   "modulo": "en",
+   "id": "c9be908",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "The issue cannot be reproduced",
+   "verso": "Não conseguimos reproduzir o problema.",
+   "modulo": "en",
+   "id": "cebb3e9",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Pending customer feedback",
+   "verso": "Aguardando retorno do cliente.",
+   "modulo": "en",
+   "id": "c47a2f5",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "We are investigating the issue",
+   "verso": "Estamos investigando o problema.",
+   "modulo": "en",
+   "id": "c4989ae",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Please confirm if the issue is resolved so we can close the ticket",
+   "verso": "Confirme se resolveu para podermos fechar o chamado.",
+   "modulo": "en",
+   "id": "ca8130f",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Escalate to L4",
+   "verso": "Escalar para o nível 4 (especialista).",
+   "modulo": "en",
+   "id": "c0a68ab",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Priority 1 (P1) / Critical",
+   "verso": "Prioridade 1: crítico, parou a operação.",
+   "modulo": "en",
+   "id": "ca579ee",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "SLA (Service Level Agreement)",
+   "verso": "Acordo de nível de serviço: prazo de resposta e de solução.",
+   "modulo": "en",
+   "id": "cc10ada",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Business impact",
+   "verso": "Impacto no negócio.",
+   "modulo": "en",
+   "id": "c486590",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Production system (PRD)",
+   "verso": "Ambiente de produção.",
+   "modulo": "en",
+   "id": "cd98593",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Quality system (QAS)",
+   "verso": "Ambiente de qualidade/testes.",
+   "modulo": "en",
+   "id": "ccbe148",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Configuration change",
+   "verso": "Mudança de customizing.",
+   "modulo": "en",
+   "id": "cb69730",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Custom code (Z program)",
+   "verso": "Código do cliente (programas Z).",
+   "modulo": "en",
+   "id": "c8309bd",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Standard SAP behavior",
+   "verso": "Comportamento padrão do SAP (não é erro).",
+   "modulo": "en",
+   "id": "c7ee444",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "SAP Note / KBA",
+   "verso": "Nota SAP / artigo da base de conhecimento.",
+   "modulo": "en",
+   "id": "cd195c1",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Tax code",
+   "verso": "Código de imposto (IVA).",
+   "modulo": "en",
+   "id": "c14db61",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Tax reform (IBS/CBS)",
+   "verso": "Reforma tributária (IBS e CBS).",
+   "modulo": "en",
+   "id": "cebf677",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Fiscal document / Nota fiscal",
+   "verso": "Documento fiscal brasileiro (J1B3N).",
+   "modulo": "en",
+   "id": "c845561",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Duplicate invoice check",
+   "verso": "Verificação de fatura em duplicidade.",
+   "modulo": "en",
+   "id": "ce2ddc1",
+   "m": "mm"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Open item",
+   "verso": "Partida em aberto.",
+   "modulo": "en",
+   "id": "c2c36a4",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Cleared item",
+   "verso": "Partida compensada.",
+   "modulo": "en",
+   "id": "cc02e9a",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Change log / Change documents",
+   "verso": "Log de modificações (CDHDR/CDPOS).",
+   "modulo": "en",
+   "id": "c9d3178",
+   "m": "g"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Sales order (SO)",
+   "verso": "Ordem do cliente (VA01).",
+   "modulo": "en",
+   "id": "eb14625",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Quotation",
+   "verso": "Cotação (VA21), com validade.",
+   "modulo": "en",
+   "id": "ec8fe6b",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Outbound delivery",
+   "verso": "Remessa de saída (VL01N).",
+   "modulo": "en",
+   "id": "eaf9f0b",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Goods issue (GI) / PGI",
+   "verso": "Saída de mercadorias (movimento 601); PGI = post goods issue.",
+   "modulo": "en",
+   "id": "e33144e",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Billing document",
+   "verso": "Documento de faturamento (VF01).",
+   "modulo": "en",
+   "id": "e050801",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Billing due list",
+   "verso": "Índice de faturamento (VF04).",
+   "modulo": "en",
+   "id": "e3ea82e",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Billing block",
+   "verso": "Bloqueio de faturamento (VBAK-FAKSK).",
+   "modulo": "en",
+   "id": "e080597",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Delivery block",
+   "verso": "Bloqueio de remessa (VBAK-LIFSK).",
+   "modulo": "en",
+   "id": "e2355b1",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Incompletion log",
+   "verso": "Log de incompletude: campos que faltam na ordem.",
+   "modulo": "en",
+   "id": "e7f1968",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Credit block / credit hold",
+   "verso": "Ordem bloqueada por crédito (VKM1).",
+   "modulo": "en",
+   "id": "e50170e",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Credit exposure",
+   "verso": "Exposição de crédito: ordens, remessas e faturas em aberto.",
+   "modulo": "en",
+   "id": "ead9763",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Pricing procedure",
+   "verso": "Procedimento de cálculo de preço (V/08).",
+   "modulo": "en",
+   "id": "ea38f13",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Condition record",
+   "verso": "Registro de condição (VK11).",
+   "modulo": "en",
+   "id": "e192269",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Access sequence",
+   "verso": "Sequência de acesso das tabelas de condição.",
+   "modulo": "en",
+   "id": "e01f90e",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Pricing date",
+   "verso": "Data de determinação do preço.",
+   "modulo": "en",
+   "id": "e525184",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Item category",
+   "verso": "Categoria de item (TAN, TAS...).",
+   "modulo": "en",
+   "id": "e46296d",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Schedule line",
+   "verso": "Linha de divisão: data e quantidade confirmadas.",
+   "modulo": "en",
+   "id": "ef85e76",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Sold-to party / Ship-to party",
+   "verso": "Emissor da ordem / recebedor da mercadoria.",
+   "modulo": "en",
+   "id": "eed2b99",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Bill-to party / Payer",
+   "verso": "Recebedor da fatura / pagador.",
+   "modulo": "en",
+   "id": "e433520",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Sales area",
+   "verso": "Área de vendas: org. vendas + canal + setor.",
+   "modulo": "en",
+   "id": "ebc2953",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Shipping point",
+   "verso": "Local de expedição.",
+   "modulo": "en",
+   "id": "ec13868",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Picking",
+   "verso": "Separação no depósito antes da saída.",
+   "modulo": "en",
+   "id": "e78af07",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Revenue account determination",
+   "verso": "Determinação de contas de receita (VKOA).",
+   "modulo": "en",
+   "id": "e326555",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Posting status / not released to accounting",
+   "verso": "Fatura sem documento contábil (VFX3).",
+   "modulo": "en",
+   "id": "e094745",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Credit memo / debit memo",
+   "verso": "Nota de crédito (G2) / nota de débito (L2).",
+   "modulo": "en",
+   "id": "e732a0e",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Returns order",
+   "verso": "Ordem de devolução (RE).",
+   "modulo": "en",
+   "id": "e875ae3",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Third-party order",
+   "verso": "Venda direta: o fornecedor entrega no cliente (TAS).",
+   "modulo": "en",
+   "id": "e5a6d53",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Consignment fill-up / issue",
+   "verso": "Consignação: remessa (KB) / retirada com fatura (KE).",
+   "modulo": "en",
+   "id": "e6d0af2",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Document flow",
+   "verso": "Fluxo de documentos (VBFA).",
+   "modulo": "en",
+   "id": "e2095ef",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Cancel billing document",
+   "verso": "Estornar fatura (VF11).",
+   "modulo": "en",
+   "id": "e91b704",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Reason for rejection",
+   "verso": "Motivo de recusa do item.",
+   "modulo": "en",
+   "id": "eb4269d",
+   "m": "sd"
+  },
+  {
+   "tipo": "ingles",
+   "frente": "Copy control",
+   "verso": "Controle de cópia entre documentos (VTAA, VTLA, VTFL).",
+   "modulo": "en",
+   "id": "e255a1f",
+   "m": "sd"
+  }
+ ]
 }

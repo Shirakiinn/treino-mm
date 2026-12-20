@@ -155,6 +155,7 @@ const modFile = (m, f) => { const p = path.join(m.dir, f); return fs.existsSync(
 for (const m of MODDIRS) {
   const a = modFile(m, 'apostila.md'); if (a) books[m.id] = parseBook(a, m.id === 'fund' ? 'f' : m.id + '-');
   const c = modFile(m, 'curso.md');
+  if (c) { const pc = parseCourse(c); course.mods = course.mods || {}; if (pc.intro) course.mods[m.id] = { intro: pc.intro, map: pc.map }; }
   if (c) parseCourse(c).modules.forEach(x => { x.n += MODBASE[m.id] || 0; x.lessons.forEach(l => { l.module = x.n; }); if (course.modules.some(y => y.n === x.n)) throw new Error('módulo ' + x.n + ' repetido em ' + m.dir); course.modules.push(x); });
 }
 // aulas que têm videoaula (roteiros em web/videoaula-aulas.js)
@@ -200,7 +201,8 @@ if (fs.existsSync(fc)) {
   /* notas de outros módulos (content/<id>/consulta.json): o item é desse módulo, salvo se consulta-modulos.json disser outra coisa */
   const ORIG = {};
   for (const m of MODDIRS) { const f = modFile(m, 'consulta.json'); if (!f) continue; const x = JSON.parse(f);
-    Object.entries(x.tx || {}).forEach(([k, v]) => { N.tx[k] = v; ORIG[k] = m.id; }); Object.entries(x.tab || {}).forEach(([k, v]) => { N.tab[k] = v; ORIG[k] = m.id; }); }
+    Object.entries(x.tx || {}).forEach(([k, v]) => { N.tx[k] = v; ORIG[k] = m.id; }); Object.entries(x.tab || {}).forEach(([k, v]) => { N.tab[k] = v; ORIG[k] = m.id; });
+    (x.extra || []).forEach(e => { N.extra = (N.extra || []).concat([e]); ORIG[e.num || e.k] = m.id; }); }
   const names = {};
   for (const m of sim.matchAll(/\['([A-Z][A-Z0-9_]{1,9})','([^'\]]{3,60})'\]/g)) if (TX.includes(m[1]) && !names[m[1]]) names[m[1]] = m[2];
   const aulas = {};

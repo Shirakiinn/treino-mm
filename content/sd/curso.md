@@ -141,7 +141,7 @@ Fonte: [Organizational Units in Sales](https://learning.sap.com/learning-journey
 
 Fonte: [Sales Order Processing](https://learning.sap.com/learning-journeys/implementing-sales-in-sap-s-4hana-cloud-private-edition), SAP Learning.
 
-**Leia:** Apostila de SD, cap. 1.
+**Leia:** Apostila de SD, cap. 1. Para fazer o ciclo inteiro no simulador: Apostila de SD, cap. 14.
 
 **Pratique:**
 
@@ -1528,7 +1528,7 @@ Fonte: prática de suporte. Notas SAP se buscam no [SAP for Me](https://me.sap.c
 - **Cada chamado** fecha sozinho quando o estado do sistema mostra a correção. A dica do chamado ajuda, mas tente antes sem ela.
 - **Registre.** Para cada um, escreva em duas linhas: causa e o que foi feito. É o que vai no ticket real.
 
-**Leia:** Apostila de SD, cap. 13.
+**Leia:** Apostila de SD, cap. 13. Para revisar o curso: Apostila de SD, cap. 15.
 
 **Pratique:**
 

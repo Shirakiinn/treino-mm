@@ -184,5 +184,91 @@
   "VBUP": "Status de item no ECC (eliminada no S/4HANA).",
   "UKMBP_CMS_SGM": "Limite de crédito por segmento (S/4HANA).",
   "KNKK": "Crédito do cliente no ECC."
- }
+ },
+ "extra": [
+  {
+   "num": "Erro na determinação de contas",
+   "k": "Error in account determination: table C001 key ...",
+   "c": "A VKOA não tem conta para o grupo do cliente, do material e a chave de conta da condição. A fatura foi gravada sem documento contábil.",
+   "tx": "VFX3, VKOA",
+   "v": "VFX3 mostra a chave que falhou; crie a entrada na VKOA (com a contabilidade) e libere na VFX3."
+  },
+  {
+   "num": "Documento incompleto",
+   "k": "Document is incomplete",
+   "c": "Falta um campo do esquema de incompletude (pedido do cliente, preço, CFOP...).",
+   "tx": "V.02, VA02",
+   "v": "Log de incompletude na VA02 ou a V.02; complete o campo e grave."
+  },
+  {
+   "num": "Limite de crédito excedido",
+   "k": "Credit limit exceeded / Credit check: document blocked",
+   "c": "Exposição do cliente + ordem passou do limite. A ordem fica bloqueada para remessa.",
+   "tx": "VKM1, UKM_BP, FD32",
+   "v": "Exposição e limite no UKM_BP (S/4HANA) ou FD33 (ECC); quem decide é a área de crédito."
+  },
+  {
+   "num": "Cliente fora da área de vendas",
+   "k": "Sold-to party not maintained for sales area",
+   "c": "O cliente não tem dados de vendas (KNVV) na org. vendas/canal/setor da ordem.",
+   "tx": "BP, VD01, SE16N",
+   "v": "KNVV na SE16N; ampliar o cliente na BP (papel FLCU01, área de vendas)."
+  },
+  {
+   "num": "Material fora da org. de vendas",
+   "k": "Material is not defined for sales org./distr. channel",
+   "c": "Faltam as visões de vendas do material (MVKE).",
+   "tx": "MM01, MM03, SE16N",
+   "v": "MVKE na SE16N; o cadastro amplia o material para a org. vendas/canal."
+  },
+  {
+   "num": "Sem preço (PR00)",
+   "k": "Mandatory condition PR00 is missing",
+   "c": "Não há registro de condição válido na data de preço (vencido ou não criado).",
+   "tx": "VK13, VK11, VA02",
+   "v": "Análise de preço no item; VK13 para validade; VK11 e Novo cálculo na VA02."
+  },
+  {
+   "num": "Bloqueio de faturamento",
+   "k": "Billing block exists for the document",
+   "c": "A ordem tem bloqueio de faturamento (FAKSK) e a remessa não entra na VF04.",
+   "tx": "VF04, VA02",
+   "v": "VA03 aba Faturamento; o comercial libera e o bloqueio sai na VA02."
+  },
+  {
+   "num": "Remessa sem saída",
+   "k": "Goods issue has not been posted for the delivery",
+   "c": "A fatura com base na remessa exige a saída de mercadorias lançada.",
+   "tx": "VL02N, VF01",
+   "v": "VL02N: picking completo e Registrar saída."
+  },
+  {
+   "num": "Picking incompleto",
+   "k": "Picking has not been completed",
+   "c": "Quantidade de picking diferente da quantidade de remessa.",
+   "tx": "VL02N",
+   "v": "Informe o picking (ou reduza a remessa) antes da saída."
+  },
+  {
+   "num": "Remessa já faturada",
+   "k": "The delivery has already been billed",
+   "c": "Estorno da saída pedido com fatura válida.",
+   "tx": "VF11, VL09",
+   "v": "Estorne a fatura na VF11 e só então a saída na VL09."
+  },
+  {
+   "num": "Referência obrigatória",
+   "k": "Reference document is mandatory for this sales document type",
+   "c": "Devolução e notas de crédito/débito precisam de fatura de referência.",
+   "tx": "VA01",
+   "v": "Criar com referência à fatura; confira o tipo de ordem na VOV8."
+  },
+  {
+   "num": "Sem grupo IBSCBS",
+   "k": "IBS/CBS group missing in NF-e (no rule found)",
+   "c": "Regra fiscal de saída não cobre o NCM e o CFOP do item.",
+   "tx": "J1BTAX, J1B3N, VF11",
+   "v": "Compare nota certa x errada; crie a regra e, conforme o fiscal, estorne e refature."
+  }
+ ]
 }
