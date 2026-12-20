@@ -14,7 +14,13 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 
 /* JSON.parse de uma string é mais rápido de carregar que um objeto literal grande */
 const jsData = v => 'JSON.parse(' + JSON.stringify(JSON.stringify(v)) + ')';
-const sim = fs.readFileSync(path.join(ROOT, 'content/mm/simulador.html'), 'utf8');
+/* um SAP só: camadas de outros módulos (content/<id>/simulador.js) entram no mesmo simulador */
+const simLayers = fs.readdirSync(path.join(ROOT, 'content')).filter(d => d !== 'mm' && fs.existsSync(path.join(ROOT, 'content', d, 'simulador.js'))).sort()
+  .map(d => `\n/* ---- módulo ${d} ---- */\n` + fs.readFileSync(path.join(ROOT, 'content', d, 'simulador.js'), 'utf8') + '\n');
+const simBase = fs.readFileSync(path.join(ROOT, 'content/mm/simulador.html'), 'utf8');
+const SIMBOOT = "T=TX.SMEN.init({});render();";
+if (simLayers.length && !simBase.includes(SIMBOOT)) throw new Error('simulador: ponto de injeção não encontrado');
+const sim = simLayers.length ? simBase.replace(SIMBOOT, simLayers.join('') + SIMBOOT) : simBase;
 const TX = [...new Set([
   ...[...sim.matchAll(/TX\.([A-Z0-9_]+)\s*=/g)].map(m => m[1]),
   ...[...sim.matchAll(/TX\['([A-Z0-9\/-]+)'\]\s*=/g)].map(m => m[1]),
@@ -109,7 +115,7 @@ function parseCourse(src) {
       else cur = { kind: 'extra', title: l.slice(3).trim(), id: slug(l.slice(3)) };
       continue;
     }
-    if ((m = l.match(/^### Aula (P?\d+[A-Z]?)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^\d+$/.test(m[1]) ? +m[1] : m[1], title: m[2].replace(/\\(.)/g, '$1'), module: mod.n }; continue; }
+    if ((m = l.match(/^### Aula ([PS]?\d+[A-Z]?)\.\s*(.*)/))) { flush(); cur = { kind: 'lesson', n: /^\d+$/.test(m[1]) ? +m[1] : m[1], title: m[2].replace(/\\(.)/g, '$1'), module: mod.n }; continue; }
     buf.push(l);
   }
   flush();
